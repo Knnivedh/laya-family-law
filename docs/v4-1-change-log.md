@@ -1,4 +1,17 @@
-# v4.1 change log — evidence-first residence (ChatGPT Option D)
+# v4.1-evidence-first change log — evidence-first residence (ChatGPT Option D)
+
+> **PC-5 RESOLVED (graph-10x Lane 02, 2026-11-28):** the label "v4.1"
+> used to name TWO artefacts — this evidence-first notebook variant and
+> the decision-graph v4.1 (`graph/laya-crpc-bns-section-decision-tree-v4.1.json`,
+> live lineage v4 → v4.1 → v4.2). Decision: bare "v4.1" denotes the GRAPH
+> only. This notebook variant is renamed **v4.1-evidence-first** — the
+> label its own builder already emits as `notebook_version`
+> (`src/build_laya_v4_1_evidence_first.py:238`). The title above, and
+> references below, use the new label; the notebook filename, result
+> filenames and recorded SHA stay as historical record. The graph v4.2
+> JSON carries the resolved label in its `graph_v41_note`; the graph
+> v4.1 JSON is untouched, so its note still says "NOTEBOOK v4.1" as a
+> historical record.
 
 ## §0 — Files, validation, status
 

@@ -1,0 +1,1686 @@
+{
+  "registry": "graph10x_fact_key_registry",
+  "version": "1.0",
+  "lane": "01 FACT-KEYS",
+  "branch": "graph-10x",
+  "generated": "2026-11-28",
+  "note": "Shared contract for Lanes 04 and 07. verification=verified means the cited provision was confirmed by reading Act text in this session or by a prior v7.2 lane's India Code read; unverified means the operative text was not re-read — see verification_note. Nothing here is human-legal-reviewed; no key is release-eligible on this registry alone.",
+  "keys": [
+    {
+      "key": "adopter_eligible_hama",
+      "meaning": "The adopter is eligible to adopt under HAMA (capacity / conditions).",
+      "fires_when": "Supported when the adopter meets the HAMA eligibility conditions.",
+      "statutory_basis": "HAMA 1956 ss.9-12 — adopter eligibility",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "adopter_hindu",
+      "meaning": "The prospective adopter is Hindu (HAMA path condition).",
+      "fires_when": "Supported when the adopter is Hindu.",
+      "statutory_basis": "HAMA 1956 ss.9-12 — adoption by a Hindu adopter of a Hindu child",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "adoption_path_hint",
+      "meaning": "Hint about which adoption path applies: HAMA or JJ/CARA.",
+      "fires_when": "Set to 'hama' when a Hindu adoption is indicated, 'jj-cara' for the JJ/CARA path, 'unknown' otherwise.",
+      "statutory_basis": "HAMA 1956 ss.9-12 (Hindu adoption); JJ Act 2015 ss.56-61 + CARA Regulations 2022",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "HAMA ss.9-12 text not re-read; JJ Ch. VIII confirmed. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "values": [
+        "hama",
+        "jj-cara",
+        "unknown"
+      ]
+    },
+    {
+      "key": "aged_parent_maintenance_asked",
+      "meaning": "Maintenance is asked for an aged or infirm parent under HAMA s.20.",
+      "fires_when": "Supported when maintenance is claimed for an aged or infirm parent.",
+      "statutory_basis": "HAMA 1956 s.20(1) — maintenance of aged or infirm parents (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "aggrieved_person_identified",
+      "meaning": "The claimant is identified as the 'aggrieved person' (a woman in a domestic relationship alleging domestic violence).",
+      "fires_when": "Supported when the claimant is a woman who is or has been in a domestic relationship with the respondent and alleges domestic violence.",
+      "statutory_basis": "PWDVA 2005 s.2(a) — 'aggrieved person' (text read verbatim)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "alleged_conduct_date",
+      "meaning": "Date of the alleged conduct / offence (date value) — the BNS s.358 savings trigger.",
+      "fires_when": "Set to the date of the alleged conduct when known.",
+      "statutory_basis": "BNS 2023 s.358 — savings for offences committed before commencement (dealt with under IPC 1860)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNS s.358 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "alternate_relief_requested",
+      "meaning": "Alternate relief (judicial separation instead of divorce) is in play in a divorce proceeding.",
+      "fires_when": "Supported when, in a divorce proceeding, judicial separation is sought or the court may grant it instead of divorce.",
+      "statutory_basis": "HMA 1955 s.13A — alternate relief in divorce proceedings (text read verbatim); SMA 1954 s.27A",
+      "verification": "verified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA s.13A text read; SMA s.27A title confirmed in arrangement, text not re-read."
+    },
+    {
+      "key": "being_filed",
+      "meaning": "A proceeding / application is in the process of being filed (not yet pending).",
+      "fires_when": "Supported when the facts state an application is being filed (as opposed to already pending or already decided).",
+      "statutory_basis": "PWDVA 2005 s.12 — application to Magistrate (procedural posture)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "below_minimum_age_at_marriage",
+      "meaning": "A party was below the minimum age at the marriage (bride <18 / bridegroom <21 under HMA; same under SMA).",
+      "fires_when": "Supported when a party had not completed the minimum age at solemnisation.",
+      "statutory_basis": "HMA 1955 s.5(iii); SMA 1954 s.4(c) — male 21 / female 18 (secondary summary read)",
+      "verification": "unverified",
+      "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
+      "verification_note": "Operative text of HMA s.5(iii) / SMA s.4(c) not re-read."
+    },
+    {
+      "key": "bnss_144_claim_parallel",
+      "meaning": "A BNSS s.144 maintenance claim runs in parallel with the MWPSC claim.",
+      "fires_when": "Supported when a s.144 claim exists alongside the Tribunal claim (feeds the s.12 election).",
+      "statutory_basis": "MWPSC Act 2007 s.12 — election between the Act and the CrPC/BNSS route; BNSS 2023 s.144",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "cara_registered",
+      "meaning": "The prospective adoptive parents are registered with CARA.",
+      "fires_when": "Supported when CARA registration is complete.",
+      "statutory_basis": "JJ Act 2015 ss.56-58 + CARA Adoption Regulations 2022",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "CARA Regulations 2022 not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "child_age_band",
+      "meaning": "The child's age band for the HMGA s.6 proviso (under five vs five or over).",
+      "fires_when": "Set to 'under_five' when the child has not completed five years (custody ordinarily with the mother), 'five_or_over' otherwise.",
+      "statutory_basis": "HMGA 1956 s.6 proviso — custody of a child who has not completed five years shall ordinarily be with the mother (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release",
+      "values": [
+        "under_five",
+        "five_or_over"
+      ]
+    },
+    {
+      "key": "child_hindu",
+      "meaning": "The child to be adopted is Hindu (HAMA path condition).",
+      "fires_when": "Supported when the child is Hindu.",
+      "statutory_basis": "HAMA 1956 ss.9-12 — adoption of a Hindu child",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "child_legally_free",
+      "meaning": "The child has been declared legally free for adoption.",
+      "fires_when": "Supported when the Child Welfare Committee has declared the child legally free for adoption.",
+      "statutory_basis": "JJ Act 2015 s.38 — procedure for declaring a child legally free for adoption (title confirmed in arrangement)",
+      "verification": "verified",
+      "source": "JJ Act 2015 Ch. VIII arrangement (ss.56-61) + s.58 text read 2026-11-28; India Code handle https://www.indiacode.nic.in/handle/123456789/2148",
+      "verification_note": "Section title confirmed; operative text not re-read."
+    },
+    {
+      "key": "child_maintenance_asked",
+      "meaning": "Maintenance is asked for a (minor) child under HAMA s.20.",
+      "fires_when": "Supported when maintenance is claimed for a minor child (legitimate or illegitimate).",
+      "statutory_basis": "HAMA 1956 s.20(1) — maintenance of children (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "child_safety_risk",
+      "meaning": "A safety risk to a child (child in danger / at risk).",
+      "fires_when": "Supported when the facts show a child is at risk of harm.",
+      "statutory_basis": "PWDVA 2005 s.21 — custody orders (welfare of the child); s.18 protection orders",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "verification_note": "PWDVA s.21 text not re-read; s.18 text read; s.2(d) custody-order definition read."
+    },
+    {
+      "key": "claimant_hindu",
+      "meaning": "The claimant is Hindu (governed by Hindu law for HAMA/HMGA purposes).",
+      "fires_when": "Supported when the claimant is Hindu (including Buddhist, Jain, Sikh under the Act's application).",
+      "statutory_basis": "HAMA 1956 s.2; HMGA 1956 s.3 — application to Hindus",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "claimant_role",
+      "meaning": "Role of the claimant (spouse/ex-spouse, aged parent seeking own support, parent asking child support only).",
+      "fires_when": "Set to the claimant's role when established; 'unknown' otherwise.",
+      "statutory_basis": "BNSS 2023 s.144(1) — wife, children, father or mother may claim (confirmed via secondary source)",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "values": [
+        "spouse",
+        "ex-spouse",
+        "aged-parent",
+        "parent-for-child",
+        "unknown"
+      ]
+    },
+    {
+      "key": "claimant_sex",
+      "meaning": "Sex of the claimant (female / male), used for sex-specific provisions (e.g. PWDVA s.2(a), HMA s.13(2) wife's grounds).",
+      "fires_when": "Set to 'female' or 'male' when the claimant's sex is established; 'unknown' otherwise.",
+      "statutory_basis": "PWDVA 2005 s.2(a) ('any woman') and s.2(q) ('adult male person' respondent) — text read",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "values": [
+        "female",
+        "male",
+        "unknown"
+      ]
+    },
+    {
+      "key": "claimant_unable_to_maintain_self",
+      "meaning": "The claimant is unable to maintain themselves from their own earnings or property.",
+      "fires_when": "Supported when the claimant cannot maintain themselves from their own earning or property owned.",
+      "statutory_basis": "HAMA 1956 s.20; MWPSC Act 2007 s.4 — 'unable to maintain himself from his own earning or out of the property owned by him' (confirmed)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "coercion_or_trafficking",
+      "meaning": "Coercion or trafficking is involved in the marriage (child-marriage safety trigger).",
+      "fires_when": "Supported when the child was enticed, trafficked, sold, or forced into the marriage.",
+      "statutory_basis": "PCMA 2006 s.12 — marriage void where a child is enticed / trafficked / sold / forced",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.12 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "coercive_eviction_or_lockout",
+      "meaning": "Coercive eviction, lockout, or dispossession from the shared household.",
+      "fires_when": "Supported when the facts allege the aggrieved person was evicted, locked out, or threatened with dispossession from the shared household.",
+      "statutory_basis": "PWDVA 2005 s.19 — residence orders (including restraint on dispossession)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.19 operative text not re-read."
+    },
+    {
+      "key": "consent_by_coercion_or_fraud",
+      "meaning": "Consent to the marriage was obtained by coercion or fraud.",
+      "fires_when": "Supported when the petitioner's consent was obtained by force/fraud (voidable ground).",
+      "statutory_basis": "HMA 1955 s.12(1)(c); SMA 1954 s.25(iii) — consent obtained by coercion or fraud (secondary summary read)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read."
+    },
+    {
+      "key": "correction_needed",
+      "meaning": "Correction of an existing birth/death register entry is needed.",
+      "fires_when": "Supported when an existing entry is wrong and needs correction/cancellation.",
+      "statutory_basis": "RBD Act 1969 s.15 — correction / cancellation of an entry by Registrar inquiry",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "RBD s.15 text not re-read; state procedures unvalidated. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "court_leave_exceptional_hardship",
+      "meaning": "The court has given leave to present a divorce petition within one year on exceptional hardship / depravity.",
+      "fires_when": "Supported when leave is granted on exceptional hardship or exceptional depravity.",
+      "statutory_basis": "HMA 1955 s.14(1) proviso; SMA 1954 s.29 proviso — leave on exceptional hardship",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "Proviso text not re-read (section titles confirmed)."
+    },
+    {
+      "key": "custody_claim",
+      "meaning": "Custody of a minor child is claimed.",
+      "fires_when": "Supported when a party claims custody of a minor child.",
+      "statutory_basis": "HMA 1955 s.26 — custody of children (title confirmed); PWDVA 2005 s.21; GWA 1890 s.7",
+      "verification": "verified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+    },
+    {
+      "key": "custom_permits_prohibited_relationship",
+      "meaning": "Custom or usage permits the marriage despite a prohibited / sapinda relationship.",
+      "fires_when": "Supported when a governing custom permits the relationship that would otherwise bar the marriage.",
+      "statutory_basis": "HMA 1955 s.5(iv)/(v) provisos; s.3(a) 'custom'",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "date_of_death",
+      "meaning": "The date of death (date value).",
+      "fires_when": "Set to the deceased's date of death when known.",
+      "statutory_basis": "HSA 1956 (as amended 2005); ISA 1925",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "date_of_death_known",
+      "meaning": "The date of death is known.",
+      "fires_when": "Supported when the date of death is established (drives the 2005 HSA amendment / limitation analysis).",
+      "statutory_basis": "HSA 1956 (as amended 2005) — date of death turns on amendment applicability",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "dates_conflicting",
+      "meaning": "The dates in the record conflict (e.g. two different filing / marriage dates on different documents).",
+      "fires_when": "Supported when the paperwork itself gives contradictory dates.",
+      "statutory_basis": "No statute — evidence-quality flag for the date assessment (BNSS s.531 / BNS s.358 savings analysis)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Evidence-quality flag; no statutory provision."
+    },
+    {
+      "key": "deceased_hindu",
+      "meaning": "The deceased was a Hindu (condition for HAMA ss.21-22 dependants' maintenance).",
+      "fires_when": "Supported when the deceased, whose estate is in issue, was Hindu.",
+      "statutory_basis": "HAMA 1956 ss.21-22 — dependants of a deceased Hindu (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "dependant_no_share_in_estate",
+      "meaning": "The dependant obtained no share in the deceased's estate (condition for s.22 maintenance).",
+      "fires_when": "Supported when the dependant got no share in the estate; denied (claim fails) when they obtained a share.",
+      "statutory_basis": "HAMA 1956 s.22 — dependant who obtained a share is excluded (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "divorce_asked",
+      "meaning": "Divorce is asked for (dissolution of marriage by decree).",
+      "fires_when": "Supported when the claimant asks for divorce.",
+      "statutory_basis": "HMA 1955 s.13 — divorce (grounds text read); SMA 1954 s.27 — divorce (title confirmed)",
+      "verification": "verified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+    },
+    {
+      "key": "domestic_relationship",
+      "meaning": "A domestic relationship between the aggrieved person and the respondent (PWDVA s.2(f)).",
+      "fires_when": "Supported when the two persons live, or have at any point of time lived together, in a shared household and are related by consanguinity, marriage, a relationship in the nature of marriage, adoption, or as joint-family members.",
+      "statutory_basis": "PWDVA 2005 s.2(f) — 'domestic relationship' (text read verbatim)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "domestic_relationship_former",
+      "meaning": "A domestic relationship that existed in the past but no longer subsists (former shared household / former relationship).",
+      "fires_when": "Supported when the relationship / shared household is past (e.g. separated, divorced, moved out) but the PWDVA s.2(f) 'have, at any point of time, lived together' limb is met.",
+      "statutory_basis": "PWDVA 2005 s.2(f) — 'live or have, at any point of time, lived together in a shared household'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "domestic_violence_prima_facie",
+      "meaning": "Domestic violence is prima facie established (the Magistrate's threshold for a protection order).",
+      "fires_when": "Supported when the facts show, on a prima facie view, that domestic violence has taken place or is likely to take place.",
+      "statutory_basis": "PWDVA 2005 s.18 — protection order on being 'prima facie satisfied that domestic violence has taken place or is likely to take place' (text read)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "dv_injury",
+      "meaning": "Injury (physical or mental) caused by domestic violence, as the basis for compensation.",
+      "fires_when": "Supported when the facts allege injury from domestic violence; grounds the s.22 compensation route.",
+      "statutory_basis": "PWDVA 2005 s.22 — compensation orders for injury from domestic violence",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.22 operative text not re-read."
+    },
+    {
+      "key": "dv_injury_comp_asked",
+      "meaning": "Compensation for injury from domestic violence is asked for (PWDVA s.22).",
+      "fires_when": "Supported when the claimant asks for compensation for injury caused by domestic violence.",
+      "statutory_basis": "PWDVA 2005 s.22 — compensation orders; s.2(c) 'compensation order means an order granted in terms of section 22' (read)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "PWDVA s.22 operative text not re-read."
+    },
+    {
+      "key": "entry_exists",
+      "meaning": "A birth/death register entry exists (for correction / delayed-registration routing).",
+      "fires_when": "Supported when an entry exists in the register; denied when no entry exists.",
+      "statutory_basis": "RBD Act 1969 ss.13, 15 — delayed registration vs correction of an existing entry",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "RBD ss.13/15 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "estate_inherited_by_heirs",
+      "meaning": "The deceased Hindu's estate was inherited by the heirs (so s.22 maintenance can attach to it).",
+      "fires_when": "Supported when the estate passed to the heirs.",
+      "statutory_basis": "HAMA 1956 s.22 — dependants' maintenance out of the estate (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "ex_parte_posture",
+      "meaning": "The case is in an ex parte posture (respondent not heard / order sought ex parte) for interim relief.",
+      "fires_when": "Supported when interim relief is sought ex parte (respondent absent / not yet heard); otherwise interim-only.",
+      "statutory_basis": "PWDVA 2005 s.23 — interim and ex parte orders",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.23 operative text not re-read."
+    },
+    {
+      "key": "existing_order_claimant_match",
+      "meaning": "An existing order is for the same claimant as the new route.",
+      "fires_when": "Supported when the existing order's claimant matches the new route's claimant (double-recovery guard).",
+      "statutory_basis": "BNSS 2023 s.144(3) — recovery of arrears; Rajnesh v Neha (overlapping maintenance, disclosure)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.144(3) text not re-read; Rajnesh v Neha not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "existing_order_disclosure_adjustment",
+      "meaning": "Disclosure / adjustment for an overlapping existing order is required (double-recovery guard).",
+      "fires_when": "Supported when a new route overlaps an existing order's period for the same claimant — the overlap must be disclosed and adjusted.",
+      "statutory_basis": "BNSS 2023 s.144(3); Rajnesh v Neha, (2021) 2 SCC 324 — overlapping maintenance disclosure",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.144(3) / Rajnesh text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "existing_order_enforcement",
+      "meaning": "An existing maintenance order is in force and the question concerns its enforcement or post-order relief (arrears recovery, variation, or enforcement of the same order).",
+      "fires_when": "Supported when the question states or implies a maintenance order already exists and seeks enforcement, arrears recovery, or variation of it.",
+      "statutory_basis": "BNSS 2023 s.144(3) — enforcement / coercive recovery of maintenance orders, one-year arrears limit; s.146 — alteration / variation of maintenance",
+      "verification": "verified",
+      "source": "Lane 03 (graph-10x) mirror-verified reading of BNSS s.144(3): coercive recovery and the one-year arrears limit sit in s.144(3), not s.147; s.146 variation per v7.2 post-order split",
+      "verification_note": "Operative text read via public bare-act mirrors in Lane 03; direct India Code re-check still owed before release."
+    },
+    {
+      "key": "existing_order_issuing_statute",
+      "meaning": "The issuing statute of an existing order (guard fact for classification).",
+      "fires_when": "Set to the issuing statute when known; unknown blocks classification.",
+      "statutory_basis": "BNSS 2023 s.531; CrPC 1973 s.125; HMA 1955 ss.24-25; PWDVA 2005 s.20",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "existing_order_statute_bnss144",
+      "meaning": "An existing order is a BNSS s.144 order (post-commencement maintenance order).",
+      "fires_when": "Supported when an existing order cites BNSS s.144 — post-order routes (ss.146/147) attach.",
+      "statutory_basis": "BNSS 2023 s.144 — order for maintenance (confirmed via secondary source); ss.146-147 alteration / enforcement",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "existing_orders",
+      "meaning": "List of existing maintenance orders / pending applications (structured: issuing_statute, issuing_forum, order_date, claimant, period_start/end, application_pending, arrears_claimed, legacy_order_procedure_verified).",
+      "fires_when": "Supported (non-empty list) when at least one existing order or pending application is captured; empty/absent when none is known.",
+      "statutory_basis": "BNSS 2023 s.531 (proceedings savings) + s.144(3) (arrears); BNS 2023 s.358 (offence savings); CrPC 1973 s.125 (legacy orders)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.531 confirmed via secondary source; BNS s.358 text not re-read; s.144(3) text not re-read."
+    },
+    {
+      "key": "explicit_residence_order_only",
+      "meaning": "Only an explicit residence order is asked for (no protection / monetary / custody relief alongside).",
+      "fires_when": "Supported when the claimant asks for a residence order only, with no specific danger alleged.",
+      "statutory_basis": "PWDVA 2005 s.19 — residence orders",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.19 operative text not re-read."
+    },
+    {
+      "key": "family_court_established",
+      "meaning": "A Family Court is established for the area (so Family Court jurisdiction applies).",
+      "fires_when": "Supported when a Family Court exists for the relevant area; unknown when not established.",
+      "statutory_basis": "Family Courts Act 1984 ss.3, 7, 8 — establishment and jurisdiction of Family Courts",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "father_in_law_coparcenary_means",
+      "meaning": "The father-in-law has coparcenary property / means from which maintenance can be provided (s.19 condition).",
+      "fires_when": "Supported when the father-in-law has coparcenary means; denied when he has none (s.19 claim fails).",
+      "statutory_basis": "HAMA 1956 s.19(2) — no coparcenary means bars the claim (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "filing_date",
+      "meaning": "Date the proceeding / application was filed (date value) — the BNSS s.531 savings trigger.",
+      "fires_when": "Set to the filing date when known; pre-1-Jul-2024 filings pending at commencement continue under the CrPC.",
+      "statutory_basis": "BNSS 2023 s.531 — savings for proceedings pending under the CrPC at commencement (confirmed via secondary source)",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "forum_aggrieved_resides",
+      "meaning": "Forum fact: the aggrieved person resides (temporarily or otherwise) within the Magistrate's jurisdiction.",
+      "fires_when": "Supported when the aggrieved person's residence is in the forum's area.",
+      "statutory_basis": "PWDVA 2005 s.27 — jurisdiction (Magistrate where aggrieved person resides / respondent resides / DV took place)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+    },
+    {
+      "key": "forum_cause_arose",
+      "meaning": "Forum fact: the domestic violence is alleged to have taken place within the Magistrate's jurisdiction.",
+      "fires_when": "Supported when the cause of action (alleged DV) arose in the forum's area.",
+      "statutory_basis": "PWDVA 2005 s.27 — jurisdiction",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+    },
+    {
+      "key": "forum_place_last_resided",
+      "meaning": "Forum fact: the parties last resided together in the forum's district.",
+      "fires_when": "Supported when the parties last resided together within the forum's jurisdiction.",
+      "statutory_basis": "HMA 1955 s.19(iii); SMA 1954 s.31(1) — last resided together",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "forum_place_marriage",
+      "meaning": "Forum fact: the marriage was solemnised within the forum's district.",
+      "fires_when": "Supported when the marriage was solemnised in the forum's district.",
+      "statutory_basis": "HMA 1955 s.19(i); SMA 1954 s.31(1) — marriage solemnised",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "forum_place_residence",
+      "meaning": "Forum fact: a party resides within the forum's district.",
+      "fires_when": "Supported when the petitioner or respondent resides in the forum's district.",
+      "statutory_basis": "HMA 1955 s.19(ii)-(iv); SMA 1954 s.31(1) — residence limbs",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "forum_respondent_resides",
+      "meaning": "Forum fact: the respondent resides within the Magistrate's jurisdiction.",
+      "fires_when": "Supported when the respondent's residence is in the forum's area.",
+      "statutory_basis": "PWDVA 2005 s.27 — jurisdiction",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+    },
+    {
+      "key": "governing_act",
+      "meaning": "The Act governing the marriage / parties (typed enum; the regime gate for all matrimonial relief).",
+      "fires_when": "Set to the confirmed governing Act; 'unknown' when not established. Never defaulted — unknown stays unknown.",
+      "statutory_basis": "Routing fact: HMA 1955 s.2 (application); SMA 1954 s.2; DMMA 1939; Divorce Act 1869; PMDA 1936; FMA 1969",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "No single provision: regime identification is a typed-evidence determination, not a statutory fact. HMA s.2 / SMA s.2 text not re-read.",
+      "values": [
+        "muslim",
+        "christian",
+        "parsi",
+        "foreign-marriage",
+        "hma",
+        "sma",
+        "unknown"
+      ]
+    },
+    {
+      "key": "governing_act_confirmed",
+      "meaning": "The governing Act has been confirmed (explicitly established, not inferred).",
+      "fires_when": "Supported when the governing Act is confirmed by the facts (e.g. marriage solemnised under a named Act); denied when contradicted; unknown otherwise.",
+      "statutory_basis": "HMA 1955 s.2; SMA 1954 s.2 — application of the Act (governing-law determination)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "governing_act_conflict",
+      "meaning": "Contradictory governing-law signals exist (facts point to two different Acts).",
+      "fires_when": "Supported when the facts assert two different governing Acts for the same marriage.",
+      "statutory_basis": "HMA 1955 s.2; SMA 1954 s.2 — conflicting application signals",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural conflict flag; no single provision. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "governing_regime",
+      "meaning": "The personal-law regime governing the parties (Hindu / Muslim / Christian / Parsi / SMA / foreign), used by the HMGA/HAMA gates.",
+      "fires_when": "Set to the regime established by the facts; a non-Hindu regime makes HMGA/HAMA inapplicable (never by analogy).",
+      "statutory_basis": "HMGA 1956 s.3; HAMA 1956 s.2 — application of the Acts",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. HMGA s.3 / HAMA s.2 text not re-read.",
+      "values": [
+        "hindu",
+        "muslim",
+        "christian",
+        "parsi",
+        "sma",
+        "foreign"
+      ]
+    },
+    {
+      "key": "ground_not_heard_alive_seven_years",
+      "meaning": "The other party has not been heard of as being alive for seven years or more (divorce ground).",
+      "fires_when": "Supported when the respondent has not been heard of as alive for seven years or more before the petition.",
+      "statutory_basis": "HMA 1955 s.13(1)(vii); SMA 1954 s.27(1) — not heard of as being alive for seven years",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA s.13(1)(vii) text not re-read (s.13(1)(i)-(iii) read)."
+    },
+    {
+      "key": "guardianship_asked",
+      "meaning": "Guardianship of a minor is asked for (appointment / declaration of a guardian).",
+      "fires_when": "Supported when the claimant asks the court to appoint or declare a guardian for a minor.",
+      "statutory_basis": "GWA 1890 s.7 — power to appoint / declare a guardian (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "guardianship_subject",
+      "meaning": "The subject of the guardianship ask: the minor's person, property, or both.",
+      "fires_when": "Set to 'person', 'property', or 'both' when the ask's subject is known.",
+      "statutory_basis": "GWA 1890 s.7 (guardian of person / property); s.4 — guardian defined as having care of person or property or both",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release",
+      "values": [
+        "person",
+        "property",
+        "both"
+      ]
+    },
+    {
+      "key": "gwa_application_pending",
+      "meaning": "A Guardians and Wards Act application is pending.",
+      "fires_when": "Supported when a GWA application (e.g. under s.7) is pending before the court — required for interim protection under s.12.",
+      "statutory_basis": "GWA 1890 s.12 — interlocutory orders during a pending application (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "hama_applicable",
+      "meaning": "The Hindu Adoptions and Maintenance Act applies to the case.",
+      "fires_when": "Supported when the parties are governed by HAMA (Hindu law); denied otherwise.",
+      "statutory_basis": "HAMA 1956 s.2 — application of the Act",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. HAMA s.2 text not re-read."
+    },
+    {
+      "key": "hama_dependant_category",
+      "meaning": "The claimant's category as a 'dependant' of a deceased Hindu under HAMA s.21.",
+      "fires_when": "Set to one of the nine s.21 categories when the claimant falls in it.",
+      "statutory_basis": "HAMA 1956 s.21(i)-(ix) — nine dependant categories (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3",
+      "values": [
+        "father",
+        "mother",
+        "widow",
+        "minor_son",
+        "unmarried_daughter",
+        "widowed_daughter",
+        "sons_widow",
+        "minor_illegitimate_son",
+        "illegitimate_daughter"
+      ]
+    },
+    {
+      "key": "harm_economic",
+      "meaning": "Economic abuse of the aggrieved person (PWDVA s.3 category).",
+      "fires_when": "Supported when the facts allege economic abuse (e.g. deprivation of resources, disposal of stridhan/property, denial of maintenance); denied when none is alleged.",
+      "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... economic abuse'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "harm_physical",
+      "meaning": "Physical abuse / harm to the aggrieved person (PWDVA s.3 category).",
+      "fires_when": "Supported when the facts allege physical abuse, injury, or endangerment of the aggrieved person's health, safety, life, limb or well-being; denied when no physical harm is alleged.",
+      "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing physical abuse, sexual abuse, verbal and emotional abuse and economic abuse'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "harm_sexual",
+      "meaning": "Sexual abuse of the aggrieved person (PWDVA s.3 category).",
+      "fires_when": "Supported when the facts allege sexual abuse; denied when no sexual harm is alleged.",
+      "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... sexual abuse ...'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "harm_verbal_emotional",
+      "meaning": "Verbal and emotional abuse of the aggrieved person (PWDVA s.3 category).",
+      "fires_when": "Supported when the facts allege verbal or emotional abuse; denied when none is alleged.",
+      "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... verbal and emotional abuse ...'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "hmga_applicable",
+      "meaning": "The Hindu Minority and Guardianship Act applies to the case.",
+      "fires_when": "Supported when the parties/minor are governed by HMGA (Hindu, Buddhist, Jain, Sikh, etc.); denied for a non-Hindu regime.",
+      "statutory_basis": "HMGA 1956 s.3 — application of the Act",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. HMGA s.3 text not re-read."
+    },
+    {
+      "key": "home_study_done",
+      "meaning": "The home study report of the prospective adoptive parents is done.",
+      "fires_when": "Supported when the home study report has been prepared by the Specialised Adoption Agency.",
+      "statutory_basis": "JJ Act 2015 s.58 — home study report (text read: agency 'shall prepare the home study report')",
+      "verification": "verified",
+      "source": "JJ Act 2015 Ch. VIII arrangement (ss.56-61) + s.58 text read 2026-11-28; India Code handle https://www.indiacode.nic.in/handle/123456789/2148"
+    },
+    {
+      "key": "husband_alive",
+      "meaning": "The husband is alive (condition for a s.18 wife's maintenance claim).",
+      "fires_when": "Supported when the husband is alive; a s.18 claim fails if he is not.",
+      "statutory_basis": "HAMA 1956 s.18 — wife's maintenance during the husband's lifetime",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "HAMA s.18 operative text not re-read (heading read by Lane 05)."
+    },
+    {
+      "key": "husband_not_resident_in_india",
+      "meaning": "The husband is not resident in India (forum limb).",
+      "fires_when": "Supported when the husband is not resident in India.",
+      "statutory_basis": "HMA 1955 s.19(iv) proviso; SMA 1954 s.31(1) — respondent outside India",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "impotence_at_institution",
+      "meaning": "The respondent was impotent at the time of institution of the proceedings.",
+      "fires_when": "Supported when impotence continued to the institution of proceedings (SMA s.24 requires impotence at marriage and at institution).",
+      "statutory_basis": "SMA 1954 s.24 — void where respondent impotent at marriage and at institution",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read."
+    },
+    {
+      "key": "impotence_at_marriage",
+      "meaning": "The respondent was impotent at the time of the marriage.",
+      "fires_when": "Supported when impotence at the marriage is shown.",
+      "statutory_basis": "HMA 1955 s.12(1)(a); SMA 1954 s.24 — respondent impotent (secondary summary read)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read."
+    },
+    {
+      "key": "intercourse_after_discovery_with_consent",
+      "meaning": "The petitioner, after discovering the coercion/fraud, lived with the other party as husband/wife with consent (bars the s.12(1)(c) ground).",
+      "fires_when": "Supported when post-discovery cohabitation with consent is shown.",
+      "statutory_basis": "HMA 1955 s.12(2)(a)(ii) proviso; SMA 1954 s.25 proviso",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "interim_asked",
+      "meaning": "Interim relief is asked for (any interim order pending the main proceeding).",
+      "fires_when": "Supported when the claimant asks for interim relief (maintenance, residence, protection, custody) while the main case is pending.",
+      "statutory_basis": "PWDVA 2005 s.23 — interim orders; HMA 1955 s.24 — maintenance pendente lite",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "PWDVA s.23 operative text not re-read; HMA s.24 opening text read."
+    },
+    {
+      "key": "interim_protection_needed",
+      "meaning": "Interim protection of the minor's person or property is needed.",
+      "fires_when": "Supported when there is a risk to the minor's person or property requiring an interim order.",
+      "statutory_basis": "GWA 1890 s.12 — power to make interlocutory order for interim protection (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "issuing_forum",
+      "meaning": "The forum that issued an existing order.",
+      "fires_when": "Set to the issuing forum (court / Tribunal / Magistrate) when known.",
+      "statutory_basis": "BNSS 2023 s.531 — forum of the pending proceeding",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "verification_note": "Forum fact; BNSS s.531 confirmed."
+    },
+    {
+      "key": "issuing_statute",
+      "meaning": "The statute under which an existing order was issued (bnss-144 / crpc-125 / hma-24 / hma-25 / pwdva-20 / mwpsc-2007 / unknown).",
+      "fires_when": "Set to the issuing statute when known; 'unknown' is a real state, never defaulted to BNSS s.144 or CrPC s.125.",
+      "statutory_basis": "BNSS 2023 s.531; CrPC 1973 s.125; HMA 1955 ss.24-25; PWDVA 2005 s.20; MWPSC Act 2007 s.9",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "verification_note": "BNSS s.531 confirmed; legacy-statute mapping per laya_v72_dates.py IssuingStatute.",
+      "values": [
+        "bnss-144",
+        "crpc-125",
+        "hma-24",
+        "hma-25",
+        "pwdva-20",
+        "mwpsc-2007",
+        "unknown"
+      ]
+    },
+    {
+      "key": "judicial_separation_act",
+      "meaning": "The Act under which judicial separation is sought / available (hma or sma).",
+      "fires_when": "Set to 'hma' when separation is under HMA s.10, 'sma' when under SMA s.23.",
+      "statutory_basis": "HMA 1955 s.10 — judicial separation; SMA 1954 s.23 — judicial separation",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "SMA s.23 title confirmed in arrangement; HMA s.10 text not re-read."
+    },
+    {
+      "key": "judicial_separation_only",
+      "meaning": "Only judicial separation is sought (no divorce).",
+      "fires_when": "Supported when the claimant seeks judicial separation and not divorce.",
+      "statutory_basis": "HMA 1955 s.10; SMA 1954 s.23 — judicial separation",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.10 / SMA s.23 operative text not re-read (SMA s.23 title confirmed)."
+    },
+    {
+      "key": "judicial_separation_requested",
+      "meaning": "Judicial separation has been affirmatively requested.",
+      "fires_when": "Supported when the claimant affirmatively asks for judicial separation (as opposed to the court granting it as alternate relief).",
+      "statutory_basis": "HMA 1955 s.10; SMA 1954 s.23 — judicial separation on petition",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.10 / SMA s.23 operative text not re-read (SMA s.23 title confirmed)."
+    },
+    {
+      "key": "legacy_order_procedure_verified",
+      "meaning": "The procedure under which a legacy (pre-1-Jul-2024) order was made has been verified against the record.",
+      "fires_when": "True when verified; None when unverified (never assumed).",
+      "statutory_basis": "BNSS 2023 s.531 — savings turn on the proceeding having been instituted under the CrPC (confirmed via secondary source)",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "lived_together_after_knowledge_free_consent",
+      "meaning": "The parties lived together after the petitioner knew the facts, with free consent (bars the voidable ground).",
+      "fires_when": "Supported when post-knowledge cohabitation with free consent is shown.",
+      "statutory_basis": "HMA 1955 s.12(2) provisos; SMA 1954 s.25 provisos",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "location_checked",
+      "meaning": "The forum location facts have been checked (a location determination was made).",
+      "fires_when": "Supported when the location / territorial-link facts have been verified against the record.",
+      "statutory_basis": "HMA 1955 s.19; SMA 1954 s.31 — court to which petition shall be presented",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural check flag. HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "location_sufficient",
+      "meaning": "The location facts are sufficient to establish territorial jurisdiction.",
+      "fires_when": "Supported when the stated places (residence / marriage / last resided together) give a territorial link to the forum.",
+      "statutory_basis": "HMA 1955 s.19; SMA 1954 s.31 — territorial limbs",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "lump_sum_settlement",
+      "meaning": "The question involves a lump-sum settlement, typically permanent alimony / maintenance settled as a lump sum at divorce.",
+      "fires_when": "Supported when the question states a lump sum was paid, agreed, or sought as settlement of maintenance / alimony.",
+      "statutory_basis": "HMA 1955 s.25 — permanent alimony and maintenance, including lump-sum provision",
+      "verification": "verified",
+      "source": "Lane 01 (graph-10x) read of HMA s.25 operative text this session; code use routes to hma-25 eligible when decree, or lump sum + divorce asked / HMA active",
+      "verification_note": "HMA s.25 text read in Lane 01 this session."
+    },
+    {
+      "key": "maintenance_asked",
+      "meaning": "Maintenance is asked for (spousal maintenance in a matrimonial proceeding).",
+      "fires_when": "Supported when the claimant asks for maintenance from the spouse.",
+      "statutory_basis": "HMA 1955 ss.24, 25; SMA 1954 ss.36, 37 — maintenance / alimony",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.24 opening text read; ss.25/36/37 operative text not re-read."
+    },
+    {
+      "key": "marriage_date",
+      "meaning": "The date of the marriage (date value).",
+      "fires_when": "Set to the marriage date when known.",
+      "statutory_basis": "PCMA 2006 s.3 — limitation runs from attaining majority",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.3 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "marriage_date_known",
+      "meaning": "The date of the (child) marriage is known.",
+      "fires_when": "Supported when the marriage date is established (needed for the voidability limitation window).",
+      "statutory_basis": "PCMA 2006 s.3 — voidable; petition within 2 years of attaining majority",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.3 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "marriage_less_than_one_year",
+      "meaning": "Less than one year has elapsed since the marriage (one-year bar on divorce petitions).",
+      "fires_when": "Supported when the marriage is under one year old at the petition.",
+      "statutory_basis": "HMA 1955 s.14 — no petition within one year of marriage (title confirmed); SMA 1954 s.29 (title confirmed)",
+      "verification": "verified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "Section titles confirmed in arrangement of sections; proviso text not re-read."
+    },
+    {
+      "key": "marriage_record_act",
+      "meaning": "The Act recorded on the marriage record / certificate (which Act the marriage was solemnised or registered under).",
+      "fires_when": "Set to the Act named in the marriage record when one exists.",
+      "statutory_basis": "HMA 1955 s.8 (registration); SMA 1954 ss.13, 15-18 (certificate / registration)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Record fact; HMA s.8 / SMA ss.13-18 operative text not re-read."
+    },
+    {
+      "key": "marriage_record_present",
+      "meaning": "A marriage record / certificate is present in the evidence.",
+      "fires_when": "Supported when a marriage certificate or registration record exists.",
+      "statutory_basis": "HMA 1955 s.8; SMA 1954 s.13 — certificate of marriage",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.8 / SMA s.13 operative text not re-read."
+    },
+    {
+      "key": "marriage_registered_chapter_iii",
+      "meaning": "The marriage was registered under Chapter III of the SMA (marriages celebrated in other forms).",
+      "fires_when": "Supported when the marriage was registered under SMA Chapter III.",
+      "statutory_basis": "SMA 1954 ss.15-18 — registration under Chapter III (titles confirmed)",
+      "verification": "verified",
+      "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
+      "verification_note": "Chapter III headings confirmed; operative text not re-read."
+    },
+    {
+      "key": "marriage_registered_under_sma",
+      "meaning": "The marriage was registered under the Special Marriage Act.",
+      "fires_when": "Supported when the marriage is registered under the SMA (Chapter III).",
+      "statutory_basis": "SMA 1954 Ch. III ss.15-18 — registration of marriages celebrated in other forms (titles confirmed)",
+      "verification": "verified",
+      "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
+      "verification_note": "Chapter III headings confirmed; operative text not re-read."
+    },
+    {
+      "key": "marriage_solemnized_in_district",
+      "meaning": "The marriage was solemnised in the forum district (forum limb).",
+      "fires_when": "Supported when the marriage was solemnised in the forum's district.",
+      "statutory_basis": "HMA 1955 s.19(i); SMA 1954 s.31(1) — marriage solemnised",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "marriage_solemnized_under_hma",
+      "meaning": "The marriage was solemnised under the Hindu Marriage Act.",
+      "fires_when": "Supported when the marriage was solemnised as a Hindu marriage under the HMA.",
+      "statutory_basis": "HMA 1955 ss.5-7 — conditions and ceremonies of a Hindu marriage",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA ss.5-7 operative text not re-read in full (s.5 title confirmed)."
+    },
+    {
+      "key": "marriage_solemnized_under_sma",
+      "meaning": "The marriage was solemnised under the Special Marriage Act.",
+      "fires_when": "Supported when the marriage was solemnised under the SMA.",
+      "statutory_basis": "SMA 1954 ss.4, 12 — conditions and place/form of solemnization (titles confirmed)",
+      "verification": "unverified",
+      "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
+      "verification_note": "SMA ss.4/12 operative text not re-read in full (titles confirmed)."
+    },
+    {
+      "key": "mental_disorder_at_marriage",
+      "meaning": "A party was suffering from a mental disorder at the time of the marriage.",
+      "fires_when": "Supported when a mental disorder existed at the marriage (voidable-condition fact).",
+      "statutory_basis": "HMA 1955 s.5(ii) / s.12(1)(b); SMA 1954 s.4(b)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "mental_disorder_unfit_at_marriage",
+      "meaning": "A party's mental disorder made them unfit for marriage and the procreation of children.",
+      "fires_when": "Supported when the disorder was of such a kind/extent that the party was unfit for marriage and procreation.",
+      "statutory_basis": "HMA 1955 s.12(1)(b) — mental disorder unfit for marriage and procreation of children",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "minor_child",
+      "meaning": "There is a minor child (a person below 18 years).",
+      "fires_when": "Supported when a child of the parties is below 18.",
+      "statutory_basis": "PWDVA 2005 s.2(b) — 'child means any person below the age of eighteen years' (read); HMA 1955 s.26",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "minor_currently_at_risk",
+      "meaning": "A minor is currently at risk (child-marriage safety trigger).",
+      "fires_when": "Supported when a minor is currently at risk of a child marriage / harm — safety help is independent of any legal route.",
+      "statutory_basis": "PCMA 2006 s.12 (void where child enticed/trafficked/forced) with ss.13, 16 (injunction; Child Marriage Prohibition Officer)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA ss.12/13/16 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "minor_ordinary_residence_known",
+      "meaning": "The minor's ordinary residence is known (fixes the GWA forum).",
+      "fires_when": "Supported when the minor's ordinary residence is established; unknown residence is never guessed.",
+      "statutory_basis": "GWA 1890 s.9 — jurisdiction: District Court where the minor ordinarily resides (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "monetary_loss_linked",
+      "meaning": "Monetary loss linked to domestic violence (expenses / loss of earnings / destruction of property), as the basis for monetary relief.",
+      "fires_when": "Supported when the facts show a monetary loss caused by the domestic violence.",
+      "statutory_basis": "PWDVA 2005 s.20 — monetary reliefs",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.20 operative text not re-read."
+    },
+    {
+      "key": "money_fact",
+      "meaning": "A money / maintenance fact is present (a maintenance claim or amount is in issue).",
+      "fires_when": "Supported when the facts raise a maintenance / monetary claim.",
+      "statutory_basis": "BNSS 2023 s.144 — order for maintenance (confirmed via secondary source)",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "mutual_consent",
+      "meaning": "Divorce by mutual consent (both parties agree to dissolve the marriage).",
+      "fires_when": "Supported when both parties jointly seek divorce by mutual consent.",
+      "statutory_basis": "HMA 1955 s.13B — divorce by mutual consent (arrangement confirmed); SMA 1954 s.28 (title confirmed)",
+      "verification": "verified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "Section titles confirmed in arrangement of sections; operative text not re-read."
+    },
+    {
+      "key": "mwpsc_application_asked",
+      "meaning": "An application to the Maintenance Tribunal is asked for under the MWPSC Act.",
+      "fires_when": "Supported when the claimant asks to apply to the Maintenance Tribunal.",
+      "statutory_basis": "MWPSC Act 2007 s.5 — application to the Tribunal (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "mwpsc_application_pending",
+      "meaning": "A Maintenance Tribunal application is pending.",
+      "fires_when": "Supported when a Tribunal application is pending (gates interim / s.9 order).",
+      "statutory_basis": "MWPSC Act 2007 s.5 — application; s.9 — Tribunal order",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "mwpsc_claimant_category",
+      "meaning": "The MWPSC claimant's category: parent or senior citizen.",
+      "fires_when": "Set to 'parent' (father/mother, biological/adoptive/step) or 'senior_citizen' (Indian citizen aged 60+).",
+      "statutory_basis": "MWPSC Act 2007 s.2(d) (parent), s.2(h) (senior citizen), s.4 (claim)",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release",
+      "values": [
+        "parent",
+        "senior_citizen"
+      ]
+    },
+    {
+      "key": "mwpsc_election",
+      "meaning": "The claimant's election under MWPSC s.12: the Tribunal route or the BNSS s.144 route (not both).",
+      "fires_when": "Set to 'mwpsc' when the Tribunal route is elected, 'bnss_144' when the s.144 route is elected.",
+      "statutory_basis": "MWPSC Act 2007 s.12 — option to claim under this Act or under the CrPC (now BNSS s.144), not both",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release",
+      "values": [
+        "mwpsc",
+        "bnss_144"
+      ]
+    },
+    {
+      "key": "natural_guardian_claim",
+      "meaning": "A natural-guardian claim is made (father, then mother, as natural guardian).",
+      "fires_when": "Supported when a party claims natural guardianship of the minor.",
+      "statutory_basis": "HMGA 1956 s.6 — natural guardians of a Hindu minor: father, and after him, the mother (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "new_route_period_end",
+      "meaning": "End of the period the new route's maintenance would cover (date value).",
+      "fires_when": "Set when the claimed period's end is known.",
+      "statutory_basis": "BNSS 2023 s.144(2) — maintenance period",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "new_route_period_start",
+      "meaning": "Start of the period the new route's maintenance would cover (date value).",
+      "fires_when": "Set when the claimed period's start is known.",
+      "statutory_basis": "BNSS 2023 s.144(2) — maintenance from date of order or application",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "new_route_same_claimant",
+      "meaning": "The new route is for the same claimant as the existing order(s).",
+      "fires_when": "True when the same claimant; False when a different claimant; None when unknown.",
+      "statutory_basis": "BNSS 2023 s.144(3) — arrears / overlap guard",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "BNSS s.144(3) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "new_route_section",
+      "meaning": "The section id of the NEW route being considered (e.g. 'bnss-144').",
+      "fires_when": "Set to the new route's section id when a double-recovery guard is run.",
+      "statutory_basis": "BNSS 2023 s.144 — the new route under assessment",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "non_consummation_wilful_refusal",
+      "meaning": "The marriage has not been consummated owing to the wilful refusal of the respondent.",
+      "fires_when": "Supported when non-consummation by wilful refusal is shown.",
+      "statutory_basis": "SMA 1954 s.25(i); HMA 1955 s.12(1)(a) (impotence / non-consummation)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read."
+    },
+    {
+      "key": "paperwork_contradictory",
+      "meaning": "The paperwork itself contradicts (e.g. two different filing dates, or an order dated before the application it decides).",
+      "fires_when": "Supported when the documents contradict each other on dates or sequence.",
+      "statutory_basis": "No statute — evidence-quality flag for the BNSS s.531 / BNS s.358 savings assessment",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Evidence-quality flag; no statutory provision."
+    },
+    {
+      "key": "parties_last_resided_together_in_district",
+      "meaning": "The parties last resided together in the forum district (forum limb).",
+      "fires_when": "Supported when the parties last resided together in the forum's district.",
+      "statutory_basis": "HMA 1955 s.19(iii); SMA 1954 s.31(1) — last resided together",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "party_age_at_marriage",
+      "meaning": "A party's age at the time of the marriage (child-marriage fact).",
+      "fires_when": "Set to the age (number) when known; thresholds are female <18 / male <21.",
+      "statutory_basis": "PCMA 2006 s.2(a) — 'child' means female <18 / male <21",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.2(a) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "party_sex",
+      "meaning": "Sex of the party to the (child) marriage (female / male).",
+      "fires_when": "Set to 'female' or 'male' when known; drives the s.2(a) age threshold.",
+      "statutory_basis": "PCMA 2006 s.2(a) — female below 18 / male below 21",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.2(a) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "values": [
+        "female",
+        "male",
+        "unknown"
+      ]
+    },
+    {
+      "key": "pending_at_commencement",
+      "meaning": "Whether a proceeding was pending on 1 July 2024 (the BNSS commencement date).",
+      "fires_when": "True when pending at commencement; False when not pending; None when unknown (never coerced to False).",
+      "statutory_basis": "BNSS 2023 s.531 — proceedings instituted under CrPC and pending at commencement continue under the old Code (confirmed via secondary source)",
+      "verification": "verified",
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+    },
+    {
+      "key": "petitioner_knew_pregnancy_at_marriage",
+      "meaning": "The petitioner knew the respondent was pregnant by another person at the time of the marriage.",
+      "fires_when": "Supported when the petitioner knew of the pregnancy at the marriage (bars the pregnancy ground).",
+      "statutory_basis": "HMA 1955 s.12(1)(d) proviso; SMA 1954 s.25(ii) proviso",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "petitioner_resides_in_district",
+      "meaning": "The petitioner resides in the forum district (forum limb).",
+      "fires_when": "Supported when the petitioner resides in the district of the forum.",
+      "statutory_basis": "HMA 1955 s.19(iv); SMA 1954 s.31(1) — petitioner residence limb",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "pregnant_by_other_at_marriage",
+      "meaning": "The respondent was pregnant by some person other than the petitioner at the time of the marriage.",
+      "fires_when": "Supported when pregnancy by another person at the marriage is shown.",
+      "statutory_basis": "HMA 1955 s.12(1)(d); SMA 1954 s.25(ii) — pregnancy by another person (secondary summary read)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read."
+    },
+    {
+      "key": "proceeding_pending",
+      "meaning": "A matrimonial proceeding is pending (any Act).",
+      "fires_when": "Supported when a proceeding under HMA / SMA / PWDVA / BNSS is currently pending.",
+      "statutory_basis": "HMA 1955 s.24 (pendente lite); PWDVA 2005 s.26 (other proceedings)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural posture flag; no single provision."
+    },
+    {
+      "key": "proceeding_pending_hma",
+      "meaning": "An HMA proceeding is pending.",
+      "fires_when": "Supported when a proceeding under the Hindu Marriage Act is currently pending (gates HMA s.24/26 and PWDVA s.26 routing).",
+      "statutory_basis": "HMA 1955 ss.24, 26 — proceedings under the Act",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural posture flag; HMA ss.24/26 operative text not re-read in full."
+    },
+    {
+      "key": "proceeding_pending_other",
+      "meaning": "Some other (non-HMA) legal proceeding is pending between the parties.",
+      "fires_when": "Supported when another proceeding (other than an HMA proceeding) is pending — relevant to PWDVA s.26 relief in other proceedings.",
+      "statutory_basis": "PWDVA 2005 s.26 — relief under ss.18-22 may be sought in any other legal proceeding",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.26 operative text not re-read."
+    },
+    {
+      "key": "prohibited_relationship",
+      "meaning": "The parties are within the degrees of prohibited relationship.",
+      "fires_when": "Supported when the parties are related within the prohibited degrees.",
+      "statutory_basis": "HMA 1955 s.5(iv) / s.3(g); SMA 1954 s.4(d) / s.2(b) + First Schedule",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "property_type",
+      "meaning": "The type of property in the succession (e.g. ancestral / self-acquired / immovable / movable).",
+      "fires_when": "Set to the property type when known; no shares are computed by any route.",
+      "statutory_basis": "HSA 1956 ss.8-15; ISA 1925",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "pwdva_application_pending",
+      "meaning": "A PWDVA application (for relief under ss.18-22) is pending before the Magistrate.",
+      "fires_when": "Supported when an application under PWDVA s.12 has been filed and is still pending; denied when no such application is pending.",
+      "statutory_basis": "PWDVA 2005 s.12 — application to Magistrate; s.21/s.23 require a pending application",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "pwdva_monetary_basis_blocked",
+      "meaning": "The PWDVA monetary-relief basis is blocked (no qualifying harm / monetary basis).",
+      "fires_when": "Supported (i.e. the block applies) when no qualifying harm or monetary loss is established for a s.20 claim.",
+      "statutory_basis": "PWDVA 2005 s.20 — monetary reliefs (requires a qualifying basis)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.20 operative text not re-read."
+    },
+    {
+      "key": "rcr_decree_non_compliance",
+      "meaning": "There has been no restitution of conjugal rights / no resumption of cohabitation after an RCR decree (divorce ground).",
+      "fires_when": "Supported when, after an RCR decree, there has been no restitution for the statutory period.",
+      "statutory_basis": "HMA 1955 s.13(1A)(ii); SMA 1954 s.27(1A) — no restitution after RCR decree",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "reasonable_excuse_for_withdrawal",
+      "meaning": "The withdrawing party had a reasonable excuse for withdrawing from the other's society (defence to RCR).",
+      "fires_when": "Supported when a reasonable excuse for withdrawal is shown.",
+      "statutory_basis": "HMA 1955 s.9; SMA 1954 s.22 — restitution; burden of reasonable excuse",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.9 / SMA s.22 operative text not re-read."
+    },
+    {
+      "key": "reconciled_dates",
+      "meaning": "The dates in the record have been reconciled (no remaining contradiction).",
+      "fires_when": "Supported when all date contradictions have been resolved against the record.",
+      "statutory_basis": "No statute — evidence-quality flag for the date assessment",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Evidence-quality flag; no statutory provision."
+    },
+    {
+      "key": "recurrent_insanity_at_marriage",
+      "meaning": "A party suffered from recurrent attacks of insanity at the marriage.",
+      "fires_when": "Supported when recurrent insanity existed at the marriage.",
+      "statutory_basis": "HMA 1955 s.12(1)(b) — recurrent attacks of insanity; SMA 1954 s.25",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "registration_delay",
+      "meaning": "Delay band for a birth/death registration (typed enum).",
+      "fires_when": "Set to the band the delay falls in; drives the RBD s.13 route (late fee / Registrar permission / Magistrate order).",
+      "statutory_basis": "RBD Act 1969 s.13 — delayed registration: late fee within 30 days; Registrar written permission 30 days-1 year; First-Class Magistrate order after 1 year, s.13(3)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "RBD s.13 text not re-read; state procedures unvalidated. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "values": [
+        "within-21-days",
+        "21-days-to-30-days",
+        "30-days-to-1-year",
+        "after-1-year",
+        "unknown"
+      ]
+    },
+    {
+      "key": "relationship_to_deceased",
+      "meaning": "The claimant's relationship to the deceased (heirship fact).",
+      "fires_when": "Set to the relationship (e.g. son, daughter, widow, mother) when known.",
+      "statutory_basis": "HSA 1956 ss.8-15 — heirs and classes; ISA 1925 ss.29-56",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "relief_sought",
+      "meaning": "The relief sought in a regime-gap case (typed enum).",
+      "fires_when": "Set to the relief the claimant seeks; drives the regime dispatcher.",
+      "statutory_basis": "No single provision — spans DMMA 1939 s.2, MWPRDA 1986 ss.3-4, MWPMA 2019 ss.3-4, Divorce Act 1869 ss.10/22, PMDA 1936 ss.32/34, FMA 1969 s.18",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Enum across regimes; no single provision. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "values": [
+        "dissolution",
+        "post-divorce-rights",
+        "nullity",
+        "judicial-separation",
+        "restitution",
+        "cross-border-relief",
+        "unknown"
+      ]
+    },
+    {
+      "key": "remarried",
+      "meaning": "The widowed daughter-in-law has remarried (s.19 claim ceases).",
+      "fires_when": "Supported when the widowed daughter-in-law has remarried — the s.19 right ceases.",
+      "statutory_basis": "HAMA 1956 s.19(2) — right ceases on remarriage (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "residence_claim",
+      "meaning": "Residence relief is claimed (right to reside / residence order / protection from dispossession).",
+      "fires_when": "Supported when the aggrieved person claims residence in the shared household or protection from being dispossessed.",
+      "statutory_basis": "PWDVA 2005 ss.17, 19 — right to reside; residence orders",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.19 operative text not re-read (s.17 text read)."
+    },
+    {
+      "key": "respondent_has_sufficient_means",
+      "meaning": "The respondent (child/relative) has sufficient means to maintain the claimant.",
+      "fires_when": "Supported when the respondent has means (income/property) to pay maintenance.",
+      "statutory_basis": "MWPSC Act 2007 s.4 — maintenance from children/relatives with means; BNSS 2023 s.144(1) 'person having sufficient means'",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "respondent_is_parent",
+      "meaning": "The respondent is the claimant's parent (for HAMA s.20 child/parent claims).",
+      "fires_when": "Supported when the respondent is the parent of the claimant child, or the claimant is the parent of the respondent child.",
+      "statutory_basis": "HAMA 1956 s.20 — maintenance by/against parents and children (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "respondent_not_heard_seven_years",
+      "meaning": "The respondent has not been heard of for seven years (forum / ground fact).",
+      "fires_when": "Supported when the respondent has not been heard of as alive for seven years.",
+      "statutory_basis": "HMA 1955 s.13(1)(vii); SMA 1954 s.27 — seven-year absence",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA s.13(1)(vii) text not re-read."
+    },
+    {
+      "key": "respondent_outside_india",
+      "meaning": "The respondent is outside India / not resident in India.",
+      "fires_when": "Supported when the respondent is outside India at the petition.",
+      "statutory_basis": "HMA 1955 s.19(iv); SMA 1954 s.31(1) — respondent outside India",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "respondent_resides_in_district",
+      "meaning": "The respondent resides in the forum district (forum limb).",
+      "fires_when": "Supported when the respondent resides in the district of the forum.",
+      "statutory_basis": "HMA 1955 s.19(ii); SMA 1954 s.31(1) — respondent residence limb",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "restitution_asked",
+      "meaning": "Restitution of conjugal rights is asked for.",
+      "fires_when": "Supported when the claimant asks the other party to return to cohabitation.",
+      "statutory_basis": "HMA 1955 s.9 — restitution of conjugal rights; SMA 1954 s.22 (title confirmed)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.9 / SMA s.22 operative text not re-read (SMA s.22 title confirmed)."
+    },
+    {
+      "key": "sapinda_relationship",
+      "meaning": "The parties are sapindas of each other.",
+      "fires_when": "Supported when the parties are sapinda relations.",
+      "statutory_basis": "HMA 1955 s.5(v) / s.3(f) — sapinda relationship",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "senior_citizens_election",
+      "meaning": "The senior-citizen election fact: which route (MWPSC Tribunal vs BNSS s.144) the claimant has elected.",
+      "fires_when": "Set when the election under MWPSC s.12 is made; drives the double-recovery / election guard.",
+      "statutory_basis": "MWPSC Act 2007 s.12 — election between the Tribunal and the BNSS s.144 route (confirmed via secondary sources)",
+      "verification": "verified",
+      "source": "MWPSC Act 2007 ss.4/5/9/12 confirmed 2026-11-28 via two concordant secondary sources; Lane 05 India Code fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "separation_grounds_stated",
+      "meaning": "Grounds for judicial separation are stated.",
+      "fires_when": "Supported when the facts state a ground on which separation is sought (a s.13 / s.27 divorce ground).",
+      "statutory_basis": "HMA 1955 s.10 (grounds per s.13); SMA 1954 s.23 (grounds per s.27)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.10 / SMA s.23 operative text not re-read."
+    },
+    {
+      "key": "shared_household_current",
+      "meaning": "The aggrieved person currently lives (or has the right to live) in a shared household with the respondent.",
+      "fires_when": "Supported when the aggrieved person currently resides in, or claims residence in, the shared household.",
+      "statutory_basis": "PWDVA 2005 s.17 — right to reside in the shared household (text read); s.2(s) 'shared household'",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "verification_note": "PWDVA s.2(s) definition text not re-read; s.17 text read."
+    },
+    {
+      "key": "shared_household_former",
+      "meaning": "The aggrieved person formerly lived in a shared household with the respondent (no longer residing there).",
+      "fires_when": "Supported when the shared household existed in the past (separated / moved out) — the s.2(f) 'have, at any point of time, lived together' limb.",
+      "statutory_basis": "PWDVA 2005 s.2(f) + s.17 — right to reside; former co-residence under s.2(f)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "verification_note": "PWDVA s.2(s) definition text not re-read; s.17 + s.2(f) text read."
+    },
+    {
+      "key": "sma_decree_being_passed",
+      "meaning": "An SMA decree is being passed / in the process of being passed (permanent alimony staging).",
+      "fires_when": "Supported when the SMA decree is in the course of being passed (alimony attaches at decree).",
+      "statutory_basis": "SMA 1954 ss.36, 37 — alimony pendente lite / permanent alimony at decree",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural posture flag. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "sma_decree_passed",
+      "meaning": "An SMA decree (divorce / nullity / separation) has been passed.",
+      "fires_when": "Supported when a decree under the SMA has been passed.",
+      "statutory_basis": "SMA 1954 ss.22-28 — decrees under the Act",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural posture flag. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "sma_proceeding_pending",
+      "meaning": "An SMA proceeding is pending.",
+      "fires_when": "Supported when a proceeding under the Special Marriage Act is currently pending.",
+      "statutory_basis": "SMA 1954 ss.22-31 — proceedings under the Act",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Procedural posture flag. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "spouse_living_at_marriage",
+      "meaning": "A spouse of one party was living at the time of the marriage (bigamy condition).",
+      "fires_when": "Supported when a party had a living spouse when the marriage was solemnised.",
+      "statutory_basis": "HMA 1955 s.5(i) (condition) / s.11 (void); SMA 1954 s.4(a) — 'neither party has a spouse living' (secondary summary read)",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA s.5(i) / SMA s.4(a) operative text not re-read."
+    },
+    {
+      "key": "state_law_applies",
+      "meaning": "A state law / state amendment applies to the case.",
+      "fires_when": "Supported when a state legislation or amendment (e.g. a state code) governs the issue.",
+      "statutory_basis": "State legislation as a separate jurisdictional input (e.g. Uttarakhand Uniform Civil Code) — no central provision",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "State law; verify against the State Gazette."
+    },
+    {
+      "key": "state_law_identified",
+      "meaning": "The applicable state law has been identified (state + provision).",
+      "fires_when": "Supported when the state name and the state provision are both identified.",
+      "statutory_basis": "State legislation — no central provision",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "State law; verify against the State Gazette."
+    },
+    {
+      "key": "state_name",
+      "meaning": "Name of the state whose law applies.",
+      "fires_when": "Set to the state name when a state law applies.",
+      "statutory_basis": "State legislation — no central provision",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "State law; verify against the State Gazette."
+    },
+    {
+      "key": "state_provision",
+      "meaning": "The state-law provision that applies.",
+      "fires_when": "Set to the state provision (section / rule) when identified.",
+      "statutory_basis": "State legislation — no central provision",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "State law; verify against the State Gazette."
+    },
+    {
+      "key": "succession_governing_law",
+      "meaning": "The law governing succession (typed enum).",
+      "fires_when": "Set to the governing succession law; drives intestate/testate/personal-law routing.",
+      "statutory_basis": "HSA 1956 ss.8-15 (Hindu intestate); ISA 1925 (testate/probate); Muslim personal law",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "No single provision; HSA/ISA text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "values": [
+        "hindu",
+        "muslim",
+        "indian-succession",
+        "unknown"
+      ]
+    },
+    {
+      "key": "temporary_custody_asked",
+      "meaning": "Temporary custody of a child is asked for in a PWDVA proceeding.",
+      "fires_when": "Supported when the aggrieved person asks the Magistrate for temporary custody of a child.",
+      "statutory_basis": "PWDVA 2005 s.21 — custody orders; s.2(d) 'custody order means an order granted in terms of section 21' (read)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "third_party_report",
+      "meaning": "A third party (not the aggrieved person) has reported / may report the domestic violence.",
+      "fires_when": "Supported when someone other than the aggrieved person gives information about the violence (e.g. to a Protection Officer).",
+      "statutory_basis": "PWDVA 2005 s.4 — information to Protection Officer by any person who has reason to believe DV has been / is being / is likely to be committed (opening text read)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "threat_of_harm",
+      "meaning": "A threat that domestic violence is likely to take place (future / apprehended harm, not only past harm).",
+      "fires_when": "Supported when the facts allege a threat or likelihood of domestic violence (including 'tends to do so' under s.3(a) and 'likely to take place' under s.18).",
+      "statutory_basis": "PWDVA 2005 s.3(a) ('or tends to do so') + s.18 ('likely to take place')",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "triple_talaq_alleged",
+      "meaning": "Triple talaq (talaq-e-biddat) is alleged.",
+      "fires_when": "Supported when the facts allege a pronouncement of triple talaq.",
+      "statutory_basis": "Muslim Women (Protection of Rights on Marriage) Act 2019 ss.3-4 — talaq-e-biddat void; offence",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "unmarried_daughter_maintenance_asked",
+      "meaning": "Maintenance is asked for an unmarried daughter unable to maintain herself under HAMA s.20.",
+      "fires_when": "Supported when maintenance is claimed for an unmarried daughter who cannot maintain herself.",
+      "statutory_basis": "HAMA 1956 s.20(3) + Explanation — unmarried daughter unable to maintain herself (operative text read from India Code by Lane 05)",
+      "verification": "verified",
+      "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "unsoundness_incapacity_at_marriage",
+      "meaning": "A party was of unsound mind / incapable of giving valid consent at the marriage (voidable condition).",
+      "fires_when": "Supported when a party was incapable of valid consent due to unsoundness of mind at the marriage.",
+      "statutory_basis": "HMA 1955 s.5(ii) / s.12(1)(b); SMA 1954 s.4(b) / s.25",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "urgent_safety_risk",
+      "meaning": "An urgent safety risk to the aggrieved person or a child (immediate danger).",
+      "fires_when": "Supported when the facts show an immediate / urgent risk to safety (not only historical harm).",
+      "statutory_basis": "PWDVA 2005 s.18 — protection order where DV 'is likely to take place' (text read)",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "violence",
+      "meaning": "Any act of domestic violence as defined in PWDVA s.3 (generic flag used when the specific harm type is not yet separated).",
+      "fires_when": "Supported when the facts allege domestic violence of any kind; denied when no violence is alleged. A generic 'violence' flag alone only supports physical harm by inference (see laya_v72_safety.py resolve_harm).",
+      "statutory_basis": "PWDVA 2005 s.3 — definition of domestic violence",
+      "verification": "verified",
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "voidability_limitation_expired",
+      "meaning": "The 2-years-after-majority window to void a child marriage has expired.",
+      "fires_when": "Supported when the limitation window appears expired; limitation is ultimately for a lawyer/court.",
+      "statutory_basis": "PCMA 2006 s.3 — petition within two years of attaining majority",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "PCMA s.3 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "voidable_time_limit_expired",
+      "meaning": "The time limit for a voidable-marriage petition has expired (s.12 / s.25 provisos).",
+      "fires_when": "Supported when the petition is outside the statutory time limit for the voidable ground (e.g. one year from discovery / knowledge).",
+      "statutory_basis": "HMA 1955 s.12(2) — time limits for voidable petitions; SMA 1954 s.25 provisos",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "welfare_assessment",
+      "meaning": "A welfare assessment of the minor has been made (the s.17 / s.13 welfare test).",
+      "fires_when": "Supported when the facts record an assessment of what is for the minor's welfare.",
+      "statutory_basis": "GWA 1890 s.17 — court guided by the minor's welfare (confirmed via secondary sources); HMGA 1956 s.13",
+      "verification": "verified",
+      "source": "GWA 1890 ss.7/9/12/17 + HMGA 1956 ss.6/13 confirmed 2026-11-28 via two concordant secondary sources; India Code GWA PDF fetch timed out — re-check against India Code before release"
+    },
+    {
+      "key": "widowed_daughter_in_law_claim",
+      "meaning": "A widowed daughter-in-law claims maintenance from her father-in-law under HAMA s.19.",
+      "fires_when": "Supported when a widowed daughter-in-law claims maintenance under s.19.",
+      "statutory_basis": "HAMA 1956 s.19 — maintenance of widowed daughter-in-law (heading read by Lane 05)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "HAMA s.19(1) operative text not re-read; s.19(2) bars verified."
+    },
+    {
+      "key": "wife_domiciled_three_years_resident",
+      "meaning": "The wife is domiciled in India and has resided in the forum district for three years (forum limb).",
+      "fires_when": "Supported when the wife-petitioner is domiciled in India and has resided in the district for three years immediately preceding the petition.",
+      "statutory_basis": "SMA 1954 s.31(2) — wife domiciled in India, resident three years",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "SMA s.31(2) operative text not re-read."
+    },
+    {
+      "key": "wife_maintenance_asked",
+      "meaning": "Maintenance is asked for by the wife under HAMA s.18.",
+      "fires_when": "Supported when a Hindu wife asks for maintenance from her husband during his lifetime.",
+      "statutory_basis": "HAMA 1956 s.18 — maintenance of wife (heading read by Lane 05; operative text not re-read)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-05.json — India Code URL cited; operative text NOT re-read except HAMA ss.20-22 / s.19(2) / s.21",
+      "verification_note": "HAMA s.18 heading read by Lane 05; operative text not re-read."
+    },
+    {
+      "key": "wife_no_independent_income",
+      "meaning": "The wife has no independent income sufficient for her support (pendente lite / alimony test).",
+      "fires_when": "Supported when the wife has no independent income of her own.",
+      "statutory_basis": "HMA 1955 s.24 — maintenance pendente lite (opening text read); SMA 1954 s.36",
+      "verification": "unverified",
+      "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
+      "verification_note": "HMA s.24 income-condition text not re-read in full."
+    },
+    {
+      "key": "wife_petitioner_resides_in_district",
+      "meaning": "The wife-petitioner resides in the forum district (forum limb).",
+      "fires_when": "Supported when the wife, as petitioner, resides in the district of the forum.",
+      "statutory_basis": "HMA 1955 s.19(iiia); SMA 1954 s.31(1) — wife-petitioner residence limb",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+    },
+    {
+      "key": "will_exists",
+      "meaning": "A will exists (testate succession).",
+      "fires_when": "Supported when the deceased left a valid will; denied when they died intestate.",
+      "statutory_basis": "ISA 1925 Part IX — probate / letters of administration (testate)",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-06.json — India Code URL cited; operative text NOT re-read (lane-06 doc: unreviewed)",
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+    },
+    {
+      "key": "withdrawn_without_reasonable_excuse",
+      "meaning": "A party has withdrawn from the other's society without reasonable excuse (RCR ground).",
+      "fires_when": "Supported when withdrawal without reasonable excuse is shown.",
+      "statutory_basis": "HMA 1955 s.9; SMA 1954 s.22 — restitution of conjugal rights",
+      "verification": "unverified",
+      "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
+      "verification_note": "HMA s.9 / SMA s.22 operative text not re-read."
+    }
+  ]
+}
