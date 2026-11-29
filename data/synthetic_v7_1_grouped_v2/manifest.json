@@ -1,0 +1,109 @@
+{
+  "name": "synthetic_v7_1_grouped_v2",
+  "seed": 7102,
+  "dev_target": 500,
+  "dev_tolerance": 30,
+  "n_total_pool": 8000,
+  "n_train": 7470,
+  "n_validation": 530,
+  "n_families_total": 359,
+  "family_size_largest": 91,
+  "family_size_median": 22,
+  "grouping_rule": "family = (sorted canonical block names, full label tuple (issues, facts, enums)); canonical block strips leading 'kn_' and trailing '_colloq'; rows sharing an exact normalised text are unioned into the same family. Whole families assigned to train or dev; no family appears on both sides.",
+  "grouping_rule_not_used": "Individual-block linking was measured and REJECTED for this split: it collapses the 8,000-row pool into 93 components with a 3,514-row giant, whose exclusion would make dev systematically exclude the most common scenarios. See scripts/graph10x_grouped_split.py.",
+  "frozen_inputs_untouched": {
+    "train.jsonl_sha256": "0de7ddd73e5cd371f4d866fc980881757ba9ec30d209ac2524cba94e26a48156",
+    "validation.jsonl_sha256": "7640d067c28abf539131dbcc891e4bdffedf62bbef4a7d66c1659bb96d07e58e",
+    "note": "Frozen split files were read only; their SHAs above must still match data/synthetic_v7_1/manifest.json (validation 7640d067c28abf539131dbcc891e4bdffedf62bbef4a7d66c1659bb96d07e58e)."
+  },
+  "leakage_check": {
+    "shared_family_keys": 0,
+    "shared_normalized_texts": 0,
+    "shared_ids": 0,
+    "shared_canonical_blocks": 33,
+    "train_canonical_blocks": 135,
+    "dev_canonical_blocks": 37,
+    "dev_rows_sharing_an_8gram_with_train": 428,
+    "dev_8grams_total": 10795,
+    "max_tf_cosine_dev_vs_train": 0.9772,
+    "max_cosine_pair_dev_train": [
+      "SYN-TR-6882",
+      "SYN-TR-6980"
+    ],
+    "median_of_per_dev_max_cosine": 0.8485,
+    "mean_of_per_dev_max_cosine": 0.7923
+  },
+  "leakage_check_interpretation": "shared_family_keys / shared_normalized_texts / shared_ids are 0 by construction. shared_canonical_blocks and 8-gram overlap are DIAGNOSTICS, not leakage: template wording recurs across families by design. The max TF cosine is reported so the coordinator can see the closest train/dev wording pair.",
+  "train_breakdown": {
+    "by_language": {
+      "kn_roman": 1965,
+      "en": 3562,
+      "kn": 1943
+    },
+    "by_cluster": {
+      "combo": 1777,
+      "hn_c": 530,
+      "hn_d": 415,
+      "hn_e": 388,
+      "core": 1859,
+      "hn_f": 818,
+      "hn_g": 238,
+      "hn_h": 184,
+      "hn_a": 311,
+      "hn_b": 444,
+      "neg": 328,
+      "conflict": 178
+    },
+    "requested_issues": {
+      "birth_certificate": 308,
+      "custody": 1297,
+      "divorce": 546,
+      "dv_compensation": 276,
+      "joint_property": 415,
+      "maintenance": 2949,
+      "procedure": 286,
+      "residence": 822,
+      "restitution": 254,
+      "stridhan": 702,
+      "violence": 603
+    },
+    "n_families": 324
+  },
+  "dev_breakdown": {
+    "by_language": {
+      "kn_roman": 143,
+      "en": 246,
+      "kn": 141
+    },
+    "by_cluster": {
+      "hn_h": 16,
+      "hn_c": 20,
+      "core": 141,
+      "hn_f": 82,
+      "conflict": 22,
+      "combo": 123,
+      "hn_d": 35,
+      "hn_a": 39,
+      "neg": 22,
+      "hn_g": 12,
+      "hn_e": 12,
+      "hn_b": 6
+    },
+    "requested_issues": {
+      "birth_certificate": 25,
+      "custody": 93,
+      "divorce": 50,
+      "dv_compensation": 6,
+      "joint_property": 27,
+      "maintenance": 222,
+      "procedure": 33,
+      "residence": 47,
+      "restitution": 13,
+      "stridhan": 46,
+      "violence": 21
+    },
+    "n_families": 35
+  },
+  "comparability_warning": "Numbers on this split are NOT comparable to the frozen-split numbers (different items, harder grouping) or to the earlier grouped_dev (498, block-linked, train-7500 pool only). Report all three separately, labelled.",
+  "expected_sections_note": "Rows carry no expected_sections; expected sections are derived by running Stage 2 on gold labels (tests/recall_eval.py), so evidence-mode scores on this split measure Stage-1 extraction under grouped conditions, never graph correctness."
+}
