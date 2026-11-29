@@ -445,12 +445,13 @@ def build_v4_graph() -> dict:
 def build_v41_graph() -> dict:
     """Derive Graph v4.1 from v4 (10x plan §2, V71-P2-2).
 
-    NOTE on the version label: ``docs/v4-1-change-log.md`` already uses
-    "v4.1" for an evidence-first *notebook* variant (live-laya-colab-test
-    v4.1). This file is the GRAPH v4.1 — a different artefact with the same
-    label. The collision is recorded here and in the graph's own
-    ``graph_v41_note`` field; a rename is a coordinator decision, not a
-    silent one by this lane.
+    NOTE on the version label (PC-5, RESOLVED 2026-11-28, graph-10x
+    Lane 02): ``docs/v4-1-change-log.md`` used to call its evidence-first
+    *notebook* variant "v4.1" too. The notebook is now renamed
+    "v4.1-evidence-first" and bare "v4.1" denotes the GRAPH only. The
+    emitted ``graph_v41_note`` string below is UNCHANGED (the v4.1 JSON
+    is untouched, so its note stays a historical record); the resolved
+    label lives in the v4.2 JSON's note (scripts/build_graph_v42.py).
 
     Delta vs v4 (34 sections / 66 nodes / 99 edges -> 36 / 68 / 104):
     * +2 sections: bnss-144-3 (enforcement / arrears recovery) and bnss-146

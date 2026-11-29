@@ -91,7 +91,7 @@ if str(REPO_ROOT) not in sys.path:
 from src.laya_lang_normalizer import detect_script_locale  # noqa: E402
 from src.laya_prose_v2 import prose_forbidden_check, render_prose  # noqa: E402
 from src.laya_v7_extractor import extract_v7  # noqa: E402
-from src.laya_v7_graph import evaluate_stage2_v7  # noqa: E402
+from src.laya_v7_graph import derive_dead_keys, evaluate_stage2_v7  # noqa: E402
 from src.laya_v7_schema import FactEvidence, IssueEvidence  # noqa: E402
 
 DEFAULT_CHECKPOINT = REPO_ROOT / "models" / "v71-classifier" / "best" / "model.pt"
@@ -267,15 +267,23 @@ def _attach_bridge_facts(
 
     negated_issues = facts.get("negated_issues") or set()
 
-    # Semantic derivations from classifier predictions
-    urgent = _is_sup("violence") or _is_sup("child_safety_risk")
-    _set("urgent_safety_risk", urgent)
+    # Dead keys (graph-10x L02): the 8 graph-consumed keys no classifier
+    # head emits are derived by the canonical function in
+    # src/laya_v7_graph.py (evidence-mirroring semantics; see
+    # DEAD_KEY_DERIVATIONS there). This bridge used to derive them
+    # inline with three divergences — money_fact_child_or_parallel's
+    # "or not existing_order" half, stridhan_safe/abandoned set
+    # SUPPORTED when the claim was denied (which suppressed the `court`
+    # escalation via the L404 civil-handoff check), and
+    # urgent_safety_risk from plain violence — all fixed by delegating
+    # here so the bridge and the recall-eval path can no longer differ.
+    # The modality enum head is the hypothetical signal for the
+    # hypothetical_or_joint_prop_fact_only derivation.
+    modality = enums_plain.get("modality_time", {}).get("value", "present")
+    for _dk, _dev in derive_dead_keys(facts, modality_time=modality).items():
+        if _dk not in facts:
+            facts[_dk] = _dev
     _set("interim_only_asked", _is_sup("interim_asked") and _is_sup("proceeding_pending_hma") and not _is_sup("money_fact"))
-    _set("money_fact_child_or_parallel", _is_sup("money_fact") and (_is_sup("child_maintenance_only") or not _is_sup("existing_order_enforcement")))
-    _set("stay_in_house_under_eviction_pressure", _is_sup("residence_claim") and (_is_sup("coercive_eviction_or_lockout") or _is_sup("violence")))
-    _set("stridhan_held_by_inlaws_refused", _is_sup("stridhan_claim") and (_is_sup("demand_made") or _is_sup("stridhan_sold_or_mortgaged")))
-    _set("stridhan_safe_in_own_possession", _is_den("stridhan_claim"))
-    _set("stridhan_abandoned_or_undisputed", _is_den("stridhan_claim"))
     _set("first_demand_never_made", _is_sup("stridhan_claim") and _is_den("demand_made"))
 
     for issue_key, fact_key, neg_key in (
@@ -294,12 +302,6 @@ def _attach_bridge_facts(
     _set("procedure_how_to_asked", proc_req)
     any_requested = any(_req(name) for name in issues)
     _set("no_dispute_empty", _is_sup("in_scope") and not any_requested and _is_den("stridhan_claim"))
-    modality = enums_plain.get("modality_time", {}).get("value", "present")
-    _set(
-        "hypothetical_or_joint_prop_fact_only",
-        modality == "hypothetical"
-        or (_is_sup("joint_property_claim") and not _is_sup("proceeding_pending_hma") and not _is_sup("being_filed") and not _req("divorce")),
-    )
 
     # Deterministic grounded extraction for post-order / Act / strict PWDVA keys
     if question_text:

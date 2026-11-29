@@ -172,3 +172,96 @@ def is_denied(facts: dict[str, Any], key: str) -> bool:
     if isinstance(val, str):
         return val.strip().lower() in {"false", "no", "0", "denied"}
     return False
+
+
+# --- Fact binding (graph-10x Lane 02) -------------------------------------
+# A fact key alone does not say WHOSE fact it is: ``money_fact`` for the
+# claimant herself and ``money_fact`` for her child, or a ``child_fact``
+# about the claimant's child vs another person's child, used to merge
+# silently into the same flat key. ``FactEvidence`` already carried
+# ``subject`` / ``beneficiary`` fields (default ``"unknown"``) but no
+# producer ever set them and no reader ever checked them.
+#
+# Convention (populated by ``src/laya_v7_evidence.py``):
+#   subject     — the person the fact is about / the actor
+#                 ("claimant", "child", "spouse", "parent", "in_laws",
+#                 "third_party"; "unknown" = unscoped / not determined).
+#   beneficiary — who benefits from the relief the fact supports
+#                 ("claimant", "child", "parent"; "unknown" = unscoped).
+# A value whose subject/beneficiary is "unknown" — and any legacy plain
+# bool/str/int value, which predates binding — is UNSCOPED and matches
+# every scoped read, so old callers keep working. Only an explicitly
+# tagged fact is restricted to its person. That is the whole no-merge
+# rule: a tagged fact can never satisfy a read for a different person.
+
+FACT_SUBJECTS = ("claimant", "child", "spouse", "parent", "in_laws", "third_party", "unknown")
+FACT_BENEFICIARIES = ("claimant", "child", "parent", "unknown")
+
+
+def _binding_matches(val: Any, *, subject: str | None, beneficiary: str | None) -> bool:
+    """True when a fact value's binding matches the requested person.
+
+    Unscoped values (plain bool/str/int, or a FactEvidence/dict whose
+    field is "unknown"/missing) match any request — backward compatible
+    with every legacy caller. A concretely tagged value matches only
+    its own person.
+    """
+    if isinstance(val, FactEvidence):
+        if subject is not None and val.subject not in ("unknown", None) and val.subject != subject:
+            return False
+        if beneficiary is not None and val.beneficiary not in ("unknown", None) and val.beneficiary != beneficiary:
+            return False
+        return True
+    if isinstance(val, dict) and "status" in val:
+        if subject is not None:
+            sub = val.get("subject", "unknown")
+            if sub not in ("unknown", None) and sub != subject:
+                return False
+        if beneficiary is not None:
+            ben = val.get("beneficiary", "unknown")
+            if ben not in ("unknown", None) and ben != beneficiary:
+                return False
+        return True
+    # Legacy plain values carry no binding: unscoped, match anything.
+    return True
+
+
+def fact_subject(facts: dict[str, Any], key: str) -> str | None:
+    """The tagged subject of a fact, or None when absent/unscoped."""
+    if key not in facts:
+        return None
+    val = facts[key]
+    if isinstance(val, FactEvidence):
+        return None if val.subject in ("unknown", None) else val.subject
+    if isinstance(val, dict) and "status" in val:
+        sub = val.get("subject", "unknown")
+        return None if sub in ("unknown", None) else sub
+    return None
+
+
+def fact_beneficiary(facts: dict[str, Any], key: str) -> str | None:
+    """The tagged beneficiary of a fact, or None when absent/unscoped."""
+    if key not in facts:
+        return None
+    val = facts[key]
+    if isinstance(val, FactEvidence):
+        return None if val.beneficiary in ("unknown", None) else val.beneficiary
+    if isinstance(val, dict) and "status" in val:
+        ben = val.get("beneficiary", "unknown")
+        return None if ben in ("unknown", None) else ben
+    return None
+
+
+def proved_true_for(facts: dict[str, Any], key: str, *, subject: str | None = None, beneficiary: str | None = None) -> bool:
+    """Scoped ``proved_true``: True only when the fact is supported AND
+    its binding matches the requested person.
+
+    With no ``subject``/``beneficiary`` given this is exactly
+    ``proved_true``. Unscoped (legacy / "unknown") values match any
+    person; a tagged value matches only its own person. Use it wherever
+    a gate is about one person's relief (e.g. the wife's own
+    maintenance must not be satisfied by money tagged for the child).
+    """
+    if not proved_true(facts, key):
+        return False
+    return _binding_matches(facts[key], subject=subject, beneficiary=beneficiary)

@@ -1065,14 +1065,19 @@ def extract_grounded_v7(
         "domestic_relationship": _fact("domestic_relationship", "supported" if dom_rel else "denied", dom_rel),
         "claimant_sex": FactEvidence(key="claimant_sex", status="supported" if sex != "unknown" else "unknown", value=sex),
         "claimant_role": FactEvidence(key="claimant_role", status="supported" if role != "unknown" else "unknown", value=role),
-        "child_maintenance_only": _fact("child_maintenance_only", "supported" if child_only else "denied", child_only),
-        "minor_child": _fact("minor_child", minor_child_st, minor_child_st == "supported"),
-        "child_fact": _fact("child_fact", "supported" if (has_child_mention or custody_claim or birth_cert) else "denied", bool(has_child_mention or custody_claim or birth_cert)),
+        "child_maintenance_only": _fact("child_maintenance_only", "supported" if child_only else "denied", child_only, subject="child", beneficiary="child"),
+        "minor_child": _fact("minor_child", minor_child_st, minor_child_st == "supported", subject="child", beneficiary="child"),
+        "child_fact": _fact("child_fact", "supported" if (has_child_mention or custody_claim or birth_cert) else "denied", bool(has_child_mention or custody_claim or birth_cert), subject="child", beneficiary="child"),
         # School-fees fact: an explicit school-cost mention, OR maintenance
         # asked for a minor child (the corpus convention: child maintenance
         # for a school-age child implies school-cost support — measured
         # 23/23 supported, 0 denied on the EN validation split).
-        "school_fees_fact": _fact("school_fees_fact", "supported" if bool(_SCHOOL_FEES_RE.search(active_text)) or (money_fact and minor_child_st == "supported") else "denied", bool(_SCHOOL_FEES_RE.search(active_text)) or (money_fact and minor_child_st == "supported")),
+        # Fact binding (graph-10x L02): money is for the child when the
+        # claim is child-only, otherwise for the claimant herself — the
+        # beneficiary tag is what stops a child's money fact routing
+        # the wife's own bnss-144/pwdva-20 (see the money gate in
+        # evaluate_stage2_v7). School fees are always the child's.
+        "school_fees_fact": _fact("school_fees_fact", "supported" if bool(_SCHOOL_FEES_RE.search(active_text)) or (money_fact and minor_child_st == "supported") else "denied", bool(_SCHOOL_FEES_RE.search(active_text)) or (money_fact and minor_child_st == "supported"), subject="child", beneficiary="child"),
         "proceeding_pending_hma": _fact("proceeding_pending_hma", "supported" if pending_hma else ("unknown" if law_unknown_q else "denied"), pending_hma, _PENDING_STATE_RE),
         "being_filed": _fact("being_filed", "supported" if being_filed else "denied", being_filed, _BEING_FILED_RE),
         "decree": _fact("decree", "supported" if decree else "denied", decree, _DECREE_PASSED_RE),
@@ -1080,7 +1085,7 @@ def extract_grounded_v7(
         "mutual_consent": _fact("mutual_consent", "supported" if mutual_consent else "denied", mutual_consent, _MUTUAL_CONSENT_RE),
         "judicial_separation_only": _fact("judicial_separation_only", "supported" if js_only else "denied", js_only),
         "restitution_asked": _fact("restitution_asked", "supported" if restitution_asked else "denied", restitution_asked, _RESTITUTION_RE),
-        "money_fact": _fact("money_fact", "denied" if maint_neg else ("supported" if money_fact else "denied"), money_fact, _MAINT_CLAIM_RE),
+        "money_fact": _fact("money_fact", "denied" if maint_neg else ("supported" if money_fact else "denied"), money_fact, _MAINT_CLAIM_RE, subject="claimant", beneficiary="child" if child_only else "claimant"),
         "lump_sum_settlement": _fact("lump_sum_settlement", "supported" if lump_sum else "denied", lump_sum, _LUMP_SUM_RE),
         "existing_order_enforcement": _fact("existing_order_enforcement", "supported" if existing_order else "denied", existing_order),
         "interim_only_asked": _fact("interim_only_asked", "supported" if interim_while_pending else "denied", interim_while_pending),
@@ -1089,14 +1094,14 @@ def extract_grounded_v7(
             "supported" if (existing_order and joint_prop_claim) else "denied",
             bool(existing_order and joint_prop_claim),
         ),
-        "custody_claim": _fact("custody_claim", "denied" if custody_neg else ("supported" if custody_claim else "denied"), custody_claim, _CUSTODY_ASK_RE),
-        "child_safety_risk": _fact("child_safety_risk", "supported" if child_safety_risk else "denied", child_safety_risk),
-        "residence_claim": _fact("residence_claim", "supported" if residence_claim else "denied", residence_claim, _RESIDENCE_ASK_RE),
-        "violence": _fact("violence", "supported" if violence else "denied", violence, _VIOLENCE_RE),
+        "custody_claim": _fact("custody_claim", "denied" if custody_neg else ("supported" if custody_claim else "denied"), custody_claim, _CUSTODY_ASK_RE, subject="child", beneficiary="child"),
+        "child_safety_risk": _fact("child_safety_risk", "supported" if child_safety_risk else "denied", child_safety_risk, subject="child", beneficiary="child"),
+        "residence_claim": _fact("residence_claim", "supported" if residence_claim else "denied", residence_claim, _RESIDENCE_ASK_RE, subject="claimant", beneficiary="claimant"),
+        "violence": _fact("violence", "supported" if violence else "denied", violence, _VIOLENCE_RE, subject="claimant", beneficiary="claimant"),
         "coercive_eviction_or_lockout": _fact("coercive_eviction_or_lockout", "supported" if coercive_lockout else "denied", coercive_lockout, _COERCIVE_LOCKOUT_RE),
         "explicit_residence_order_only": _fact("explicit_residence_order_only", "supported" if explicit_res_only else "denied", explicit_res_only),
         "dv_injury_comp_asked": _fact("dv_injury_comp_asked", "supported" if dv_injury_comp else "denied", dv_injury_comp),
-        "stridhan_claim": _fact("stridhan_claim", "supported" if stridhan_claim else "denied", stridhan_claim, _STRIDHAN_ITEM_RE),
+        "stridhan_claim": _fact("stridhan_claim", "supported" if stridhan_claim else "denied", stridhan_claim, _STRIDHAN_ITEM_RE, subject="claimant", beneficiary="claimant"),
         "stridhan_held_or_disposed": _fact("stridhan_held_or_disposed", "supported" if stridhan_claim else "denied", stridhan_claim),
         "stridhan_sold_or_mortgaged": _fact("stridhan_sold_or_mortgaged", "supported" if stridhan_sold else "denied", stridhan_sold, _STRIDHAN_SOLD_RE),
         "demand_made": FactEvidence(
@@ -1105,17 +1110,17 @@ def extract_grounded_v7(
             value=demand_made,
         ),
         "joint_property_claim": _fact("joint_property_claim", "supported" if joint_prop_claim else "denied", joint_prop_claim, _JOINT_PROP_RE),
-        "birth_cert_asked": _fact("birth_cert_asked", "supported" if birth_cert else "denied", birth_cert, _BIRTH_CERT_RE),
+        "birth_cert_asked": _fact("birth_cert_asked", "supported" if birth_cert else "denied", birth_cert, _BIRTH_CERT_RE, subject="child", beneficiary="child"),
         "forum_question_asked": _fact("forum_question_asked", "supported" if forum_asked else "denied", forum_asked, _FORUM_Q_RE),
         "procedure_how_to_asked": _fact("procedure_how_to_asked", "supported" if proc_asked else "denied", proc_asked, _PROC_HOW_RE),
         "first_demand_never_made": _fact("first_demand_never_made", "supported" if first_demand_never else "denied", first_demand_never),
         "interim_asked": _fact("interim_asked", "supported" if interim_asked else "denied", interim_asked, _INTERIM_ASKED_RE),
-        "money_fact_child_or_parallel": _fact("money_fact_child_or_parallel", "supported" if money_fact_child_or_parallel else "denied", money_fact_child_or_parallel),
-        "stay_in_house_under_eviction_pressure": _fact("stay_in_house_under_eviction_pressure", "supported" if stay_in_house_under_eviction_pressure else "denied", stay_in_house_under_eviction_pressure),
-        "stridhan_held_by_inlaws_refused": _fact("stridhan_held_by_inlaws_refused", "supported" if stridhan_held_by_inlaws_refused else "denied", stridhan_held_by_inlaws_refused),
-        "stridhan_safe_in_own_possession": _fact("stridhan_safe_in_own_possession", "supported" if stridhan_safe_possession else "denied", stridhan_safe_possession),
-        "stridhan_abandoned_or_undisputed": _fact("stridhan_abandoned_or_undisputed", "supported" if stridhan_abandoned else "denied", stridhan_abandoned),
-        "urgent_safety_risk": _fact("urgent_safety_risk", "supported" if urgent_safety_risk else "denied", urgent_safety_risk, _URGENT_SAFETY_RE),
+        "money_fact_child_or_parallel": _fact("money_fact_child_or_parallel", "supported" if money_fact_child_or_parallel else "denied", money_fact_child_or_parallel, subject="child" if money_fact_child_or_parallel else "claimant", beneficiary="child" if money_fact_child_or_parallel else "claimant"),
+        "stay_in_house_under_eviction_pressure": _fact("stay_in_house_under_eviction_pressure", "supported" if stay_in_house_under_eviction_pressure else "denied", stay_in_house_under_eviction_pressure, subject="claimant", beneficiary="claimant"),
+        "stridhan_held_by_inlaws_refused": _fact("stridhan_held_by_inlaws_refused", "supported" if stridhan_held_by_inlaws_refused else "denied", stridhan_held_by_inlaws_refused, subject="in_laws", beneficiary="claimant"),
+        "stridhan_safe_in_own_possession": _fact("stridhan_safe_in_own_possession", "supported" if stridhan_safe_possession else "denied", stridhan_safe_possession, subject="claimant", beneficiary="claimant"),
+        "stridhan_abandoned_or_undisputed": _fact("stridhan_abandoned_or_undisputed", "supported" if stridhan_abandoned else "denied", stridhan_abandoned, subject="claimant", beneficiary="claimant"),
+        "urgent_safety_risk": _fact("urgent_safety_risk", "supported" if urgent_safety_risk else "denied", urgent_safety_risk, _URGENT_SAFETY_RE, subject="claimant", beneficiary="claimant"),
         "hypothetical_or_joint_prop_fact_only": _fact("hypothetical_or_joint_prop_fact_only", "supported" if hypothetical_or_joint_prop_fact_only else "denied", hypothetical_or_joint_prop_fact_only),
         "no_dispute_empty": _fact("no_dispute_empty", "supported" if no_dispute_empty else "denied", no_dispute_empty),
     }

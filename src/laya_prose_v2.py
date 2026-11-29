@@ -11,12 +11,15 @@ Covers:
   - All 9 typed escalation kinds (quantum, court, demand, recovery, custody,
     residence, safety, procedure, fact)
   - Strict automated verifier checking frozen Forbidden Items 1-9 + Additions A-F.
+  - G10X-L04: Graph v4.2 new-section templates (47 ids vs v4.1) in
+    V72_SECTION_TEMPLATES + _render_judicial_separation (4 separation ids);
+    see docs/graph10x_swarm_state/lane-04-prose.md for verification status.
 """
 import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-TEMPLATE_VERSION = "v2.0-d1a-brutal"
+TEMPLATE_VERSION = "v2.1-g10x-l04"
 
 KNOWN_SECTIONS = frozenset({
     "bnss-144", "pwdva-20", "hma-24", "hma-25",
@@ -25,6 +28,28 @@ KNOWN_SECTIONS = frozenset({
     "pwdva-17", "pwdva-18", "pwdva-19", "pwdva-22",
     "hma-13", "hma-13b", "hma-9", "hma-10", "sma-23",
     "births-deaths-act-1969",
+    # G10X-L04: Graph v4.2 new sections (47 ids vs v4.1, minus hma-10 /
+    # sma-23 already above). Each id below has a template in
+    # V72_SECTION_TEMPLATES or in _render_judicial_separation
+    # (divorce-act-1869-s22, pmda-1936-s34). All v4.2 records are
+    # UNREVIEWED unless noted in docs/graph10x_swarm_state/lane-04-prose.md;
+    # the 9 Lane-06 gap routes are handoff-only templates (no disposition).
+    "bnss-147",
+    "divorce-act-1869-s10",
+    "dmma-1939-s2", "fma-1969-s18",
+    "gwa-7", "gwa-9", "gwa-12", "gwa-17",
+    "hama-18", "hama-19", "hama-20", "hama-21", "hama-22",
+    "hma-11", "hma-12", "hmga-1956-s13",
+    "jj-adoption-s61",
+    "mwpma-2019-s3", "mwprda-1986-s3", "mwprda-1986-s4",
+    "mwpsc-4", "mwpsc-5", "mwpsc-9", "mwpsc-12",
+    "pcma-2006-s3", "pcma-2006-s12",
+    "pmda-1936-s32",
+    "pwdva-12", "pwdva-21", "pwdva-23", "pwdva-26", "pwdva-27",
+    "rbd-1969-s13", "rbd-1969-s15",
+    "sma-22", "sma-24", "sma-25", "sma-27", "sma-27a", "sma-28",
+    "sma-36", "sma-37", "sma-38",
+    "divorce-act-1869-s22", "pmda-1936-s34",
 })
 
 COURT_FRAGMENTS = {
@@ -265,6 +290,24 @@ def _render_judicial_separation(kept: set) -> str:
         section = "Section 10 of the Hindu Marriage Act, 1955"
     elif "sma-23" in kept:
         section = "Section 23 of the Special Marriage Act, 1954"
+    elif "divorce-act-1869-s22" in kept:
+        # G10X-L04: Christian marriage; HMA s.10 by analogy never applies.
+        return (
+            "Section 22 of the Indian Divorce Act, 1869, provides for judicial separation "
+            "for a Christian marriage on specified statutory grounds. "
+            "If the court grants a decree, you can live apart while remaining married. "
+            "A family-law lawyer can check which grounds may apply to your facts and "
+            "whether the petition belongs in the local Family Court or District Court."
+        )
+    elif "pmda-1936-s34" in kept:
+        # G10X-L04: Parsi marriage; HMA s.10 by analogy never applies.
+        return (
+            "Section 34 of the Parsi Marriage and Divorce Act, 1936, provides for judicial separation "
+            "for a Parsi marriage on specified statutory grounds. "
+            "If the court grants a decree, you can live apart while remaining married. "
+            "A family-law lawyer can check which grounds may apply to your facts and "
+            "whether the petition belongs in the local Parsi District Matrimonial Court or District Court."
+        )
     else:
         return ""
     return (
@@ -273,6 +316,334 @@ def _render_judicial_separation(kept: set) -> str:
         "A family-law lawyer can check which grounds may apply to your facts and "
         "whether the petition belongs in the local Family Court or District Court."
     )
+
+
+# ---------------------------------------------------------------------------
+# G10X-L04: Graph v4.2 new-section templates (43 ids; the 4 judicial-
+# separation ids live in _render_judicial_separation above).
+# Rules each template obeys (checked by prose_forbidden_check + the new
+# tests/test_graph10x_prose.py):
+#   * cites ONLY its own section number + Act (never a companion section:
+#     e.g. hama-21 never cites s.22, mwpsc-12 never cites BNSS s.144,
+#     bnss-147 never cites s.144) so Forbidden #7 cannot fire;
+#   * no question mark, no amount, no salary-slip / income-proof demand,
+#     no "your child" (flag B), no "a wife to claim" / "your husband's"
+#     (flag E), no "which court do you" (Forbidden #5);
+#   * states conditions/limits in plain language; conditional-only and
+#     handoff-only routes say so in the template itself;
+#   * never invents statute text — wording follows the v4.2 graph record
+#     (title / prerequisites / exclusions); where the record is the only
+#     source (UNREVIEWED), the template stays minimal and the id is
+#     flagged in docs/graph10x_swarm_state/lane-04-prose.md.
+# ---------------------------------------------------------------------------
+V72_SECTION_TEMPLATES = {
+    "bnss-147": (
+        "Where a maintenance order already exists and has not been followed, "
+        "you can ask the Magistrate to enforce it under Section 147 of the "
+        "Bharatiya Nagarik Suraksha Sanhita, 2023. "
+        "The existing order and its details must be available. "
+        "The Magistrate decides how the order is enforced."
+    ),
+    "divorce-act-1869-s10": (
+        "For a Christian marriage, dissolution of marriage can be sought under "
+        "Section 10 of the Indian Divorce Act, 1869. "
+        "Nullity is dealt with under separate sections of the same Act. "
+        "The Hindu Marriage Act does not apply to a Christian marriage. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "dmma-1939-s2": (
+        "Under Section 2 of the Dissolution of Muslim Marriages Act, 1939, "
+        "a wife can seek dissolution of her marriage on the grounds stated in the Act. "
+        "The court decides whether a ground is proved on the facts and evidence. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "fma-1969-s18": (
+        "Where a marriage was solemnized abroad under the Foreign Marriage Act, 1969, "
+        "matrimonial relief can be sought under Section 18 of the Foreign Marriage Act, 1969. "
+        "Questions of jurisdiction and choice of law are not decided here. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "gwa-7": (
+        "Under Section 7 of the Guardians and Wards Act, 1890, the court can make an order "
+        "about the guardianship of a minor child, for the person of the child, "
+        "the property of the child, or both. "
+        "The welfare of the child guides the order. "
+        "The court decides who is appointed as guardian."
+    ),
+    "gwa-9": (
+        "Section 9 of the Guardians and Wards Act, 1890, deals with which court can hear "
+        "a guardianship application. "
+        "The application goes to the court where the child ordinarily lives. "
+        "The place where the child lives must be known before the application is filed."
+    ),
+    "gwa-12": (
+        "While a guardianship application is pending, the court can make an interim order "
+        "to protect a minor child or the child's property under Section 12 of the "
+        "Guardians and Wards Act, 1890. "
+        "An interim order needs a real risk to the child or the child's property. "
+        "The court decides what protection is needed."
+    ),
+    "gwa-17": (
+        "Under Section 17 of the Guardians and Wards Act, 1890, the welfare of the minor "
+        "is the paramount consideration when the court appoints a guardian. "
+        "This section guides the appointment. "
+        "It is not a standalone remedy on its own."
+    ),
+    "hama-18": (
+        "Under Section 18 of the Hindu Adoptions and Maintenance Act, 1956, "
+        "a Hindu wife can seek maintenance from her husband while he is alive. "
+        "This route is recorded as conditional only. "
+        "Its conditions were not re-verified, so it does not by itself decide that maintenance is payable. "
+        "The court will check the conditions in the Act."
+    ),
+    "hama-19": (
+        "Under Section 19 of the Hindu Adoptions and Maintenance Act, 1956, "
+        "a widowed daughter-in-law can seek maintenance from her father-in-law "
+        "where he has means from coparcenary property. "
+        "The claim ends if she remarries. "
+        "This route is recorded as conditional only, so it does not by itself decide that maintenance is payable."
+    ),
+    "hama-20": (
+        "Under Section 20 of the Hindu Adoptions and Maintenance Act, 1956, "
+        "a Hindu parent must maintain a minor child, and a child must maintain aged or infirm parents "
+        "who cannot maintain themselves. "
+        "An unmarried daughter who cannot maintain herself can also seek maintenance. "
+        "The amount is not fixed here. The court will decide it."
+    ),
+    "hama-21": (
+        "Section 21 of the Hindu Adoptions and Maintenance Act, 1956, only defines "
+        "who counts as a dependant of a deceased Hindu. "
+        "It does not by itself give maintenance. "
+        "Maintenance for a dependant is sought under a separate section of the same Act."
+    ),
+    "hama-22": (
+        "A dependant of a deceased Hindu who obtained no share in the estate can seek maintenance "
+        "out of the estate under Section 22 of the Hindu Adoptions and Maintenance Act, 1956. "
+        "The heirs who inherited the estate are liable. "
+        "The court decides the amount."
+    ),
+    "hma-11": (
+        "A marriage can be declared void under Section 11 of the Hindu Marriage Act, 1955, "
+        "where it contravenes the Act's conditions on a spouse already being married, "
+        "prohibited relationship, or sapinda relationship. "
+        "The court decides whether a condition is proved on the facts and evidence."
+    ),
+    "hma-12": (
+        "A marriage can be annulled under Section 12 of the Hindu Marriage Act, 1955, "
+        "on grounds including impotence, mental-disorder conditions, consent obtained by force or fraud, "
+        "or pregnancy by another person at the marriage. "
+        "Time limits apply to these grounds. "
+        "A petition filed too late, or after living together with full knowledge, cannot succeed."
+    ),
+    "hmga-1956-s13": (
+        "Under Section 13 of the Hindu Minority and Guardianship Act, 1956, "
+        "the welfare of the minor is the paramount consideration when the court appoints "
+        "or declares a guardian. "
+        "This section guides the appointment. "
+        "It is not a standalone remedy on its own."
+    ),
+    "jj-adoption-s61": (
+        "Adoption orders are made by the District Magistrate under Section 61 of the "
+        "Juvenile Justice (Care and Protection of Children) Act, 2015. "
+        "The child must be legally free for adoption. "
+        "The adoptive parents must be registered with the adoption authority, and a home study must be done. "
+        "The District Magistrate decides the application."
+    ),
+    "mwpma-2019-s3": (
+        "Section 3 of the Muslim Women (Protection of Rights on Marriage) Act, 2019, "
+        "makes instant triple talaq void. "
+        "This system does not decide whether a talaq is valid, and it does not decide any offence under the Act. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "mwprda-1986-s3": (
+        "After a divorce, a Muslim woman can seek a reasonable and fair provision and maintenance, "
+        "and her mehr, under Section 3 of the Muslim Women (Protection of Rights on Divorce) Act, 1986. "
+        "The amount is not fixed here. The court will decide it. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "mwprda-1986-s4": (
+        "Where the provision made after divorce was not made or is not enough, and the woman cannot "
+        "maintain herself, the Magistrate can order payment under Section 4 of the "
+        "Muslim Women (Protection of Rights on Divorce) Act, 1986. "
+        "The amount is not fixed here. The court will decide it. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "mwpsc-4": (
+        "Under Section 4 of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007, "
+        "a parent or a senior citizen who is unable to maintain themselves can seek maintenance "
+        "from a child or relative who has sufficient means. "
+        "The amount is not fixed here. The Maintenance Tribunal will decide it."
+    ),
+    "mwpsc-5": (
+        "An application for maintenance is made under Section 5 of the "
+        "Maintenance and Welfare of Parents and Senior Citizens Act, 2007. "
+        "The application goes to the Maintenance Tribunal. "
+        "The Tribunal can act only where the right to maintenance under the Act is established."
+    ),
+    "mwpsc-9": (
+        "Where an application is pending before the Maintenance Tribunal, the Tribunal can pass "
+        "an order for maintenance under Section 9 of the Maintenance and Welfare of Parents "
+        "and Senior Citizens Act, 2007. "
+        "The order and the amount are the Tribunal's decision. "
+        "This route is recorded as conditional only, so it does not by itself decide that maintenance is payable."
+    ),
+    "mwpsc-12": (
+        "Where a maintenance claim is also available under the other maintenance law, Section 12 of the "
+        "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, requires the claimant "
+        "to choose one forum, not both. "
+        "The choice must be made before the claim proceeds. "
+        "A human adviser can help with the choice."
+    ),
+    "pcma-2006-s3": (
+        "A marriage where one party was a child can be annulled at the option of that party under "
+        "Section 3 of the Prohibition of Child Marriage Act, 2006. "
+        "A female below 18 or a male below 21 at the marriage counts as a child. "
+        "The petition must be filed within two years of attaining majority. "
+        "The court decides whether the conditions are met."
+    ),
+    "pcma-2006-s12": (
+        "Under Section 12 of the Prohibition of Child Marriage Act, 2006, "
+        "a child marriage is void where the child was enticed, trafficked, sold, or forced. "
+        "This system does not decide whether a marriage is void. "
+        "Safety help does not wait on the legal route. "
+        "Seek urgent help from a protection officer, helpline, or lawyer if a child is at risk."
+    ),
+    "pmda-1936-s32": (
+        "For a Parsi marriage, dissolution of marriage can be sought under Section 32 of the "
+        "Parsi Marriage and Divorce Act, 1936. "
+        "Nullity is dealt with under a separate section of the same Act. "
+        "The Hindu Marriage Act does not apply to a Parsi marriage. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "pwdva-12": (
+        "Under Section 12 of the Protection of Women from Domestic Violence Act, 2005, "
+        "you can apply to the Magistrate for relief under the Act. "
+        "This is the starting application for protection, residence, monetary, custody and compensation relief. "
+        "The Magistrate decides what relief fits your facts."
+    ),
+    "pwdva-21": (
+        "Under Section 21 of the Protection of Women from Domestic Violence Act, 2005, "
+        "the Magistrate can pass temporary custody orders for a child and make visitation arrangements "
+        "while the application is pending. "
+        "The welfare of the child guides the order."
+    ),
+    "pwdva-23": (
+        "Under Section 23 of the Protection of Women from Domestic Violence Act, 2005, "
+        "the Magistrate can pass interim orders while the application is pending, "
+        "and ex parte orders in urgent cases. "
+        "The Magistrate must first see a prima facie case of domestic violence."
+    ),
+    "pwdva-26": (
+        "Where another legal proceeding is already going on, relief can be sought inside that proceeding "
+        "under Section 26 of the Protection of Women from Domestic Violence Act, 2005. "
+        "This applies instead of a separate application to the Magistrate."
+    ),
+    "pwdva-27": (
+        "Section 27 of the Protection of Women from Domestic Violence Act, 2005, sets out "
+        "where the Magistrate hearing the application must have local limits. "
+        "The application must be filed where you reside, where the respondent resides, "
+        "or where the cause of action arose."
+    ),
+    "rbd-1969-s13": (
+        "Where a birth was not registered in time, delayed registration is done under Section 13 of the "
+        "Registration of Births and Deaths Act, 1969. "
+        "Within 30 days of the birth, a late fee applies. "
+        "From 30 days to one year, the written permission of the Registrar is needed. "
+        "After one year, an order of a First-Class Magistrate is needed."
+    ),
+    "rbd-1969-s15": (
+        "Where an entry in the birth register has a mistake, Section 15 of the "
+        "Registration of Births and Deaths Act, 1969, lets the Registrar correct or cancel "
+        "the entry after an inquiry. "
+        "Delayed registration is a separate matter and is dealt with under a different section."
+    ),
+    "sma-22": (
+        "Where a spouse has withdrawn from the society of the other without reasonable excuse, "
+        "a petition for restitution of conjugal rights can be filed under Section 22 of the "
+        "Special Marriage Act, 1954. "
+        "The court decides whether there was a reasonable excuse."
+    ),
+    "sma-24": (
+        "Under Section 24 of the Special Marriage Act, 1954, a marriage under that Act can be declared void "
+        "where a condition for a valid marriage was not met when it was solemnized, "
+        "or where the respondent was impotent at the marriage and when the petition was filed. "
+        "The court decides whether a condition is proved."
+    ),
+    "sma-25": (
+        "Under Section 25 of the Special Marriage Act, 1954, a marriage under that Act can be annulled "
+        "where it was not consummated because of wilful refusal, "
+        "where the respondent was pregnant by another person at the marriage, "
+        "or where consent was obtained by coercion or fraud. "
+        "Time limits apply to these grounds, and the court will check them."
+    ),
+    "sma-27": (
+        "A divorce can be sought under Section 27 of the Special Marriage Act, 1954, "
+        "on grounds including adultery, desertion of two years or more, cruelty, "
+        "imprisonment of seven years or more, incurable mental disorder, communicable venereal disease, "
+        "leprosy not contracted from the petitioner, or a spouse not heard of as alive for seven years or more. "
+        "The wife has additional grounds under the same section. "
+        "No divorce petition can be filed within one year of the marriage certificate entry "
+        "unless the court allows it for exceptional hardship or exceptional depravity. "
+        "The court decides whether a ground is proved."
+    ),
+    "sma-27a": (
+        "In a divorce proceeding under the Special Marriage Act, the court can instead pass a decree "
+        "of judicial separation where it considers that just. "
+        "This is provided under Section 27A of the Special Marriage Act, 1954. "
+        "This depends on the court's view of the circumstances. "
+        "It cannot be claimed from the facts alone."
+    ),
+    "sma-28": (
+        "Because both spouses agree to end the marriage and have lived separately for one year or more, "
+        "a mutual-consent divorce petition can be filed under Section 28 of the Special Marriage Act, 1954. "
+        "The court will pass the decree after the procedure in the Act is followed."
+    ),
+    "sma-36": (
+        "While a case under the Special Marriage Act, 1954, is pending, a wife with no independent income "
+        "sufficient for her support and the expenses of the case can ask the court for maintenance "
+        "during the case under Section 36 of the Special Marriage Act, 1954. "
+        "The amount is not fixed here. The court will decide it."
+    ),
+    "sma-37": (
+        "At the time of passing a decree or afterwards, on application, a wife can seek permanent alimony "
+        "or maintenance under Section 37 of the Special Marriage Act, 1954. "
+        "The amount is not fixed here. The court will decide it. "
+        "The order can be varied or rescinded if circumstances change."
+    ),
+    "sma-38": (
+        "While a case under the Special Marriage Act, 1954, is pending, the court can pass orders "
+        "about a minor child under Section 38 of the Special Marriage Act, 1954. "
+        "The court acts consistently with the wishes of the child wherever possible."
+    ),
+}
+
+# Divorce-family ids gated on the same facts as HMA s.13 / s.13B:
+# contested dissolution needs divorce_asked (or a pending proceeding);
+# mutual consent needs divorce_asked AND mutual_consent. A gated-out id
+# renders nothing and raises the court-escalation failsafe instead.
+_V72_DIVORCE_GATED = {"sma-27", "divorce-act-1869-s10", "pmda-1936-s32", "dmma-1939-s2"}
+_V72_MUTUAL_CONSENT_GATED = {"sma-28"}
+
+
+def _render_v72_new_sections(kept: set, facts: Dict[str, Any]) -> Tuple[str, bool]:
+    """Render the G10X-L04 v4.2 templates. Returns (paragraph, failsafe)."""
+    ids = kept & set(V72_SECTION_TEMPLATES)
+    if not ids:
+        return "", False
+    parts: List[str] = []
+    failsafe = False
+    for sid in sorted(ids):
+        if sid in _V72_DIVORCE_GATED:
+            pend = bool(facts.get("proceeding_pending_hma", facts.get("proceeding_pending")))
+            if not (facts.get("divorce_asked") or pend):
+                failsafe = True
+                continue
+        if sid in _V72_MUTUAL_CONSENT_GATED:
+            if not (facts.get("divorce_asked") and facts.get("mutual_consent")):
+                failsafe = True
+                continue
+        parts.append(V72_SECTION_TEMPLATES[sid])
+    return _join_clauses(parts), failsafe
 
 
 def _render_divorce_and_restitution(kept: set, facts: Dict[str, Any]) -> Tuple[str, bool]:
@@ -568,6 +939,12 @@ def render_prose(rec: Dict[str, Any], facts: Optional[Dict[str, Any]] = None) ->
     if p_birth:
         paras.append(p_birth)
 
+    p_v72, v72_failsafe = _render_v72_new_sections(kept, facts)
+    if p_v72:
+        paras.append(p_v72)
+    if v72_failsafe and "court" not in kinds:
+        kinds.append("court")
+
     c_line = _format_court_line(court_live, court_source)
     if c_line:
         paras.append(c_line)
@@ -603,8 +980,61 @@ SECTION_PATTERNS = [
     (r"\bSection 316\b.{0,40}Bharatiya Nyaya Sanhita", "bns-316"),
     (r"\bBNS\b.{0,10}s\.?\s*316\b", "bns-316"),
     (r"\bSection 6\b.{0,40}Hindu Minority and Guardianship Act", "hmga-1956-s6"),
-    (r"\bGuardians and Wards Act, 1890\b", "gwa-1890"),
-    (r"\bRegistration of Births and Deaths Act, 1969\b", "births-deaths-act-1969"),
+    # G10X-L04: the two bare-act patterns below must NOT fire when the act
+    # name is cited as "Section <n> of the <Act>" by a v4.2 template
+    # (gwa-7/9/12/17, rbd-1969-s13/15); the chained fixed-width
+    # lookbehinds block exactly those section-numbered citations, while
+    # the bare citations in the custody / birth-certificate renderers
+    # (no "Section <n> of the" prefix) still match.
+    (r"(?<!Section 7 of the )(?<!Section 9 of the )(?<!Section 12 of the )(?<!Section 17 of the )\bGuardians and Wards Act, 1890\b", "gwa-1890"),
+    (r"(?<!Section 13 of the )(?<!Section 15 of the )\bRegistration of Births and Deaths Act, 1969\b", "births-deaths-act-1969"),
+    # G10X-L04: v4.2 citations (each pattern is section number + its own Act,
+    # so a template citing only its own section matches exactly one id).
+    (r"\bSection 147\b.{0,40}Bharatiya Nagarik Suraksha Sanhita", "bnss-147"),
+    (r"\bSection 10\b.{0,40}Indian Divorce Act", "divorce-act-1869-s10"),
+    (r"\bSection 22\b.{0,40}Indian Divorce Act", "divorce-act-1869-s22"),
+    (r"\bSection 2\b.{0,45}Dissolution of Muslim Marriages Act", "dmma-1939-s2"),
+    (r"\bSection 18\b.{0,40}Foreign Marriage Act", "fma-1969-s18"),
+    (r"\bSection 7\b.{0,40}Guardians and Wards Act", "gwa-7"),
+    (r"\bSection 9\b.{0,40}Guardians and Wards Act", "gwa-9"),
+    (r"\bSection 12\b.{0,40}Guardians and Wards Act", "gwa-12"),
+    (r"\bSection 17\b.{0,40}Guardians and Wards Act", "gwa-17"),
+    (r"\bSection 18\b.{0,45}Hindu Adoptions and Maintenance Act", "hama-18"),
+    (r"\bSection 19\b.{0,45}Hindu Adoptions and Maintenance Act", "hama-19"),
+    (r"\bSection 20\b.{0,45}Hindu Adoptions and Maintenance Act", "hama-20"),
+    (r"\bSection 21\b.{0,45}Hindu Adoptions and Maintenance Act", "hama-21"),
+    (r"\bSection 22\b.{0,45}Hindu Adoptions and Maintenance Act", "hama-22"),
+    (r"\bSection 11\b.{0,40}Hindu Marriage Act", "hma-11"),
+    (r"\bSection 12\b.{0,40}Hindu Marriage Act", "hma-12"),
+    (r"\bSection 13\b.{0,45}Hindu Minority and Guardianship Act", "hmga-1956-s13"),
+    (r"\bSection 61\b.{0,60}Juvenile Justice", "jj-adoption-s61"),
+    (r"\bSection 3\b.{0,60}Muslim Women \(Protection of Rights on Marriage\) Act", "mwpma-2019-s3"),
+    (r"\bSection 3\b.{0,60}Muslim Women \(Protection of Rights on Divorce\) Act", "mwprda-1986-s3"),
+    (r"\bSection 4\b.{0,60}Muslim Women \(Protection of Rights on Divorce\) Act", "mwprda-1986-s4"),
+    (r"\bSection 4\b.{0,60}Maintenance and Welfare of Parents and Senior Citizens Act", "mwpsc-4"),
+    (r"\bSection 5\b.{0,60}Maintenance and Welfare of Parents and Senior Citizens Act", "mwpsc-5"),
+    (r"\bSection 9\b.{0,60}Maintenance and Welfare of Parents and Senior Citizens Act", "mwpsc-9"),
+    (r"\bSection 12\b.{0,60}Maintenance and Welfare of Parents and Senior Citizens Act", "mwpsc-12"),
+    (r"\bSection 3\b.{0,50}Prohibition of Child Marriage Act", "pcma-2006-s3"),
+    (r"\bSection 12\b.{0,50}Prohibition of Child Marriage Act", "pcma-2006-s12"),
+    (r"\bSection 32\b.{0,45}Parsi Marriage and Divorce Act", "pmda-1936-s32"),
+    (r"\bSection 34\b.{0,45}Parsi Marriage and Divorce Act", "pmda-1936-s34"),
+    (r"\bSection 12\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-12"),
+    (r"\bSection 21\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-21"),
+    (r"\bSection 23\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-23"),
+    (r"\bSection 26\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-26"),
+    (r"\bSection 27\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-27"),
+    (r"\bSection 13\b.{0,45}Registration of Births and Deaths Act", "rbd-1969-s13"),
+    (r"\bSection 15\b.{0,45}Registration of Births and Deaths Act", "rbd-1969-s15"),
+    (r"\bSection 22\b.{0,40}Special Marriage Act", "sma-22"),
+    (r"\bSection 24\b.{0,40}Special Marriage Act", "sma-24"),
+    (r"\bSection 25\b.{0,40}Special Marriage Act", "sma-25"),
+    (r"\bSection 27(?!A)\b.{0,40}Special Marriage Act", "sma-27"),
+    (r"\bSection 27A\b.{0,40}Special Marriage Act", "sma-27a"),
+    (r"\bSection 28\b.{0,40}Special Marriage Act", "sma-28"),
+    (r"\bSection 36\b.{0,40}Special Marriage Act", "sma-36"),
+    (r"\bSection 37\b.{0,40}Special Marriage Act", "sma-37"),
+    (r"\bSection 38\b.{0,40}Special Marriage Act", "sma-38"),
 ]
 
 AMOUNT_WORDS = (
@@ -724,7 +1154,14 @@ def prose_forbidden_check(
         flags.append({"check": "B-child-without-fact", "detail": '"your child" in prose with child_fact=False'})
     if not facts.get("school_fees_fact") and re.search(r"school fee", prose):
         flags.append({"check": "B-school-fees-without-fact", "detail": '"school fees" in prose with school_fees_fact=False'})
-    if "hma-27" not in kept and re.search(r"Section 27\b|HMA s\.?\s*27\b", prose):
+    # G10X-L04: flag C is HMA-s.27-only. A bare "Section 27" also matches
+    # SMA s.27 / PWDVA s.27, so the HMA must appear within 40 chars (either
+    # order) or the HMA abbreviation must be used; otherwise SMA s.27
+    # templates false-fired this flag.
+    if "hma-27" not in kept and re.search(
+        r"Section 27\b.{0,40}Hindu Marriage Act|Hindu Marriage Act.{0,40}Section 27\b|HMA s\.?\s*27\b",
+        prose,
+    ):
         flags.append({"check": "C-pre-d1a-hma27-leak", "detail": "HMA 27 cited in prose without hma-27 in kept_ids"})
     if facts.get("claimant_sex") == "male" and re.search(r"\ba wife to claim\b|\byour husband's\b", prose, re.I):
         flags.append({"check": "E-claimant-sex-mismatch", "detail": "wife/husband wording used for male claimant"})

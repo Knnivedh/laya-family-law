@@ -7,6 +7,7 @@ question strings, item IDs, dataset names, or ground-truth annotations.
 from __future__ import annotations
 
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -18,10 +19,24 @@ from .laya_v7_schema import (
     fact_value,
     is_denied,
     proved_true,
+    proved_true_for,
 )
+# v7.2 lane predicates (coordinator integration, 2026-11-28). The lanes
+# own their predicates; this file only wires them at the hook points.
+from .laya_v72_governing import judicial_separation_disposition
+from .laya_v72_integration import (
+    assess_dates_from_facts,
+    double_recovery_guard,
+    evaluate_v72_routes,
+    existing_order_classification,
+    hmga_companion_allowed,
+    judicial_separation_facts,
+)
+from .laya_v72_safety import evaluate_safety
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GRAPH_V4_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.json"
+GRAPH_V42_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.2.json"
 DECLARED_ENTRY_NODES = (
     "root:issue-classification",
     "stage1:confidence-gate",
@@ -45,14 +60,24 @@ MAGISTRATE_SECTIONS = frozenset({
     "bnss-144",
     "bnss-144-3",
     "bnss-146",
+    "bnss-147",
+    "pwdva-12",
     "pwdva-17",
     "pwdva-18",
     "pwdva-19",
     "pwdva-20",
+    "pwdva-21",
     "pwdva-22",
+    "pwdva-23",
+    "pwdva-26",
+    "pwdva-27",
     "bns-316",
 })
 REGISTRAR_SECTIONS = frozenset({"births-deaths-act-1969"})
+# v7.2: Maintenance Tribunal (MWPSC Act, 2007) — Lane 05 FORUMS.
+# Only fires when an mwpsc id is kept; no prose template exists yet,
+# so this branch is inert until one lands.
+TRIBUNAL_SECTIONS = frozenset({"mwpsc-4", "mwpsc-5", "mwpsc-9", "mwpsc-12"})
 
 JUDICIAL_SEPARATION_FORUM = "Family Court or District Court (confirm local jurisdiction)"
 JUDICIAL_SEPARATION_SECTIONS = {"hma": "hma-10", "sma": "sma-23"}
@@ -66,14 +91,249 @@ SECTION_FORUM_AUTHORITY = {
     "bnss-146": ("Magistrate", "BNSS s.146 / JMFC (variation on change of circumstances)"),
     "bns-316": ("Magistrate", "BNSS Sch. I / BNS s.316 (civil property claim in Family Court FCA s.7 Expl.(c))"),
     **{s: ("Magistrate", "PWDVA s.27 / JMFC") for s in ("pwdva-17", "pwdva-18", "pwdva-19", "pwdva-20", "pwdva-22")},
+    # v7.2 PWDVA procedure routes (Lane 02) + BNSS s.147 (Lane 03).
+    **{s: ("Magistrate", "PWDVA s.27 / JMFC") for s in ("pwdva-12", "pwdva-21", "pwdva-23", "pwdva-26", "pwdva-27")},
+    "bnss-147": ("Magistrate", "BNSS s.147 / JMFC"),
     "births-deaths-act-1969": ("Registrar", "RBD Act 1969 ss.7-13"),
     "hma-10": (JUDICIAL_SEPARATION_FORUM, "HMA s.19 / FCA ss.7–8"),
     "sma-23": (JUDICIAL_SEPARATION_FORUM, "SMA s.31 / FCA ss.7–8"),
+    # v7.2 new sections (Lanes 04–06). Forums from the lane FORUMS tables
+    # and the merged route registry; all review_status unreviewed. These
+    # entries are inert until a section is both eligible and in prose
+    # (KNOWN_SECTIONS) — _add_disp only sets forum when eligible.
+    "hma-11": ("Family Court", "HMA s.19 / FCA ss.7–8"),
+    "hma-12": ("Family Court", "HMA s.19 / FCA ss.7–8"),
+    "hma-13a": ("Family Court", "HMA s.13A / FCA s.7(1)"),
+    "sma-22": ("District Court", "SMA s.31 / FCA ss.7–8"),
+    "sma-24": ("District Court", "SMA s.31 / FCA ss.7–8"),
+    "sma-25": ("District Court", "SMA s.31 / FCA ss.7–8"),
+    "sma-27": ("District Court", "SMA s.31 / FCA ss.7–8"),
+    "sma-27a": ("District Court", "SMA s.27A / s.31 (court seized of the divorce proceeding)"),
+    "sma-28": ("District Court", "SMA s.31 / FCA ss.7–8"),
+    "sma-36": ("District Court", "SMA s.36 / s.31 (court seized of the proceeding)"),
+    "sma-37": ("District Court", "SMA s.37 (court exercising jurisdiction under Ch. V–VI)"),
+    "sma-38": ("District Court", "SMA s.38 / s.31 (court seized of the proceeding)"),
+    "gwa-7": ("District Court", "GWA s.7 / FCA ss.7–8 (Family Court where established)"),
+    "gwa-9": ("District Court", "GWA s.9 (minor's ordinary residence) / FCA ss.7–8"),
+    "gwa-12": ("District Court", "GWA s.12 / FCA ss.7–8"),
+    "gwa-17": ("District Court", "GWA s.17 / FCA ss.7–8"),
+    "hmga-1956-s13": ("Family Court", "HMGA s.13 / FCA s.7(1)"),
+    "hama-18": ("District Court", "HAMA s.18 (forum unreviewed — confirm local jurisdiction)"),
+    "hama-19": ("District Court", "HAMA s.19 (forum unreviewed — confirm local jurisdiction)"),
+    "hama-20": ("District Court", "HAMA s.20 (forum unreviewed — confirm local jurisdiction)"),
+    "hama-21": ("District Court", "HAMA s.21 (forum unreviewed — confirm local jurisdiction)"),
+    "hama-22": ("District Court", "HAMA s.22 (forum unreviewed — confirm local jurisdiction)"),
+    "mwpsc-4": ("Maintenance Tribunal", "MWPSC ss.4, 7"),
+    "mwpsc-5": ("Maintenance Tribunal", "MWPSC ss.5, 7"),
+    "mwpsc-9": ("Maintenance Tribunal", "MWPSC ss.7, 9"),
+    "mwpsc-12": ("Maintenance Tribunal", "MWPSC s.12"),
+    "dmma-1939-s2": ("Family Court", "DMMA 1939 s.2 (confirm local jurisdiction)"),
+    "mwprda-1986-s3": ("Magistrate", "MWPRDA 1986 s.3 (confirm local jurisdiction)"),
+    "mwprda-1986-s4": ("Magistrate", "MWPRDA 1986 s.4 (confirm local jurisdiction)"),
+    "mwpma-2019-s3": ("Magistrate", "MWPMA 2019 s.3 (confirm local jurisdiction)"),
+    "divorce-act-1869-s10": ("Family Court", "Divorce Act 1869 s.10 (confirm local jurisdiction)"),
+    "divorce-act-1869-s22": ("Family Court", "Divorce Act 1869 s.22 (confirm local jurisdiction)"),
+    "pmda-1936-s32": ("District Court", "PMDA 1936 s.32 (Parsi District Matrimonial Court)"),
+    "pmda-1936-s34": ("District Court", "PMDA 1936 s.34 (Parsi District Matrimonial Court)"),
+    "fma-1969-s18": ("District Court", "FMA 1969 s.18 (confirm local jurisdiction)"),
+    "jj-adoption-s61": ("District Magistrate", "JJ Act s.61 / CARA"),
+    "pcma-2006-s3": ("District Court", "PCMA 2006 s.3"),
+    "pcma-2006-s12": ("District Court", "PCMA 2006 s.12"),
+    "rbd-1969-s13": ("Registrar", "RBD Act 1969 s.13"),
+    "rbd-1969-s15": ("Registrar", "RBD Act 1969 s.15"),
 }
 
 
+@lru_cache(maxsize=2)
 def load_graph_v4() -> dict[str, Any]:
+    """Load the Graph v4 JSON (34 sections / 66 nodes / 99 edges).
+    Cached per process; callers must not mutate the returned dict."""
     return json.loads(GRAPH_V4_PATH.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=2)
+def load_graph_v42(path: str | Path | None = None) -> dict[str, Any]:
+    """Load the Graph v4.2 JSON (the live section registry: 83 sections /
+    121 nodes / 157 edges). Cached per process; raises FileNotFoundError
+    when absent — callers that must never fail routing catch it (see
+    ``validate_kept_against_graph`` use in ``evaluate_stage2_v7``)."""
+    p = Path(path) if path is not None else GRAPH_V42_PATH
+    if not p.exists():
+        raise FileNotFoundError(
+            f"Graph v4.2 not found at {p}. Run: python3 scripts/build_graph_v42.py"
+        )
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def validate_kept_against_graph(
+    kept_ids: list[str] | set[str],
+    graph: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Cross-check routed sections against the loaded graph JSON.
+
+    The JSON is the registry of what the graph knows: every kept section
+    must be a section record in it. Unknown ids are REPORTED, never
+    dropped — routing stays authoritative in code (see
+    docs/graph10x_runtime_graph_loading.md for why the JSON cannot
+    execute the routing itself). A missing/unreadable JSON reports
+    ``loaded: False`` instead of raising, so routing never breaks.
+    """
+    try:
+        g = graph if graph is not None else load_graph_v42()
+        section_ids = {s["id"] for s in g.get("sections", [])}
+        version = str(g.get("version", "v4.2"))
+        loaded = True
+    except Exception:
+        return {
+            "graph_version": "v4.2",
+            "loaded": False,
+            "sections_in_graph": 0,
+            "sections_checked": len(list(kept_ids)),
+            "unknown_sections": sorted(set(kept_ids)),
+        }
+    kept = list(kept_ids)
+    return {
+        "graph_version": version,
+        "loaded": True,
+        "sections_in_graph": len(section_ids),
+        "sections_checked": len(kept),
+        "unknown_sections": sorted(set(kept) - section_ids),
+    }
+
+
+# --- Dead fact keys: canonical classifier-path derivation (graph-10x L02)
+# The 8 keys the graph reads but no classifier head emits (10x plan
+# BUG-A3 / 70% plan gate A1). They are NOT dead on the evidence path:
+# src/laya_v7_evidence.py emits all 8. They were ALSO already derived
+# in the classifier bridge (src/laya_integrated.py::_attach_bridge_facts)
+# — but that bridge is bypassed by the recall-eval path
+# (tests/recall_eval.py::predict_sections_from_stage1 calls
+# evaluate_stage2_v7 directly), so on that path the keys still read
+# False on every question. This function is the single source of truth:
+# evaluate_stage2_v7 applies it fill-if-absent (evidence values are
+# never overridden) and the bridge delegates to it, so the two paths
+# can no longer diverge.
+#
+# Semantics mirror src/laya_v7_evidence.py exactly, with three
+# corrections to the bridge's looser versions (verified by probes in
+# docs/graph10x_swarm_state/lane-02-dead-keys-wiring.md):
+#  * money_fact_child_or_parallel <- child_maintenance_only ONLY
+#    (evidence: bool(child_only); the bridge's "or not existing_order"
+#    half asserted child/parallel money for any no-order maintenance
+#    ask — semantically wrong, though outcome-irrelevant in its one
+#    graph use, which sits inside the existing-order branch).
+#  * stridhan_safe_in_own_possession / stridhan_abandoned_or_undisputed
+#    <- False (denied) when no possession signal exists. The bridge set
+#    both SUPPORTED whenever stridhan_claim was denied — "no claim"
+#    is not "gold safe in own possession" — and the wrong True fed the
+#    L404 civil-handoff check, suppressing the `court` escalation for
+#    no-stridhan questions with no kept sections (probe P2b).
+#  * urgent_safety_risk <- child_safety_risk ONLY. The imminent-danger
+#    language half has no classifier head; the bridge's violence half
+#    mislabels plain violence as urgent, and the graph already ORs
+#    violence into urgent_safety itself (probe P5: no outcome change).
+#  * hypothetical_or_joint_prop_fact_only <- modality_time ==
+#    "hypothetical" OR (joint_property_claim AND no other live fact),
+#    mirroring evidence's other_live guard, which the bridge lacked.
+#  * stay_in_house_under_eviction_pressure <- lockout AND residence
+#    claim, and stridhan_held_by_inlaws_refused <- claim AND (demand
+#    made OR sold): kept as the bridge had them, but DOCUMENTED as
+#    emitted-yet-outcome-redundant in their sole graph uses
+#    (protection_trigger already includes lockout/violence; the
+#    recovery gate already includes demand_made/sold — probes P4/P6).
+#    A genuinely distinct signal for either (stay-intent without
+#    lockout; holder identity in-laws vs husband) needs a new
+#    classifier head — a schema decision for the coordinator, not
+#    faked here.
+# interim_asked is NOT derived here: it IS a classifier FACT head
+# (28 FACTS) and an evidence emitter — already wired on both paths.
+DEAD_KEY_DERIVATIONS = frozenset({
+    "money_fact_child_or_parallel",
+    "stay_in_house_under_eviction_pressure",
+    "stridhan_held_by_inlaws_refused",
+    "stridhan_safe_in_own_possession",
+    "stridhan_abandoned_or_undisputed",
+    "urgent_safety_risk",
+    "hypothetical_or_joint_prop_fact_only",
+})
+
+# Facts whose presence means the question is NOT a joint-property-only
+# (or hypothetical-only) fact pattern — mirrors the evidence module's
+# other_live tuple in extract_grounded_v7.
+_HYP_OTHER_LIVE_FACTS = (
+    "money_fact",
+    "custody_claim",
+    "residence_claim",
+    "violence",
+    "stridhan_claim",
+    "divorce_asked",
+    "birth_cert_asked",
+    "dv_injury_comp_asked",
+)
+
+
+def derive_dead_keys(
+    facts: dict[str, Any],
+    modality_time: str | None = None,
+) -> dict[str, FactEvidence]:
+    """Derive the 7 non-FACT dead keys from classifier-path inputs.
+
+    Pure function: returns ``{key: FactEvidence}`` for the dead keys
+    and does NOT mutate ``facts`` — callers merge fill-if-absent
+    (``facts.setdefault(k, ev)``) so an evidence value is never
+    overridden. ``modality_time`` may be passed explicitly (the
+    classifier bridge has it as an enum head) or read from
+    ``facts["modality_time"]`` (recall-eval path: plain string).
+    All derivations mirror ``src/laya_v7_evidence.py`` semantics;
+    see the DEAD_KEY_DERIVATIONS comment above for the three
+    corrections and the two documented outcome-redundant keys.
+    """
+    if modality_time is None:
+        mod = facts.get("modality_time")
+        if isinstance(mod, FactEvidence):
+            mod = mod.value
+        modality_time = mod if isinstance(mod, str) else None
+
+    def _bool(key: str) -> bool:
+        return proved_true(facts, key)
+
+    other_live = any(_bool(k) for k in _HYP_OTHER_LIVE_FACTS)
+    derived: dict[str, bool] = {
+        "money_fact_child_or_parallel": _bool("child_maintenance_only"),
+        "stay_in_house_under_eviction_pressure": (
+            _bool("coercive_eviction_or_lockout") and _bool("residence_claim")
+        ),
+        "stridhan_held_by_inlaws_refused": (
+            _bool("stridhan_claim")
+            and (_bool("demand_made") or _bool("stridhan_sold_or_mortgaged"))
+        ),
+        # No possession signal exists in the 28 classifier facts:
+        # absence of a claim is not possession, and absence of a
+        # sale/demand is not abandonment. Denied, mirroring the
+        # evidence default (both regexes False when no signal).
+        "stridhan_safe_in_own_possession": False,
+        "stridhan_abandoned_or_undisputed": False,
+        # Imminent-danger language has no classifier head; the only
+        # derivable half is the child-safety signal (evidence ORs
+        # exactly this in). Violence alone is NOT urgency — the graph
+        # ORs violence into urgent_safety itself at its use site.
+        "urgent_safety_risk": _bool("child_safety_risk"),
+        "hypothetical_or_joint_prop_fact_only": bool(
+            modality_time == "hypothetical"
+            or (_bool("joint_property_claim") and not other_live)
+        ),
+    }
+    out: dict[str, FactEvidence] = {}
+    for key in sorted(DEAD_KEY_DERIVATIONS):
+        val = derived[key]
+        out[key] = FactEvidence(
+            key=key,
+            status="supported" if val else "denied",
+            value=val,
+            source="dead_key_derivation",
+            confidence=1.0,
+        )
+    return out
 
 
 def audit_graph_reachability(graph: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -186,9 +446,11 @@ def court_for_v7(kept_ids: list[str], in_scope: bool) -> tuple[list[str], str]:
             courts.add("Magistrate")
         if kept & REGISTRAR_SECTIONS:
             courts.add("Registrar")
+        if kept & TRIBUNAL_SECTIONS:
+            courts.add("Maintenance Tribunal")
         if kept.intersection(JUDICIAL_SEPARATION_SECTIONS.values()):
             courts.add(JUDICIAL_SEPARATION_FORUM)
-        order = ["Family Court", "Magistrate", "Registrar", JUDICIAL_SEPARATION_FORUM]
+        order = ["Family Court", "Magistrate", "Registrar", "Maintenance Tribunal", JUDICIAL_SEPARATION_FORUM]
         return [c for c in order if c in courts], "kept"
     if not in_scope:
         return [], "out-of-scope"
@@ -262,6 +524,7 @@ def _derive_escalations_v7(
     facts: dict[str, Any],
     court_source: str,
     urgent_safety: bool,
+    v72_safety_guidance: bool = False,
 ) -> list[dict[str, str]]:
     esc: list[dict[str, str]] = []
     lump_sum = proved_true(facts, "lump_sum_settlement")
@@ -293,8 +556,12 @@ def _derive_escalations_v7(
     if kept & {"pwdva-17", "pwdva-19"}:
         esc.append({"kind": "residence", "text": "Shared-household residence relief requires a Magistrate order under PWDVA."})
 
-    # Safety is ALWAYS independent of statute eligibility and kept counts
-    if ("pwdva-18" in kept) or custody_risk or urgent_safety:
+    # Safety is ALWAYS independent of statute eligibility and kept counts.
+    # v7.2 (Lane 02): GUIDANCE-level safety (alleged/likely harm, threat,
+    # coercive lockout) also fires the safety escalation, even when
+    # pwdva-18 itself was not kept. Denied harm produces NO escalation —
+    # safety_guidance() returns NONE there, so the flag is False.
+    if ("pwdva-18" in kept) or custody_risk or urgent_safety or v72_safety_guidance:
         esc.append({"kind": "safety", "text": "Safety risk indicated — escalate urgently for protection and safety help."})
 
     # Recovery fires ONLY once a demand exists (made / sold / refused):
@@ -364,6 +631,12 @@ def evaluate_stage2_v7(
     """
     facts = _normalize_legacy_facts(raw_facts)
     imap = _issue_map(issues)
+    # Dead-key derivation (graph-10x L02): the 7 non-FACT dead keys are
+    # derived from classifier-path inputs when absent. Evidence values
+    # are never overridden (setdefault); the recall-eval path, which
+    # bypasses the laya_integrated bridge, gets them here too.
+    for _dk, _dev in derive_dead_keys(facts).items():
+        facts.setdefault(_dk, _dev)
 
     def _wanted(name: str) -> bool:
         ev = imap.get(name)
@@ -522,7 +795,19 @@ def evaluate_stage2_v7(
                         _add_disp("hma-24", "eligible", "pending_hma_interim")
                         if interim_only:
                             handled_maint = True
-                    if not handled_maint and money_fact:
+                    # Fact binding (graph-10x L02): the wife's own
+                    # subsistence route needs money FOR THE CLAIMANT (or
+                    # money for the child when child_only is explicitly
+                    # set). Money tagged beneficiary="child" with
+                    # child_only unset must NOT satisfy this gate — that
+                    # was the cross-person merge: a child's money fact
+                    # routing the wife's own bnss-144/pwdva-20. Unscoped
+                    # (legacy/classifier) values match, so evidence and
+                    # legacy behaviour are unchanged.
+                    money_for_self_or_child = proved_true_for(
+                        facts, "money_fact", beneficiary="claimant"
+                    ) or (money_fact and child_only)
+                    if not handled_maint and money_for_self_or_child:
                         _add_disp("bnss-144", "eligible", "subsistence_maintenance_bnss144")
                         # PWDVA s.20(1)(d) covers monetary relief for the aggrieved woman
                         # as well as her children; only male claimants and direct child
@@ -534,6 +819,90 @@ def evaluate_stage2_v7(
                                 gated_out.append("pwdva-20: gated (monetary relief basis needs review)")
                             else:
                                 _add_disp("pwdva-20", "eligible", "pwdva_s20_monetary_relief")
+
+    # V72-L03 double-recovery guard (post-§1): applies to ANY new
+    # bnss-144 route emitted by §1 when Stage 1 supplied
+    # existing_orders details. None = no details, so the §1 emissions
+    # stand unchanged. When it fires, the bnss-144 disposition is
+    # replaced by the guard (conditional on disclosure, or needs_fact
+    # on an MWPSC election / unknown claimant) and the section leaves
+    # kept_stat. Other §1 sections (e.g. hma-24) are untouched.
+    _dr_guard = double_recovery_guard(facts, "bnss-144")
+    _dr_guard_bare = False
+    if _dr_guard is not None and "bnss-144" in kept_stat:
+        kept_stat.remove("bnss-144")
+        dispositions["bnss-144"] = _dr_guard
+        gated_out.append(
+            "bnss-144: gated (v72 double-recovery guard — "
+            f"{_dr_guard.reason_codes[0] if _dr_guard.reason_codes else 'disclosure/election required'})"
+        )
+    elif (
+        _dr_guard is None
+        and "bnss-144" in kept_stat
+        and existing_order
+        and (money_fact or lump_sum or proved_true(facts, "interim_asked"))
+    ):
+        # G10X-L07 bare-order disclosure advisory: Stage 1 emits the
+        # bare existing_order_enforcement fact but no structured
+        # existing_orders, so the structured guard above can never fire
+        # on it — verified: §1 emits bnss-144 eligible on the bare fact
+        # while the guard returns None. The advisory fires ONLY when a
+        # NEW claim is also sought (money / interim / lump sum): a
+        # parallel award on top of an existing one. A bare order with
+        # NO new claim is enforcement/variation of the same order —
+        # the same recovery, not a second one — and the guard stays
+        # out. The section STAYS kept: the bare fact cannot tell a new
+        # parallel award from enforcement of the same order, and GT
+        # keeps bnss-144 eligible for bare-order items (measured: 7
+        # Brutal items B-005/B-046/B-077/B-187/B-195/B-196/B-198).
+        # The disclosure condition is attached to the eligible
+        # disposition's missing_facts instead, and recorded in v72
+        # diagnostics. (This branch reads the legacy facts here, in
+        # the graph file that already reads them for §1 — NOT in a
+        # v7.2 module: existing_order_enforcement / lump_sum_settlement
+        # are legacy Stage 1 facts the Lane 01 registry does not
+        # define, and v7.2 modules must not consume them.)
+        _dr_guard_bare = True
+        _cur_144 = dispositions.get("bnss-144")
+        if _cur_144 is not None and "existing_order_disclosure_adjustment" not in _cur_144.missing_facts:
+            _cur_144.missing_facts.append("existing_order_disclosure_adjustment")
+
+    # --- 1c. v7.2 dates assessment (Lane 07, G10X) ---
+    # assess_dates wires the typed date/savings evidence into Stage 2.
+    # It runs ONLY when Stage 1 supplied date facts or existing-order
+    # details (assess_dates_from_facts returns None otherwise), so
+    # cases with no date evidence are untouched. Only POSITIVE findings
+    # gate a route: a proceeding saved under BNSS s.531, contradicted
+    # paperwork, or an unverified legacy CrPC s.125 order gate bnss-144
+    # out of kept (the BNSS route's legal basis fails); a pre-boundary
+    # offence is recorded as a bns-316 conditional disposition (never
+    # kept — it is a savings routing, not a fresh route). Missing-date
+    # gaps (date_or_statute_fact_missing) are diagnostics only: a
+    # missing date fact must not remove an otherwise-eligible route
+    # (the HMGA lesson). Existing-order classifications and the
+    # double-recovery guard disposition inside the assessment are NOT
+    # merged here — §1b and the guard hook above already own them.
+    _dates_assessment = assess_dates_from_facts(facts, "bnss-144")
+    if _dates_assessment is not None:
+        for _dd in _dates_assessment.dispositions:
+            _dreason = _dd.reason_codes[0] if _dd.reason_codes else ""
+            if (
+                _dd.section_id == "bnss-144"
+                and _dreason in (
+                    "proceeding_saved_bnss531_crpc_continues",
+                    "contradictory_paperwork_dates",
+                    "legacy_order_procedure_unverified",
+                )
+                and "bnss-144" in kept_stat
+            ):
+                kept_stat.remove("bnss-144")
+                dispositions["bnss-144"] = _dd
+                gated_out.append(f"bnss-144: gated (v72 dates — {_dreason})")
+            elif (
+                _dd.section_id == "bns-316"
+                and _dreason == "offence_saved_bns358_ipc_continues"
+            ):
+                dispositions.setdefault("bns-316", _dd)
 
     # --- 1b. Post-order enforcement sub-routes (v4.1: bnss-144-3 / bnss-146) ---
     # R-LANE08: before this lane, evaluate_stage2_v7 had NO disposition for
@@ -551,21 +920,87 @@ def evaluate_stage2_v7(
     # candidates_before_gate, so the route is now measurable instead of
     # invisible. Kept ids are unchanged by this block (no 16-Q impact: no
     # 16-Q item has existing_order set).
+    # V72-L03 classification result (None when no order details exist);
+    # initialised here so the final return can always reference it.
+    _order_class = None
     if maint_requested and (arrears_recovery_asked or maintenance_variation_asked):
+        # V72-L03: refine with the existing-order classification when
+        # Stage 1 supplied order details. None = no details, so the
+        # legacy conditional + missing-statute-fact stands unchanged.
+        # A classification replaces the blanket conditional with the
+        # order's real status (conditional for a BNSS order, needs_fact
+        # for an unverified legacy CrPC order, inapplicable when the
+        # order belongs to another statute's enforcement path).
+        _order_class = existing_order_classification(facts)
         if arrears_recovery_asked:
-            _add_disp("bnss-144-3", "conditional", "arrears_recovery_asked_post_order",
-                      ["existing_order_statute_bnss144"])
+            if _order_class is not None:
+                _add_disp("bnss-144-3", _order_class.status,
+                          _order_class.reason_codes[0] if _order_class.reason_codes else "existing_order_classification",
+                          _order_class.missing_facts or None)
+            else:
+                _add_disp("bnss-144-3", "conditional", "arrears_recovery_asked_post_order",
+                          ["existing_order_statute_bnss144"])
             gated_out.append("bnss-144-3: gated (conditional only — EN prose template + BNSS-order statute check pending)")
         if maintenance_variation_asked:
-            _add_disp("bnss-146", "conditional", "maintenance_variation_asked_post_order",
-                      ["existing_order_statute_bnss144"])
+            if _order_class is not None:
+                _add_disp("bnss-146", _order_class.status,
+                          _order_class.reason_codes[0] if _order_class.reason_codes else "existing_order_classification",
+                          _order_class.missing_facts or None)
+            else:
+                _add_disp("bnss-146", "conditional", "maintenance_variation_asked_post_order",
+                          ["existing_order_statute_bnss144"])
             gated_out.append("bnss-146: gated (conditional only — EN prose template + BNSS-order statute check pending)")
 
     # --- 2. Matrimonial slice ---
+    # V72-L01: judicial separation is now the Lane 01 disposition
+    # (affirmative request + separation-only + governing Act confirmed;
+    # grounds are reason codes, never silent assumptions). It replaces
+    # the old eligible-on-act+issue block. The LEGACY BRIDGE
+    # (judicial_separation_facts) counts a supported
+    # judicial_separation_act as Act confirmation until Stage 1 emits
+    # governing_act_confirmed natively — the same evidence the old
+    # block used. The disposition is only invoked when there is any
+    # judicial-separation signal at all, so unrelated cases do not
+    # gain a disposition entry (candidates_before_gate stays clean).
     separation_act = _as_str(facts, "judicial_separation_act", "")
+    # Kept: the restitution block below still reads separation_section.
     separation_section = JUDICIAL_SEPARATION_SECTIONS.get(separation_act)
-    if separation_section and _wanted("judicial_separation") and js_only:
-        _add_disp(separation_section, "eligible", "potential_judicial_separation_requested")
+    if (_wanted("judicial_separation")
+            or proved_true(facts, "judicial_separation_requested")
+            or separation_act in ("hma", "sma")):
+        _js_disp = judicial_separation_disposition(
+            judicial_separation_facts(facts), issues
+        )
+        if _js_disp.section_id in ("hma-10", "sma-23"):
+            _add_disp(_js_disp.section_id, _js_disp.status,
+                      _js_disp.reason_codes[0] if _js_disp.reason_codes else "judicial_separation",
+                      _js_disp.missing_facts or None)
+            # Preserve the Lane 01 forum refinement + full reason codes;
+            # fall back to the table forum when the disposition has none.
+            _table_forum, _table_auth = SECTION_FORUM_AUTHORITY.get(
+                _js_disp.section_id, (None, None)
+            )
+            dispositions[_js_disp.section_id] = _js_disp
+            if _js_disp.status == "eligible" and _js_disp.forum is None:
+                dispositions[_js_disp.section_id].forum = _table_forum
+                dispositions[_js_disp.section_id].forum_authority = _table_auth
+            # Gated-out note only when the separation claim was actually
+            # in play (issue wanted): a stray Act fact with no request
+            # is not a gate catch, and its note would inflate Fb.
+            if _js_disp.status != "eligible" and _wanted("judicial_separation"):
+                gated_out.append(
+                    f"{_js_disp.section_id}: gated (v72 judicial separation — "
+                    f"{_js_disp.reason_codes[0] if _js_disp.reason_codes else 'not eligible'})"
+                )
+        else:
+            # Placeholder section ("judicial-separation"): no section is
+            # emittable — Act unknown/conflicting/other. Record only; the
+            # note head has no section-like token, so it never parses as
+            # a gated section in the Fb measurement.
+            gated_out.append(
+                "judicial separation (v72): gated — governing Act "
+                f"{_js_disp.status}: {_js_disp.reason_codes[0] if _js_disp.reason_codes else 'no section emittable'}"
+            )
 
     if (_wanted("divorce") or divorce_asked) and ("divorce" not in negated) and not js_only:
         if divorce_asked:
@@ -641,15 +1076,89 @@ def evaluate_stage2_v7(
         else:
             _add_disp("pwdva-22", "inapplicable", "pwdva_s2a_eligibility_failed")
 
+    # --- 5b. v7.2 safety guards (Lane 02) ---
+    # evaluate_safety runs on the same facts; it only changes outcomes
+    # when the new harm/relationship facts exist. Three surgical effects:
+    # (1) denied-harm suppression of pwdva-18 — the disposition is
+    # REPLACED by the Lane 02 inapplicable record (not popped), so the
+    # gate catch stays measurable in candidates_before_gate / Fb;
+    # (2) former-shared-household conditional downgrade of pwdva-17/19;
+    # (3) the safety-guidance flag feeds the escalation derivation
+    # (see the _derive_escalations_v7 call below).
+    _v72_safety = evaluate_safety(facts)
+    _v72_safety_disp = _v72_safety.dispositions
+    _p18 = _v72_safety_disp.get("pwdva-18")
+    if (_p18 is not None and _p18.status == "inapplicable"
+            and _p18.reason_codes
+            and _p18.reason_codes[0] == "harm_denied_no_current_risk"
+            and "pwdva-18" in kept_stat):
+        kept_stat.remove("pwdva-18")
+        dispositions["pwdva-18"] = _p18
+        gated_out.append("pwdva-18: gated (v72 safety — harm denied, no current risk)")
+    for _sec in ("pwdva-17", "pwdva-19"):
+        _d = _v72_safety_disp.get(_sec)
+        if (_d is not None and _d.status == "conditional"
+                and _d.reason_codes
+                and _d.reason_codes[0] == "former_shared_household_needs_legal_review"
+                and _sec in kept_stat):
+            kept_stat.remove(_sec)
+            dispositions[_sec] = _d
+            gated_out.append(f"{_sec}: gated (v72 safety — former shared household, legal review)")
+    _v72_safety_guidance = _v72_safety.safety.level.value in ("urgent", "guidance")
+
     # --- 6. Birth Registration ---
     if (_wanted("birth_certificate") or birth_cert) and birth_cert and ("birth_certificate" not in negated):
         _add_disp("births-deaths-act-1969", "eligible", "birth_registration_act_1969")
+
+    # --- 7. v7.2 new routes (Lanes 01/04/05/06) ---
+    # Merged AFTER the legacy slices so the old code wins on any section
+    # it already decided (the only collision is hmga-1956-s6, which is
+    # owned by the §3 gate below and is skipped here). New ids can only
+    # enter kept_stat through the prose gate inside evaluate_v72_routes
+    # (empty today — no prose template exists for any new section).
+    _v72 = evaluate_v72_routes(facts, issues)
+    for _sec, _disp in _v72["dispositions"].items():
+        if _sec == "hmga-1956-s6":
+            continue  # §3 gate owns it; see the kept-assembly block.
+        if _sec in dispositions:
+            continue  # legacy slice already decided this section.
+        # Only routes actually in play (eligible/conditional) enter the
+        # main dispositions map. needs_fact/inapplicable records for
+        # sections never asked would pollute candidates_before_gate and
+        # inflate Fb; they stay visible in result["v72"]["dispositions"].
+        if _disp.status in ("eligible", "conditional"):
+            dispositions[_sec] = _disp
+    for _sec in _v72["kept_ids"]:
+        if _sec not in kept_stat:
+            kept_stat.append(_sec)
+    gated_out.extend(_v72["gated_out"])
 
     # Build final kept_ids respecting custody_vocab policy
     kept_ids = list(kept_stat)
     if custody_vocab == "v3_bundled" and custody_companions:
         for comp in custody_companions:
             if comp not in kept_ids:
+                if comp == "hmga-1956-s6":
+                    # V72-L05 regime gate: the companion is blocked ONLY
+                    # when HMGA is affirmatively inapplicable (denied, or
+                    # a non-Hindu governing regime — never by analogy).
+                    # Unknown applicability keeps the legacy companion;
+                    # the strict version (unknown -> block) is a
+                    # follow-up once Stage 1 emits governing_regime /
+                    # hmga_applicable (see hmga_companion_allowed).
+                    _hmga_allowed, _hmga_disp = hmga_companion_allowed(facts)
+                    if not _hmga_allowed:
+                        dispositions["hmga-1956-s6"] = RemedyDisposition(
+                            section_id="hmga-1956-s6",
+                            status="inapplicable",
+                            reason_codes=_hmga_disp.get("reason_codes") or ["hmga_gate_inapplicable"],
+                            missing_facts=_hmga_disp.get("missing_facts") or [],
+                        )
+                        gated_out.append(
+                            "hmga-1956-s6: gated (v72 HMGA gate — "
+                            f"{_hmga_disp.get('reason_codes', ['inapplicable'])[0] if _hmga_disp.get('reason_codes') else 'inapplicable'})"
+                        )
+                        continue
                 kept_ids.append(comp)
                 _add_disp(comp, "eligible", "v3_bundled_custody_companion")
 
@@ -657,12 +1166,35 @@ def evaluate_stage2_v7(
     facts["child_fact"] = bool(child_fact)
 
     court_live, court_source = court_for_v7(kept_ids, in_scope=in_scope)
-    escalations = _derive_escalations_v7(set(kept_ids), facts, court_source, urgent_safety=urgent_safety)
+    escalations = _derive_escalations_v7(set(kept_ids), facts, court_source, urgent_safety=urgent_safety, v72_safety_guidance=_v72_safety_guidance)
+
+    # Runtime graph loading (graph-10x L02): the v4.2 JSON is actually
+    # loaded and the routed sections are cross-checked against its
+    # section registry. Unknown ids are reported, never dropped —
+    # routing stays authoritative in code (the JSON's edge conditions
+    # are prose, not predicates; see
+    # docs/graph10x_runtime_graph_loading.md). A missing JSON reports
+    # loaded=False and never breaks routing.
+    _graph_check = validate_kept_against_graph(kept_stat)
+    try:
+        _v4 = load_graph_v4()
+        _graph_v4_counts = {
+            "sections": len(_v4.get("sections", [])),
+            "nodes": len(_v4.get("nodes", [])),
+            "edges": len(_v4.get("edges", [])),
+        }
+    except Exception:
+        _graph_v4_counts = {"sections": 0, "nodes": 0, "edges": 0}
 
     return {
         "in_scope": True,
         "kept_ids": kept_ids,
         "kept_statutory_ids": kept_stat,
+        "graph_version": _graph_check["graph_version"],
+        "graph_loaded": _graph_check["loaded"],
+        "graph_sections_checked": _graph_check["sections_checked"],
+        "graph_unknown_sections": _graph_check["unknown_sections"],
+        "graph_v4_counts": _graph_v4_counts,
         "applied_principles": sorted(set(applied_principles)),
         "custody_companions": custody_companions,
         "gated_out": gated_out,
@@ -677,4 +1209,36 @@ def evaluate_stage2_v7(
         "escalations_typed": escalations,
         "escalation_kinds": [e["kind"] for e in escalations],
         "facts": facts,
+        # v7.2 diagnostics (coordinator integration): new-route
+        # dispositions, gap/handoff records, safety assessment and the
+        # dates classification. New sections never enter kept_ids until
+        # prose templates exist (prose gate in evaluate_v72_routes).
+        "v72": {
+            "dispositions": {k: v.to_dict() for k, v in _v72["dispositions"].items()},
+            "gap_dispositions": _v72["gap_dispositions"],
+            "kept_ids": _v72["kept_ids"],
+            "staged_dispositions": _v72["staged_dispositions"],
+            "forum": _v72["forum"],
+            "safety": {
+                "level": _v72_safety.safety.level.value,
+                "urgent": _v72_safety.safety.urgent,
+                "reasons": list(_v72_safety.safety.reasons),
+                "review_required": _v72_safety.review_required,
+                "dispositions": {k: v.to_dict() for k, v in _v72_safety.dispositions.items()},
+                "routes": [r.to_dict() for r in _v72_safety.routes],
+            },
+            "dates": {
+                "existing_order_classification": (
+                    _order_class.to_dict() if _order_class is not None else None
+                ),
+                # G10X-L07: full assess_dates assessment (None when no
+                # date evidence) + bare-order double-recovery advisory.
+                "assessment": (
+                    _dates_assessment.to_dict()
+                    if _dates_assessment is not None
+                    else None
+                ),
+                "double_recovery_bare_disclosure": _dr_guard_bare,
+            },
+        },
     }

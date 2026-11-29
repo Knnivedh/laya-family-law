@@ -84,10 +84,26 @@ _SENIOR_CITIZENS_RE = re.compile(
     r"\b(?:senior\s+citizens?\s+act|maintenance\s+and\s+welfare\s+of\s+parents|maintenance\s+tribunal)\b",
     re.I,
 )
-_PRE_JULY_2024_SAVINGS_RE = re.compile(
-    r"\b(?:before\s+(?:1\s+)?july\s+2024|prior\s+to\s+(?:1\s+july\s+2024|bnss|bns)|pre-?(?:bnss|bns)\s+(?:case|offence|application|proceeding)|"
+# G10X-L07: BNSS s.531 and BNS s.358 are SEPARATE savings provisions and
+# must never be merged into one flag (the old single
+# _PRE_JULY_2024_SAVINGS_RE did exactly that: a bare "before 1 July 2024"
+# matched both a proceeding and an offence, and one combined note cited
+# both sections for either). BNSS s.531 saves PENDING PROCEEDINGS
+# instituted under the CrPC, 1973; BNS s.358 saves OFFENCES committed
+# before commencement, dealt with under the IPC, 1860. A bare date with
+# neither a proceeding nor an offence marker matches NEITHER — it is a
+# clarification question, not a savings claim.
+_PRE_JULY_2024_PROCEEDING_RE = re.compile(
+    r"\b(?:pre-?bnss\s+(?:case|application|proceeding)|"
+    r"(?:crpc|cr\.?\s*p\.?\s*c\.?)\s*(?:section|sec\.?|s\.?|§)?\s*125\b[^.!?;]{0,25}\b(?:pending|filed\s+(?:before|in\s+202[0-3]))|"
+    r"(?:case|proceeding|application)\s+(?:filed|instituted|pending)\s+(?:before|prior\s+to)\s+(?:1\s+)?july\s+2024|"
+    r"(?:filed|instituted)\s+(?:before|prior\s+to)\s+(?:1\s+)?july\s+2024)\b",
+    re.I,
+)
+_PRE_JULY_2024_OFFENCE_RE = re.compile(
+    r"\b(?:pre-?bns\s+offence|"
     r"ipc\s*(?:section|sec\.?|s\.?|§)?\s*406\b|"
-    r"(?:crpc|cr\.?\s*p\.?\s*c\.?)\s*(?:section|sec\.?|s\.?|§)?\s*125\b[^.!?;]{0,25}\b(?:pending|filed\s+(?:before|in\s+202[0-3])))\b",
+    r"offence\s+committed\s+(?:before|prior\s+to)\s+(?:1\s+)?july\s+2024)\b",
     re.I,
 )
 _RBD_DELAYED_RE = re.compile(
@@ -135,7 +151,16 @@ def _statutory_advisories(text: str) -> dict[str, Any]:
     return {
         "adoption_order": bool(_ADOPTION_RE.search(cleaned)),
         "senior_citizens_act": bool(_SENIOR_CITIZENS_RE.search(cleaned)),
-        "pre_july_2024_savings": bool(_PRE_JULY_2024_SAVINGS_RE.search(cleaned)),
+        # Split savings flags (G10X-L07): proceeding-side BNSS s.531 and
+        # offence-side BNS s.358 are reported separately. The combined
+        # "pre_july_2024_savings" key is kept as the OR of the two for
+        # backward compatibility with existing consumers/tests.
+        "pre_july_2024_proceeding_savings": bool(_PRE_JULY_2024_PROCEEDING_RE.search(cleaned)),
+        "pre_july_2024_offence_savings": bool(_PRE_JULY_2024_OFFENCE_RE.search(cleaned)),
+        "pre_july_2024_savings": bool(
+            _PRE_JULY_2024_PROCEEDING_RE.search(cleaned)
+            or _PRE_JULY_2024_OFFENCE_RE.search(cleaned)
+        ),
         "rbd_subroute": rbd_mode,
     }
 
@@ -259,7 +284,8 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
     hma_confirmation = None
     senior_election = None
     senior_citizens_seen = False
-    pre_2024_seen = False
+    pre_2024_proceeding_seen = False
+    pre_2024_offence_seen = False
     declared_acts: set[str] = set()
     declared_other_laws: set[str] = set()
     order_text = None
@@ -275,7 +301,8 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
         declared_other_laws.update(_declared_other_personal_laws(text))
         turn_adv = _statutory_advisories(text)
         senior_citizens_seen = senior_citizens_seen or turn_adv["senior_citizens_act"]
-        pre_2024_seen = pre_2024_seen or turn_adv["pre_july_2024_savings"]
+        pre_2024_proceeding_seen = pre_2024_proceeding_seen or turn_adv["pre_july_2024_proceeding_savings"]
+        pre_2024_offence_seen = pre_2024_offence_seen or turn_adv["pre_july_2024_offence_savings"]
         act_conflict = (
             len(declared_acts) > 1
             or (bool(declared_other_laws) and ("hma" in declared_acts or hma_confirmation is True))
@@ -362,11 +389,25 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
                         response["forums"] = []
                     response["review_reason"] = "senior_citizens_election_required"
                     response["statutory_sources"] = [ACT_SOURCES["senior_citizens"]]
-            if pre_2024_seen:
+            # G10X-L07: split savings notes — each provision is cited
+            # ONLY for its own side. A proceeding gets BNSS s.531, an
+            # offence gets BNS s.358; when both fire, both sentences
+            # appear, never one merged sentence citing both sections
+            # for both. The combined flag stays as the OR for compat.
+            if pre_2024_proceeding_seen or pre_2024_offence_seen:
                 response["pre_july_2024_savings"] = True
-                response["statutory_note"] = (
-                    "Proceedings initiated or offences committed before 1 July 2024 remain saved under CrPC 1973 / IPC 1860 per BNSS s.531 and BNS s.358."
-                )
+                notes: list[str] = []
+                if pre_2024_proceeding_seen:
+                    response["pre_july_2024_proceeding_savings"] = True
+                    notes.append(
+                        "A proceeding instituted before 1 July 2024 and pending at commencement continues under the CrPC, 1973 (BNSS s.531 savings)."
+                    )
+                if pre_2024_offence_seen:
+                    response["pre_july_2024_offence_savings"] = True
+                    notes.append(
+                        "An offence committed before 1 July 2024 continues to be dealt with under the IPC, 1860 (BNS s.358 savings)."
+                    )
+                response["statutory_note"] = " ".join(notes)
             if turn_adv["rbd_subroute"]:
                 for prov in response["provisions"]:
                     if prov["id"] == "births-deaths-act-1969":
