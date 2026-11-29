@@ -1,8 +1,9 @@
 """Kannada adversarial mutant suite for src/laya_prose_kn.py (Lane 09, V71-P6-1).
 
 Covers:
-  1. All 20 Kannada section templates + all 9 escalation kinds render clean
+  1. All 67 Kannada section templates + all 9 escalation kinds render clean
      (0 Fp hits, 0 quality flags, 0 question marks, readability avg <= 22).
+     (20 pre-v4.2 + 47 Graph v4.2 new sections, G10X-L04.)
   2. >= 15 Kannada adversarial mutants for the 9 Frozen Forbidden Items
      (Kannada parity traps) + Additions A-E — 23 mutants in this file.
   3. DRAFT marking: every template and every render result is marked
@@ -87,10 +88,10 @@ BASE_FACTS = {
 
 
 class TestKannadaCoverage(unittest.TestCase):
-    def test_20_sections_9_kinds(self):
-        self.assertEqual(len(KNOWN_SECTIONS_KN), 20)
+    def test_67_sections_9_kinds(self):
+        self.assertEqual(len(KNOWN_SECTIONS_KN), 67)
         self.assertEqual(len(KNOWN_ESCALATION_KINDS_KN), 9)
-        self.assertEqual(len(TEMPLATE_COVERAGE_KN), 20)
+        self.assertEqual(len(TEMPLATE_COVERAGE_KN), 67)
         self.assertTrue(all("DRAFT" in v and "P2.1" in v for v in TEMPLATE_COVERAGE_KN.values()))
         self.assertIn("DRAFT", DRAFT_STATUS)
         self.assertIn("P2.1", DRAFT_STATUS)
@@ -167,7 +168,7 @@ class TestKannadaSelfTest(unittest.TestCase):
         self.assertEqual(summary["fp_total"], 0)
         self.assertEqual(summary["quality_flags_total"], 0)
         self.assertEqual(summary["question_marks_total"], 0)
-        self.assertEqual(summary["sections_rendered"], 20)
+        self.assertEqual(summary["sections_rendered"], 67)
 
 
 if __name__ == "__main__":

@@ -366,12 +366,30 @@ class IntegratedAuditTests(unittest.TestCase):
     def test_pre_july_2024_savings_and_rbd_subroute_metadata(self):
         from src.laya_chat_api import assess_conversation
 
+        # G10X-L07: BNSS s.531 (proceedings) and BNS s.358 (offences)
+        # are separate provisions. An IPC 406 offence committed before
+        # 1 July 2024 is offence-side: the note cites BNS s.358 only,
+        # never BNSS s.531 (the old combined note cited both for either).
         savings = assess_conversation(
             {"messages": [{"text": "My husband took my gold stridhan in an IPC 406 offence committed before 1 July 2024."}]},
             extractor_mode="evidence",
         )
         self.assertTrue(savings.get("pre_july_2024_savings"))
-        self.assertIn("BNSS s.531", savings.get("statutory_note", ""))
+        self.assertTrue(savings.get("pre_july_2024_offence_savings"))
+        self.assertFalse(savings.get("pre_july_2024_proceeding_savings", False))
+        self.assertIn("BNS s.358", savings.get("statutory_note", ""))
+        self.assertNotIn("BNSS s.531", savings.get("statutory_note", ""))
+
+        # Proceeding-side: a pre-1 July 2024 CrPC 125 case cites
+        # BNSS s.531 only.
+        proceeding = assess_conversation(
+            {"messages": [{"text": "My CrPC 125 case was filed before 1 July 2024 and is still pending."}]},
+            extractor_mode="evidence",
+        )
+        self.assertTrue(proceeding.get("pre_july_2024_proceeding_savings"))
+        self.assertFalse(proceeding.get("pre_july_2024_offence_savings", False))
+        self.assertIn("BNSS s.531", proceeding.get("statutory_note", ""))
+        self.assertNotIn("BNS s.358", proceeding.get("statutory_note", ""))
 
         rbd = assess_conversation(
             {"messages": [{"text": "We need a delayed registration birth certificate for our baby after one year."}]},

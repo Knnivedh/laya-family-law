@@ -155,8 +155,28 @@ class V7RulesTests(unittest.TestCase):
         r_rcr = evaluate_stage2_v7({"restitution"}, {"restitution_asked": True, "divorce_asked": False})
         self.assertEqual(set(r_rcr["kept_ids"]), {"hma-9"})
 
+        # V72-L05 HMGA regime gate (coordinator integration, 2026-11-28):
+        # the v3_bundled hmga-1956-s6 companion is blocked ONLY when
+        # HMGA is affirmatively inapplicable (denied, or a non-Hindu
+        # governing regime — never by analogy). Unknown applicability
+        # keeps the legacy companion: the strict version (unknown ->
+        # block) removed GT-correct sections for a missing Stage 1 fact
+        # key (measured 16-Q 14->11, Kaanoon 14->10) and is a follow-up
+        # once Stage 1 emits governing_regime / hmga_applicable.
         r_cust_b = evaluate_stage2_v7({"custody"}, {"custody_claim": True, "proceeding_pending_hma": False}, custody_vocab="v3_bundled")
         self.assertEqual(set(r_cust_b["kept_ids"]), {"gwa-1890", "hmga-1956-s6", "welfare-principle"})
+
+        r_cust_b_blocked = evaluate_stage2_v7(
+            {"custody"},
+            {
+                "custody_claim": True,
+                "proceeding_pending_hma": False,
+                "governing_regime": "muslim",
+            },
+            custody_vocab="v3_bundled",
+        )
+        self.assertEqual(set(r_cust_b_blocked["kept_ids"]), {"gwa-1890", "welfare-principle"})
+        self.assertEqual(r_cust_b_blocked["dispositions"]["hmga-1956-s6"]["status"], "inapplicable")
 
         r_cust_p = evaluate_stage2_v7({"custody"}, {"custody_claim": True, "proceeding_pending_hma": False}, custody_vocab="statutory_primary")
         self.assertEqual(set(r_cust_p["kept_ids"]), {"gwa-1890"})
