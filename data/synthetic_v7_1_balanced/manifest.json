@@ -20,8 +20,9 @@
   },
   "seed": 7102,
   "sha256": {
-    "balanced_train.jsonl": "cd4b7a5f83d766c39d94e1488e5a72a55fc6901dfe998bb576dcea70088371ef",
-    "grouped_dev.jsonl": "8051572d5696ed8793b5bd280a1d678cf2dcde191037fd30d26c393c28e14e4d",
-    "grouped_train.jsonl": "cc849a0944234cd9dbadf834f809a9a3fdeeeedd87da5e0ca0b77bd7b38db4d5"
-  }
+    "balanced_train.jsonl": "0e20a66b8db28dece80b14392700ad7c1ec0ee009dbbcf7422413fc3c30aa6b9",
+    "grouped_dev.jsonl": "ba0d003b17bafe980d1b9413ec01510af5dec4f9a2b6efa0d5f60b92c47dab43",
+    "grouped_train.jsonl": "fd68eb4be36af2f820264416824ec87912232b5bc4783489e363428044ecafd9"
+  },
+  "sha256_note": "Regenerated 2026-11-28 by the v7.2 coordinator: the three SHAs in the shipped manifest did not match the files on disk (Lane 07 finding). Row counts and seed are unchanged from the original manifest."
 }
