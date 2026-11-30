@@ -1,0 +1,631 @@
+{
+  "seed": 20261130,
+  "input": "data/synthetic_v8/merged_post_10x.jsonl",
+  "input_sha256": "68414b370fa38a4b9bf4dfb4caff21f5b3e8869f3c282b104f0ac3e05fa83b22",
+  "input_records": 10087,
+  "families": 1128,
+  "split_units": 1120,
+  "multi_family_units": [
+    {
+      "unit": "T1-SF-multi_issue-rmc",
+      "families": [
+        "T1-SF-multi_issue-dmc",
+        "T1-SF-multi_issue-mrd",
+        "T1-SF-multi_issue-rmc",
+        "T1-SF-multi_issue-smd"
+      ],
+      "size": 751
+    },
+    {
+      "unit": "T1-SF-divorce-alimony-24-vs-144",
+      "families": [
+        "T1-SF-divorce-alimony-24-vs-144",
+        "T1-SF-divorce-alimony-25-vs-24",
+        "T1-SF-maintenance_pair-dv-vs-no-dv",
+        "T1-SF-maintenance_pair-interim-dv-vs-fresh",
+        "T1-SF-maintenance_pair-interim-hma-vs-fresh",
+        "T1-SF-silence-maintenance"
+      ],
+      "size": 680
+    }
+  ],
+  "multi_cluster_families": [
+    {
+      "family": "SF-T2-ADV-A2-000",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-A2-001",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-002",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    },
+    {
+      "family": "SF-T2-ADV-A2-003",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-004",
+      "size": 5,
+      "clusters": {
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-005",
+      "size": 5,
+      "clusters": {
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-006",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-A2-007",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-008",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    },
+    {
+      "family": "SF-T2-ADV-A2-009",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-010",
+      "size": 5,
+      "clusters": {
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-A2-011",
+      "size": 5,
+      "clusters": {
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-000",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-001",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-002",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-003",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-004",
+      "size": 5,
+      "clusters": {
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-005",
+      "size": 5,
+      "clusters": {
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-006",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-007",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-KN-A2-008",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-000",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-001",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-002",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-003",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-004",
+      "size": 5,
+      "clusters": {
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1,
+        "maintenance_enforcement": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-005",
+      "size": 5,
+      "clusters": {
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 2,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-006",
+      "size": 5,
+      "clusters": {
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1,
+        "divorce_stage": 1,
+        "joint_property_stridhan": 1
+      },
+      "assigned": "maintenance_enforcement"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-007",
+      "size": 5,
+      "clusters": {
+        "divorce_stage": 2,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "divorce_stage"
+    },
+    {
+      "family": "SF-T2-ADV-RM-A2-008",
+      "size": 5,
+      "clusters": {
+        "joint_property_stridhan": 1,
+        "divorce_stage": 1,
+        "maintenance_enforcement": 1,
+        "custody_welfare": 1,
+        "residence_lockout": 1
+      },
+      "assigned": "joint_property_stridhan"
+    }
+  ],
+  "multi_cluster_family_count": 30,
+  "train_records": 9466,
+  "dev_records": 621,
+  "dev_units": 88,
+  "dev_families": 88,
+  "train_families": 1040,
+  "train_per_language": {
+    "en": 3540,
+    "kn": 3086,
+    "kn_roman": 2840
+  },
+  "dev_per_language": {
+    "kn": 205,
+    "en": 215,
+    "kn_roman": 201
+  },
+  "train_per_cluster": {
+    "maintenance_enforcement": 1238,
+    "divorce_stage": 1407,
+    "custody_welfare": 1695,
+    "joint_property_stridhan": 1094,
+    "residence_lockout": 1677,
+    "multi_issue": 1090,
+    "scope_negation_role": 765,
+    "silence_no_cluster": 500
+  },
+  "dev_per_cluster": {
+    "custody_welfare": 184,
+    "divorce_stage": 65,
+    "multi_issue": 41,
+    "scope_negation_role": 50,
+    "residence_lockout": 109,
+    "joint_property_stridhan": 104,
+    "maintenance_enforcement": 68
+  },
+  "cluster_targets": {
+    "maintenance_enforcement": 91,
+    "divorce_stage": 84,
+    "custody_welfare": 110,
+    "joint_property_stridhan": 72,
+    "residence_lockout": 105,
+    "multi_issue": 67,
+    "scope_negation_role": 48,
+    "silence_no_cluster": 23
+  },
+  "family_cross_split": [],
+  "shared_8grams_train_dev": 7964,
+  "shared_8gram_overlap_stats": {
+    "shared_8gram_types_train_dev": 7964,
+    "dev_records_sharing_ge1_8gram": 616,
+    "median_shared_fraction": 0.9166666666666666,
+    "mean_shared_fraction": 0.8320521791988789,
+    "dev_records_gt50pct_shared": 570,
+    "dev_records_gt80pct_shared": 410,
+    "dev_records_100pct_shared": 190
+  },
+  "exact_text_overlap_train_dev": 0,
+  "dev_records_in_f5_sample": 20,
+  "p5_dev_key_counts": {
+    "birth_cert_asked": 10,
+    "in_scope": 30,
+    "joint_property_claim": 27
+  },
+  "p5_dev_key_polarity": {
+    "birth_cert_asked": {
+      "positive": 10
+    },
+    "in_scope": {
+      "positive": 15,
+      "negative": 15
+    },
+    "joint_property_claim": {
+      "positive": 27
+    }
+  },
+  "p5_dev_record_counts": {
+    "birth_cert_asked": 10,
+    "in_scope": 30,
+    "joint_property_claim": 27
+  },
+  "p5_floors": {
+    "birth_cert_asked": 10,
+    "in_scope": 25,
+    "joint_property_claim": 25
+  },
+  "p5_swaps": [
+    {
+      "out": "SF-DIV-04-S11",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-DIV-07-S11",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-MUL-04-S11",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-KN-N1-000",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-KN-N1-008",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-N1-008",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-N2-004",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-N2-009",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-N2-017",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "out": "SF-T2-NEG-N3-002",
+      "reason": "room for P5 floor birth_cert_asked"
+    },
+    {
+      "in": "SF-SCP-10",
+      "reason": "P5 floor for birth_cert_asked (floor 10)",
+      "unit_size": 10,
+      "unit_families": [
+        "SF-SCP-10"
+      ],
+      "unit_p5_record_counts": {
+        "birth_cert_asked": 10
+      }
+    },
+    {
+      "out": "SF-T2-NEG-N4-017",
+      "reason": "room for P5 floor in_scope"
+    },
+    {
+      "out": "SF-T2-NEG-N4-019",
+      "reason": "room for P5 floor in_scope"
+    },
+    {
+      "out": "SF-PR-01A",
+      "reason": "room for P5 floor in_scope"
+    },
+    {
+      "in": "SF-SCP-04",
+      "reason": "P5 floor for in_scope (floor 25)",
+      "unit_size": 10,
+      "unit_families": [
+        "SF-SCP-04"
+      ],
+      "unit_p5_record_counts": {
+        "in_scope": 10
+      }
+    },
+    {
+      "out": "SF-PR-03A",
+      "reason": "room for P5 floor joint_property_claim"
+    },
+    {
+      "in": "SF-T2-HMA-H2-000",
+      "reason": "P5 floor for joint_property_claim (floor 25)",
+      "unit_size": 5,
+      "unit_families": [
+        "SF-T2-HMA-H2-000"
+      ],
+      "unit_p5_record_counts": {
+        "joint_property_claim": 5
+      }
+    },
+    {
+      "out": "SF-PR-06B",
+      "reason": "room for P5 floor joint_property_claim"
+    },
+    {
+      "in": "SF-T2-HMA-H2-001",
+      "reason": "P5 floor for joint_property_claim (floor 25)",
+      "unit_size": 5,
+      "unit_families": [
+        "SF-T2-HMA-H2-001"
+      ],
+      "unit_p5_record_counts": {
+        "joint_property_claim": 5
+      }
+    },
+    {
+      "out": "SF-PR-09B",
+      "reason": "room for P5 floor joint_property_claim"
+    },
+    {
+      "in": "SF-T2-HMA-H2-002",
+      "reason": "P5 floor for joint_property_claim (floor 25)",
+      "unit_size": 5,
+      "unit_families": [
+        "SF-T2-HMA-H2-002"
+      ],
+      "unit_p5_record_counts": {
+        "joint_property_claim": 5
+      }
+    },
+    {
+      "out": "SF-PR-12B",
+      "reason": "room for P5 floor joint_property_claim"
+    },
+    {
+      "in": "SF-T2-HMA-H2-003",
+      "reason": "P5 floor for joint_property_claim (floor 25)",
+      "unit_size": 5,
+      "unit_families": [
+        "SF-T2-HMA-H2-003"
+      ],
+      "unit_p5_record_counts": {
+        "joint_property_claim": 5
+      }
+    },
+    {
+      "out": "SF-PR-15B",
+      "reason": "room for P5 floor joint_property_claim"
+    },
+    {
+      "in": "SF-T2-HMA-H2-004",
+      "reason": "P5 floor for joint_property_claim (floor 25)",
+      "unit_size": 5,
+      "unit_families": [
+        "SF-T2-HMA-H2-004"
+      ],
+      "unit_p5_record_counts": {
+        "joint_property_claim": 5
+      }
+    }
+  ],
+  "refill_moves": [],
+  "a4d_denied_records_in_dev": 0,
+  "a4d_units_train_only": 13,
+  "a4d_records_train_only": 60,
+  "tier1_dev_families": [
+    "T1-SF-custody_triple-pending-hma"
+  ],
+  "tier1_dev_records": 150,
+  "tier2_dev_records": 184,
+  "train_sha256": "ab653a8f4a7c4e6838c4b33418cd121ba4b468726ff146cd15fa0d7b14e01287",
+  "dev_sha256": "7dbe185de767aa8e3e115147c9ca819d4727264fb907da144243e6964d96a5d4",
+  "checks": {
+    "no_family_crosses": true,
+    "zero_exact_text_overlap": true,
+    "dev_total_in_range": true,
+    "dev_per_language_min": true,
+    "p5_floors_met_in_dev": true,
+    "a4d_denied_absent_from_dev": true
+  }
+}

@@ -171,9 +171,11 @@ class TestOracleRunner(unittest.TestCase):
                     "enums": {"claimant_sex": "F", "claimant_role": "spouse"},
                     # Runner-mechanics fixture only: expected sections are
                     # the graph's documented behaviour for these inputs
-                    # (bnss-144 + pwdva-20), probed 2026-11-28. This is NOT
+                    # (bnss-144 only since v4.3: money_fact alone, no DV /
+                    # s.12 signal, so pwdva-20 is gated out per PG-2 M1),
+                    # probed 2026-11-28, re-probed 2026-11-29. This is NOT
                     # an independent legal annotation and no claim rests on it.
-                    "expected_sections": ["bnss-144", "pwdva-20"],
+                    "expected_sections": ["bnss-144"],
                     "slice": {"statute": "BNSS", "remedy": "maintenance",
                               "claimant": "wife",
                               "procedural_posture": "fresh application",

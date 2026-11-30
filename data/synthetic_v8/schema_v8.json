@@ -1,0 +1,1652 @@
+{
+ "$id": "https://laya-family-law/schema_v8.json",
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": false,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "in_scope": {
+      "const": true
+     }
+    },
+    "required": [
+     "in_scope"
+    ]
+   },
+   "then": {
+    "properties": {
+     "facts": {
+      "minItems": 1
+     }
+    }
+   }
+  },
+  {
+   "if": {
+    "properties": {
+     "in_scope": {
+      "const": false
+     }
+    },
+    "required": [
+     "in_scope"
+    ]
+   },
+   "then": {
+    "properties": {
+     "expected_sections": {
+      "maxItems": 0
+     }
+    }
+   }
+  }
+ ],
+ "description": "JSON Schema for ONE v8 training record (Lane A, hardcore fine-tune swarm, 2026-11-29). Encodes the coordinator canonical v8 shape from docs/hardcore_swarm_state.md (scenario_bundle_id, scenario_family_id, language, question_text, people[], proceedings[], section_context[], facts[] as a LIST of bound objects, expected_sections[], what_they_want, provenance) plus in_scope. Sources: docs/hardcore-plan-lanes/lane-02-template.md (v8 record design), docs/hardcore-plan-lanes/lane-01-keywords.md (33 core keywords: 27 present, 6 missing), hardcore-finetune-plan.md §2.2 and §4.2 PG-1 item (f). DIVERGENCES FROM LANE 2 §1.8, RECORDED NOT HIDDEN: Lane 2's fuller skeleton also carries id, lang (here: language), text (here: question_text), scenario, issues, enums, spans, meta — those fields are NOT in this schema. The coordinator canonical shape governs; Lane B (loader) and Lane D (generator) must reconcile the Lane 2 skeleton against this schema (PG-1 item). Optional compat fields id / schema_version are tolerated below. Span offsets in facts[] are char offsets into question_text and MUST be computed mechanically from the text, never hand-written (plan §2.2.3: Lane 2 worked-example offsets were 0/79 exact). JSON Schema alone cannot enforce cross-field referential integrity (fact person_id/proceeding_id references, expected_sections == applies:true section_ids, at most one applies:false entry); data/synthetic_v8/validate_sample.py enforces those. No accuracy claim is made anywhere in this file.",
+ "fact_key_registry": {
+  "_about": "Fact-key -> graph-producer registry (plan §4.2 PG-1 item (f); A1 gate: no key may be emitted that has no producer). Producer for the 28 v7.1 keys is the classifier fact head in src/laya_v7_classifier.py (FACTS, 4-state head: supported/denied/unknown/conflicting), consumed by graph Stage 2 evaluate_stage2_v7 (src/laya_v7_graph.py) via Lane B's bound->flat derivation function — NOTE the derivation function does not exist yet (plan §2.2.1, PG-1); until Lane B lands it, bound facts cannot feed the graph. Per-key graph consumption (whether Stage 2 actually reads a given flat key) is NOT verified here; Lane H's oracle check is the place that settles it. The ~100 v7.2 graph keys (plan §5 item 10: 21 graph keys with no classifier producer) are OUT OF SCOPE for this registry version — each needs its own producer named before generation. Keys marked PRODUCER_MISSING must NOT be used in any record: the schema fact_key enum excludes them, so a record using one fails validation by construction. Fix Lane 3 (P2, 2026-11-30): the 36 new classifier heads, 4 enum heads, 4 typed date keys, 3 derivations and 1 route-supplied key are registered. Derivation / route-supplied keys are NOT generator-bound and stay out of the fact_key enum; typed date keys ARE bindable.",
+  "keys": {
+   "adoption_asked": {
+    "consumer": "none — HAMA adoption is Lane 1 M2 (missing); JJ/CARA adoption is keyword 24 (jj-adoption-s61, present unreviewed)",
+    "notes": "Fix Lane 3 (P2): registered; producer is the classifier FACTS head + rule-based evidence regex. Required for Lane 2 F7 records (adoption request). No v7.1 key expresses 'wants to adopt'; F7-E1/E2 as written carry only child_fact/minor_child. Register with a named producer (and decide the HAMA-vs-JJ/CARA route, plan §5 item C-06) before F7 generation, or defer F7 to [] + applies:false.",
+    "producer": "laya_v7_classifier.FACTS:adoption_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "being_filed": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:being_filed",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "birth_cert_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "No Lane 2 worked example uses this key; head exists in code.",
+    "producer": "laya_v7_classifier.FACTS:birth_cert_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "child_fact": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:child_fact",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "child_maintenance_only": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:child_maintenance_only",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "child_safety_risk": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:child_safety_risk",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "coercive_eviction_or_lockout": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:coercive_eviction_or_lockout",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "custody_claim": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:custody_claim",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "decree": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:decree",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "demand_made": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "HMA s.27 drops where no demand was ever made (graph note on keyword 8).",
+    "producer": "laya_v7_classifier.FACTS:demand_made",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "divorce_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:divorce_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "dv_injury_comp_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:dv_injury_comp_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "existing_order_enforcement": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "No Lane 2 worked example uses this key; head exists in code.",
+    "producer": "laya_v7_classifier.FACTS:existing_order_enforcement",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "explicit_residence_order_only": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "No Lane 2 worked example uses this key; head exists in code.",
+    "producer": "laya_v7_classifier.FACTS:explicit_residence_order_only",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "in_scope": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7 (in_scope=False drives the OOS escalation)",
+    "notes": "No Lane 2 worked example emits it as a bound fact. In v8, in_scope is ALSO the top-level boolean on the record; Lane B must confirm whether bound in_scope facts are still emitted or whether the top-level flag supersedes them. Supported = in scope, denied = out of scope.",
+    "producer": "laya_v7_classifier.FACTS:in_scope",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "interim_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Canonical name for the graph dead key (graph L453/L468); evidence-module spelling interim_only_asked is an alias only.",
+    "producer": "laya_v7_classifier.FACTS:interim_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "joint_property_claim": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Lane 2 F8-E2 stretches this key for a succession share and says so — that stretch ends once succession_share is registered.",
+    "producer": "laya_v7_classifier.FACTS:joint_property_claim",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "judicial_separation_only": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "No Lane 2 worked example uses this key; head exists in code.",
+    "producer": "laya_v7_classifier.FACTS:judicial_separation_only",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "lump_sum_settlement": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:lump_sum_settlement",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "minor_child": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:minor_child",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "money_fact": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Lane 2 F8-E1/E3 stretch money_fact for estate/will money — that stretch is why succession_share / succession_will_validity are registered as PRODUCER_MISSING below; do not stretch money_fact for succession once those keys exist.",
+    "producer": "laya_v7_classifier.FACTS:money_fact",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "mutual_consent": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:mutual_consent",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "proceeding_pending_hma": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:proceeding_pending_hma",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "residence_claim": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:residence_claim",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "restitution_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:restitution_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "school_fees_fact": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "No Lane 2 worked example uses this key; head exists in code.",
+    "producer": "laya_v7_classifier.FACTS:school_fees_fact",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "stridhan_claim": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:stridhan_claim",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "stridhan_sold_or_mortgaged": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "The stridhan disposition signal the corpus carries; stridhan_held_or_disposed is a DERIVED downstream fact (graph derives it), not a head — do not emit it as a fact_key.",
+    "producer": "laya_v7_classifier.FACTS:stridhan_sold_or_mortgaged",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "succession_share": {
+    "consumer": "none — no graph route (succession is Lane 1 M1, missing from the graph)",
+    "notes": "Fix Lane 3 (P2): registered; producer is the classifier FACTS head + rule-based evidence regex. Required by Lane 2 F8-E2 and plan §4.2 PG-1 item C-05 / §5 item C-05. A dedicated succession-share key must be registered with a named producer (classifier head or derivation) before any F8 record is generated in v8 shape; until then F8 generation is deferred or records use expected_sections [] + applies:false context only.",
+    "producer": "laya_v7_classifier.FACTS:succession_share",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "succession_will_validity": {
+    "consumer": "none — no graph route (succession is Lane 1 M1, missing from the graph)",
+    "notes": "Fix Lane 3 (P2): registered; producer is the classifier FACTS head + rule-based evidence regex. Required for Lane 2 F8-E3 (will-validity dispute, conflicting state). F8-E3 as written stretches money_fact with state conflicting for this; a dedicated key is needed so will-validity is not conflated with estate money.",
+    "producer": "laya_v7_classifier.FACTS:succession_will_validity",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "violence": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "",
+    "producer": "laya_v7_classifier.FACTS:violence",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": true
+   },
+   "minor_child_under_five": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:minor_child_under_five",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "marriage_solemnized_under_hma": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:marriage_solemnized_under_hma",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "marriage_solemnized_under_sma": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:marriage_solemnized_under_sma",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "governing_act_confirmed": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:governing_act_confirmed",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "lockout_is_threat_only": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:lockout_is_threat_only",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "protection_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:protection_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "pending_dv_proceeding": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:pending_dv_proceeding",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "maintenance_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:maintenance_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "injury_medical_cost": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:injury_medical_cost",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "marriage_void_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:marriage_void_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "annulment_fraud_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:annulment_fraud_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "temporary_custody_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:temporary_custody_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "judicial_separation_requested": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:judicial_separation_requested",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "harm_physical": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:harm_physical",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "harm_sexual": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:harm_sexual",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "harm_verbal_emotional": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:harm_verbal_emotional",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "harm_economic": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:harm_economic",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "child_marriage_relief_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:child_marriage_relief_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "birth_registration_asked": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:birth_registration_asked",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "family_court_established": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:family_court_established",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_aggrieved_resides": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_aggrieved_resides",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_cause_arose": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_cause_arose",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_place_last_resided": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_place_last_resided",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_place_marriage": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_place_marriage",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_place_residence": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_place_residence",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "forum_respondent_resides": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:forum_respondent_resides",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "pending_at_commencement": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:pending_at_commencement",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "legacy_order_procedure_verified": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:legacy_order_procedure_verified",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "reconciled_dates": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:reconciled_dates",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "dates_conflicting": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:dates_conflicting",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "issuing_forum": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:issuing_forum",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "existing_order_statute_bnss144": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:existing_order_statute_bnss144",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "new_route_same_claimant": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier FACTS head + rule-based evidence regex (laya_v7_evidence).",
+    "producer": "laya_v7_classifier.FACTS:new_route_same_claimant",
+    "producer_type": "classifier_head",
+    "used_in_lane2_examples": false
+   },
+   "governing_act": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier ENUMS head; evidence emits the enum value as a FactEvidence string; loader derives it from people/facts as fallback.",
+    "producer": "laya_v7_classifier.ENUMS:governing_act",
+    "producer_type": "enum_head",
+    "used_in_lane2_examples": false
+   },
+   "child_age_band": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier ENUMS head; evidence emits the enum value as a FactEvidence string; loader derives it from people/facts as fallback.",
+    "producer": "laya_v7_classifier.ENUMS:child_age_band",
+    "producer_type": "enum_head",
+    "used_in_lane2_examples": false
+   },
+   "lived_apart_duration": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier ENUMS head; evidence emits the enum value as a FactEvidence string; loader derives it from people/facts as fallback.",
+    "producer": "laya_v7_classifier.ENUMS:lived_apart_duration",
+    "producer_type": "enum_head",
+    "used_in_lane2_examples": false
+   },
+   "issuing_statute": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): classifier ENUMS head; evidence emits the enum value as a FactEvidence string; loader derives it from people/facts as fallback.",
+    "producer": "laya_v7_classifier.ENUMS:issuing_statute",
+    "producer_type": "enum_head",
+    "used_in_lane2_examples": false
+   },
+   "filing_date": {
+    "consumer": "laya_v72_integration.dates_evidence_from_facts",
+    "notes": "Fix Lane 3 (P2): NOT a classifier head; evidence emits a FactEvidence whose value is an ISO date string parsed from text; generator binds a span fact on the date phrase.",
+    "producer": "laya_v7_evidence (typed extraction)",
+    "producer_type": "typed_extraction",
+    "used_in_lane2_examples": false
+   },
+   "alleged_conduct_date": {
+    "consumer": "laya_v72_integration.dates_evidence_from_facts",
+    "notes": "Fix Lane 3 (P2): NOT a classifier head; evidence emits a FactEvidence whose value is an ISO date string parsed from text; generator binds a span fact on the date phrase.",
+    "producer": "laya_v7_evidence (typed extraction)",
+    "producer_type": "typed_extraction",
+    "used_in_lane2_examples": false
+   },
+   "new_route_period_start": {
+    "consumer": "laya_v72_integration.dates_evidence_from_facts",
+    "notes": "Fix Lane 3 (P2): NOT a classifier head; evidence emits a FactEvidence whose value is an ISO date string parsed from text; generator binds a span fact on the date phrase.",
+    "producer": "laya_v7_evidence (typed extraction)",
+    "producer_type": "typed_extraction",
+    "used_in_lane2_examples": false
+   },
+   "new_route_period_end": {
+    "consumer": "laya_v72_integration.dates_evidence_from_facts",
+    "notes": "Fix Lane 3 (P2): NOT a classifier head; evidence emits a FactEvidence whose value is an ISO date string parsed from text; generator binds a span fact on the date phrase.",
+    "producer": "laya_v7_evidence (typed extraction)",
+    "producer_type": "typed_extraction",
+    "used_in_lane2_examples": false
+   },
+   "domestic_violence_prima_facie": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): computed from other facts at runtime; NOT generator-bound (not in the fact_key enum).",
+    "producer": "laya_v7_graph.derive_dead_keys (harm_* + domestic_relationship)",
+    "producer_type": "derivation",
+    "used_in_lane2_examples": false
+   },
+   "existing_orders": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): computed from other facts at runtime; NOT generator-bound (not in the fact_key enum).",
+    "producer": "laya_v7_graph.derive_dead_keys (structured list from existing_order_enforcement)",
+    "producer_type": "derivation",
+    "used_in_lane2_examples": false
+   },
+   "void_voidable_ground": {
+    "consumer": "graph Stage 2 evaluate_stage2_v7",
+    "notes": "Fix Lane 3 (P2): computed from other facts at runtime; NOT generator-bound (not in the fact_key enum).",
+    "producer": "laya_integrated._attach_bridge_facts (marriage_void_asked / annulment_fraud_asked)",
+    "producer_type": "derivation",
+    "used_in_lane2_examples": false
+   },
+   "new_route_section": {
+    "consumer": "laya_v72_integration.dates_evidence_from_facts",
+    "notes": "Fix Lane 3 (P2): section-id string supplied by the Stage 2 caller; NOT a Stage 1 head and NOT generator-bound.",
+    "producer": "caller-supplied to laya_v72_integration.dates_evidence_from_facts (section-id string, not a Stage 1 head)",
+    "producer_type": "route-supplied",
+    "used_in_lane2_examples": false
+   }
+  },
+  "registered_producer": "laya_v7_classifier.FACTS 4-state fact head (classifier_head) -> Lane B bound->flat derivation (NOT YET WRITTEN) -> graph Stage 2 evaluate_stage2_v7 flat-fact input"
+ },
+ "keyword_registry": {
+  "_about": "keyword_id -> Lane 1 entry mapping. Lane 2's 18 slugs are adopted as canonical (PG-1 C-04 still open at coordinator level); the other slugs are Lane-A-defined for Lane 1 keywords with no Lane 2 slug. Each entry gives the Lane 1 number, the graph section ids, and the graph status (see section_context graph_status enum for the vocabulary). Statuses are as stated in Lane 1 / plan §1.2 — 'PRESENT' does not mean legally verified: at id level only 17/71 ids carry any verified status.",
+  "keywords": {
+   "adoption_jj_cara": {
+    "graph_status": "present_unreviewed",
+    "lane1": "24",
+    "notes": "Adoption order by District Magistrate since the 2021 amendment, not the court. s.61 text itself was NOT retrieved — train the process and the DM point, not invented section text.",
+    "section_ids": [
+     "jj-adoption-s61"
+    ],
+    "title": "Adoption — Juvenile Justice Act ss.56-61 + CARA Adoption Regulations 2022"
+   },
+   "adoption_relative_child": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M2",
+    "section_ids": [],
+    "title": "MISSING — Adoption under HAMA — Hindu Adoptions and Maintenance Act ss.6-12 (relative's child)"
+   },
+   "adoption_single_parent": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M2",
+    "section_ids": [],
+    "title": "MISSING — Adoption under HAMA — Hindu Adoptions and Maintenance Act ss.6-12 (single adopter)"
+   },
+   "birth_registration": {
+    "graph_status": "present_unreviewed",
+    "lane1": "27",
+    "notes": "D1-3: the Act-level record births-deaths-act-1969 is partial / no top-level verification, not 'verified'.",
+    "section_ids": [
+     "rbd-1969-s13",
+     "rbd-1969-s15"
+    ],
+    "title": "Birth registration and correction — Registration of Births and Deaths Act ss.13/15"
+   },
+   "child_marriage": {
+    "graph_status": "present_unreviewed",
+    "lane1": "25",
+    "notes": "s.3 voidable (petition within 2 years of attaining majority); s.12 void (enticement/compulsion/deceit/sale/trafficking). Needs its own safety, age, timing, voidability and forum checks.",
+    "section_ids": [
+     "pcma-2006-s3",
+     "pcma-2006-s12"
+    ],
+    "title": "Child marriage — Prohibition of Child Marriage Act ss.3/12 (+ ss.13/16)"
+   },
+   "cruelty_dowry_bns85": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M5",
+    "notes": "Graph's unverified_excluded list: any BNS section other than BNS s.316 — unverified — do not use as fact.",
+    "section_ids": [],
+    "title": "MISSING — Cruelty / dowry harassment — BNS s.85 + Dowry Prohibition Act, 1961"
+   },
+   "custody_proceedings": {
+    "graph_status": "present_unreviewed",
+    "lane1": "6",
+    "notes": "hma-26 verified; pwdva-21 unreviewed.",
+    "section_ids": [
+     "hma-26",
+     "pwdva-21"
+    ],
+    "title": "Custody of children in matrimonial / DV proceedings — HMA s.26 + PWDVA s.21"
+   },
+   "custody_welfare": {
+    "graph_status": "present_unreviewed",
+    "lane1": "7",
+    "notes": "hmga-1956-s6, gwa-1890 and welfare-principle verified; gwa-7/9/12/17 and hmga-1956-s13 unreviewed.",
+    "section_ids": [
+     "hmga-1956-s6",
+     "gwa-1890",
+     "gwa-7",
+     "gwa-9",
+     "gwa-12",
+     "gwa-17",
+     "hmga-1956-s13",
+     "welfare-principle"
+    ],
+    "title": "Guardianship of a minor + welfare-of-the-child principle — HMGA s.6, GWA ss.7/9/12/17, HMGA s.13"
+   },
+   "divorce_contested": {
+    "graph_status": "present_no_verification_recorded",
+    "lane1": "14",
+    "notes": "No verification_status recorded in the graph. Divorce gate: s.13 fires ONLY if divorce was actually asked for.",
+    "section_ids": [
+     "hma-13"
+    ],
+    "title": "Contested divorce — HMA s.13"
+   },
+   "divorce_mutual_consent": {
+    "graph_status": "present_no_verification_recorded",
+    "lane1": "15",
+    "notes": "No verification_status recorded. Conditional on mutual consent being stated.",
+    "section_ids": [
+     "hma-13b"
+    ],
+    "title": "Divorce by mutual consent — HMA s.13B"
+   },
+   "dv_compensation": {
+    "graph_status": "verified",
+    "lane1": "4",
+    "notes": "pwdva-20 verified; pwdva-22 statute text verified, no live-model test yet.",
+    "section_ids": [
+     "pwdva-20",
+     "pwdva-22"
+    ],
+    "title": "PWDVA s.20 monetary reliefs + s.22 compensation orders"
+   },
+   "dv_definition_pwdva3": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M6",
+    "notes": "Most load-bearing hole: every PWDVA relief (ss.17-22) depends on what counts as domestic violence.",
+    "section_ids": [],
+    "title": "MISSING — Definition of domestic violence — PWDVA s.3 (and s.2 definitions)"
+   },
+   "dv_protection": {
+    "graph_status": "verified",
+    "lane1": "11",
+    "section_ids": [
+     "pwdva-18"
+    ],
+    "title": "Protection order — PWDVA s.18"
+   },
+   "family_courts_act": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M3",
+    "section_ids": [],
+    "title": "MISSING — Family Courts Act, 1984 ss.3/7/8"
+   },
+   "forum_family_court": {
+    "graph_status": "verified",
+    "lane1": "26",
+    "notes": "Procedure nodes, verified. D1-4: the keyword meaning cites hma-19, sma-31 and FCA s.7, but no hma-19, sma-31 or FCA section record exists — resolution required (plan §5 item C-07). No dedicated Family Courts Act section record — see M3.",
+    "section_ids": [
+     "proc-court-family-court",
+     "proc-court-magistrate"
+    ],
+    "title": "Forum — Family Court vs Magistrate (HMA s.19, SMA s.31, Family Courts Act s.7)"
+   },
+   "hama_maintenance": {
+    "graph_status": "present_unreviewed",
+    "lane1": "20",
+    "notes": "HAMA coverage in the graph is maintenance only — HAMA adoption is MISSING (M2).",
+    "section_ids": [
+     "hama-18",
+     "hama-19",
+     "hama-20",
+     "hama-21",
+     "hama-22"
+    ],
+    "title": "Hindu Adoptions and Maintenance Act maintenance — HAMA ss.18-22"
+   },
+   "judicial_separation": {
+    "graph_status": "present_unreviewed",
+    "lane1": "16",
+    "section_ids": [
+     "hma-10",
+     "sma-23"
+    ],
+    "title": "Judicial separation — HMA s.10 (also SMA s.23)"
+   },
+   "maintenance_enforcement": {
+    "graph_status": "present_unreviewed",
+    "lane1": "5",
+    "notes": "bnss-144-3 and bnss-146 verified; bnss-147 unreviewed (new in v4.2).",
+    "section_ids": [
+     "bnss-144-3",
+     "bnss-146",
+     "bnss-147"
+    ],
+    "title": "Maintenance enforcement and variation — BNSS s.144(3), s.146, s.147"
+   },
+   "maintenance_interim": {
+    "graph_status": "verified",
+    "lane1": "2",
+    "section_ids": [
+     "hma-24"
+    ],
+    "title": "HMA s.24 — maintenance pendente lite"
+   },
+   "maintenance_monthly": {
+    "graph_status": "verified",
+    "lane1": "1",
+    "section_ids": [
+     "bnss-144"
+    ],
+    "title": "BNSS s.144 — maintenance of wives, children and parents"
+   },
+   "maintenance_permanent": {
+    "graph_status": "verified",
+    "lane1": "3",
+    "section_ids": [
+     "hma-25"
+    ],
+    "title": "HMA s.25 — permanent alimony and maintenance"
+   },
+   "muslim_personal_law": {
+    "graph_status": "present_handoff_only",
+    "lane1": "22",
+    "notes": "Gap-identified, handoff only, no disposition. Train recognition + handoff, never a confident disposition.",
+    "section_ids": [
+     "dmma-1939-s2",
+     "mwprda-1986-s3",
+     "mwprda-1986-s4",
+     "mwpma-2019-s3"
+    ],
+    "title": "Muslim personal law — DMMA 1939 s.2, MWPRDA 1986 ss.3-4, MWPMA 2019 ss.3-4 (triple talaq)"
+   },
+   "non_hindu_divorce": {
+    "graph_status": "present_handoff_only",
+    "lane1": "23",
+    "notes": "Gap-identified, handoff only, no disposition. D1-4: the keyword meaning cites Divorce Act ss.18-19 (nullity) but no divorce-act-1869-s18/s19 record exists — resolution required (add to missing list or drop the citation, plan §5 item C-07). PMDA s.32 full ground list NOT retrieved; FMA s.18 text NOT retrieved — train scope only.",
+    "section_ids": [
+     "divorce-act-1869-s10",
+     "divorce-act-1869-s22",
+     "pmda-1936-s32",
+     "pmda-1936-s34",
+     "fma-1969-s18"
+    ],
+    "title": "Christian, Parsi and foreign-marriage divorce — Divorce Act 1869 s.10, PMDA 1936 s.32, FMA 1969 s.18"
+   },
+   "nullity_void_voidable": {
+    "graph_status": "present_unreviewed",
+    "lane1": "18",
+    "notes": "Void = void from the start; voidable = valid until annulled — never swap them.",
+    "section_ids": [
+     "hma-11",
+     "hma-12",
+     "sma-24",
+     "sma-25"
+    ],
+    "title": "Nullity — void and voidable marriages — HMA ss.11/12 (also SMA ss.24/25)"
+   },
+   "pwdva_procedure": {
+    "graph_status": "present_unreviewed",
+    "lane1": "13",
+    "section_ids": [
+     "pwdva-12",
+     "pwdva-23",
+     "pwdva-26",
+     "pwdva-27"
+    ],
+    "title": "PWDVA procedure — s.12 application, s.23 interim/ex parte, s.26 relief in other proceedings, s.27 jurisdiction"
+   },
+   "joint_property_division": {
+    "graph_status": "verified",
+    "lane1": "8",
+    "notes": "CORRECTED MEANING (plan §1.2 D1-2): s.27 covers ONLY property belonging JOINTLY to both spouses. Same section as stridhan_hma27; the two keyword_ids differ by scenario (jointly-bought property being divided vs Stridhan return being considered-and-rejected). D1-A pendency rule: application during pendency, not freestanding.",
+    "section_ids": [
+     "hma-27"
+    ],
+    "title": "Joint property division in matrimonial proceedings — HMA s.27"
+   },
+   "residence_lockout": {
+    "graph_status": "verified",
+    "lane1": "10, 12",
+    "notes": "Lane 2 also uses this slug for pwdva-18 entries in residence records; s.17 (the right) and s.19 (the order) must not be conflated.",
+    "section_ids": [
+     "pwdva-17",
+     "pwdva-19"
+    ],
+    "title": "Right to reside in a shared household — PWDVA s.17; Residence order — PWDVA s.19"
+   },
+   "restitution_conjugal": {
+    "graph_status": "present_unreviewed",
+    "lane1": "17",
+    "notes": "hma-9 statute text verified, no live-model test yet; sma-22 operative text verified from India Code PDF, human legal review still required.",
+    "section_ids": [
+     "hma-9",
+     "sma-22"
+    ],
+    "title": "Restitution of conjugal rights — HMA s.9 (also SMA s.22)"
+   },
+   "senior_citizen_maintenance": {
+    "graph_status": "present_unreviewed",
+    "lane1": "21",
+    "notes": "For mwpsc-12 the graph record itself states no conditions can be stated — the section text was NOT retrieved. Train only the election principle, not invented s.12 detail.",
+    "section_ids": [
+     "mwpsc-4",
+     "mwpsc-5",
+     "mwpsc-9",
+     "mwpsc-12"
+    ],
+    "title": "Senior-citizen / parent maintenance — MWPSC Act ss.4/5/9 + s.12 election"
+   },
+   "sma_matrimonial": {
+    "graph_status": "present_staged_not_wired",
+    "lane1": "19",
+    "notes": "sma-36/37/38 present in JSON but STAGED, not wired to kept_ids (per record prose; Lane 4 D1-5: not structurally verifiable, runtime probe still open, PG-2). Teach them; do not present as live routes until wired. Other SMA ids: operative text verified from India Code PDF, human legal review still required.",
+    "section_ids": [
+     "sma-22",
+     "sma-23",
+     "sma-24",
+     "sma-25",
+     "sma-27",
+     "sma-27a",
+     "sma-28",
+     "sma-36",
+     "sma-37",
+     "sma-38"
+    ],
+    "title": "Special Marriage Act matrimonial reliefs — SMA ss.22-28 (+ s.27A) and ss.36-38"
+   },
+   "stridhan_hma27": {
+    "graph_status": "verified",
+    "lane1": "8",
+    "notes": "CORRECTED MEANING (plan §1.2 D1-2): s.27 covers ONLY property belonging JOINTLY to both spouses. Solely-owned Stridhan is OUTSIDE s.27. Do not teach s.27 as the freestanding Stridhan-return remedy. D1-A pendency rule: application during pendency, not freestanding.",
+    "section_ids": [
+     "hma-27"
+    ],
+    "title": "Stridhan / joint property in matrimonial proceedings — HMA s.27"
+   },
+   "stridhan_return": {
+    "graph_status": "verified",
+    "lane1": "9",
+    "notes": "Only BNS section in the graph; see M5 for the rest of the BNS.",
+    "section_ids": [
+     "bns-316"
+    ],
+    "title": "Criminal breach of trust — BNS s.316 (Stridhan withheld)"
+   },
+   "succession_daughter_share": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M1",
+    "section_ids": [],
+    "title": "MISSING — Succession / inheritance — Hindu Succession Act, 1956 (daughter's share)"
+   },
+   "succession_intestate": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M1",
+    "section_ids": [],
+    "title": "MISSING — Succession / inheritance — Hindu Succession Act, 1956 (intestate)"
+   },
+   "succession_will": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M1",
+    "section_ids": [],
+    "title": "MISSING — Succession / inheritance — will vs intestacy"
+   },
+   "transition_bnss_531": {
+    "graph_status": "missing_from_graph",
+    "lane1": "M4",
+    "notes": "The graph's old_equivalent field on bnss-144 already records the CrPC s.125 equivalence — use it for the alias mapping in training data.",
+    "section_ids": [],
+    "title": "MISSING — Transition — BNSS s.531 / BNS s.358; old CrPC s.125 -> BNSS s.144"
+   }
+  }
+ },
+ "missing_keywords": {
+  "_about": "The 6 verified-missing Lane 1 keywords (M1-M6). REPRESENTATION RULE (binding): these concepts may appear in section_context[] ONLY as applies:false entries with graph_status missing_from_graph, section_id null, and a note containing the literal string 'missing_from_graph'. They must NEVER carry a fabricated section id, and must NEVER appear in expected_sections[]. Records about them are generated as expected_sections [] + applies:false context only, or deferred — per Lane 2 §3 fallback and plan §2.5.",
+  "keywords": [
+   {
+    "act": "Hindu Succession Act, 1956",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "succession_intestate",
+    "lane1": "M1",
+    "section": "8 (illustrative citation — use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Hindu Succession Act, 1956",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "succession_daughter_share",
+    "lane1": "M1",
+    "section": "6 (illustrative citation — use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Indian Succession Act, 1925 / Hindu Succession Act, 1956",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "succession_will",
+    "lane1": "M1",
+    "section": "will (illustrative citation — use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Hindu Adoptions and Maintenance Act, 1956",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "adoption_relative_child",
+    "lane1": "M2",
+    "section": "6-12 (range citation — use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Hindu Adoptions and Maintenance Act, 1956",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "adoption_single_parent",
+    "lane1": "M2",
+    "section": "6-12 (range citation — use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Family Courts Act, 1984",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "family_courts_act",
+    "lane1": "M3",
+    "section": "3/7/8 (use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Bharatiya Nagarik Suraksha Sanhita, 2023 / Bharatiya Nyaya Sanhita, 2023",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "transition_bnss_531",
+    "lane1": "M4",
+    "section": "531 / 358 (use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Bharatiya Nyaya Sanhita, 2023 / Dowry Prohibition Act, 1961",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "cruelty_dowry_bns85",
+    "lane1": "M5",
+    "section": "85 (use the real statutory section for the scenario; never invent a graph section id)"
+   },
+   {
+    "act": "Protection of Women from Domestic Violence Act, 2005",
+    "graph_status": "missing_from_graph",
+    "keyword_id": "dv_definition_pwdva3",
+    "lane1": "M6",
+    "section": "3 (use the real statutory section for the scenario; never invent a graph section id)"
+   }
+  ]
+ },
+ "properties": {
+  "expected_sections": {
+   "description": "Independently annotated section ids (e.g. [\"bnss-144\", \"pwdva-20\"]), sorted, deduped. May be [] (empty-expected: the correct answer is no section; must be [] when in_scope is false). NEVER generated by running Graph v4 — annotated from the scenario + section meanings. Must equal exactly the set of section_ids with applies:true in section_context[] (enforced by validate_sample.py). Must never contain a fabricated id for a missing-from-graph keyword.",
+   "items": {
+    "pattern": "^[a-z][a-z0-9-]*$",
+    "type": "string"
+   },
+   "type": "array",
+   "uniqueItems": true
+  },
+  "facts": {
+   "description": "Bound facts as a LIST (not a dict). Replaces the flat 28-key fact dict. Every fact binds to a person and, explicitly, to a proceeding (null when no proceeding — never by omission). Polarity mapping to Lane 2: positive ~= supported/asserted, negative ~= denied, uncertain ~= unknown/hypothetical/questioned. A hypothetical fact can never be positive. No fact_key may be emitted that has no registered producer (fact_key_registry below; A1 gate).",
+   "items": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "else": {
+       "properties": {
+        "span_end": {
+         "minimum": 1,
+         "type": "integer"
+        },
+        "span_start": {
+         "minimum": 0,
+         "type": "integer"
+        }
+       },
+       "required": [
+        "span_start",
+        "span_end"
+       ]
+      },
+      "if": {
+       "properties": {
+        "polarity": {
+         "const": "uncertain"
+        }
+       },
+       "required": [
+        "polarity"
+       ]
+      },
+      "then": {
+       "properties": {
+        "span_end": {
+         "type": "null"
+        },
+        "span_start": {
+         "type": "null"
+        }
+       }
+      }
+     }
+    ],
+    "properties": {
+     "fact_key": {
+      "description": "One of the 28 v7.1 fact keys (src/laya_v7_classifier.py FACTS, in schema order). Keys needing a producer that does not exist yet (succession_share, succession_will_validity, adoption_asked) are deliberately NOT in this enum — records using them fail validation until the key is registered (see fact_key_registry).",
+      "enum": [
+       "divorce_asked",
+       "mutual_consent",
+       "judicial_separation_only",
+       "restitution_asked",
+       "proceeding_pending_hma",
+       "being_filed",
+       "decree",
+       "money_fact",
+       "lump_sum_settlement",
+       "existing_order_enforcement",
+       "interim_asked",
+       "custody_claim",
+       "child_fact",
+       "minor_child",
+       "child_maintenance_only",
+       "school_fees_fact",
+       "child_safety_risk",
+       "residence_claim",
+       "coercive_eviction_or_lockout",
+       "explicit_residence_order_only",
+       "violence",
+       "dv_injury_comp_asked",
+       "stridhan_claim",
+       "stridhan_sold_or_mortgaged",
+       "demand_made",
+       "joint_property_claim",
+       "birth_cert_asked",
+       "in_scope",
+       "minor_child_under_five",
+       "marriage_solemnized_under_hma",
+       "marriage_solemnized_under_sma",
+       "governing_act_confirmed",
+       "lockout_is_threat_only",
+       "protection_asked",
+       "pending_dv_proceeding",
+       "maintenance_asked",
+       "injury_medical_cost",
+       "marriage_void_asked",
+       "annulment_fraud_asked",
+       "temporary_custody_asked",
+       "judicial_separation_requested",
+       "harm_physical",
+       "harm_sexual",
+       "harm_verbal_emotional",
+       "harm_economic",
+       "adoption_asked",
+       "child_marriage_relief_asked",
+       "birth_registration_asked",
+       "succession_share",
+       "succession_will_validity",
+       "family_court_established",
+       "forum_aggrieved_resides",
+       "forum_cause_arose",
+       "forum_place_last_resided",
+       "forum_place_marriage",
+       "forum_place_residence",
+       "forum_respondent_resides",
+       "pending_at_commencement",
+       "legacy_order_procedure_verified",
+       "reconciled_dates",
+       "dates_conflicting",
+       "issuing_forum",
+       "existing_order_statute_bnss144",
+       "new_route_same_claimant",
+       "filing_date",
+       "alleged_conduct_date",
+       "new_route_period_start",
+       "new_route_period_end"
+      ],
+      "type": "string"
+     },
+     "note": {
+      "description": "Optional plain-words note, e.g. which person did what to whom.",
+      "type": "string"
+     },
+     "person_id": {
+      "description": "REQUIRED. Must reference a person_id in people[] (enforced by validate_sample.py; JSON Schema cannot express cross-field references). The primary bound person for this fact (subject/actor).",
+      "minLength": 1,
+      "type": "string"
+     },
+     "polarity": {
+      "description": "positive = the fact is asserted/supported; negative = the fact is denied (explicitly not the case); uncertain = unknown / hypothetical / questioned. Missing is NOT false: an uncertain fact must never be recorded as negative.",
+      "enum": [
+       "positive",
+       "negative",
+       "uncertain"
+      ],
+      "type": "string"
+     },
+     "proceeding_id": {
+      "description": "REQUIRED (key must be present; value may be null). When non-null it MUST reference a proceeding_id in proceedings[] (enforced by validate_sample.py). Null means this fact is about no proceeding — stated explicitly, never by omission.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "span_end": {
+      "description": "Char offset into question_text where the evidence span ends (exclusive). Required (non-null) when polarity is positive or negative; must be null or absent when polarity is uncertain. Must be > span_start.",
+      "minimum": 1,
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "span_start": {
+      "description": "Char offset into question_text where the evidence span starts. Required (non-null) when polarity is positive or negative; must be null or absent when polarity is uncertain. span_end must be > span_start and <= len(question_text) (enforced by validate_sample.py). Offsets are computed mechanically from the text, never hand-written.",
+      "minimum": 0,
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "span_text": {
+      "description": "Optional evidence substring. When present, validate_sample.py checks it equals question_text[span_start:span_end] exactly.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "fact_key",
+     "person_id",
+     "proceeding_id",
+     "polarity"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "id": {
+   "description": "Optional compat field (Lane 2 §1.1), e.g. LAYA8-MAINT-0142. Stable, unique, never reused.",
+   "pattern": "^LAYA8-[A-Z]+-[0-9]{4}$",
+   "type": "string"
+  },
+  "in_scope": {
+   "description": "Explicit out-of-scope flag. facts[] may be empty ONLY when in_scope is false. When in_scope is true, facts[] must be non-empty. When in_scope is false, expected_sections[] must be empty (enforced in allOf below).",
+   "type": "boolean"
+  },
+  "language": {
+   "description": "en = English; kn = Kannada script; kn_roman = Kanglish (Romanised Kannada). One record = one language. Parallel-language versions of the same scenario are separate records sharing scenario_family_id, never translations counted as independent coverage.",
+   "enum": [
+    "en",
+    "kn",
+    "kn_roman"
+   ],
+   "type": "string"
+  },
+  "people": {
+   "description": "Every person in the scenario, with a stable id. A record with a child MUST have a child person entry.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "age_band": {
+      "description": "Optional. Lane 2 vocabulary: minor_0_5 | minor_6_12 | minor_13_17 | adult | senior | unknown.",
+      "type": "string"
+     },
+     "notes": {
+      "description": "Optional plain-words notes, e.g. does not earn; lives with mother.",
+      "type": "string"
+     },
+     "person_id": {
+      "description": "Stable id scoped to the record, e.g. P1, P2. Referenced by facts[].person_id.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "relation": {
+      "description": "Optional, e.g. wife, husband, daughter, maternal grandmother.",
+      "type": "string"
+     },
+     "role": {
+      "description": "Free string; Lane 2 role vocabulary: speaker_claimant | spouse | parent | child | in_law | third_party | other.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "sex": {
+      "description": "Sex of the person. Use unknown when the narrative does not state it.",
+      "enum": [
+       "female",
+       "male",
+       "unknown"
+      ],
+      "type": "string"
+     }
+    },
+    "required": [
+     "person_id",
+     "role",
+     "sex"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "proceedings": {
+   "description": "Every proceeding/case mentioned or implied. May be [] when none exists. Each has its own id so facts bind to it.",
+   "items": {
+    "additionalProperties": false,
+    "properties": {
+     "forum": {
+      "description": "Optional. Lane 2 vocabulary: family_court | magistrate_court | high_court | other | unknown.",
+      "type": "string"
+     },
+     "notes": {
+      "description": "Optional plain-words notes.",
+      "type": "string"
+     },
+     "parties": {
+      "description": "Optional list of person_ids who are parties to this proceeding.",
+      "items": {
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "proceeding_id": {
+      "description": "Stable id scoped to the record, e.g. PR1. Referenced by facts[].proceeding_id and what_they_want.proceeding_id.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "status": {
+      "description": "Free string; Lane 2 status vocabulary: not_filed | being_filed | pending | decree_passed | order_exists | unknown.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "type": {
+      "description": "Kind of proceeding, e.g. maintenance, divorce, custody, domestic_violence. Free string (Lane 2 'kind').",
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "proceeding_id",
+     "type",
+     "status"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "provenance": {
+   "additionalProperties": false,
+   "description": "Generation audit trail. No credential, API key or endpoint may appear in any provenance field — ever.",
+   "properties": {
+    "created": {
+     "description": "Optional creation date, e.g. 2026-12-01.",
+     "type": "string"
+    },
+    "generator_version": {
+     "description": "Generator / prompt version that produced this record, e.g. v8.1. For hand-written samples use a manual marker, e.g. manual-sample-v1.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "seed_scenario_id": {
+     "description": "The abstract scenario this narrative came from, e.g. SC-MAINT-0142. All narratives from one seed share a scenario_family_id.",
+     "minLength": 1,
+     "type": "string"
+    },
+    "source": {
+     "description": "fact_bundle = generated from a structured scenario (the only allowed source for Phase C training data). human_written = Human-300 only, never in training. 'template' is FORBIDDEN in v8 — the enum excludes it, so ingest rejects it.",
+     "enum": [
+      "fact_bundle",
+      "human_written"
+     ],
+     "type": "string"
+    },
+    "text_mentions_act": {
+     "description": "Optional. True when question_text itself mentions an act name or 'section'. At most 20% of records may be true; the split audit checks they are not concentrated in one split.",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "source",
+    "generator_version",
+    "seed_scenario_id"
+   ],
+   "type": "object"
+  },
+  "question_text": {
+   "description": "The ONLY thing the classifier sees at inference time. A natural layman narrative (Lane 2 §2: 30-220 words; no act names, section numbers or legal jargon in >=80% of records). Non-empty.",
+   "minLength": 1,
+   "type": "string"
+  },
+  "scenario_bundle_id": {
+   "description": "Id of the fact bundle / scenario this narrative was generated from (Lane 2 provenance.seed_scenario_id family, e.g. SC-MAINT-0142). All narratives from one bundle share this id.",
+   "minLength": 1,
+   "type": "string"
+  },
+  "scenario_family_id": {
+   "description": "REQUIRED grouping key (Lane C groups on this; plan §2.6). All narratives from one scenario — every paraphrase, every language version — share this id and go to ONE split together. Format SF-<FAMILY>-<NNNN>, e.g. SF-MAINT-0001.",
+   "minLength": 1,
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "8.0",
+   "description": "Optional compat field (Lane 2 §1.1). If present it must be \"8.0\".",
+   "type": "string"
+  },
+  "section_context": {
+   "description": "Full article-section context. Min 1 entry; typically 1-4. One entry per section in expected_sections, plus at most ONE considered-and-rejected entry (applies:false). Meanings/conditions must come from Lane 1 / the graph-10x statutory-meaning file, never invented by the generator.",
+   "items": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "else": {
+       "properties": {
+        "section_id": {
+         "minLength": 1,
+         "type": "string"
+        }
+       },
+       "required": [
+        "section_id"
+       ]
+      },
+      "if": {
+       "properties": {
+        "graph_status": {
+         "const": "missing_from_graph"
+        }
+       },
+       "required": [
+        "graph_status"
+       ]
+      },
+      "then": {
+       "properties": {
+        "applies": {
+         "const": false
+        },
+        "note": {
+         "pattern": "missing_from_graph",
+         "type": "string"
+        },
+        "section_id": {
+         "type": "null"
+        }
+       },
+       "required": [
+        "section_id",
+        "note"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "description": "Full act name, e.g. Bharatiya Nagarik Suraksha Sanhita, 2023. For missing-from-graph keywords this is the real statute name (e.g. Hindu Succession Act, 1956); the act name is a statute citation, not a fabrication.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "act_short": {
+      "description": "Optional short act name, e.g. BNSS, HMA, PWDVA.",
+      "type": "string"
+     },
+     "applies": {
+      "description": "true for sections in expected_sections; false for the (at most one) considered-and-rejected entry. Missing-from-graph entries MUST be false.",
+      "type": "boolean"
+     },
+     "conditions": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       }
+      ],
+      "description": "Conditions the section needs, in plain words (from Lane 1). String or array of strings."
+     },
+     "graph_status": {
+      "description": "Per-keyword verification flag carried into training labels (plan §1 intro / PG-1 G0 item): verified = graph verification_status verified; present_unreviewed = in graph, needs human legal review; present_no_verification_recorded = in graph, no verification_status recorded; present_handoff_only = gap-identified, recognition + handoff, never a confident disposition; present_staged_not_wired = in JSON but staged, not wired to kept_ids (SMA ss.36-38; runtime probe still open, PG-2); missing_from_graph = no section record exists (the 6 M-keywords).",
+      "enum": [
+       "verified",
+       "present_unreviewed",
+       "present_no_verification_recorded",
+       "present_handoff_only",
+       "present_staged_not_wired",
+       "missing_from_graph"
+      ],
+      "type": "string"
+     },
+     "keyword_id": {
+      "description": "Canonical keyword id. The 18 slugs first used in Lane 2 are adopted as canonical here (plan PG-1 item C-04 is a coordinator decision still open; if the coordinator picks a different mapping, this enum is remapped and the schema version bumps). The remaining slugs are Lane-A-defined for Lane 1 keywords that had no Lane 2 slug. Every value resolves through keyword_registry below to a Lane 1 entry number, section ids and graph status.",
+      "enum": [
+       "maintenance_monthly",
+       "maintenance_interim",
+       "maintenance_permanent",
+       "maintenance_enforcement",
+       "dv_compensation",
+       "dv_protection",
+       "dv_definition_pwdva3",
+       "pwdva_procedure",
+       "custody_welfare",
+       "custody_proceedings",
+       "residence_lockout",
+       "stridhan_return",
+       "stridhan_hma27",
+       "joint_property_division",
+       "divorce_contested",
+       "divorce_mutual_consent",
+       "judicial_separation",
+       "restitution_conjugal",
+       "nullity_void_voidable",
+       "sma_matrimonial",
+       "hama_maintenance",
+       "senior_citizen_maintenance",
+       "muslim_personal_law",
+       "non_hindu_divorce",
+       "adoption_relative_child",
+       "adoption_single_parent",
+       "adoption_jj_cara",
+       "child_marriage",
+       "forum_family_court",
+       "family_courts_act",
+       "birth_registration",
+       "succession_intestate",
+       "succession_daughter_share",
+       "succession_will",
+       "transition_bnss_531",
+       "cruelty_dowry_bns85"
+      ],
+      "type": "string"
+     },
+     "meaning": {
+      "description": "Section meaning in plain words, 1-2 sentences, no legal jargon. Source rule: from Lane 1 / graph-10x statutory meaning, or drafted then verified against India Code / the graph meaning — never invented by the generator LLM. CORRECTION (plan §1.2 D1-2): hma-27 meaning is jointly-owned property ONLY; solely-owned Stridhan is outside s.27.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "note": {
+      "description": "Optional note. REQUIRED for missing-from-graph entries and MUST contain the literal string 'missing_from_graph'.",
+      "type": "string"
+     },
+     "section": {
+      "description": "Section number/label as cited in the statute, e.g. 144, 24, 13B, 6, or 'welfare principle'. For missing-from-graph keywords this is the real statutory section (e.g. 3 for PWDVA s.3); it is a citation, not a fabricated graph id.",
+      "minLength": 1,
+      "type": "string"
+     },
+     "section_id": {
+      "description": "Graph section id in graph v4.2 format (e.g. bnss-144, hma-24, welfare-principle) so supervision joins directly to graph routes. MUST be null for missing-from-graph entries (never a fabricated id). Required (non-null string) for all other entries — enforced in allOf below.",
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "why_applies_here": {
+      "description": "Optional but strongly recommended: one sentence tying the section to THIS scenario's bound facts, naming person ids.",
+      "type": "string"
+     }
+    },
+    "required": [
+     "keyword_id",
+     "act",
+     "section",
+     "meaning",
+     "conditions",
+     "applies"
+    ],
+    "type": "object"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
+  "what_they_want": {
+   "additionalProperties": false,
+   "description": "Object naming the proceeding the user asks about (used by Lane B's derivation rule).",
+   "properties": {
+    "proceeding_id": {
+     "description": "The proceeding the user asks about — the proceeding reference Lane B's bound-to-flat derivation rule resolves against (prefer the fact whose proceeding_id matches this one). Null when the user asks about no proceeding. When non-null it MUST reference a proceeding_id in proceedings[] (enforced by validate_sample.py).",
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "relief": {
+     "description": "Optional plain-words relief sought, e.g. monthly maintenance, custody of daughter.",
+     "type": "string"
+    },
+    "summary": {
+     "description": "Optional plain-words summary of what the user wants, e.g. Monthly money to live on.",
+     "type": "string"
+    }
+   },
+   "required": [
+    "proceeding_id"
+   ],
+   "type": "object"
+  },
+  "cluster": {
+   "description": "Lane F2 attribution (2026-11-29): the §5.1 cluster this record belongs to, derived from the family code in the record id / scenario_family_id (EN minimal-pair records via the EN manifest pair links). Optional; present on all v8 corpus records after the F2 pass. Used by ingest check_minimums for the per-cluster minimums.",
+   "enum": [
+    "residence_lockout",
+    "joint_property_stridhan",
+    "custody_welfare",
+    "divorce_stage",
+    "multi_issue",
+    "scope_negation_role",
+    "maintenance_enforcement"
+   ],
+   "type": "string"
+  },
+  "pair_group": {
+   "description": "Lane F2 minimal-pair marking (2026-11-29): '{lang}:{pair_id}' shared by exactly the two records of a mechanically verified minimal pair (V1 rule: bound-fact maps differ in exactly one (fact_key, person_id)). Present ONLY on verified-pair members; a claimed pair that fails V1 carries no pair_group (claim withdrawn, not fudged).",
+   "minLength": 1,
+   "type": "string"
+  },
+  "enums": {
+   "type": "object",
+   "description": "Record-level enum-head bindings (Fix Lane 3, P2). Key -> value string; a missing key means the loader derives the enum from people/facts. Optional: not in `required`.",
+   "properties": {
+    "claimant_sex": {
+     "type": "string",
+     "enum": [
+      "F",
+      "M",
+      "U"
+     ]
+    },
+    "claimant_role": {
+     "type": "string",
+     "enum": [
+      "spouse",
+      "parent",
+      "child",
+      "other"
+     ]
+    },
+    "modality_time": {
+     "type": "string",
+     "enum": [
+      "present",
+      "past",
+      "future",
+      "hypothetical",
+      "quoted"
+     ]
+    },
+    "governing_act": {
+     "type": "string",
+     "enum": [
+      "muslim",
+      "christian",
+      "parsi",
+      "foreign-marriage",
+      "hma",
+      "sma",
+      "unknown"
+     ]
+    },
+    "child_age_band": {
+     "type": "string",
+     "enum": [
+      "under_five",
+      "five_or_over",
+      "unknown"
+     ]
+    },
+    "lived_apart_duration": {
+     "type": "string",
+     "enum": [
+      "lt_1_year",
+      "ge_1_year",
+      "unknown"
+     ]
+    },
+    "issuing_statute": {
+     "type": "string",
+     "enum": [
+      "bnss-144",
+      "crpc-125",
+      "hma-24",
+      "hma-25",
+      "pwdva-20",
+      "mwpsc-2007",
+      "unknown"
+     ]
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "scenario_bundle_id",
+  "scenario_family_id",
+  "language",
+  "question_text",
+  "in_scope",
+  "people",
+  "proceedings",
+  "section_context",
+  "facts",
+  "expected_sections",
+  "what_they_want",
+  "provenance"
+ ],
+ "title": "Laya v8 training record schema",
+ "type": "object"
+}

@@ -232,6 +232,11 @@ BRIDGE_DERIVED_KEYS = frozenset({
     "stridhan_safe_in_own_possession",
     "urgent_safety_risk",
     "violence_negated",
+    # Fix Lane 3 (P2): derived in derive_dead_keys (graph) and delegated
+    # here; void_voidable_ground is derived inline below (string value).
+    "domestic_violence_prima_facie",
+    "existing_orders",
+    "void_voidable_ground",
 })
 
 
@@ -332,6 +337,29 @@ def _attach_bridge_facts(
             key="judicial_separation_act", status="unknown", value=None,
             source="classifier_bridge_default", confidence=0.0,
         )
+    # Fix Lane 3 (P2): void_voidable_ground is a string-valued shared
+    # derivation (not a bool, so it cannot live in derive_dead_keys):
+    # "void" when a void-marriage declaration is asked, "voidable"
+    # when a fraud annulment is asked, "unknown" otherwise. Both
+    # supported at once is a conflict — recorded as unknown, never
+    # guessed.
+    if "void_voidable_ground" not in facts:
+        _void = _is_sup("marriage_void_asked")
+        _voidable = _is_sup("annulment_fraud_asked")
+        if _void and not _voidable:
+            facts["void_voidable_ground"] = FactEvidence(
+                key="void_voidable_ground", status="supported",
+                value="void", source="classifier_bridge", confidence=1.0)
+        elif _voidable and not _void:
+            facts["void_voidable_ground"] = FactEvidence(
+                key="void_voidable_ground", status="supported",
+                value="voidable", source="classifier_bridge",
+                confidence=1.0)
+        else:
+            facts["void_voidable_ground"] = FactEvidence(
+                key="void_voidable_ground", status="unknown",
+                value="unknown", source="classifier_bridge",
+                confidence=0.0)
 
 
 _COUPLED_ISSUE_FACT: tuple[tuple[str, str], ...] = (
@@ -572,10 +600,37 @@ def _enums_from_facts(facts: dict[str, Any]) -> dict[str, Any]:
     sex_code = {"female": "F", "male": "M"}.get(str(sex), "U")
     role = _fact_value("claimant_role") or "unknown"
     role_val = str(role) if str(role) in ("spouse", "parent", "child", "other") else "other"
+    # Fix Lane 3 (P2): the new enum heads, derived from the evidence
+    # facts on the rule-based path. governing_act comes from the two
+    # solemnized-under heads (both supported = conflict -> unknown);
+    # child_age_band / lived_apart_duration / issuing_statute come
+    # from the evidence module's own enum-valued facts when present.
+    gov = _fact_value("governing_act")
+    if not isinstance(gov, str) or gov not in (
+            "muslim", "christian", "parsi", "foreign-marriage",
+            "hma", "sma", "unknown"):
+        _hma = facts.get("marriage_solemnized_under_hma")
+        _sma = facts.get("marriage_solemnized_under_sma")
+        _hma_sup = isinstance(_hma, FactEvidence) and _hma.status == "supported"
+        _sma_sup = isinstance(_sma, FactEvidence) and _sma.status == "supported"
+        gov = ("hma" if _hma_sup and not _sma_sup else
+               "sma" if _sma_sup and not _hma_sup else "unknown")
+    cab = _fact_value("child_age_band")
+    cab_val = str(cab) if str(cab) in ("under_five", "five_or_over") else "unknown"
+    lad = _fact_value("lived_apart_duration")
+    lad_val = str(lad) if str(lad) in ("lt_1_year", "ge_1_year") else "unknown"
+    ist = _fact_value("issuing_statute")
+    ist_val = (str(ist) if str(ist) in ("bnss-144", "crpc-125", "hma-24",
+                                        "hma-25", "pwdva-20", "mwpsc-2007")
+               else "unknown")
     return {
         "claimant_sex": {"value": sex_code, "confidence": _fact_conf("claimant_sex")},
         "claimant_role": {"value": role_val, "confidence": _fact_conf("claimant_role")},
         "modality_time": {"value": "present", "confidence": 0.0},
+        "governing_act": {"value": gov, "confidence": _fact_conf("governing_act")},
+        "child_age_band": {"value": cab_val, "confidence": _fact_conf("child_age_band")},
+        "lived_apart_duration": {"value": lad_val, "confidence": _fact_conf("lived_apart_duration")},
+        "issuing_statute": {"value": ist_val, "confidence": _fact_conf("issuing_statute")},
     }
 
 

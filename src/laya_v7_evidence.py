@@ -706,6 +706,241 @@ def judicial_separation_intent(text: str) -> str | None:
     return "denied" if retracts else None
 
 
+# ---------------------------------------------------------------------------
+# Fix Lane 3 (P2, 2026-11-30): regexes + parsers for the P2 fact keys.
+# Each pattern is deliberately narrow (ask-anchored where the key is an
+# ask); a bare mention must not mint an ask. Kannada/Kanglish text has
+# no anchors here (Lane B: the evidence module is English-regex only) —
+# the classifier heads are the KN/Kanglish producers for these keys.
+# ---------------------------------------------------------------------------
+_WORD_NUM = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+             "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
+             "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
+             "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
+             "twenty": 20}
+_MONTH_NUM = {"january": 1, "february": 2, "march": 3, "april": 4, "may": 5,
+              "june": 6, "july": 7, "august": 8, "september": 9,
+              "october": 10, "november": 11, "december": 12,
+              "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7,
+              "aug": 8, "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12}
+
+
+def _word_or_digit_to_int(tok: str | None) -> int | None:
+    if tok is None:
+        return None
+    tok = tok.strip().lower()
+    if tok.isdigit():
+        return int(tok)
+    return _WORD_NUM.get(tok)
+
+
+_NUM_WORD = (r"(?:\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|"
+             r"eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)")
+_CHILD_AGE_TOKEN_RE = re.compile(
+    r"\b(" + _NUM_WORD + r")(?:\.\d+)?\s*-?\s*(?:years?|yrs?)\s*-?\s*old\b"
+    r"|\baged\s+(" + _NUM_WORD + r")\b"
+    r"|\b(\d{1,2})\s*months?\s*old\b",
+    re.I,
+)
+_CHILD_WORD_RE = re.compile(
+    r"\b(?:child|children|kids?|son|daughter|baby|toddler|infant|newborn|minor|girl|boy)\b", re.I)
+_PARENT_WORD_RE = re.compile(
+    r"\b(?:mother|father|parent|in-?laws?|husband|wife|grandmother|grandfather)\b", re.I)
+
+
+def _child_ages_years(text: str) -> list[int]:
+    """Ages (whole years) stated for a CHILD, or []. An age token counts
+    iff the nearest child word is closer than the nearest parent/adult
+    word — so \"my 70-year-old mother\" never mints a child age, while
+    \"my 4-year-old daughter\" counts even when \"husband\" appears later
+    in the same sentence. Months-old counts as 0."""
+    def _nearest(pat: re.Pattern[str], start: int, end: int) -> int | None:
+        best: int | None = None
+        for w in pat.finditer(text):
+            if w.end() <= start:
+                d = start - w.end()
+            elif w.start() >= end:
+                d = w.start() - end
+            else:
+                d = 0
+            best = d if best is None else min(best, d)
+        return best
+
+    ages: list[int] = []
+    for m in _CHILD_AGE_TOKEN_RE.finditer(text):
+        dc = _nearest(_CHILD_WORD_RE, m.start(), m.end())
+        if dc is None:
+            continue
+        dp = _nearest(_PARENT_WORD_RE, m.start(), m.end())
+        if dp is not None and dp < dc:
+            continue
+        if m.group(3) is not None:
+            ages.append(0)
+            continue
+        n = _word_or_digit_to_int(m.group(1) or m.group(2))
+        if n is not None:
+            ages.append(n)
+    return ages
+
+
+_LIVED_APART_RE = re.compile(
+    r"\blived\s+apart\s+for\s+(?:only\s+)?(" + _NUM_WORD + r"|twenty)\s*(months?|years?)\b"
+    r"|\bseparat\w*\s+for\s+(?:only\s+)?(" + _NUM_WORD + r"|twenty)\s*(months?|years?)\b",
+    re.I,
+)
+
+
+def _lived_apart_duration_value(text: str) -> str:
+    """'lt_1_year' / 'ge_1_year' / 'unknown' from a stated separation."""
+    for m in _LIVED_APART_RE.finditer(text):
+        num = m.group(1) or m.group(3)
+        unit = m.group(2) or m.group(4)
+        n = _word_or_digit_to_int(num)
+        if n is None:
+            continue
+        months = n * 12 if unit.startswith("year") else n
+        return "ge_1_year" if months >= 12 else "lt_1_year"
+    # Number-less forms: "lived apart for over a year" / "for a year".
+    if re.search(r"\b(?:lived\s+apart|separat\w*)\s+for\s+(?:over\s+|more\s+than\s+)?a\s+year\b|\b(?:lived\s+apart|separat\w*)\s+for\s+a\s+year\s+or\s+more\b", text, re.I):
+        return "ge_1_year"
+    if re.search(r"\b(?:lived\s+apart|separat\w*)\s+for\s+(?:less\s+than\s+|under\s+)a\s+year\b", text, re.I):
+        return "lt_1_year"
+    return "unknown"
+
+
+_DATE_TOKEN_RE = re.compile(
+    r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{4})\b"
+    r"|\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{1,2})(?:st|nd|rd|th)?\s*,?\s+(\d{4})\b"
+    r"|\b(\d{4})-(\d{1,2})-(\d{1,2})\b"
+    r"|\b(\d{1,2})/(\d{1,2})/(\d{4})\b",
+    re.I,
+)
+
+
+def _parse_date_token(m: re.Match[str]) -> str | None:
+    """One date token -> ISO 'YYYY-MM-DD', or None. Slash form is D/M/Y
+    (Indian convention)."""
+    try:
+        if m.group(1) is not None:
+            d, mon, y = int(m.group(1)), _MONTH_NUM[m.group(2).lower()], int(m.group(3))
+        elif m.group(4) is not None:
+            mon, d, y = _MONTH_NUM[m.group(4).lower()], int(m.group(5)), int(m.group(6))
+        elif m.group(7) is not None:
+            y, mon, d = int(m.group(7)), int(m.group(8)), int(m.group(9))
+        else:
+            d, mon, y = int(m.group(10)), int(m.group(11)), int(m.group(12))
+        if not (1 <= mon <= 12 and 1 <= d <= 31 and 1900 <= y <= 2100):
+            return None
+        return f"{y:04d}-{mon:02d}-{d:02d}"
+    except (ValueError, KeyError):
+        return None
+
+
+def _find_date_near(text: str, anchor_re: re.Pattern[str], window: int = 60) -> str | None:
+    """First ISO date within `window` chars after an anchor match."""
+    for a in anchor_re.finditer(text):
+        seg = text[a.end():a.end() + window]
+        m = _DATE_TOKEN_RE.search(seg)
+        if m:
+            iso = _parse_date_token(m)
+            if iso:
+                return iso
+    return None
+
+
+# P2 ask / category anchors (narrow; see the P2 report for semantics).
+_TEMPORARY_CUSTODY_RE = re.compile(
+    r"\btemporar\w*\b.{0,40}\b(?:custody|care)\b|\b(?:custody|care)\b.{0,40}\btemporar\w*\b", re.I)
+_PROTECTION_ASK_RE = re.compile(
+    r"\b(?:protect\s+me|protection\s+order|protective\s+order|"
+    r"stop\s+(?:him|her|them)\s+from\s+(?:threatening|hurting|harming|beating|harassing)|"
+    r"make\s+(?:him|her|them)\s+stop\s+(?:threatening|hurting|harming)|"
+    r"i\s+(?:want|need)\s+protection)\b", re.I)
+_LOCKOUT_THREAT_RE = re.compile(
+    r"\bthreaten\w*\s+to\s+(?:throw|lock|kick|push|evict)\b|"
+    r"\b(?:says?|said|told\s+me)\b[^.!?;]{0,45}\b(?:will\s+)?(?:throw\s+(?:me|us)\s+out|lock\s+(?:me|us)\s+out|change\s+the\s+locks)\b|"
+    r"\bthreats?\s+to\s+(?:throw|lock)\b", re.I)
+_PENDING_DV_RE = re.compile(
+    r"\b(?:dv|domestic\s+violence)\s+(?:case|matter|petition|proceeding)\b.{0,35}\b(?:pending|going\s+on|ongoing|running|being\s+heard)\b", re.I)
+_MAINT_ASK_RE = re.compile(
+    r"\b(?:want|need|ask(?:ing)?|seek(?:ing)?|claim(?:ing)?)\b[^.!?;]{0,45}\b(?:maintenance|monthly\s+(?:money|support|amount)|money\s+every\s+month)\b", re.I)
+_MAINT_NO_ASK_RE = re.compile(
+    r"\b(?:do\s+not|don['’]t|never|not)\s+(?:want|need|ask)\b[^.!?;]{0,30}\b(?:money|maintenance)\b|"
+    r"\b(?:manages?|managing)\s+well\b|\bgives?\s+me\s+money\s+every\s+month\b", re.I)
+_INJURY_COST_RE = re.compile(
+    r"\b(?:hospital\s+bills?|medical\s+(?:bills?|expenses?|treatment|costs?)|treatment\s+costs?|"
+    r"money\s+for\s+(?:my|the|his|her)\s+(?:treatment|medicines?|hospital)|injur\w+\s+(?:treatment|hospital))\b", re.I)
+_VOID_ASK_RE = re.compile(
+    r"\bdeclare\b[^.!?;]{0,35}\bmarriage\s+void\b|\bmarriage\s+(?:was\s+)?never\s+valid\b|"
+    r"\bvoid\s+(?:my\s+)?marriage\b|\bmarriage\s+is\s+void\b", re.I)
+_ANNUL_FRAUD_RE = re.compile(
+    r"\bannul\w*\b[^.!?;]{0,45}\b(?:fraud|cheated|lied|deceived)\b|"
+    r"\bconsent\s+was\s+(?:got|obtained|taken)\s+by\s+fraud\b", re.I)
+_ADOPTION_ASK_RE = re.compile(
+    r"\b(?:want|wish|would\s+like|planning)\s+to\s+adopt\b|\badopt\s+(?:a|an|my|the)\s+(?:child|baby|orphan)\b", re.I)
+_CHILD_MARRIAGE_RE = re.compile(
+    r"\bmarriage\s+is\s+being\s+fixed\b|"
+    r"\b(?:stop|prevent)\b[^.!?;]{0,35}\bmarriage\b[^.!?;]{0,25}\b(?:daughter|minor|child|girl)\b|"
+    r"\bdaughter\s+is\s+(?:1[0-7])\b[^.!?;]{0,35}\bmarriage\b", re.I)
+_BIRTH_REG_RE = re.compile(
+    r"\bregister\b[^.!?;]{0,30}\b(?:birth|baby|child)\b|\bbirth\s+registration\b|"
+    r"\bget\s+(?:a\s+)?birth\s+certificate\s+(?:issued|made|registered)\b|"
+    r"\bbirth\s+was\s+(?:never\s+)?registered\b|\bhow\s+do\s+i\s+register\b", re.I)
+_SUCCESSION_SHARE_RE = re.compile(
+    r"\b(?:father['’]s|mother['’]s|husband['’]s)\s+(?:property|house|estate)\s+share\b|"
+    r"\bshare\s+of\s+(?:my\s+)?(?:father['’]s|mother['’]s|husband['’]s)\s+(?:property|house|estate)\b|"
+    r"\bmy\s+(?:father|mother)\s+died\b[^.!?;]{0,40}\b(?:share|property)\b|"
+    r"\bequal\s+share\s+of\s+(?:his|her|my|the)\s+(?:house|property|estate)\b|"
+    r"\bdo\s+i\s+get\s+(?:an\s+)?equal\s+share\b", re.I)
+_WILL_VALIDITY_RE = re.compile(
+    r"\b(?:is|was)\s+(?:the|this|his|her|my)\s+will\s+valid\b|\bwill\s+validity\b|"
+    r"\bchallenge\b[^.!?;]{0,25}\bwill\b|\bwill\s+leaving\s+everything\b", re.I)
+_HARM_PHYSICAL_RE = re.compile(
+    r"\b(?:beats?|hits?|slaps?|punches?|kicks?|assaults?|physically\s+(?:abuses?|hurts?|harms?))\b", re.I)
+_HARM_SEXUAL_RE = re.compile(
+    r"\b(?:sexual\s+(?:abuse|assault|harassment)|forces?\s+me\s+(?:for\s+sex|into\s+sex|to\s+have\s+sex)|sexually\s+(?:abuses?|assaults?|harasses?))\b", re.I)
+_HARM_VERBAL_RE = re.compile(
+    r"\b(?:insults?|verbally\s+abuses?|shouts?\s+at\s+me|humiliates?|threatens?\s+to\s+(?:kill|harm|hurt|beat)|threatened\s+to\s+(?:kill|harm|hurt|beat)|threats?\s+to\s+(?:kill|harm|hurt|beat))\b", re.I)
+_HARM_ECONOMIC_RE = re.compile(
+    r"\b(?:controls?\s+(?:all\s+)?(?:the\s+)?money|won['’]t\s+let\s+me\s+work|takes?\s+my\s+(?:salary|earnings|money)|"
+    r"stops?\s+me\s+from\s+working|does\s+not\s+give\s+me\s+(?:any\s+)?money\s+for)\b", re.I)
+_FAMILY_COURT_RE = re.compile(r"\bfamily\s+court\b", re.I)
+_FORUM_AGGRIEVED_RE = re.compile(r"\bI\s+(?:live|reside|stay)\s+in\b", re.I)
+_FORUM_CAUSE_RE = re.compile(r"\b(?:it\s+happened|this\s+happened|the\s+incident)\s+in\b", re.I)
+_FORUM_LAST_RESIDED_RE = re.compile(
+    r"\b(?:we\s+)?last\s+(?:lived|resided|stayed)\s+together\s+in\b|\bwe\s+last\s+lived\b", re.I)
+_FORUM_MARRIAGE_RE = re.compile(r"\bmarried\s+in\b|\bmarriage\s+(?:took\s+place|happened)\s+in\b", re.I)
+_FORUM_RESIDENCE_RE = re.compile(r"\b(?:my|our|his|her)\s+(?:residence|home)\s+is\s+in\b|\bresides?\s+in\b", re.I)
+_FORUM_RESPONDENT_RE = re.compile(r"\b(?:he|she|my\s+husband|my\s+wife)\s+(?:lives?|resides?|stays?)\s+in\b", re.I)
+_PENDING_1JUL_RE = re.compile(
+    r"\bpending\b[^.!?;]{0,40}\b(?:1\s*(?:st)?\s*(?:July|Jul)|July\s+2024|new\s+law\s+came)\b|"
+    r"\bfiled\s+before\s+(?:1\s*(?:st)?\s*)?(?:July|Jul)\s+2024\b|"
+    r"\bcase\s+was\s+(?:pending|going\s+on)\s+when\s+the\s+new\s+law\b", re.I)
+_LEGACY_ORDER_RE = re.compile(
+    r"\border\s+(?:passed|made)\s+under\b[^.!?;]{0,25}\b(?:crpc|125|old\s+law)\b|"
+    r"\bcrpc\s+(?:s\.?\s*)?125\b[^.!?;]{0,25}\border\b", re.I)
+_DATES_CONFLICT_RE = re.compile(
+    r"\bdates?\s+(?:do\s+not|don't|does\s+not)\s+match\b|\bcontradict\w*\s+dates?\b|"
+    r"\bdifferent\s+dates?\s+on\b|\btwo\s+different\s+(?:filing\s+)?dates?\b", re.I)
+_ISSUING_STATUTE_RE = re.compile(
+    r"\border\s+under\s+(?:bnss|crpc)\s*(?:s\.?\s*)?(144|125)\b|"
+    r"\b(bnss)\s*(?:s\.?\s*)?144\b|\b(crpc)\s*(?:s\.?\s*)?125\b|"
+    r"\bhma\s*(?:s\.?\s*)?(24|25)\b|\bpwdva\s*(?:s\.?\s*)?20\b|\bmwpsc\b", re.I)
+_ISSUING_FORUM_RE = re.compile(
+    r"\b(family\s+court|magistrate(?:'s)?\s+court|district\s+court)\b[^.!?;]{0,30}\b(?:passed|ordered|made|gave|granted)\b|"
+    r"\b(?:passed|ordered|made|gave|granted)\b[^.!?;]{0,30}\bby\s+the\s+(family\s+court|magistrate(?:'s)?\s+court|district\s+court)\b", re.I)
+_ORDER_STATUTE_144_RE = re.compile(
+    r"\bmaintenance\s+order\s+under\s+bnss\s*(?:s\.?\s*)?144\b|\border\s+under\s+bnss\s*(?:s\.?\s*)?144\b", re.I)
+_REGISTERED_MARRIAGE_RE = re.compile(r"\bregistered\s+marriage\b", re.I)
+_SMA_ACT_RE = re.compile(r"\b(?:special\s+marriage\s+act|sma)\b", re.I)
+_MUSLIM_ACT_RE = re.compile(r"\bmuslim\b", re.I)
+_CHRISTIAN_ACT_RE = re.compile(r"\b(?:christian\s+divorce|indian\s+divorce\s+act|divorce\s+act)\b", re.I)
+_PARSI_ACT_RE = re.compile(r"\bparsi\b", re.I)
+_FOREIGN_MARRIAGE_RE = re.compile(r"\bforeign\s+marriage\b", re.I)
+_FILED_ANCHOR_RE = re.compile(
+    r"\bfiled\s+(?:the\s+)?(?:case|petition|application)?\s*(?:on|in)\b|\bfiling\s+date\b", re.I)
+
+
 def extract_grounded_v7(
     raw_text: str,
     *,
@@ -1060,6 +1295,185 @@ def extract_grounded_v7(
     if has_oos and not _family_claim and in_scope_ev.value is True:
         in_scope_ev = _fact("in_scope", "denied", False)
 
+    # ------------------------------------------------------------------
+    # Fix Lane 3 (P2) signals. Narrow by construction; a bare mention
+    # never mints an ask. Location/forum keys and the no-anchor keys
+    # (reconciled_dates, new_route_same_claimant) default to "unknown",
+    # not "denied" — absence of a place mention is not a denial.
+    # ------------------------------------------------------------------
+    _child_ages = _child_ages_years(active_text)
+    _baby_toddler = bool(re.search(r"\b(?:baby|toddler|infant|newborn)\b", active_text, re.I))
+    if _child_ages:
+        _youngest = min(_child_ages)
+        _mcuf_st = "supported" if _youngest < 5 else "denied"
+        _mcuf_val = _youngest < 5
+        _cab_val = "under_five" if _youngest < 5 else "five_or_over"
+    elif _baby_toddler and has_child_mention:
+        _mcuf_st, _mcuf_val, _cab_val = "supported", True, "under_five"
+    else:
+        _mcuf_st, _mcuf_val, _cab_val = "unknown", None, "unknown"
+
+    _acts: set[str] = set()
+    if _HMA_ACT_RE.search(active_text):
+        _acts.add("hma")
+    if _SMA_ACT_RE.search(active_text) or _REGISTERED_MARRIAGE_RE.search(active_text):
+        _acts.add("sma")
+    if _MUSLIM_ACT_RE.search(active_text):
+        _acts.add("muslim")
+    if _CHRISTIAN_ACT_RE.search(active_text):
+        _acts.add("christian")
+    if _PARSI_ACT_RE.search(active_text):
+        _acts.add("parsi")
+    if _FOREIGN_MARRIAGE_RE.search(active_text):
+        _acts.add("foreign-marriage")
+    # Exactly one Act signal -> that Act; none or conflicting -> unknown.
+    _gov_val = next(iter(_acts)) if len(_acts) == 1 else "unknown"
+    _gov_conf_st = "supported" if _acts else "denied"
+
+    _lockout_threat = bool(_LOCKOUT_THREAT_RE.search(active_text))
+    # _COERCIVE_LOCKOUT_RE also matches threat phrasing ("threatening
+    # to throw me out"), so a completed lockout is checked on
+    # threat-masked text; the bare coercive_lockout fact is untouched.
+    _completed_lockout = bool(_COERCIVE_LOCKOUT_RE.search(
+        _LOCKOUT_THREAT_RE.sub(" ", lockout_text)))
+    _lockout_threat_only_st = ("supported" if _lockout_threat and not _completed_lockout
+                               else "denied" if _completed_lockout else "unknown")
+
+    _protection_st = "supported" if _PROTECTION_ASK_RE.search(active_text) else "denied"
+    _pending_dv_st = "supported" if _PENDING_DV_RE.search(active_text) else "denied"
+    # maintenance_asked: an explicit ask, or a money claim that is not
+    # an injury-cost claim (pwdva-20) and not enforcement of an existing
+    # order — both are money asks of a different kind.
+    if _MAINT_NO_ASK_RE.search(active_text):
+        _maint_asked_st = "denied"
+    elif (_MAINT_ASK_RE.search(active_text)
+          or (money_fact and not _INJURY_COST_RE.search(active_text)
+              and not existing_order)):
+        _maint_asked_st = "supported"
+    else:
+        _maint_asked_st = "unknown"
+    _injury_cost_st = "supported" if _INJURY_COST_RE.search(active_text) else "denied"
+    _void_asked_st = "supported" if _VOID_ASK_RE.search(active_text) else "denied"
+    _annul_fraud_st = "supported" if _ANNUL_FRAUD_RE.search(active_text) else "denied"
+    _temp_custody_st = ("supported" if _TEMPORARY_CUSTODY_RE.search(active_text) and custody_claim
+                        else "denied")
+    _lad_val = _lived_apart_duration_value(active_text)
+    # Fix Lane 3 (P2): judicial_separation_requested and the
+    # judicial_separation issue follow judicial_separation_intent() —
+    # the runtime's tested authority for this intent — NOT the bare
+    # js_only literal match. The helper masks quotes, third-party and
+    # hypothetical contexts and returns requested/denied/uncertain/None;
+    # None (no personal JS content, e.g. "My sister wants judicial
+    # separation.") maps to unknown, and the issue is OMITTED then, so
+    # the runtime's confirmation gate cannot award the route from a
+    # third-party mention or a bare "Yes.".
+    _js_intent = judicial_separation_intent(text)
+    # Same conflict rule as the runtime (laya_runtime.py): a JS request
+    # in the same turn as a divorce request is uncertain, not requested
+    # — otherwise the supported fact would override the abstention and
+    # award hma-10 for "I want judicial separation. I want a divorce
+    # too.". divorce_asked is the evidence-side divorce signal.
+    if _js_intent == "requested" and divorce_asked:
+        _js_intent = "uncertain"
+    _js_req_st = {"requested": "supported", "denied": "denied",
+                  "uncertain": "uncertain"}.get(_js_intent, "unknown")
+    # Harm categories (M6 definitional gate). Status is "supported" when
+    # the category is anchored, else "unknown" — NEVER "denied" by
+    # default: the v7.2 safety module treats a denied harm_* as a
+    # positive "harm denied" finding, which would suppress pwdva-18 and
+    # the safety escalation on every text that merely omits the
+    # category (e.g. a death threat with no stated beating). Anchors
+    # run on vio_text (the negation-masked text the violence fact
+    # uses), so "has never threatened to kill me" does not mint a harm.
+    _harm_phys_st = "supported" if _HARM_PHYSICAL_RE.search(vio_text) else "unknown"
+    _harm_sex_st = "supported" if _HARM_SEXUAL_RE.search(vio_text) else "unknown"
+    _harm_verb_st = "supported" if _HARM_VERBAL_RE.search(vio_text) else "unknown"
+    _harm_econ_st = ("supported" if (_HARM_ECONOMIC_RE.search(vio_text)
+                                     or _PWDVA_ECONOMIC_CONTROL_RE.search(vio_text))
+                     else "unknown")
+    _prima_facie_st = ("supported" if (_harm_phys_st == "supported" or _harm_sex_st == "supported"
+                                      or _harm_verb_st == "supported" or _harm_econ_st == "supported")
+                       and dom_rel else "denied")
+    _adoption_st = "supported" if _ADOPTION_ASK_RE.search(active_text) else "denied"
+    _child_marr_st = "supported" if _CHILD_MARRIAGE_RE.search(active_text) else "denied"
+    _birth_reg_st = "supported" if _BIRTH_REG_RE.search(active_text) else "denied"
+    _succ_share_st = "supported" if _SUCCESSION_SHARE_RE.search(active_text) else "denied"
+    _will_valid_st = "supported" if _WILL_VALIDITY_RE.search(active_text) else "denied"
+
+    _family_court_st = "supported" if _FAMILY_COURT_RE.search(active_text) else "unknown"
+    _forum_aggr_st = "supported" if _FORUM_AGGRIEVED_RE.search(active_text) else "unknown"
+    _forum_cause_st = "supported" if _FORUM_CAUSE_RE.search(active_text) else "unknown"
+    _forum_last_st = "supported" if _FORUM_LAST_RESIDED_RE.search(active_text) else "unknown"
+    _forum_marr_st = "supported" if _FORUM_MARRIAGE_RE.search(active_text) else "unknown"
+    _forum_res_st = "supported" if _FORUM_RESIDENCE_RE.search(active_text) else "unknown"
+    _forum_resp_st = "supported" if _FORUM_RESPONDENT_RE.search(active_text) else "unknown"
+    _pending_1jul_st = "supported" if _PENDING_1JUL_RE.search(active_text) else "unknown"
+    _legacy_order_st = "supported" if _LEGACY_ORDER_RE.search(active_text) else "unknown"
+    _dates_conflict_st = "supported" if _DATES_CONFLICT_RE.search(active_text) else "unknown"
+
+    _ist_val = "unknown"
+    _ist_m = _ISSUING_STATUTE_RE.search(active_text)
+    if _ist_m:
+        _ist_raw = _ist_m.group(0).lower()
+        if _ist_m.group(1) in ("144", "125"):
+            _ist_val = "bnss-144" if "bnss" in _ist_raw else "crpc-125"
+        elif _ist_m.group(2):
+            _ist_val = "bnss-144"
+        elif _ist_m.group(3):
+            _ist_val = "crpc-125"
+        elif _ist_m.group(4):
+            _ist_val = f"hma-{_ist_m.group(4)}"
+        elif "pwdva" in _ist_raw:
+            _ist_val = "pwdva-20"
+        elif "mwpsc" in _ist_raw:
+            _ist_val = "mwpsc-2007"
+    _forum_m = _ISSUING_FORUM_RE.search(active_text)
+    _forum_phrase = (_forum_m.group(1) or _forum_m.group(2)).lower() if _forum_m else None
+    _order_144_st = "supported" if _ORDER_STATUTE_144_RE.search(active_text) else "unknown"
+
+    # Typed date extraction (ISO strings; None when unstated).
+    _filing_iso = _find_date_near(active_text, _FILED_ANCHOR_RE)
+    _conduct_iso: str | None = None
+    for _cl in clauses:
+        if _VIOLENCE_RE.search(_cl) or _COERCIVE_LOCKOUT_RE.search(_cl):
+            _dm = _DATE_TOKEN_RE.search(_cl)
+            if _dm:
+                _conduct_iso = _parse_date_token(_dm)
+                if _conduct_iso:
+                    break
+    _period_start_iso: str | None = None
+    _period_end_iso: str | None = None
+    _pm = re.search(r"\bperiod\b[^.!?;]{0,60}", active_text, re.I)
+    if _pm:
+        _dates = [_parse_date_token(dm) for dm in _DATE_TOKEN_RE.finditer(_pm.group(0))]
+        _dates = [d for d in _dates if d]
+        if len(_dates) >= 2:
+            _period_start_iso, _period_end_iso = _dates[0], _dates[1]
+    _ev_orders: list[dict[str, Any]] = []
+    # Same bare-order rule as the graph derivation, tightened (Fix Lane
+    # 3 regression, test_new_maintenance_order): a structured entry is
+    # assembled only when an ISSUED order is evidenced — an ORDER_ISSUED
+    # anchor, an issuing-forum phrase, or a legacy verdict. A bare
+    # statute name is NOT enough: "apply for a new BNSS 144 maintenance
+    # order" names the statute under which a NEW order is sought, and
+    # the pre-existing prospective regex misses that statute-interleaved
+    # form, so existing_order is already True there — minting an entry
+    # from the statute alone would engage the double-recovery guard and
+    # drop bnss-144 for a new-order ask.
+    if existing_order and (bool(ORDER_ISSUED.search(active_text))
+                          or _forum_phrase or _legacy_order_st == "supported"):
+        _ev_orders.append({
+            "issuing_statute": _ist_val,
+            "issuing_forum": _forum_phrase,
+            "order_date": None,
+            "claimant": None,
+            "period_start": None,
+            "period_end": None,
+            "application_pending": False,
+            "arrears_claimed": bool(_ARREARS_VARY_RE.search(active_text)),
+            "legacy_order_procedure_verified": _legacy_order_st == "supported",
+        })
+
     facts: dict[str, Any] = {
         "in_scope": in_scope_ev,
         "domestic_relationship": _fact("domestic_relationship", "supported" if dom_rel else "denied", dom_rel),
@@ -1125,6 +1539,65 @@ def extract_grounded_v7(
         "no_dispute_empty": _fact("no_dispute_empty", "supported" if no_dispute_empty else "denied", no_dispute_empty),
     }
 
+    # Fix Lane 3 (P2) facts. Enum-valued heads carry their value as a
+    # string; date keys carry an ISO date string; existing_orders carries
+    # the structured list (same shape as the graph's derivation).
+    facts.update({
+        "minor_child_under_five": _fact("minor_child_under_five", _mcuf_st, _mcuf_val),
+        "governing_act": _fact("governing_act", "supported" if _gov_val != "unknown" else "unknown", _gov_val),
+        "marriage_solemnized_under_hma": _fact("marriage_solemnized_under_hma", "supported" if "hma" in _acts else "denied", "hma" in _acts),
+        "marriage_solemnized_under_sma": _fact("marriage_solemnized_under_sma", "supported" if "sma" in _acts else "denied", "sma" in _acts),
+        "governing_act_confirmed": _fact("governing_act_confirmed", _gov_conf_st, bool(_acts)),
+        "lockout_is_threat_only": _fact("lockout_is_threat_only", _lockout_threat_only_st, _lockout_threat_only_st == "supported"),
+        "protection_asked": _fact("protection_asked", _protection_st, _protection_st == "supported"),
+        "pending_dv_proceeding": _fact("pending_dv_proceeding", _pending_dv_st, _pending_dv_st == "supported"),
+        "maintenance_asked": _fact("maintenance_asked", _maint_asked_st, _maint_asked_st == "supported"),
+        "injury_medical_cost": _fact("injury_medical_cost", _injury_cost_st, _injury_cost_st == "supported"),
+        "marriage_void_asked": _fact("marriage_void_asked", _void_asked_st, _void_asked_st == "supported"),
+        "annulment_fraud_asked": _fact("annulment_fraud_asked", _annul_fraud_st, _annul_fraud_st == "supported"),
+        "void_voidable_ground": _fact("void_voidable_ground", "supported" if _void_asked_st == "supported" else "supported" if _annul_fraud_st == "supported" else "unknown", "void" if _void_asked_st == "supported" else "voidable" if _annul_fraud_st == "supported" else "unknown"),
+        "temporary_custody_asked": _fact("temporary_custody_asked", _temp_custody_st, _temp_custody_st == "supported"),
+        "lived_apart_duration": _fact("lived_apart_duration", "supported" if _lad_val != "unknown" else "unknown", _lad_val),
+        "judicial_separation_requested": _fact("judicial_separation_requested", _js_req_st, _js_req_st == "supported"),
+        "child_age_band": _fact("child_age_band", "supported" if _cab_val != "unknown" else "unknown", _cab_val),
+        "harm_physical": _fact("harm_physical", _harm_phys_st, _harm_phys_st == "supported"),
+        "harm_sexual": _fact("harm_sexual", _harm_sex_st, _harm_sex_st == "supported"),
+        "harm_verbal_emotional": _fact("harm_verbal_emotional", _harm_verb_st, _harm_verb_st == "supported"),
+        "harm_economic": _fact("harm_economic", _harm_econ_st, _harm_econ_st == "supported"),
+        "domestic_violence_prima_facie": _fact("domestic_violence_prima_facie", _prima_facie_st, _prima_facie_st == "supported"),
+        "adoption_asked": _fact("adoption_asked", _adoption_st, _adoption_st == "supported"),
+        "child_marriage_relief_asked": _fact("child_marriage_relief_asked", _child_marr_st, _child_marr_st == "supported"),
+        "birth_registration_asked": _fact("birth_registration_asked", _birth_reg_st, _birth_reg_st == "supported"),
+        "succession_share": _fact("succession_share", _succ_share_st, _succ_share_st == "supported"),
+        "succession_will_validity": _fact("succession_will_validity", _will_valid_st, _will_valid_st == "supported"),
+        "family_court_established": _fact("family_court_established", _family_court_st, _family_court_st == "supported"),
+        "forum_aggrieved_resides": _fact("forum_aggrieved_resides", _forum_aggr_st, _forum_aggr_st == "supported"),
+        "forum_cause_arose": _fact("forum_cause_arose", _forum_cause_st, _forum_cause_st == "supported"),
+        "forum_place_last_resided": _fact("forum_place_last_resided", _forum_last_st, _forum_last_st == "supported"),
+        "forum_place_marriage": _fact("forum_place_marriage", _forum_marr_st, _forum_marr_st == "supported"),
+        "forum_place_residence": _fact("forum_place_residence", _forum_res_st, _forum_res_st == "supported"),
+        "forum_respondent_resides": _fact("forum_respondent_resides", _forum_resp_st, _forum_resp_st == "supported"),
+        "pending_at_commencement": _fact("pending_at_commencement", _pending_1jul_st, _pending_1jul_st == "supported"),
+        "legacy_order_procedure_verified": _fact("legacy_order_procedure_verified", _legacy_order_st, _legacy_order_st == "supported"),
+        "reconciled_dates": _fact("reconciled_dates", "unknown", None),
+        "dates_conflicting": _fact("dates_conflicting", _dates_conflict_st, _dates_conflict_st == "supported"),
+        "issuing_statute": _fact("issuing_statute", "supported" if _ist_val != "unknown" else "unknown", _ist_val),
+        "issuing_forum": _fact("issuing_forum", "supported" if _forum_phrase else "unknown", _forum_phrase),
+        "existing_order_statute_bnss144": _fact("existing_order_statute_bnss144", _order_144_st, _order_144_st == "supported"),
+        "new_route_same_claimant": _fact("new_route_same_claimant", "unknown", None),
+        "filing_date": _fact("filing_date", "supported" if _filing_iso else "unknown", _filing_iso),
+        "alleged_conduct_date": _fact("alleged_conduct_date", "supported" if _conduct_iso else "unknown", _conduct_iso),
+        "new_route_period_start": _fact("new_route_period_start", "supported" if _period_start_iso else "unknown", _period_start_iso),
+        "new_route_period_end": _fact("new_route_period_end", "supported" if _period_end_iso else "unknown", _period_end_iso),
+    })
+    facts["existing_orders"] = FactEvidence(
+        key="existing_orders",
+        status="supported" if _ev_orders else "denied",
+        value=_ev_orders,
+        source="evidence",
+        confidence=1.0,
+    )
+
     if strict_pwdva and not all_hyp_or_3p:
         # Treat concrete harm as reason to retain consideration of the route,
         # including economic control without a trigger for urgent danger.
@@ -1183,6 +1656,17 @@ def extract_grounded_v7(
             issues[name] = IssueEvidence(issue=name, intent="requested", source="user_text", confidence=1.0)
         else:
             issues[name] = IssueEvidence(issue=name, intent="uncertain", source="user_text", confidence=0.0)
+
+    # Fix Lane 3 (P2): the judicial_separation issue is emitted ONLY
+    # when judicial_separation_intent() returns a verdict. When it
+    # returns None (no personal JS content) the key is absent — the
+    # runtime's confirmation gate keys on an "uncertain" issue, so a
+    # default-uncertain entry would award the route from a third-party
+    # mention or a bare "Yes.".
+    if _js_intent is not None:
+        issues["judicial_separation"] = IssueEvidence(
+            issue="judicial_separation", intent=_js_intent,
+            source="user_text", confidence=1.0)
 
     return {
         "facts": facts,

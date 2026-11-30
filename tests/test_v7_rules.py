@@ -35,7 +35,9 @@ class V7RulesTests(unittest.TestCase):
         self.assertFalse(proved_true(facts, "proceeding_pending_hma"))
         self.assertIsNone(fact_value(facts, "joint_property_claim"))
         out = evaluate_stage2_v7({"maintenance", "joint_property"}, facts)
-        self.assertEqual(set(out["kept_ids"]), {"bnss-144", "pwdva-20"})
+        # v4.3 (Lane F4, PG-2 M1): money_fact alone no longer keeps
+        # pwdva-20 — no domestic-violence / s.12 signal in these facts.
+        self.assertEqual(set(out["kept_ids"]), {"bnss-144"})
 
     def test_layer_a_filters_forbidden_options_before_generation(self):
         g = load_graph_v4()
@@ -58,9 +60,10 @@ class V7RulesTests(unittest.TestCase):
         self.assertTrue(rem_d)
 
     def test_maintenance_applicability_matrix(self):
-        # Wife standard
+        # Wife standard — v4.3 (Lane F4, PG-2 M1): money_fact alone keeps
+        # bnss-144 only; pwdva-20 needs a DV / s.12 signal (none here).
         r1 = evaluate_stage2_v7({"maintenance"}, {"claimant_sex": "female", "money_fact": True})
-        self.assertEqual(set(r1["kept_ids"]), {"bnss-144", "pwdva-20"})
+        self.assertEqual(set(r1["kept_ids"]), {"bnss-144"})
         self.assertEqual(r1["court_live"], ["Magistrate"])
 
         # Male self-maintenance without HMA proceeding -> inapplicable
@@ -234,7 +237,10 @@ class V7RulesTests(unittest.TestCase):
         self.assertEqual(set(r_res["kept_ids"]), {"pwdva-17", "pwdva-18", "pwdva-19"})
 
         r_neg = assess_v7(q_neg, mode="evidence", custody_vocab="statutory_primary")
-        self.assertEqual(set(r_neg["kept_ids"]), {"bnss-144", "pwdva-20"})
+        # v4.3 (Lane F4, PG-2 M1): the question explicitly denies violence
+        # ("He has never hit me"), so pwdva-20 has no DV signal and is out;
+        # bnss-144 (child maintenance) still routes.
+        self.assertEqual(set(r_neg["kept_ids"]), {"bnss-144"})
         self.assertNotIn("pwdva-18", r_neg["kept_ids"])
 
         r_oos = assess_v7(q_oos, mode="evidence")

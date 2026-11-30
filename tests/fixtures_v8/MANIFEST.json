@@ -1,0 +1,48 @@
+{
+  "v8_fixture.jsonl": {
+    "records": 3,
+    "facts": 8,
+    "bound_facts": 8,
+    "bound_facts_with_proceeding": 6,
+    "sections": 4,
+    "section_context": 4,
+    "people": 7,
+    "proceedings": 2,
+    "langs": {
+      "en": 1,
+      "kn": 1,
+      "kn_roman": 1
+    },
+    "per_record": [
+      {
+        "id": "LAYA8-DIV-0002",
+        "facts": 3,
+        "bound_facts": 3,
+        "sections": 1
+      },
+      {
+        "id": "LAYA8-CUST-0003",
+        "facts": 2,
+        "bound_facts": 2,
+        "sections": 2
+      },
+      {
+        "id": "LAYA8-MAINT-0003",
+        "facts": 3,
+        "bound_facts": 3,
+        "sections": 1
+      }
+    ]
+  },
+  "v71_fixture.jsonl": {
+    "records": 2,
+    "facts": 5,
+    "bound_facts": 0,
+    "sections": 0,
+    "langs": {
+      "en": 1,
+      "kn_roman": 1
+    }
+  },
+  "notes": "Counts are per-file totals for --check-data-only. 'facts' = bound fact objects (v8) or flat dict entries (v7.1). 'sections' = total expected_sections entries. Span offsets in both fixtures were computed mechanically with str.find(); see generator script."
+}

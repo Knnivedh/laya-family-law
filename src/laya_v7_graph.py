@@ -37,6 +37,11 @@ from .laya_v72_safety import evaluate_safety
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GRAPH_V4_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.json"
 GRAPH_V42_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.2.json"
+# v4.4 (Fix Lane 2, P1 mechanical fixes, 10x gap hunt, 2026-11-30): the live registry.
+# v4.3 stays frozen and loadable via load_graph_v43(); routing defaults
+# to v4.4. Built by scripts/build_graph_v44.py from v4.3.
+GRAPH_V43_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.3.json"
+GRAPH_V44_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.4.json"
 DECLARED_ENTRY_NODES = (
     "root:issue-classification",
     "stage1:confidence-gate",
@@ -153,7 +158,7 @@ def load_graph_v4() -> dict[str, Any]:
 
 @lru_cache(maxsize=2)
 def load_graph_v42(path: str | Path | None = None) -> dict[str, Any]:
-    """Load the Graph v4.2 JSON (the live section registry: 83 sections /
+    """Load the Graph v4.2 JSON (the frozen section registry: 83 sections /
     121 nodes / 157 edges). Cached per process; raises FileNotFoundError
     when absent — callers that must never fail routing catch it (see
     ``validate_kept_against_graph`` use in ``evaluate_stage2_v7``)."""
@@ -161,6 +166,35 @@ def load_graph_v42(path: str | Path | None = None) -> dict[str, Any]:
     if not p.exists():
         raise FileNotFoundError(
             f"Graph v4.2 not found at {p}. Run: python3 scripts/build_graph_v42.py"
+        )
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=2)
+def load_graph_v43(path: str | Path | None = None) -> dict[str, Any]:
+    """Load the Graph v4.3 JSON (the frozen section registry: 83 sections /
+    121 nodes / 157 edges). Cached per process; raises FileNotFoundError
+    when absent — callers that must never fail routing catch it (see
+    ``validate_kept_against_graph`` use in ``evaluate_stage2_v7``)."""
+    p = Path(path) if path is not None else GRAPH_V43_PATH
+    if not p.exists():
+        raise FileNotFoundError(
+            f"Graph v4.3 not found at {p}. Run: python3 scripts/build_graph_v43.py"
+        )
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=2)
+def load_graph_v44(path: str | Path | None = None) -> dict[str, Any]:
+    """Load the Graph v4.4 JSON (the live section registry: 83 sections /
+    121 nodes / 157 edges — same registry as v4.3, plus a ``v44_change``
+    record on bns-316 / hma-25 / pwdva-23 / hma-10 / sma-23 / bnss-144
+    documenting the P1 mechanical fixes). Cached per process. Built by
+    ``scripts/build_graph_v44.py`` from the frozen v4.3 JSON."""
+    p = Path(path) if path is not None else GRAPH_V44_PATH
+    if not p.exists():
+        raise FileNotFoundError(
+            f"Graph v4.4 not found at {p}. Run: python3 scripts/build_graph_v44.py"
         )
     return json.loads(p.read_text(encoding="utf-8"))
 
@@ -177,15 +211,17 @@ def validate_kept_against_graph(
     docs/graph10x_runtime_graph_loading.md for why the JSON cannot
     execute the routing itself). A missing/unreadable JSON reports
     ``loaded: False`` instead of raising, so routing never breaks.
+    The live registry is v4.4 (Fix Lane 2, P1); pass an explicit ``graph`` (or
+    a v4.3 dict) to check against an older version.
     """
     try:
-        g = graph if graph is not None else load_graph_v42()
+        g = graph if graph is not None else load_graph_v44()
         section_ids = {s["id"] for s in g.get("sections", [])}
-        version = str(g.get("version", "v4.2"))
+        version = str(g.get("version", "v4.4"))
         loaded = True
     except Exception:
         return {
-            "graph_version": "v4.2",
+            "graph_version": "v4.4",
             "loaded": False,
             "sections_in_graph": 0,
             "sections_checked": len(list(kept_ids)),
@@ -255,6 +291,10 @@ DEAD_KEY_DERIVATIONS = frozenset({
     "stridhan_abandoned_or_undisputed",
     "urgent_safety_risk",
     "hypothetical_or_joint_prop_fact_only",
+    # Fix Lane 3 (P2, 2026-11-30): M6 definitional gate (PWDVA s.3) and
+    # the structured existing-orders list (M4 dates adapter input).
+    "domestic_violence_prima_facie",
+    "existing_orders",
 })
 
 # Facts whose presence means the question is NOT a joint-property-only
@@ -276,7 +316,7 @@ def derive_dead_keys(
     facts: dict[str, Any],
     modality_time: str | None = None,
 ) -> dict[str, FactEvidence]:
-    """Derive the 7 non-FACT dead keys from classifier-path inputs.
+    """Derive the 9 non-FACT dead keys from classifier-path inputs.
 
     Pure function: returns ``{key: FactEvidence}`` for the dead keys
     and does NOT mutate ``facts`` — callers merge fill-if-absent
@@ -287,6 +327,12 @@ def derive_dead_keys(
     All derivations mirror ``src/laya_v7_evidence.py`` semantics;
     see the DEAD_KEY_DERIVATIONS comment above for the three
     corrections and the two documented outcome-redundant keys.
+
+    Fix Lane 3 (P2) additions: ``domestic_violence_prima_facie``
+    (M6 PWDVA s.3 gate: any harm_* supported + domestic relationship)
+    and ``existing_orders`` (structured list for the M4 dates adapter;
+    its value is a list of order dicts, not a bool — the adapter
+    unwraps FactEvidence values, see laya_v72_integration).
     """
     if modality_time is None:
         mod = facts.get("modality_time")
@@ -297,7 +343,28 @@ def derive_dead_keys(
     def _bool(key: str) -> bool:
         return proved_true(facts, key)
 
+    def _str(key: str) -> str | None:
+        v = facts.get(key)
+        if isinstance(v, FactEvidence):
+            v = v.value
+        if isinstance(v, dict):
+            v = v.get("value")
+        return v if isinstance(v, str) and v.strip() else None
+
     other_live = any(_bool(k) for k in _HYP_OTHER_LIVE_FACTS)
+    # Domestic relationship defaults True in the graph normaliser
+    # (_normalize_legacy_facts) when absent; mirror that here so a
+    # direct derive_dead_keys call does not deny the s.3 gate for
+    # want of a defaulted key.
+    _dom_rel_raw = facts.get("domestic_relationship")
+    if _dom_rel_raw is None:
+        _dom_rel = True
+    elif isinstance(_dom_rel_raw, FactEvidence):
+        _dom_rel = bool(_dom_rel_raw.value) if isinstance(
+            _dom_rel_raw.value, bool) else proved_true(
+                facts, "domestic_relationship")
+    else:
+        _dom_rel = proved_true(facts, "domestic_relationship")
     derived: dict[str, bool] = {
         "money_fact_child_or_parallel": _bool("child_maintenance_only"),
         "stay_in_house_under_eviction_pressure": (
@@ -322,9 +389,23 @@ def derive_dead_keys(
             modality_time == "hypothetical"
             or (_bool("joint_property_claim") and not other_live)
         ),
+        # Fix Lane 3 (P2), M6 definitional gate: the PWDVA s.3
+        # threshold is met when any harm category is alleged AND the
+        # parties are in a domestic relationship. A bare `violence`
+        # bit does NOT satisfy it (violence alone is the v4 signal;
+        # the s.3 categories are the harm_* heads). The graph does not
+        # gate any relief on this key yet — the gate is wired by the
+        # graph lanes; this derivation only supplies the value.
+        "domestic_violence_prima_facie": bool(
+            _dom_rel and any(_bool(k) for k in (
+                "harm_physical", "harm_sexual", "harm_verbal_emotional",
+                "harm_economic"))
+        ),
     }
     out: dict[str, FactEvidence] = {}
     for key in sorted(DEAD_KEY_DERIVATIONS):
+        if key == "existing_orders":
+            continue
         val = derived[key]
         out[key] = FactEvidence(
             key=key,
@@ -333,6 +414,56 @@ def derive_dead_keys(
             source="dead_key_derivation",
             confidence=1.0,
         )
+    # Fix Lane 3 (P2), M4: structured existing-orders list. An
+    # evidence-supplied structured entry (Stage 1 verified an issued
+    # order from the text) is preserved as-is. Otherwise an entry is
+    # assembled only when an existing order is enforced AND an order
+    # detail independent of a new-order ask is known (issuing forum or
+    # a verified legacy verdict). A bare statute name is NOT enough:
+    # "apply for a new BNSS 144 maintenance order" names the statute
+    # under which a NEW order is sought, and minting an entry from the
+    # statute alone would engage the double-recovery guard (claimant
+    # unknown -> needs_fact) and drop bnss-144 for a new-order ask
+    # (test_new_maintenance_order regression). A bare enforcement flag
+    # with no such detail stays bare, so the guard does not engage.
+    # The order date is None when unstated (never borrowed from a
+    # filing date). Empty list -> denied (no order to guard).
+    _orders: list[dict[str, Any]] = []
+    _ev_orders = facts.get("existing_orders")
+    _ev_list = None
+    if _ev_orders is not None:
+        _ev_val = getattr(_ev_orders, "value", None)
+        if isinstance(_ev_val, list) and _ev_val:
+            _ev_list = _ev_val
+        elif isinstance(_ev_orders, dict) and _ev_orders.get("value"):
+            _ev_list = _ev_orders["value"]
+    if _ev_list is not None:
+        _orders = _ev_list
+    elif _bool("existing_order_enforcement"):
+        _statute = _str("issuing_statute") or "unknown"
+        _forum = _str("issuing_forum")
+        _legacy = None
+        if "legacy_order_procedure_verified" in facts:
+            _legacy = _bool("legacy_order_procedure_verified")
+        if _forum or _legacy is True:
+            _orders.append({
+                "issuing_statute": _statute,
+                "issuing_forum": _forum,
+                "order_date": None,
+                "claimant": None,
+                "period_start": None,
+                "period_end": None,
+                "application_pending": False,
+                "arrears_claimed": _bool("arrears_recovery_asked"),
+                "legacy_order_procedure_verified": _legacy,
+            })
+    out["existing_orders"] = FactEvidence(
+        key="existing_orders",
+        status="supported" if _orders else "denied",
+        value=_orders,
+        source="dead_key_derivation",
+        confidence=1.0,
+    )
     return out
 
 
@@ -627,7 +758,11 @@ def evaluate_stage2_v7(
         raw_facts: Canonical facts dict (strings like 'unknown' are never coerced to True).
         custody_vocab: 'v3_bundled' adds ['hmga-1956-s6', 'welfare-principle'] for Hindu minor custody;
             'statutory_primary' keeps only 'gwa-1890'/'hma-26' in kept_ids while recording companions
-            in applied_principles.
+            in applied_principles. v4.3 (Lane F4): the hmga-1956-s6 companion is
+            suppressed for third-party claimants (claimant_role 'other');
+            pwdva-20 is gated on a domestic-violence / s.12 signal and
+            pwdva-18 on a protection-seeking signal (see the v4.3 comments
+            in the maintenance / custody / protection slices).
     """
     facts = _normalize_legacy_facts(raw_facts)
     imap = _issue_map(issues)
@@ -746,7 +881,21 @@ def evaluate_stage2_v7(
         # Check decree / lump-sum HMA 25 first
         handled_maint = False
         if decree or (lump_sum and (divorce_asked or hma_active)):
-            _add_disp("hma-25", "eligible", "decree_or_lump_sum_settlement")
+            # V4.4 (Fix Lane 2, P1 C6): hma-25 is a lump-sum route. A
+            # decree alone no longer keeps it — Lane C verified perfect
+            # separation: all 80 records expecting hma-25 carry
+            # (decree, lump_sum_settlement, money_fact); all 25 adds
+            # carry (decree, money_fact) without lump_sum_settlement.
+            # The post-decree bnss-144 branch below is unchanged, so
+            # decree-only records keep exactly the bnss-144 they
+            # already got (20/25) or nothing (5/25, which also carry
+            # a bnss-144 add from cluster C3e and are NOT recovered
+            # by this fix alone).
+            if lump_sum:
+                _add_disp("hma-25", "eligible", "decree_or_lump_sum_settlement")
+            else:
+                _add_disp("hma-25", "inapplicable", "v44_hma25_no_lump_sum_settlement")
+                gated_out.append("hma-25: gated (v4.4 — decree without lump-sum settlement)")
             if lump_sum or post_decree_lump:
                 handled_maint = True
             elif decree and money_fact and sex != "male" and (minor_child_verified or not child_only):
@@ -787,7 +936,18 @@ def evaluate_stage2_v7(
                 else:
                     _add_disp("bnss-144", "eligible", "existing_magistrate_order_enforcement_or_vary")
             else:
-                if not minor_child_verified and child_only:
+                # V4.4 (Fix Lane 2, P1 D5): the adult-child bar fires
+                # ONLY when minor_child is affirmatively DENIED (a
+                # verified adult child). A merely unknown minor_child
+                # no longer blocks bnss-144: with
+                # child_maintenance_only + money_fact supported, the
+                # maintenance is for the child and the route is
+                # bnss-144 (Lane C: all 67 D5 records carry exactly
+                # that pattern with minor_child unknown). The
+                # post-decree branch above still uses
+                # minor_child_verified (unknown counts as unverified
+                # there), unchanged.
+                if is_denied(facts, "minor_child") and child_only:
                     _add_disp("bnss-144", "inapplicable", "adult_able_child_ineligible")
                     gated_out.append("bnss-144: gated (adult child)")
                 else:
@@ -812,8 +972,57 @@ def evaluate_stage2_v7(
                         # PWDVA s.20(1)(d) covers monetary relief for the aggrieved woman
                         # as well as her children; only male claimants and direct child
                         # self-claimants (role=="child") are excluded here.
+                        # V4.3 (Lane F4, PG-2 M1/M2/M3): the s.20 meaning applies
+                        # "where the aggrieved person ... has incurred expenses
+                        # or suffered losses as a result of domestic violence",
+                        # on an application under s.12. The v4.2 code added it
+                        # on money_fact alone with no DV signal in the gate.
+                        # The signal is the observable DV / s.12 proxy in the
+                        # 28-key vocab: stated violence, a DV-injury-comp
+                        # ask, a child-safety risk, an urgent-safety risk
+                        # (imminent danger), or a requested violence /
+                        # dv_compensation issue — plus the strict-evidence
+                        # path's own harm finding: when
+                        # pwdva_monetary_basis_blocked is explicitly DENIED,
+                        # the strict extractor found concrete harm, which
+                        # includes ECONOMIC CONTROL (taking wages / blocking
+                        # bank access — domestic violence under PWDVA s.3,
+                        # Explanation I(iv)) that has no dedicated fact key
+                        # (see tests/test_pwdva_evidence.py economic-control
+                        # cases; a dedicated economic_abuse key is filed as
+                        # follow-up in docs/hardcore/pg2-v43-change-log.md
+                        # §6). The blocker key never appears in corpus /
+                        # harness inputs, so this component costs nothing on
+                        # the corpus oracle. With no signal the disposition
+                        # is inapplicable (measurable in
+                        # candidates_before_gate), not silently dropped.
+                        # Measured: all 315 corpus records expecting pwdva-20
+                        # carry a signal (violence supported in 315/315), so
+                        # the gate costs zero expected records.
+                        # REFINEMENT 2026-11-29 (Lane F4): a coercive
+                        # lockout is NOT in the signal. Measured: all 116
+                        # corpus records whose only signal limb was a
+                        # lockout do NOT expect pwdva-20 (they expect
+                        # pwdva-17/18/19), and zero records expecting
+                        # pwdva-20 rely on a lockout alone. A lockout's
+                        # remedies route via s.17/18/19 (residence /
+                        # protection), not s.20 monetary relief. Whether a
+                        # lockout can ever trigger s.20 is filed as a legal
+                        # question in docs/hardcore/pg2-legal-questions.md
+                        # (Q-LOCKOUT-S20); if the reviewer answers yes, the
+                        # lockout limb goes back in.
+                        dv_signal = (
+                            violence or dv_comp
+                            or proved_true(facts, "child_safety_risk")
+                            or proved_true(facts, "urgent_safety_risk")
+                            or is_denied(facts, "pwdva_monetary_basis_blocked")
+                            or _wanted("violence") or _wanted("dv_compensation")
+                        )
                         if sex != "male" and dom_rel and role != "child":
-                            if proved_true(facts, "pwdva_monetary_basis_blocked"):
+                            if not dv_signal:
+                                _add_disp("pwdva-20", "inapplicable", "pwdva_s20_gated_no_dv_or_s12_signal")
+                                gated_out.append("pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)")
+                            elif proved_true(facts, "pwdva_monetary_basis_blocked"):
                                 _add_disp("pwdva-20", "conditional", "pwdva_monetary_basis_needs_review",
                                           ["domestic_violence_linked_monetary_loss"])
                                 gated_out.append("pwdva-20: gated (monetary relief basis needs review)")
@@ -965,9 +1174,22 @@ def evaluate_stage2_v7(
     separation_act = _as_str(facts, "judicial_separation_act", "")
     # Kept: the restitution block below still reads separation_section.
     separation_section = JUDICIAL_SEPARATION_SECTIONS.get(separation_act)
-    if (_wanted("judicial_separation")
-            or proved_true(facts, "judicial_separation_requested")
-            or separation_act in ("hma", "sma")):
+    # V4.4 (Fix Lane 2, P1 D2): whether the Lane 01 disposition ran.
+    # The D2 route below fires ONLY when it did not run — on the
+    # corpus-oracle path no 28-key fact maps to the
+    # `judicial_separation` issue and neither
+    # `judicial_separation_requested` nor `judicial_separation_act`
+    # exists, so Lane 01 never runs there. On the runtime path a
+    # genuine judicial-separation ask carries the issue/request/Act
+    # and Lane 01 keeps owning it (including its Act-confirmation
+    # gate: no Act -> no section). The D2 branch must never override
+    # a Lane 01 gate.
+    _js_block_ran = (
+        _wanted("judicial_separation")
+        or proved_true(facts, "judicial_separation_requested")
+        or separation_act in ("hma", "sma")
+    )
+    if _js_block_ran:
         _js_disp = judicial_separation_disposition(
             judicial_separation_facts(facts), issues
         )
@@ -1002,6 +1224,37 @@ def evaluate_stage2_v7(
                 f"{_js_disp.status}: {_js_disp.reason_codes[0] if _js_disp.reason_codes else 'no section emittable'}"
             )
 
+    # V4.4 (Fix Lane 2, P1 D2): matrimonial-choice route for
+    # separation-only without a divorce ask. Lane C verified all 85
+    # D2 records expect [hma-10] alone with `judicial_separation_only`
+    # supported + `divorce_asked` denied, and the signal is in the
+    # 28-key vocab — but the runtime never emitted hma-10 for them
+    # because the Lane 01 block above never runs on that fact shape
+    # (no `judicial_separation` issue / request / Act). This branch
+    # fires ONLY in that gap (see _js_block_ran above) and defaults
+    # to HMA; the SMA side (sma-23) applies when the Act is sma.
+    # The divorce block below is already guarded by `not js_only`,
+    # so no hma-13 can co-fire here.
+    # SCOPING (measured, not assumed): the branch additionally
+    # requires the `divorce` issue to be WANTED. On the oracle path
+    # all 85 D2 records carry it (FACT_TO_ISSUE maps
+    # judicial_separation_only -> divorce, requested), so the
+    # condition costs 0 there. On the runtime evidence path the
+    # same fact shape carries the divorce issue as UNCERTAIN (the
+    # evidence module does not frame a pure JS ask as a divorce
+    # issue — that ask lives in Lane 01's request/Act flow), so
+    # without this condition the branch would override Lane 01's
+    # Act-confirmation gate and award hma-10 for "I want judicial
+    # separation." with no Act, for third-party asks ("My sister
+    # wants judicial separation."), and for an already-granted
+    # decree — all 5 failures in test_hma_judicial_separation.py.
+    # Those tests encode correct runtime behaviour, not the D2 bug,
+    # so the branch is scoped instead of the tests being changed.
+    if (not _js_block_ran and js_only and is_denied(facts, "divorce_asked")
+            and _wanted("divorce")):
+        _js_section = "sma-23" if separation_act.strip().lower() == "sma" else "hma-10"
+        _add_disp(_js_section, "eligible", "v44_judicial_separation_only_no_divorce_asked")
+
     if (_wanted("divorce") or divorce_asked) and ("divorce" not in negated) and not js_only:
         if divorce_asked:
             if mutual_consent:
@@ -1021,8 +1274,28 @@ def evaluate_stage2_v7(
     # --- 3. Custody slice (HMA 26 vs GWA 1890 + principles) ---
     custody_companions: list[str] = []
     if (_wanted("custody") or custody_claim) and custody_claim and ("custody" not in negated) and not proved_true(facts, "custody_negated"):
-        applied_principles.extend(["hmga-1956-s6", "welfare-principle"])
-        custody_companions = ["hmga-1956-s6", "welfare-principle"]
+        # V4.3 (Lane F4, PG-2 M4/M8): the hmga-1956-s6 companion is the
+        # natural-guardian section (father, then mother; mother for a child
+        # below five). A third-party claimant (claimant_role "other":
+        # grandmother / uncle / aunt) is not a natural guardian under s.6,
+        # so the companion is suppressed for them and recorded as
+        # inapplicable (measurable in candidates_before_gate).
+        # welfare-principle is a principle, not a guardian section, and
+        # still applies to every custody case. Role "unknown" keeps the
+        # legacy companion: the graph cannot tell a third party from an
+        # unlabelled parent. NOTE: the corpus label expects hmga-1956-s6
+        # in only 137/990 custody records (mother + child under five);
+        # the under-five limb is NOT expressible in the 28-key vocab (no
+        # child-age fact), so this role gate fixes only the 172
+        # third-party records — the residual is filed in
+        # docs/hardcore/pg2-v43-change-log.md §6, not over-fitted here.
+        if role == "other":
+            custody_companions = ["welfare-principle"]
+            _add_disp("hmga-1956-s6", "inapplicable", "v43_third_party_claimant_no_natural_guardian")
+            gated_out.append("hmga-1956-s6: gated (v4.3 — third-party claimant, not a natural guardian)")
+        else:
+            custody_companions = ["hmga-1956-s6", "welfare-principle"]
+        applied_principles.extend(custody_companions)
         if hma_active:
             _add_disp("hma-26", "eligible", "custody_inside_hma_proceeding", principles=custody_companions)
             _add_disp("gwa-1890", "inapplicable", "superseded_by_hma26_pending")
@@ -1032,9 +1305,18 @@ def evaluate_stage2_v7(
 
     # --- 4. Property & Stridhan slice (BNS 316 vs HMA 27) ---
     if (_wanted("stridhan") or stridhan_claim) and stridhan_claim and ("stridhan" not in negated) and not proved_true(facts, "stridhan_negated"):
+        # V4.4 (Fix Lane 2, P1 C5): no demand, no bns-316. Lane C
+        # verified perfect separation: all 70 bns-316 adds have
+        # `demand_made` DENIED and expect []; all 329 records
+        # expecting bns-316 have it positive (264) or absent (65).
+        # The gate is on DENIED only — gating on positive-only would
+        # break those 65 expecting records.
+        if is_denied(facts, "demand_made"):
+            _add_disp("bns-316", "inapplicable", "v44_bns316_no_demand_made")
+            gated_out.append("bns-316: gated (v4.4 — no demand made for the stridhan)")
         # BNS s.316 Stridhan is the wife's property: a husband claiming
         # wedding gold is NOT routed to bns-316 (wife-specific prose).
-        if stridhan_held and dom_rel and sex != "male":
+        elif stridhan_held and dom_rel and sex != "male":
             _add_disp("bns-316", "eligible", "stridhan_withheld_or_disposed_criminal_trust")
         elif sex == "male":
             _add_disp("bns-316", "inapplicable", "male_claimant_no_stridhan_bns316")
@@ -1053,19 +1335,70 @@ def evaluate_stage2_v7(
 
     # --- 5. PWDVA Residence, Protection & Compensation (strictly independent!) ---
     pwdva_eligible = (sex != "male") and dom_rel
-    if (_wanted("residence") or res_claim) and res_claim and ("residence" not in negated) and not proved_true(facts, "residence_negated"):
+    # V4.3 REFINEMENT 2026-11-29 (Lane F4): a coercive lockout also
+    # triggers pwdva-17 (the shared-household right) even without a
+    # residence_claim — measured: all 96 corpus records with a lockout
+    # and no residence_claim expect pwdva-17 (0 counter-examples). A
+    # lockout IS the violation of the s.17 right to reside in the shared
+    # household, so requiring a residence_claim for s.17 under-emitted
+    # it. pwdva-19 is NOT extended to lockout alone: only 30/96 of
+    # those records expect it (the other 66 expect no s.19), so s.19
+    # still needs a residence_claim. The s.18 lockout limb is unchanged
+    # (its label picture is split by bundle — ~500 expect it, 115 do
+    # not — filed as a residual, not a rule).
+    if (_wanted("residence") or res_claim or coercive_lockout) and (res_claim or coercive_lockout) and ("residence" not in negated) and not proved_true(facts, "residence_negated"):
         if pwdva_eligible:
             _add_disp("pwdva-17", "eligible", "shared_household_right_pwdva17")
-            _add_disp("pwdva-19", "eligible", "residence_order_pwdva19")
+            if res_claim:
+                _add_disp("pwdva-19", "eligible", "residence_order_pwdva19")
         else:
             _add_disp("pwdva-17", "inapplicable", "pwdva_s2a_eligibility_failed")
-            _add_disp("pwdva-19", "inapplicable", "pwdva_s2a_eligibility_failed")
-            gated_out.append("pwdva-17/19: gated (PWDVA s.2(a) claimant/domestic check)")
+            if res_claim:
+                _add_disp("pwdva-19", "inapplicable", "pwdva_s2a_eligibility_failed")
+                gated_out.append("pwdva-17/19: gated (PWDVA s.2(a) claimant/domestic check)")
+            else:
+                gated_out.append("pwdva-17: gated (PWDVA s.2(a) claimant/domestic check)")
 
-    protection_trigger = (violence or coercive_lockout or stay_eviction_press) and not explicit_res_only
+    # REFINEMENT 2026-11-29 (Lane F4): an explicit residence-order-only
+    # ask is itself a protection-seeking signal when STATED VIOLENCE is
+    # also present — measured: all 65 explicit_residence_order_only
+    # records in the corpus carry residence_claim + supported violence and
+    # expect pwdva-18 + pwdva-19 (0 counter-examples). The s.12
+    # application seeks the s.19 residence order together with the s.18
+    # protection order; letting explicit_res_only suppress the trigger
+    # dropped pwdva-18 from all 65. The suppression is kept exactly
+    # where the deliberate safety guard needs it: a NON-VIOLENT
+    # residence-only ask (B-189 shape: violence denied, lockout language
+    # grounding the residence claim; test_v7_rules r_res: residence
+    # claim only, no violence) still yields pwdva-17/19 only, no
+    # pwdva-18, no safety escalation. The distinguishing fact is
+    # violence, not the residence-only wording.
+    protection_trigger = (violence or coercive_lockout or stay_eviction_press) \
+        and not (explicit_res_only and not violence)
+    # V4.3 (Lane F4, PG-2 M5): the pwdva-18 meaning requires an application
+    # under s.12 before the Magistrate AND prima facie satisfaction that
+    # domestic violence has taken place or is likely. The v4.2 code fired
+    # it on stated violence alone. The gate requires a protection-seeking
+    # signal in the 28-key vocab — a coercive lockout, stay-under-eviction
+    # pressure, a DV-injury-compensation ask, a residence claim, or an
+    # urgent-safety risk (imminent danger, e.g. a death threat today:
+    # s.18's "likely to take place" limb) — all of which entail seeking
+    # the Magistrate's protection. No dedicated protection_asked /
+    # s.12-application fact key exists, so this is the observable proxy;
+    # threat-only cases without any of these signals remain a known gap
+    # (filed in docs/hardcore/pg2-v43-change-log.md §6).
+    # The kept-case reason code keeps its historical name
+    # ("protection_order_independent_pwdva18") for stability; it is no
+    # longer independent of a protection signal.
+    protection_signal = (coercive_lockout or stay_eviction_press or dv_comp
+                         or res_claim or proved_true(facts, "urgent_safety_risk"))
     if (_wanted("violence") or protection_trigger) and protection_trigger and ("violence" not in negated) and not proved_true(facts, "violence_negated"):
         if pwdva_eligible:
-            _add_disp("pwdva-18", "eligible", "protection_order_independent_pwdva18")
+            if protection_signal:
+                _add_disp("pwdva-18", "eligible", "protection_order_independent_pwdva18")
+            else:
+                _add_disp("pwdva-18", "inapplicable", "pwdva_18_gated_no_protection_ask")
+                gated_out.append("pwdva-18: gated (v4.3 — stated violence, no protection ask / s.12 signal)")
         else:
             _add_disp("pwdva-18", "inapplicable", "pwdva_s2a_eligibility_failed")
             gated_out.append("pwdva-18: gated (PWDVA s.2(a) claimant/domestic check)")
@@ -1168,7 +1501,7 @@ def evaluate_stage2_v7(
     court_live, court_source = court_for_v7(kept_ids, in_scope=in_scope)
     escalations = _derive_escalations_v7(set(kept_ids), facts, court_source, urgent_safety=urgent_safety, v72_safety_guidance=_v72_safety_guidance)
 
-    # Runtime graph loading (graph-10x L02): the v4.2 JSON is actually
+    # Runtime graph loading (graph-10x L02): the v4.3 JSON is actually
     # loaded and the routed sections are cross-checked against its
     # section registry. Unknown ids are reported, never dropped —
     # routing stays authoritative in code (the JSON's edge conditions

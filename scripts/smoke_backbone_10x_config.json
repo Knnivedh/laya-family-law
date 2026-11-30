@@ -1,0 +1,78 @@
+{
+  "backbone_licences_expected": {
+    "FacebookAI/xlm-roberta-base": "MIT",
+    "google/muril-base-cased": "Apache-2.0",
+    "jhu-clsp/mmBERT-base": "MIT"
+  },
+  "backbones": [
+    "jhu-clsp/mmBERT-base",
+    "google/muril-base-cased",
+    "FacebookAI/xlm-roberta-base"
+  ],
+  "corpus": {
+    "brutal_and_16q": "Scored through tests/integrated_backtest.py --mode classifier (suites brutal, 16q). Rule-based C1 references on this VM: Brutal 210/230, 16-Q 14/16 \u2014 the classifier must not regress below those; 230/230 is the v7-live aspiration, NOT the harness baseline.",
+    "kaanoon_file": "data/kaanoon_eval/heldout.jsonl",
+    "kaanoon_note": "28 records, all EN. Loads through load_corpus_jsonl (verified on CPU, dry-run). Scored via evaluate_checkpoint + recall_eval section-exact. Kaanoon labels are graph-derived, not independent legal truth \u2014 it is a real-phrasing probe, not a gate.",
+    "train_file_dry_run": "data/synthetic_v8/train_10x.jsonl",
+    "train_file_note": "10x rebuild (Lane 1, 2026-11-30): train_10x.jsonl, 9,466 records, the train split of merged_post_10x.jsonl (10,087). The notebook smoke (cell 11) reads TRAIN_FILE, so the config MUST match it \u2014 a tier1-only or merged-file winner would not be the decision corpus. Tier 3 (150 KN) is quarantined and NOT in train_10x; the 200 held hma-27 records are NOT in it either.",
+    "val_file": "data/synthetic_v8/dev_10x.jsonl",
+    "val_file_note": "621 records, group-disjoint from train_10x.jsonl (family-disjoint, seed 20261130). Dev caveats (rebuild \u00a75): Tier 1 measured through a single 150-record custody family (30% of dev); silence cluster 0 in dev; dev EN exactly at the 215 cap. Used as the fixed external dev for the post-smoke per-backbone eval. The smoke's own dev is the grouped holdout part (b) builds from train_file."
+  },
+  "date": "2026-11-30",
+  "decision_criteria_binding_from_plan_s3_2": {
+    "licence_rule": "Do NOT train on a backbone whose licence was not confirmed in the run log (script re-verifies via the HF Hub API and marks UNVERIFIED otherwise).",
+    "margin_pp": 3.0,
+    "not_run_rule": "A backbone that fails to load/train is reported NOT-RUN with the exact error \u2014 no number is faked for it. The full run does NOT start on a winner declared over a NOT-RUN backbone: fix the cause, re-run the smoke for that backbone alone on the identical split, then decide. If it still fails, escalate to the coordinator; do not silently drop it (MuRIL vs mmBERT is decision-relevant prior evidence).",
+    "primary": "Highest WORST-LANGUAGE section-exact rate on the grouped smoke dev (part b). Worst language = min over en / kn / kn_roman exact rates.",
+    "secondary_metrics_role": "Kaanoon-28, fixed-dev (617) section-exact, and val macro-F1 are sanity / tie-break context only. They do NOT override the primary metric when the primary gap is >= 3pp. If the primary is inconclusive AND the secondaries all point the same way by >= 3pp, that is evidence for the repeat run, not a substitute for it.",
+    "smoke_is_a_gate_not_a_verdict": "Part (b) is a 1-epoch, 2k-example compatibility check. It gates the full run; it does not replace the \u00a73.5 learning curve. The 2k full-run step (bf16) re-confirms the winner before the 4k/full steps.",
+    "tie_rule": "If the top two worst-language rates differ by < 3pp, the smoke is INCONCLUSIVE \u2014 repeat with more seeds (43, 44) and/or a larger n-train (4000). Do NOT declare a winner on a <3pp gap."
+  },
+  "kaggle_procedure": {
+    "expected_runtime": "~20 min for part (b) (plan \u00a73.2) + minutes for part (a) + VRAM smoke per backbone + ~10-15 min for Kaanoon/dev/Brutal/16-Q evals. Budget ~1 GPU-hour total; do not assume a duration \u2014 record actual wall-clock in the report.",
+    "output_dir": "/kaggle/working/smoke_10x/ (subset files, per-backbone checkpoints, JSON report). Download the report + JSONs to ~/workspace/kaggle-output-hardcore/smoke_10x/ (new dir; never /tmp, never the Run #1 dir).",
+    "preflight": "Kaggle CLI push per plan \u00a73.1 (same kernel id knnivedhbhat/notebookc0ca5cf1b2, --accelerator NvidiaTeslaT4, enable_internet true so backbones download from HF). Check remaining GPU quota (30 GPU h/week) before pushing.",
+    "wrapper": "python3 scripts/smoke_backbone_10x.py --config scripts/smoke_backbone_10x_config.json --out /kaggle/working/smoke_10x_report.json"
+  },
+  "label_space_note": "Current loader label space is 12 issues (incl. judicial_separation), 64 facts, 7 enums (incl. governing_act, child_age_band, lived_apart_duration, issuing_statute) \u2014 NOT Run #1's 11/28/3. The smoke trains the CURRENT head sizes. Run #1's mmBERT checkpoint label_maps (11/28/3) do not match the current loader and cannot be dropped into the current eval path as-is.",
+  "lane": "Lane 4 \u2014 backbone smoke prep (MuRIL vs mmBERT), Laya 10x accuracy push",
+  "macro_f1_quirk_recorded": "score_label_predictions counts classes absent from the scored slice as F1 0, so even PERFECT predictions score < 1.0 on a small slice (verified on CPU: perfect predictions on 200 tier1 records give mean_macro_f1_issue_fact = 0.875; all-unknown gives 0.2243). Compare macro-F1 ONLY across backbones on the SAME dev set. Never compare it against 1.0 or against Run #1 numbers computed on a different split.",
+  "metrics_reported_per_backbone": [
+    "part_a: tokens/word median + p95 per language (en/kn/kn_roman), length inflation vs EN, truncation rate at 320, span retention within 320",
+    "part_b: section-exact overall + per language on the grouped smoke dev (worst-language rate is the PRIMARY decision metric)",
+    "part_b: label metrics from evaluate_checkpoint (mean val macro-F1 issue+fact, per-head macro/micro-F1)",
+    "post_smoke_fixed_dev: section-exact overall + per language on dev.jsonl (617) via evaluate_checkpoint + recall_eval",
+    "post_smoke_kaanoon: section-exact on Kaanoon-28 via evaluate_checkpoint + recall_eval",
+    "post_smoke_brutal_16q: exact counts via tests/integrated_backtest.py --mode classifier --suite brutal and --suite 16q"
+  ],
+  "plan_source": "workspace/goals/english-family-law-chatbot-retest/files/laya-graph/hardcore-finetune-plan.md \u00a73.2 (smoke) + \u00a73.4.1 (VRAM) + \u00a73.5 (2k re-confirm under bf16)",
+  "schema_version": "1.0",
+  "smoke_hyperparameters_identical_for_all_backbones": {
+    "batch_size": 4,
+    "epochs": 1,
+    "grad_accum": 2,
+    "lr": 2e-05,
+    "max_clauses": 8,
+    "max_seq_len": 320,
+    "n_train": 2000,
+    "precision_note": "KNOWN DISCREPANCY (plan \u00a73.2): part (b) trains with --fp16 while the full run (\u00a73.3) uses --bf16. The smoke winner MUST be re-confirmed under --bf16 at the 2k full-run step (\u00a73.5) before committing to the full curve. Log the discrepancy in the run log; do not silently switch precision.",
+    "precision_part_b": "fp16",
+    "seed": 42
+  },
+  "vram_smoke": {
+    "fallback_ladder_on_oom_at_8": [
+      "--batch-size 4 --grad-accum 4 (same effective batch 16; re-run that subset with ONLY those two flags changed)",
+      "--freeze-backbone (heads only \u2014 controlled degradation, record as such)",
+      "--lora (needs peft; rank 8 on attention projections only; checkpoint MUST be merged with --merge-lora CKPT OUT before evaluation)"
+    ],
+    "fallback_note": "An OOM at 8 is a GATE FAILURE for the target, not a reason to silently shrink the batch. The run log must name the largest fitting size.",
+    "gates": {
+      "annotated_labels_lost_to_truncation": 0,
+      "largest_fitting_micro_batch": "8 (target; otherwise record the largest fitting size)",
+      "loss_decreases_32_example_probe": true,
+      "peak_memory_micro_batch_8_gb": "< 6.5 (portability target; on the 16 GB T4 this is a target, not a cap)"
+    },
+    "script": "scripts/vram_smoke_v8.py",
+    "script_note": "v8-aware variant (reads question_text/language, bound-facts spans). The v7.1 scripts/vram_smoke.py does NOT understand v8 records \u2014 do not use it for this corpus."
+  }
+}

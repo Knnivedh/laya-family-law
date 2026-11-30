@@ -133,13 +133,15 @@ class TestFamilyGrouping(unittest.TestCase):
 class TestOracleScoring(unittest.TestCase):
     def test_stage2_runs_on_gold_labels(self):
         # Runner-mechanics fixture only: expected sections are the graph's
-        # documented behaviour for these inputs (bnss-144 + pwdva-20).
-        # This is NOT an independent legal annotation; no claim rests on it.
+        # documented behaviour for these inputs (bnss-144 only since v4.3:
+        # money_fact alone, no DV / s.12 signal, so pwdva-20 is gated out
+        # per PG-2 M1). This is NOT an independent legal annotation; no
+        # claim rests on it.
         got = stage2_sections({"maintenance": "requested"},
                               {"money_fact": "supported",
                                "in_scope": "supported"},
                               {"claimant_sex": "F", "claimant_role": "spouse"})
-        self.assertEqual(got, {"bnss-144", "pwdva-20"})
+        self.assertEqual(got, {"bnss-144"})
 
     def test_stage2_out_of_scope_is_empty(self):
         got = stage2_sections({}, {"in_scope": "denied"},
@@ -198,7 +200,9 @@ class TestOracleScoring(unittest.TestCase):
                 {"id": "G1", "issues": {"maintenance": "requested"},
                  "facts": {"money_fact": "supported", "in_scope": "supported"},
                  "enums": {"claimant_sex": "F", "claimant_role": "spouse"},
-                 "expected_sections": ["bnss-144", "pwdva-20"]},
+                 # v4.3 (Lane F4, PG-2 M1): money_fact alone, no DV / s.12
+                 # signal, so the graph keeps bnss-144 only.
+                 "expected_sections": ["bnss-144"]},
                 {"id": "G2", "issues": {},
                  "facts": {"in_scope": "denied"},
                  "enums": {"claimant_sex": "U", "claimant_role": "other"},

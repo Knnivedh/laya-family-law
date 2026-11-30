@@ -3,10 +3,14 @@
 FALLBACK-2 item 3 + GPT-RERUN claim 3 (binding corrections applied).
 
 What it does, in order:
-  1. Loads OOF per-record probs (written by
-     ``scripts/train_v71_classifier.py --eval-checkpoint ... --val-file
-     data/synthetic_v7_1/train.jsonl --dump-predictions ...``) and the gold
-     labels from ``--train-file`` (Train-7500).
+  1. Loads OOF per-record probs and the gold labels from ``--train-file``.
+     GENUINE OOF ONLY: the dump must be the merge of 5 fold dumps, each
+     produced by a fold model that NEVER saw that fold's records
+     (scripts/build_oof_folds.py builds the folds; scripts/verify_oof.py
+     proves the merge before this script runs). A dump from the single full
+     checkpoint evaluated on its own train file is IN-SAMPLE, not OOF —
+     that is what Run #1 shipped, and this script cannot detect it from the
+     rows alone (same count, same ids); the fold fields are the only proof.
   2. Temperature scaling FIRST: one temperature per head family
      (issue / fact), grid-searched on OOF NLL.
   3. Global thresholds tau_0_issue / tau_0_fact: grid-searched on OOF
@@ -261,6 +265,16 @@ def main(argv=None) -> int:
               "OOF calibration runs on Train-7500 ONLY; the frozen split "
               "must stay untouched by calibration.", file=sys.stderr)
         return 2
+    # Lane 3 (2026-11-30): the same refusal for the group-disjoint dev.
+    # Dev is the selection set (PG-3) — thresholds must come from full-train
+    # OOF, never from dev. The name check is the first line of defence;
+    # scripts/verify_oof.py is the id/family-level check.
+    if "dev" in train_path.name:
+        print("ERROR: REFUSED — --train-file looks like the group-disjoint "
+              f"dev set ({train_path.name}). Calibrate on the TRAIN file "
+              "only, with genuine 5-fold OOF predictions; dev is the "
+              "selection set, never a calibration input.", file=sys.stderr)
+        return 2
 
     gold_recs, _ = load_corpus_jsonl(train_path)
     oof = [json.loads(line) for line in oof_path.read_text(encoding="utf-8").splitlines()
@@ -272,11 +286,40 @@ def main(argv=None) -> int:
     gold_by_id = {r["id"]: r for r in gold_recs}
     oof_ids = [row["id"] for row in oof]
     if len(oof) != len(gold_recs) or set(oof_ids) != set(gold_by_id):
-        print(f"ERROR: OOF dump does not cover Train-7500 exactly "
+        print(f"ERROR: OOF dump does not cover the train file exactly "
               f"(oof={len(oof)} train={len(gold_recs)}). The dump must cover "
-              "all 7,500 training records once (5-fold grouped OOF).",
+              f"all {len(gold_recs)} training records once (5-fold grouped OOF).",
               file=sys.stderr)
         return 2
+    # Lane 3 (2026-11-30): head-set validation UP FRONT. The script used to
+    # crash mid-run with a bare KeyError when the dump's heads did not match
+    # the loader's current ISSUES/FACTS (e.g. Run #1's 11-issue/28-fact dump
+    # against the current 12-issue/64-fact loader). A stale dump is a clear
+    # error here, not a crash in per_head_tau_oof.
+    bad_head_rows = [row["id"] for row in oof
+                     if set(row.get("pred_issues", {})) != set(ISSUES)
+                     or set(row.get("pred_facts", {})) != set(FACTS)]
+    if bad_head_rows:
+        print(f"ERROR: OOF dump head set != loader heads ({len(ISSUES)} "
+              f"issues / {len(FACTS)} facts). {len(bad_head_rows)} rows "
+              f"mismatch (e.g. {bad_head_rows[:3]}). Re-dump with the "
+              "current train script; do not calibrate a stale dump.",
+              file=sys.stderr)
+        return 2
+    # Lane 3 (2026-11-30): OOF provenance. This script CANNOT tell a genuine
+    # 5-fold OOF dump from an in-sample dump (same rows, same ids) — only the
+    # fold fields can. Presence is recorded in thresholds.json; absence is a
+    # loud warning, and scripts/verify_oof.py (which REJECTS provenance-less
+    # dumps) must run before this script. Run #1 shipped thresholds from a
+    # provenance-less dump: a single checkpoint evaluated on its own train
+    # file (docs/rtx-recall-training-commands.md §5) — in-sample, not OOF.
+    oof_provenance = ("fold-fields present" if all(
+        "fold" in row and "fold_checkpoint" in row for row in oof)
+        else "UNVERIFIED — no fold/fold_checkpoint fields; cannot confirm "
+             "genuine OOF, thresholds may be in-sample")
+    if oof_provenance.startswith("UNVERIFIED"):
+        print(f"WARNING: {oof_provenance}. Run scripts/verify_oof.py first.",
+              file=sys.stderr)
     # Align OOF rows to gold order.
     oof_by_id = {row["id"]: row for row in oof}
     oof = [oof_by_id[g["id"]] for g in gold_recs]
@@ -451,6 +494,17 @@ def main(argv=None) -> int:
                 "micro_p": current["micro_p"], "micro_r": current["micro_r"],
                 "pareto": pareto},
         "oof_source": str(oof_path),
+        "oof_provenance": oof_provenance,
+        # Lane 3 (2026-11-30): Stage-2 code identity. The shipped Run #1
+        # thresholds scored 0.9993 under the Nov-28 graph code and 0.9620
+        # under the current (v4.4) routing on the IDENTICAL dump — the OOF
+        # number is meaningless without the code that produced it. Re-score
+        # after any graph/routing change; never carry the number across one.
+        "stage2_code_sha256": {
+            name: sha256_file(REPO_ROOT / rel)
+            for name, rel in (("recall_eval.py", "tests/recall_eval.py"),
+                              ("laya_v7_graph.py", "src/laya_v7_graph.py"))
+            if (REPO_ROOT / rel).exists()},
         "train_file": str(train_path),
         "train_file_sha256": train_sha,
         "val_500_untouched": True,
@@ -464,7 +518,7 @@ def main(argv=None) -> int:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(thresholds, indent=2), encoding="utf-8")
     print(f"Wrote thresholds.json -> {out_path}")
-    print(f"OOF (Train-7500, n={len(oof)}): exact {current['exact_rate']} "
+    print(f"OOF ({train_path.name}, n={len(oof)}): exact {current['exact_rate']} "
           f"micro-P {current['micro_p']} micro-R {current['micro_r']} "
           f"kappa={best_kappa} floor={floor}")
     print("Val-500 was NOT touched by this calibration "

@@ -1,0 +1,69 @@
+{
+  "seed": 20261130,
+  "input": "data/synthetic_v8/merged_post_f4.jsonl",
+  "input_sha256": "b4e76d8dd84c00add0a798040e2eb6b29313ddb99d158e6bd87d5f06b201481e",
+  "input_records": 3857,
+  "families": 569,
+  "train_records": 3240,
+  "dev_records": 617,
+  "dev_families": 86,
+  "train_families": 483,
+  "train_per_language": {
+    "en": 1040,
+    "kn": 1186,
+    "kn_roman": 1014
+  },
+  "dev_per_language": {
+    "kn": 215,
+    "kn_roman": 187,
+    "en": 215
+  },
+  "train_per_cluster": {
+    "maintenance_enforcement": 314,
+    "divorce_stage": 544,
+    "custody_welfare": 765,
+    "joint_property_stridhan": 360,
+    "residence_lockout": 791,
+    "multi_issue": 217,
+    "scope_negation_role": 249
+  },
+  "dev_per_cluster": {
+    "residence_lockout": 169,
+    "custody_welfare": 146,
+    "divorce_stage": 100,
+    "joint_property_stridhan": 69,
+    "maintenance_enforcement": 68,
+    "scope_negation_role": 51,
+    "multi_issue": 14
+  },
+  "cluster_targets": {
+    "maintenance_enforcement": 59,
+    "divorce_stage": 100,
+    "custody_welfare": 142,
+    "joint_property_stridhan": 67,
+    "residence_lockout": 149,
+    "multi_issue": 36,
+    "scope_negation_role": 47
+  },
+  "family_cross_split": [],
+  "shared_8grams_train_dev": 9524,
+  "shared_8gram_overlap_stats": {
+    "shared_8gram_types_train_dev": 9524,
+    "dev_records_sharing_ge1_8gram": 616,
+    "median_shared_fraction": 0.9,
+    "mean_shared_fraction": 0.7758329198153525,
+    "dev_records_gt50pct_shared": 495,
+    "dev_records_gt80pct_shared": 423,
+    "dev_records_100pct_shared": 155
+  },
+  "exact_text_overlap_train_dev": 0,
+  "dev_records_in_f5_sample": 47,
+  "train_sha256": "35d04e56f06f759fd98c24885196f427e685dcb8411c0116cfbecdac4695879b",
+  "dev_sha256": "cc3e4217e9dce3865bea81d735a383c6a8b1b633cb4400fff6568771241b1578",
+  "checks": {
+    "no_family_crosses": true,
+    "zero_exact_text_overlap": true,
+    "dev_total_in_range": true,
+    "dev_per_language_min": true
+  }
+}

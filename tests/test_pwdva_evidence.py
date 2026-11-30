@@ -89,7 +89,14 @@ class PwdvaEvidenceTests(unittest.TestCase):
         evidence, outcome = self.assess(text)
         self.assertFalse(evidence["facts"][BASIS_BLOCKER].value)
         self.assertIn("pwdva-20", outcome["kept_ids"])
-        self.assertNotIn("safety", outcome["escalation_kinds"])
+        # Fix Lane 3 (P2) behaviour change: taking wages / blocking bank
+        # access now mints harm_economic=supported (economic abuse under
+        # PWDVA s.3), and the v7.2 safety module treats ANY alleged harm
+        # as a current risk -> GUIDANCE-level safety escalation. The
+        # referral (protection officer / support service) is the correct
+        # PWDVA referral for economic abuse; the pre-P2 assertion of NO
+        # safety escalation predates the harm_economic key.
+        self.assertIn("safety", outcome["escalation_kinds"])
 
     def test_denial_of_physical_violence_is_not_a_monetary_relief_blocker(self):
         evidence, outcome = self.assess(f"{WIFE_MAINTENANCE} There was no physical violence.")

@@ -1,0 +1,104 @@
+{
+  "schema_version": "8.0",
+  "id": "LAYA8-MAINT-9002",
+  "scenario_bundle_id": "SC-SAMPLE-KNR-0001",
+  "scenario_family_id": "SF-SAMPLE-KNR-0001",
+  "language": "kn_roman",
+  "question_text": "Nanna divorce case court nalli nadeyuttide, adu mugiyuvavarege nanage kharchige duddu beku. Nanna ganda tingalu duddu koduttilla, nanu kelasa maduttilla. Court inda interim duddu kelabahuda?",
+  "in_scope": true,
+  "people": [
+    {
+      "person_id": "P1",
+      "role": "speaker_claimant",
+      "relation": "wife",
+      "sex": "female",
+      "age_band": "adult",
+      "notes": "does not work"
+    },
+    {
+      "person_id": "P2",
+      "role": "spouse",
+      "relation": "husband",
+      "sex": "male",
+      "age_band": "adult",
+      "notes": "respondent in pending divorce case"
+    }
+  ],
+  "proceedings": [
+    {
+      "proceeding_id": "PR1",
+      "type": "divorce",
+      "status": "pending",
+      "forum": "family_court",
+      "parties": [
+        "P1",
+        "P2"
+      ],
+      "notes": "Divorce case pending; maintenance is asked inside this proceeding."
+    }
+  ],
+  "section_context": [
+    {
+      "keyword_id": "maintenance_interim",
+      "act": "Hindu Marriage Act, 1955",
+      "act_short": "HMA",
+      "section": "24",
+      "section_id": "hma-24",
+      "meaning": "While a case under the Hindu Marriage Act is going on, a spouse who cannot support themselves can ask the court for monthly money and case expenses until the case ends.",
+      "conditions": [
+        "a proceeding under the Act is pending",
+        "claimant cannot support themselves during the case"
+      ],
+      "why_applies_here": "PR1 (divorce case) is pending; P1 does not work and P2 gives no money.",
+      "applies": true,
+      "graph_status": "verified"
+    }
+  ],
+  "facts": [
+    {
+      "fact_key": "proceeding_pending_hma",
+      "person_id": "P1",
+      "proceeding_id": "PR1",
+      "polarity": "positive",
+      "note": "Bound to PR1, the divorce proceeding.",
+      "span_start": 6,
+      "span_end": 42,
+      "span_text": "divorce case court nalli nadeyuttide"
+    },
+    {
+      "fact_key": "interim_asked",
+      "person_id": "P1",
+      "proceeding_id": "PR1",
+      "polarity": "positive",
+      "note": "Interim money asked, bound to PR1.",
+      "span_start": 44,
+      "span_end": 90,
+      "span_text": "adu mugiyuvavarege nanage kharchige duddu beku"
+    },
+    {
+      "fact_key": "money_fact",
+      "person_id": "P2",
+      "proceeding_id": "PR1",
+      "polarity": "positive",
+      "note": "P2 gives no monthly money.",
+      "span_start": 104,
+      "span_end": 128,
+      "span_text": "tingalu duddu koduttilla"
+    }
+  ],
+  "expected_sections": [
+    "hma-24"
+  ],
+  "what_they_want": {
+    "proceeding_id": "PR1",
+    "summary": "Monthly money from the court until the divorce case finishes.",
+    "relief": "interim maintenance"
+  },
+  "provenance": {
+    "source": "fact_bundle",
+    "generator_version": "manual-sample-v1",
+    "seed_scenario_id": "SC-SAMPLE-KNR-0001",
+    "text_mentions_act": false,
+    "created": "2026-11-29"
+  }
+}

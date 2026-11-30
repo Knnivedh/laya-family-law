@@ -1,0 +1,105 @@
+{
+  "schema_version": "8.0",
+  "id": "LAYA8-CUST-9001",
+  "scenario_bundle_id": "SC-SAMPLE-KN-0001",
+  "scenario_family_id": "SF-SAMPLE-KN-0001",
+  "language": "kn",
+  "question_text": "ನನ್ನ ಮಗಳು ತೀರಿಕೊಂಡಳು. ಅವಳ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ಅವನ ತಂದೆ ಮಗುವನ್ನು ತೆಗೆದುಕೊಂಡು ಹೋಗುತ್ತೇನೆ ಎಂದು ಹೇಳುತ್ತಿದ್ದಾನೆ. ಮಗು ನನ್ನ ಜೊತೆಯಲ್ಲೇ ಇರಬೇಕೆಂದು ನಾನು ಬಯಸುತ್ತೇನೆ. ನನಗೆ ಏನು ಮಾಡಬಹುದು?",
+  "in_scope": true,
+  "people": [
+    {
+      "person_id": "P1",
+      "role": "speaker_claimant",
+      "relation": "maternal grandmother",
+      "sex": "female",
+      "age_band": "senior",
+      "notes": "child lives with her after daughter's death"
+    },
+    {
+      "person_id": "P2",
+      "role": "parent",
+      "relation": "father",
+      "sex": "male",
+      "age_band": "adult",
+      "notes": "says he will take the child"
+    },
+    {
+      "person_id": "P3",
+      "role": "child",
+      "relation": "grandson",
+      "sex": "male",
+      "age_band": "minor_6_12",
+      "notes": "7 years old, lives with grandmother"
+    }
+  ],
+  "proceedings": [],
+  "section_context": [
+    {
+      "keyword_id": "custody_welfare",
+      "act": "Guardians and Wards Act, 1890",
+      "act_short": "GWA",
+      "section": "1890",
+      "section_id": "gwa-1890",
+      "meaning": "The court can decide who should be the guardian of a minor child, and it decides based on what is best for the child's welfare.",
+      "conditions": [
+        "child is a minor",
+        "guardianship/custody is in dispute"
+      ],
+      "why_applies_here": "P3 is 7 years old; P1 and P2 dispute where P3 should live.",
+      "applies": true,
+      "graph_status": "verified"
+    },
+    {
+      "keyword_id": "custody_welfare",
+      "act": "—",
+      "act_short": "—",
+      "section": "welfare principle",
+      "section_id": "welfare-principle",
+      "meaning": "In any decision about a child, the child's welfare — safety, stability, schooling and emotional wellbeing — comes first, above either parent's claim.",
+      "conditions": [
+        "a decision affecting a minor child is being made"
+      ],
+      "why_applies_here": "P3 is settled with P1 after his mother's death; welfare is the deciding question.",
+      "applies": true,
+      "graph_status": "verified"
+    }
+  ],
+  "facts": [
+    {
+      "fact_key": "custody_claim",
+      "person_id": "P1",
+      "proceeding_id": null,
+      "polarity": "positive",
+      "note": "Custody claimed by P1 for P3.",
+      "span_start": 120,
+      "span_end": 164,
+      "span_text": "ಮಗು ನನ್ನ ಜೊತೆಯಲ್ಲೇ ಇರಬೇಕೆಂದು ನಾನು ಬಯಸುತ್ತೇನೆ"
+    },
+    {
+      "fact_key": "minor_child",
+      "person_id": "P3",
+      "proceeding_id": null,
+      "polarity": "positive",
+      "note": "Child is a minor.",
+      "span_start": 26,
+      "span_end": 38,
+      "span_text": "ಏಳು ವರ್ಷದ ಮಗ"
+    }
+  ],
+  "expected_sections": [
+    "gwa-1890",
+    "welfare-principle"
+  ],
+  "what_they_want": {
+    "proceeding_id": null,
+    "summary": "Grandson to stay with the grandmother.",
+    "relief": "custody of grandson"
+  },
+  "provenance": {
+    "source": "fact_bundle",
+    "generator_version": "manual-sample-v1",
+    "seed_scenario_id": "SC-SAMPLE-KN-0001",
+    "text_mentions_act": false,
+    "created": "2026-11-29"
+  }
+}

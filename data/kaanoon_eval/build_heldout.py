@@ -70,8 +70,14 @@ EVAL = [
                 "minor_child": "supported", "violence": "supported",
                 "divorce_asked": "denied", "mutual_consent": "denied"},
          enums={"claimant_sex": "F", "claimant_role": "spouse"},
-         expected=["gwa-1890", "pwdva-18", "hmga-1956-s6", "welfare-principle"],
-         notes="Asker writes about 'wife' in third person then as 'i'; claimant read as the wife. Mental abuse + threats are described (violence fact supported) but no protection order is expressly asked; pwdva-18 follows from the graph rule (violence fact + female claimant)."),
+         # v4.3 (Lane F4, PG-2 M5, 2026-11-29): stated violence alone no
+         # longer keeps pwdva-18 — the note itself records that no
+         # protection order is expressly asked, and no protection-seeking
+         # signal (lockout, residence claim, DV-comp ask, urgent-safety
+         # risk) is in the annotated facts. hmga-1956-s6 stays (mother
+         # claimant, role spouse).
+         expected=["gwa-1890", "hmga-1956-s6", "welfare-principle"],
+         notes="Asker writes about 'wife' in third person then as 'i'; claimant read as the wife. Mental abuse + threats are described (violence fact supported) but no protection order is expressly asked; v4.2 routed pwdva-18 from the graph rule (violence fact + female claimant). v4.3 (PG-2 M5) gates pwdva-18 on a protection-seeking signal, which these facts do not carry, so pwdva-18 is out."),
     dict(id="KAN-E03", category="custody",
          url="https://www.kaanoon.com/144266/custody-of-child",
          text="If the working wife leaves the house of husband with her 2 year child due to unemployment of husband and torture, what the wife should do to ensure custody of the child given to her and husband cannot take the child from her.",
@@ -79,8 +85,13 @@ EVAL = [
          facts={"custody_claim": "supported", "child_fact": "supported",
                 "minor_child": "supported", "violence": "supported"},
          enums={"claimant_sex": "F", "claimant_role": "spouse"},
-         expected=["gwa-1890", "pwdva-18", "hmga-1956-s6", "welfare-principle"],
-         notes="Torture is the stated reason for leaving; pwdva-18 follows from the graph rule (violence fact + female claimant)."),
+         # v4.3 (Lane F4, PG-2 M5, 2026-11-29): stated violence alone no
+         # longer keeps pwdva-18 — no protection-seeking signal (no lockout,
+         # residence claim, DV-comp ask, or urgent-safety risk) in the
+         # annotated facts. hmga-1956-s6 stays: the claimant is the mother
+         # (role spouse) of a 2-year-old (under-five mother limb).
+         expected=["gwa-1890", "hmga-1956-s6", "welfare-principle"],
+         notes="Torture is the stated reason for leaving; v4.2 routed pwdva-18 from the violence fact + female claimant. v4.3 (PG-2 M5) gates pwdva-18 on a protection-seeking signal, which these facts do not carry, so pwdva-18 is out. Custody companions unchanged (mother of a 2-year-old)."),
     dict(id="KAN-E05", category="custody",
          url="https://www.kaanoon.com/56007/gaurdian-for-minor-girl-child-when-father-and-mother-die-together",
          text="4 year girl child-Father and mother died in accident one year back, girl has got both side grand parents, since the birth of the child and presently also mother side grand parents are looking after the child, But the father side grand parents want to take the child, All the money which came from insurance/property all taken by father side grand parents. we ( mother side grand parents) want to have the custody of child till she become major. All the grand parents are senior citizens. mother has got two good understanding sisters. Father has got only one brother in abroad.",
@@ -88,8 +99,12 @@ EVAL = [
          facts={"custody_claim": "supported", "child_fact": "supported",
                 "minor_child": "supported"},
          enums={"claimant_sex": "U", "claimant_role": "other"},
-         expected=["gwa-1890", "hmga-1956-s6", "welfare-principle"],
-         notes="Claimants are the maternal grandparents (role other, sex unknown). The graph adds the Hindu companions regardless of claimant religion/role."),
+         # v4.3 (Lane F4, PG-2 M4/M8, 2026-11-29): the claimants are the
+         # maternal grandparents (role other) — third-party claimants, not
+         # natural guardians under HMGA s.6 — so the hmga-1956-s6 companion
+         # is suppressed. gwa-1890 + welfare-principle still apply.
+         expected=["gwa-1890", "welfare-principle"],
+         notes="Claimants are the maternal grandparents (role other, sex unknown). v4.2 added the Hindu companions regardless of claimant role; v4.3 (PG-2 M4/M8) suppresses hmga-1956-s6 for third-party claimants."),
     dict(id="KAN-E06", category="custody",
          url="https://www.kaanoon.com/178940/custody-of-child-if-both-parents-die",
          text="Is it possible for me to pre-decide (via a will or any other way) the legal guardianship/custody of my child in case both me and my wife die in an unforeseen event/accident? What is the procedure?",
@@ -113,8 +128,14 @@ EVAL = [
          issues={"maintenance": "requested"},
          facts={"money_fact": "supported", "interim_asked": "supported"},
          enums={"claimant_sex": "F", "claimant_role": "spouse"},
-         expected=["bnss-144", "pwdva-20"],
-         notes="Interim maintenance inside an ongoing DV case; the graph routes subsistence maintenance to bnss-144 + pwdva-20 (no HMA proceeding pending, so no hma-24). Approximate for the interim-in-DV nuance."),
+         # v4.3 (Lane F4, PG-2 M1, 2026-11-29): money_fact + interim_asked
+         # with no DV signal in the annotated facts — pwdva-20 is gated
+         # out. ANNOTATION GAP (filed, not fixed here): the text says the
+         # DV case is already ongoing, which would be a s.12-application
+         # signal, but no fact key records a pending DV proceeding, so the
+         # facts carry no DV signal. If such a key is added, re-derive.
+         expected=["bnss-144"],
+         notes="Interim maintenance inside an ongoing DV case; v4.2 routed subsistence maintenance to bnss-144 + pwdva-20 (no HMA proceeding pending, so no hma-24). v4.3 (PG-2 M1) gates pwdva-20 on a DV / s.12 signal, which the annotated facts do not carry — the 'ongoing DV case' in the text has no fact key. Approximate for the interim-in-DV nuance."),
     dict(id="KAN-E09", category="maintenance",
          url="https://www.kaanoon.com/348313/husband-not-paying-complete-interim-maibtence",
          text="Can I get access to my husband individual bank accounts statement and appointment letter where he is currently employed, based on FIR for 498 A and 406 I filed recently. He is currently not even paying the complete interim maintenance amount as well, which the court ordered to do so. Nor submitting the actual bank and his company details which the court orders to submit as affidavit from both the parties in my DV case. He left me with 2 kids for job in other city and last year he changed company and is hiding in some other city, giving false details to the court about his actual whereabouts. He is deeply involved in extra marital affair and is having live in relationship with his ex colleague in Bangalore. He is in senior designation but is not ready to pay for sons college admission or the you get one's school fees.a distress warrant order is issued by the court but still he is not complying. What other measures can I take ? Should I apply for crpc 125? I'm also too broke currently",
@@ -301,8 +322,14 @@ EVAL += [
          issues={"violence": "requested"},
          facts={"violence": "supported"},
          enums={"claimant_sex": "F", "claimant_role": "spouse"},
-         expected=["pwdva-18"],
-         notes="Beating by a drinking husband; counselling at the women's cell failed. No specific relief is named, but the graph routes a supported violence fact with a female claimant to pwdva-18."),
+         # v4.3 (Lane F4, PG-2 M5, 2026-11-29): stated violence alone no
+         # longer keeps pwdva-18 — no protection-seeking signal in the
+         # annotated facts (no lockout, residence claim, DV-comp ask, or
+         # urgent-safety risk). No specific relief is named in the text.
+         # The empty expected set is the direct consequence of M5; if a
+         # protection_asked fact key is added, re-derive.
+         expected=[],
+         notes="Beating by a drinking husband; counselling at the women's cell failed. No specific relief is named. v4.2 routed a supported violence fact with a female claimant to pwdva-18; v4.3 (PG-2 M5) gates pwdva-18 on a protection-seeking signal, which these facts do not carry, so the expected set is empty."),
     dict(id="KAN-E29", category="violence",
          url="https://www.kaanoon.com/357799/can-a-husband-file-a-domestic-violence-case-against-his-wife-and-seek-divorce",
          text="I and my mother have been physically and mentally abused by my wife. We have two kids who are minors. I have CCTV camera recordings with voice as evidence of several instances, where my mother and I have been abused. My wife is a psychopathic crazy woman and on suicidal mission, where she has threatened to kill my mother, kids and herself. Can I as a husband, file a Domestic Violence case and/or Protection of Senior Citizen case against her and seek divorce on grounds of cruelty against me and my mother? Can my wife demand a financial share in the property for settlement?",

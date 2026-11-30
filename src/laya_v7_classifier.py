@@ -114,6 +114,7 @@ comparison. See docs/rtx-recall-training-commands.md.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import math
 import re
@@ -147,6 +148,12 @@ ISSUES = (
     "restitution",
     "birth_certificate",
     "procedure",
+    # Fix Lane 3 (P2, 2026-11-30): "judicial_separation" was read by the
+    # graph (_wanted) but emitted by NO Stage-1 path (Lane E D3). Appended
+    # so the first 11 indices are unchanged; the graph's judicial-separation
+    # slice can now fire from a first question. Derived from
+    # judicial_separation_requested (ingest FACT_TO_ISSUE + fallback below).
+    "judicial_separation",
 )
 
 # 28 atomic facts: exactly the schema order in data/synthetic_v7_1/schema.json
@@ -197,12 +204,74 @@ FACTS = (
     "joint_property_claim",
     "birth_cert_asked",
     "in_scope",
+    # Fix Lane 3 (P2, 2026-11-30, 10x gap hunt): 36 new 4-state fact heads.
+    # Appended so the first 28 indices (contract R2: schema order) are
+    # unchanged; the schema v8 fact_key enum mirrors this order exactly.
+    # Date-valued keys (filing_date, alleged_conduct_date,
+    # new_route_period_start/end) are NOT heads — they are typed
+    # extractions whose value is an ISO date string (evidence module);
+    # enum-valued keys (governing_act, child_age_band,
+    # lived_apart_duration, issuing_statute) live in ENUMS below.
+    # Derivations (domestic_violence_prima_facie, void_voidable_ground,
+    # existing_orders) are NOT heads either — see derive_dead_keys /
+    # _attach_bridge_facts. new_route_section is route-supplied.
+    "minor_child_under_five",
+    "marriage_solemnized_under_hma",
+    "marriage_solemnized_under_sma",
+    "governing_act_confirmed",
+    "lockout_is_threat_only",
+    "protection_asked",
+    "pending_dv_proceeding",
+    "maintenance_asked",
+    "injury_medical_cost",
+    "marriage_void_asked",
+    "annulment_fraud_asked",
+    "temporary_custody_asked",
+    "judicial_separation_requested",
+    "harm_physical",
+    "harm_sexual",
+    "harm_verbal_emotional",
+    "harm_economic",
+    "adoption_asked",
+    "child_marriage_relief_asked",
+    "birth_registration_asked",
+    "succession_share",
+    "succession_will_validity",
+    "family_court_established",
+    "forum_aggrieved_resides",
+    "forum_cause_arose",
+    "forum_place_last_resided",
+    "forum_place_marriage",
+    "forum_place_residence",
+    "forum_respondent_resides",
+    "pending_at_commencement",
+    "legacy_order_procedure_verified",
+    "reconciled_dates",
+    "dates_conflicting",
+    "issuing_forum",
+    "existing_order_statute_bnss144",
+    "new_route_same_claimant",
 )
 
 ENUMS = {
     "claimant_sex": ("F", "M", "U"),
     "claimant_role": ("spouse", "parent", "child", "other"),
     "modality_time": ("present", "past", "future", "hypothetical", "quoted"),
+    # Fix Lane 3 (P2): enum-valued P2 keys. Domains must match the v7.2
+    # consumer domains pinned by tests/test_graph10x_fact_keys.py
+    # (CODE_ENUMS): governing_act {muslim, christian, parsi,
+    # foreign-marriage, hma, sma, unknown}; child_age_band
+    # {under_five, five_or_over} + "unknown" as the classifier-side
+    # no-minor-child value (the registry's 2-value domain is the v7.2
+    # consumer domain, not the classifier's); issuing_statute
+    # {bnss-144, crpc-125, hma-24, hma-25, pwdva-20, mwpsc-2007,
+    # unknown}. lived_apart_duration has no v7.2 consumer domain yet.
+    "governing_act": ("muslim", "christian", "parsi", "foreign-marriage",
+                      "hma", "sma", "unknown"),
+    "child_age_band": ("under_five", "five_or_over", "unknown"),
+    "lived_apart_duration": ("lt_1_year", "ge_1_year", "unknown"),
+    "issuing_statute": ("bnss-144", "crpc-125", "hma-24", "hma-25",
+                        "pwdva-20", "mwpsc-2007", "unknown"),
 }
 
 # Spelling variants the loader accepts (corpus may use the evidence-module
@@ -435,6 +504,12 @@ def bind_evidence(spans: list[dict[str, Any]], facts: dict[str, str],
                 "time": enums.get("modality_time", "present"),
                 "span": {"start": sp.get("start"), "end": sp.get("end"),
                          "text": sp.get("text")},
+                # v8 span binding (Lane B, 2026-11-29): when the span itself
+                # carries person/proceeding ids, they override the
+                # record-level enum guess above — the span knows who it is
+                # about; the enums only know the claimant. None on v7.1.
+                "subject_id": sp.get("person_id") or sp.get("subject_id"),
+                "proceeding_id": sp.get("proceeding_id"),
             },
         })
     return bound
@@ -521,10 +596,462 @@ def split_clauses(text: str, max_clauses: int = 8) -> list[dict[str, Any]]:
 # Corpus loading against contract C2 (pure python — no torch needed)
 # ---------------------------------------------------------------------------
 
+# --- Lane F6 (2026-11-29): canonical v8 polarity -> state + derived
+# issues/enums. The bug: canonical v8 records carry `polarity`
+# (positive/negative/uncertain) on bound facts and NO `state` field, NO
+# `issues` field and NO `enums` field, so the loader returned every fact
+# "unknown", every issue "uncertain" and every enum defaulted (14,000 /
+# 14,000 flat fact values "unknown" in the first 500 post-F4 records).
+# The single source of truth for the polarity mapping and the issue
+# derivation is scripts/ingest_v8.py (CANONICAL_POLARITY /
+# derive_issues_from_facts): both are loaded at runtime below whenever
+# the repo layout is available, with literals as fallback only (the
+# lockstep tests in tests/test_v8_loader.py assert the fallbacks equal
+# ingest's tables, so drift fails loudly instead of silently re-teaching
+# the loader wrong labels). The enum derivation is the OD-2 rule filed
+# by Lane F4 (docs/hardcore/pg2-encoding-decision.md; the corpus-oracle
+# runner's enums_from_people): it lives here because that runner is an
+# oracle script, not a library, and is lockstep-tested against it.
+# ---------------------------------------------------------------------------
+
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+
+# Fallback only (used when scripts/ingest_v8.py cannot be loaded, e.g. a
+# vendored src/ without the repo layout). Must equal ingest's mapping.
+_POLARITY_TO_STATE_FALLBACK = {
+    "positive": "supported",
+    "negative": "denied",
+    "uncertain": "unknown",
+}
+
+# Fallback only, mirroring ingest_v8.FACT_TO_ISSUE / FACT_INCIDENTAL.
+_FACT_TO_ISSUE_FALLBACK = {
+    "divorce_asked": "divorce", "mutual_consent": "divorce",
+    "judicial_separation_only": "divorce", "restitution_asked": "restitution",
+    "proceeding_pending_hma": "divorce", "being_filed": "divorce",
+    "decree": "divorce",
+    "money_fact": "maintenance", "lump_sum_settlement": "maintenance",
+    "existing_order_enforcement": "maintenance",
+    "interim_asked": "maintenance", "custody_claim": "custody",
+    "child_fact": None, "minor_child": None,
+    "child_maintenance_only": "maintenance", "school_fees_fact": None,
+    "child_safety_risk": None, "residence_claim": "residence",
+    "coercive_eviction_or_lockout": "residence",
+    "explicit_residence_order_only": "residence", "violence": "violence",
+    "dv_injury_comp_asked": "dv_compensation",
+    "stridhan_claim": "stridhan",
+    "stridhan_sold_or_mortgaged": "stridhan", "demand_made": "stridhan",
+    "joint_property_claim": "joint_property",
+    "birth_cert_asked": "birth_certificate", "in_scope": None,
+    # Fix Lane 3 (P2): the judicial_separation issue is derived from the
+    # new judicial_separation_requested head. judicial_separation_only
+    # deliberately keeps mapping to "divorce" (existing oracle behaviour
+    # for the 85 D2 hma-10 records); only the new requested key maps here.
+    "judicial_separation_requested": "judicial_separation"}
+_FACT_INCIDENTAL_FALLBACK = frozenset(
+    {"proceeding_pending_hma", "being_filed", "decree"})
+
+# Claimant relation -> claimant_role (OD-2, Lane F4 filed rule).
+_CLAIMANT_ROLE_BY_RELATION = {
+    "wife": "spouse",
+    "husband": "spouse",
+    "ex-wife": "spouse",
+    "mother": "parent",
+    "father": "parent",
+    "wife/mother": "parent",
+    "maternal grandmother": "other",
+    "aunt": "other",
+    "daughter-in-law": "other",
+    "daughter": "child",
+    "woman": "other",
+}
+
+_ingest_v8_tried = False
+_ingest_v8_module = None
+_polarity_map_cache = None
+
+
+def _ingest_v8():
+    """Load scripts/ingest_v8.py as a module (cached), or None.
+
+    Ingest is stdlib-only at import time, so this is cheap and has no
+    side effects. None means the repo layout is unavailable and the
+    callers fall back to the literals above.
+    """
+    global _ingest_v8_tried, _ingest_v8_module
+    if _ingest_v8_tried:
+        return _ingest_v8_module
+    _ingest_v8_tried = True
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "ingest_v8", _REPO_ROOT / "scripts" / "ingest_v8.py")
+        if spec is None or spec.loader is None:
+            return None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _ingest_v8_module = module
+    except Exception:  # noqa: BLE001 - ingest is optional; fall back
+        _ingest_v8_module = None
+    return _ingest_v8_module
+
+
+def _canonical_polarity_map() -> dict[str, str]:
+    """Canonical polarity -> fact state, from ingest's CANONICAL_POLARITY
+    (first element of each pair) when available, else the literal."""
+    global _polarity_map_cache
+    if _polarity_map_cache is None:
+        ing = _ingest_v8()
+        if ing is not None:
+            try:
+                _polarity_map_cache = {
+                    pol: pair[0]
+                    for pol, pair in ing.CANONICAL_POLARITY.items()}
+            except Exception:  # noqa: BLE001 - fall back to the literal
+                _polarity_map_cache = dict(_POLARITY_TO_STATE_FALLBACK)
+        else:
+            _polarity_map_cache = dict(_POLARITY_TO_STATE_FALLBACK)
+    return _polarity_map_cache
+
+
+def _derive_issues_from_facts_fallback(
+        facts: list[dict[str, Any]]) -> dict[str, str]:
+    """Issue derivation without ingest (fallback only): supported ask ->
+    requested, supported background -> incidental, denied -> denied;
+    priority requested > denied > incidental. Mirrors
+    ingest_v8.derive_issues_from_facts exactly."""
+    votes: dict[str, set[str]] = {}
+    for f in facts:
+        issue = _FACT_TO_ISSUE_FALLBACK.get(f.get("fact_key"))
+        if issue is None:
+            continue
+        if f.get("state") == "supported":
+            votes.setdefault(issue, set()).add(
+                "incidental" if f.get("fact_key") in _FACT_INCIDENTAL_FALLBACK
+                else "requested")
+        elif f.get("state") == "denied":
+            votes.setdefault(issue, set()).add("denied")
+    out: dict[str, str] = {}
+    for issue, v in votes.items():
+        if "requested" in v:
+            out[issue] = "requested"
+        elif "denied" in v:
+            out[issue] = "denied"
+        else:
+            out[issue] = "incidental"
+    return out
+
+
+def _derive_issues_from_facts(
+        facts: list[dict[str, Any]]) -> dict[str, str]:
+    """Derive issue intents from bound facts (ingest's
+    derive_issues_from_facts when available, else the fallback)."""
+    ing = _ingest_v8()
+    if ing is not None:
+        try:
+            return dict(ing.derive_issues_from_facts(facts))
+        except Exception:  # noqa: BLE001 - fall back to the local copy
+            pass
+    return _derive_issues_from_facts_fallback(facts)
+
+
+def derive_enums_from_people(
+        people: list[dict[str, Any]]) -> dict[str, str]:
+    """Derive the enum heads from a v8 `people` table (OD-2 rule,
+    Lane F4): claimant is the person with role `speaker_claimant`; sex
+    female->F, male->M, else U; role from relation via
+    _CLAIMANT_ROLE_BY_RELATION, anything else -> "other";
+    modality_time is always "present" (v8 records carry no modality
+    field). No claimant -> all defaults (U / other / present).
+
+    Fix Lane 3 (P2): also derives `child_age_band` — the youngest
+    minor child's band: any minor_0_5 -> "under_five", any other minor
+    (minor_6_12 / minor_13_17) and none under five -> "five_or_over",
+    no minor child at all -> "unknown". The registry's 2-value domain
+    (under_five / five_or_over) is the v7.2 consumer domain;
+    "unknown" is the classifier-side no-minor-child value.
+    """
+    claimant = None
+    for p in people or []:
+        if isinstance(p, dict) and p.get("role") == "speaker_claimant":
+            claimant = p
+            break
+    child_age_band = "unknown"
+    for p in people or []:
+        if not isinstance(p, dict):
+            continue
+        band = str(p.get("age_band") or "")
+        if band == "minor_0_5":
+            child_age_band = "under_five"
+            break
+        if band in ("minor_6_12", "minor_13_17"):
+            child_age_band = "five_or_over"
+    if claimant is None:
+        return {"claimant_sex": "U", "claimant_role": "other",
+                "modality_time": "present",
+                "child_age_band": child_age_band}
+    sex = {"female": "F", "male": "M"}.get(claimant.get("sex"), "U")
+    role = _CLAIMANT_ROLE_BY_RELATION.get(claimant.get("relation"), "other")
+    return {"claimant_sex": sex, "claimant_role": role,
+            "modality_time": "present",
+            "child_age_band": child_age_band}
+
+
+def _claimant_person_id_from_people(
+        people: list[dict[str, Any]]) -> str | None:
+    for p in people or []:
+        if isinstance(p, dict) and p.get("role") == "speaker_claimant":
+            pid = p.get("person_id")
+            return str(pid) if pid is not None else None
+    return None
+
+
 def _normalise_label(value: Any, allowed: tuple[str, ...], default: str) -> str:
     if isinstance(value, str) and value.strip().lower() in allowed:
         return value.strip().lower()
     return default
+
+
+def _named_proceeding_id(raw: dict[str, Any]) -> str | None:
+    """Proceeding id named by ``scenario.what_they_want`` (Lane 2 §1.3).
+
+    Detection order (first hit wins):
+      1. an explicit ``what_they_want_proceeding_id`` field on the scenario
+         (or top level) — a structured override, not in Lane 2, accepted
+         so a future generator can name the proceeding unambiguously;
+      2. an explicit proceeding-id token (``PR1``, ``PR2``, …) inside the
+         ``what_they_want`` text;
+      3. a kind-word match: a proceeding's ``kind`` (``divorce``,
+         ``maintenance``, …) appearing as a whole word in
+         ``what_they_want`` (first proceeding in list order wins).
+    Returns None when ``what_they_want`` names no proceeding.
+    """
+    scenario = raw.get("scenario") if isinstance(raw.get("scenario"), dict) else {}
+    explicit = scenario.get("what_they_want_proceeding_id") or raw.get(
+        "what_they_want_proceeding_id")
+    proceedings = raw.get("proceedings") or []
+    ids = {str(p.get("proceeding_id")) for p in proceedings
+           if isinstance(p, dict) and p.get("proceeding_id")}
+    if isinstance(explicit, str) and explicit in ids:
+        return explicit
+    want = str((scenario or {}).get("what_they_want") or "")
+    m = re.search(r"\b(PR\d+)\b", want, flags=re.IGNORECASE)
+    if m and m.group(1).upper() in {i.upper() for i in ids}:
+        return next(i for i in ids if i.upper() == m.group(1).upper())
+    lowered = want.lower()
+    for p in proceedings:
+        if not isinstance(p, dict):
+            continue
+        kind = str(p.get("kind") or "").strip().lower()
+        pid = p.get("proceeding_id")
+        if kind and pid and re.search(r"\b" + re.escape(kind) + r"\b", lowered):
+            return str(pid)
+    return None
+
+
+def _most_recent_proceeding_id(raw: dict[str, Any]) -> str | None:
+    """Id of the most recent proceeding: the LAST entry of ``proceedings``.
+
+    The v8 schema carries no filing-date field, so "most recent" is defined
+    by list order — proceedings are listed in filing/chronological order.
+    If a future schema adds a date field, this is the one place to change.
+    """
+    proceedings = raw.get("proceedings") or []
+    for p in reversed(proceedings):
+        if isinstance(p, dict) and p.get("proceeding_id"):
+            return str(p["proceeding_id"])
+    return None
+
+
+def derive_flat_facts_with_provenance(
+    record: dict[str, Any],
+) -> tuple[dict[str, str], dict[str, dict[str, Any]]]:
+    """Bound-fact -> flat-fact derivation (Lane 2 §1.3, PG-1 item 2).
+
+    Accepts a RAW v8 record (``facts`` is a list of bound objects) or a
+    NORMALISED record (``facts_bound`` list present). Returns
+    ``(flat, provenance)`` where ``flat`` is ``{fact_key: state}`` over the
+    28 known fact heads (missing keys default to ``"unknown"``) and
+    ``provenance`` maps each key that had ≥1 bound fact to
+    ``{"state", "rule", "fact"}`` — ``fact`` is the CHOSEN bound object,
+    ``rule`` is one of ``named_proceeding`` | ``most_recent_proceeding`` |
+    ``no_proceeding`` | ``first``.
+
+    Resolution rule, per key, over the bound facts carrying that key:
+      1. prefer the fact whose ``proceeding_id`` matches the proceeding
+         named in ``scenario.what_they_want`` (see ``_named_proceeding_id``);
+      2. else the fact bound to the most recent proceeding;
+      3. else a fact with ``proceeding_id`` None;
+      4. else the first bound fact in list order (deterministic).
+    The NON-chosen bound facts are NOT discarded by this function — the
+    loader keeps them all on the record as ``facts_bound``, so two facts
+    that differ only by proceeding/subject (e.g. F3-E2: ``divorce_asked``
+    P1 denied vs ``being_filed`` P2 supported in PR1, or the same key in
+    two proceedings) never collapse into one value. The flat dict is the
+    rule-resolved view the existing 28 heads train on; ``facts_bound`` is
+    the lossless view.
+    Unknown fact keys (not in FACTS) are ignored for the flat dict.
+    A v7.1 record (``facts`` already a dict) passes through unchanged.
+    """
+    raw_facts = record.get("facts")
+    if isinstance(raw_facts, dict):
+        flat71: dict[str, str] = {}
+        for k, v in raw_facts.items():
+            canon = _FACT_ALIASES.get(k, k)
+            if canon in FACT_INDEX:
+                flat71[canon] = _normalise_label(v, FACT_STATES, "unknown")
+        for name in FACTS:
+            flat71.setdefault(name, "unknown")
+        return flat71, {}
+    bound = record.get("facts_bound")
+    if bound is None:
+        bound = raw_facts if isinstance(raw_facts, list) else []
+    by_key: dict[str, list[dict[str, Any]]] = {}
+    for bf_raw in bound:
+        # Lane F6: normalise here too, so a RAW canonical record
+        # (polarity only, no `state`) derives real states instead of
+        # "unknown" even when this function is called directly rather
+        # than via the loader. Idempotent on already-normalised facts.
+        bf = _normalise_bound_fact(bf_raw)
+        if bf is None:
+            continue
+        key = _FACT_ALIASES.get(str(bf.get("fact_key") or ""), str(bf.get("fact_key") or ""))
+        if key not in FACT_INDEX:
+            continue
+        by_key.setdefault(key, []).append(bf)
+    named = _named_proceeding_id(record)
+    recent = _most_recent_proceeding_id(record)
+    flat: dict[str, str] = {}
+    provenance: dict[str, dict[str, Any]] = {}
+    for key, cands in by_key.items():
+        chosen, rule = None, "first"
+        if named is not None:
+            for bf in cands:
+                if str(bf.get("proceeding_id")) == named:
+                    chosen, rule = bf, "named_proceeding"
+                    break
+        if chosen is None and recent is not None:
+            for bf in cands:
+                if str(bf.get("proceeding_id")) == recent:
+                    chosen, rule = bf, "most_recent_proceeding"
+                    break
+        if chosen is None:
+            for bf in cands:
+                if bf.get("proceeding_id") is None:
+                    chosen, rule = bf, "no_proceeding"
+                    break
+        if chosen is None:
+            chosen, rule = cands[0], "first"
+        state = _normalise_label(chosen.get("state"), FACT_STATES, "unknown")
+        flat[key] = state
+        provenance[key] = {"state": state, "rule": rule, "fact": chosen}
+    # Fix Lane 3 (P2): minor_child_under_five backstop — when no bound
+    # fact carries it, derive from the record's people table (any child
+    # person with age_band minor_0_5 -> supported; a minor child aged
+    # 6+ only -> denied; no minor child -> leave unknown). A generator-
+    # bound fact always wins: this only fills when the key is absent
+    # from the bound facts. The oracle ceiling for the C1a age gate is
+    # conditional on this gold value; the classifier must still learn
+    # the key from the age stated in the narrative text.
+    if ("minor_child_under_five" in FACT_INDEX
+            and "minor_child_under_five" not in flat):
+        _bands = [str(p.get("age_band") or "")
+                  for p in (record.get("people") or [])
+                  if isinstance(p, dict)]
+        if "minor_0_5" in _bands:
+            flat["minor_child_under_five"] = "supported"
+            provenance["minor_child_under_five"] = {
+                "state": "supported", "rule": "people_age_band",
+                "fact": None}
+        elif any(b in ("minor_6_12", "minor_13_17") for b in _bands):
+            flat["minor_child_under_five"] = "denied"
+            provenance["minor_child_under_five"] = {
+                "state": "denied", "rule": "people_age_band",
+                "fact": None}
+    # Fix Lane 1 (rebuild, 2026-11-30; coordinator decision ratifying
+    # fix-p4 §3.1 option 1, the §1.2 convention): a denied in-scope
+    # decision is encoded as top-level in_scope True + a BOUND in_scope
+    # negative fact, and the bound fact wins — it already maps to flat
+    # "denied" via the polarity->state rule above. But a record with NO
+    # bound in_scope fact and top-level in_scope False (the 75 v8
+    # out-of-scope records with empty facts) fell through to "unknown".
+    # Fall back to the top-level field ONLY when no bound fact exists.
+    # (Premise correction, filed in fix-rebuild-10x.md: the loader never
+    # read the top-level field at all — flat came from bound facts only
+    # — so the gap was the missing False fallback, not a top-level-only
+    # read. Top-level True deliberately does NOT map to "supported"
+    # here: that would flip ~9k unknown labels and is not ordered.)
+    if "in_scope" not in flat and record.get("in_scope") is False:
+        flat["in_scope"] = "denied"
+        provenance["in_scope"] = {"state": "denied",
+                                  "rule": "top_level_in_scope_false",
+                                  "fact": None}
+    for name in FACTS:
+        flat.setdefault(name, "unknown")
+    return flat, provenance
+
+
+def derive_flat_facts(record: dict[str, Any]) -> dict[str, str]:
+    """Bound-fact -> flat-fact derivation; see
+    ``derive_flat_facts_with_provenance`` for the rule and guarantees."""
+    flat, _ = derive_flat_facts_with_provenance(record)
+    return flat
+
+
+def _bound_fact_state(raw_fact: dict[str, Any]) -> str:
+    """State of one bound fact. Lane F6: an explicit valid `state` wins
+    (Lane-2 / v7.1 records carry one); otherwise map the canonical
+    `polarity` -> state via ingest's CANONICAL_POLARITY (positive ->
+    supported, negative -> denied, uncertain -> unknown). Without the
+    polarity fallback every canonical v8 fact loaded as "unknown"."""
+    state = _normalise_label(raw_fact.get("state"), FACT_STATES, "")
+    if state:
+        return state
+    return _canonical_polarity_map().get(raw_fact.get("polarity"), "unknown")
+
+
+def _normalise_bound_fact(raw_fact: Any) -> dict[str, Any] | None:
+    """Normalise one v8 bound-fact object (Lane 2 §1.3).
+
+    Returns None for a non-dict / key-less entry (counted as malformed by
+    the caller). Accepts the Lane 2 field names plus the shared-state
+    shorthand spellings (``person_id`` for ``subject_id``,
+    ``span_start``/``span_end`` for ``evidence_span`` offsets) so both
+    spellings load instead of crashing. Binding ids are RETAINED verbatim
+    — a bound fact without its subject/proceeding is a different fact.
+    """
+    if not isinstance(raw_fact, dict):
+        return None
+    key = str(raw_fact.get("fact_key") or "").strip()
+    if not key:
+        return None
+    subject = raw_fact.get("subject_id", raw_fact.get("person_id"))
+    span = raw_fact.get("evidence_span")
+    if not isinstance(span, dict):
+        span = {}
+    start = span.get("start", raw_fact.get("span_start"))
+    end = span.get("end", raw_fact.get("span_end"))
+    try:
+        start_i = int(start) if start is not None else None
+        end_i = int(end) if end is not None else None
+    except (TypeError, ValueError):
+        start_i, end_i = None, None
+    return {
+        "fact_key": _FACT_ALIASES.get(key, key),
+        "subject_id": str(subject) if subject is not None else None,
+        "about_id": (str(raw_fact["about_id"])
+                     if raw_fact.get("about_id") is not None else None),
+        "proceeding_id": (str(raw_fact["proceeding_id"])
+                          if raw_fact.get("proceeding_id") is not None else None),
+        "state": _bound_fact_state(raw_fact),
+        "polarity": raw_fact.get("polarity"),
+        "time": raw_fact.get("time"),
+        "evidence_span": {
+            "text": span.get("text"),
+            "start": start_i,
+            "end": end_i,
+        },
+        "note": raw_fact.get("note"),
+    }
 
 
 def _clause_index_for_offset(clauses: list[dict[str, Any]],
@@ -542,13 +1069,42 @@ def _clause_index_for_offset(clauses: list[dict[str, Any]],
 def load_corpus_jsonl(
     path: str | Path, *, strict: bool = False
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    """Load + normalise a Lane 02 corpus JSONL file (contract C2).
+    """Load + normalise a corpus JSONL file (contract C2).
 
-    Returns (records, report). Each record is normalised to:
+    Accepts BOTH shapes:
+      * v7.1 — ``facts`` is a flat ``{fact: state}`` dict (unchanged
+        behaviour: the flat dict loads exactly as before);
+      * v8 (Lane 2 §1) — ``facts`` is a LIST of bound objects
+        (``{fact_key, subject_id, about_id, proceeding_id, state,
+        polarity, time, evidence_span}``). The list form is normalised to
+        ``facts_bound`` (every bound object, binding ids RETAINED) plus a
+        flat ``facts`` dict derived by ``derive_flat_facts`` (Lane 2 §1.3
+        rule), so the existing 28 heads keep working.
+
+    Lane F6 (2026-11-29): canonical v8 records carry `polarity` only
+    (no `state`), no `issues` and no `enums`. An explicit valid `state`
+    still wins, but a stateless bound fact now maps polarity -> state
+    via ingest's CANONICAL_POLARITY (positive -> supported, negative ->
+    denied, uncertain -> unknown); issues are derived from the bound
+    facts (ingest's derive_issues_from_facts) and enums + claimant id
+    from the people table (OD-2 rule) whenever the raw record carries
+    none. Records that DO carry issues/enums keep them exactly as read.
+    Report counts the derived records (n_records_derived_issues /
+    n_records_derived_enums).
+
+    Each record is normalised to:
         {id, lang, text, issues: {issue: intent}, facts: {fact: state},
+         facts_bound: [bound fact objects] (v8 only, [] for v7.1),
          enums: {claimant_sex, claimant_role, modality_time},
-         spans: [{start, end, text, key, kind, clause_idx}],
+         claimant_person_id: str | None (v8 enums field, else None),
+         spans: [{start, end, text, key, kind, clause_idx,
+                  person_id, proceeding_id, subject_id, about_id}],
          clauses: [{text, start, end}],
+         scenario: {...} (v8, {} when absent),
+         people: [...] (v8, [] when absent),
+         proceedings: [...] (v8, [] when absent),
+         section_context: [...] (v8, [] when absent),
+         expected_sections: [sorted, deduped section ids] (v8, [] for v7.1),
          meta: {cluster, blocks, split} as carried in the raw record
          ({} when absent — preserved, not re-derived, so callers that
          group by meta.blocks, e.g. scripts/smoke_backbones.py part (b),
@@ -558,7 +1114,11 @@ def load_corpus_jsonl(
     missing enums to the "unknown" member (U / other / present).
     Unknown keys are counted in the report and (unless strict) ignored.
     Span clause_idx is DERIVED from char offsets (schema spans carry no
-    clause_idx); key/kind are kept verbatim from the corpus.
+    clause_idx); key/kind are kept verbatim from the corpus, and v8 span
+    binding (``person_id`` / ``proceeding_id``) is RETAINED, not dropped.
+    ``section_context`` / ``expected_sections`` are READ, not ignored —
+    they are the View B supervision (no section head exists yet; see
+    docs/hardcore_swarm_state/lane-B.md — View B is DEFERRED, not dropped).
     """
     path = Path(path)
     records: list[dict[str, Any]] = []
@@ -567,6 +1127,17 @@ def load_corpus_jsonl(
         "unknown_issue_keys": {}, "unknown_fact_keys": {},
         "unknown_enum_values": {}, "langs": {}, "n_spans": 0,
         "issues_seen": {}, "facts_seen": {},
+        # v8 counts (per-file; also printed by --check-data-only):
+        "n_v8_records": 0, "n_v71_records": 0,
+        "n_facts_total": 0, "n_bound_facts": 0,
+        "n_bound_facts_with_proceeding": 0,
+        "n_expected_sections": 0, "n_section_context": 0,
+        "n_people": 0, "n_proceedings": 0,
+        "malformed_facts": 0, "schema_versions": {},
+        # Lane F6: records whose issues / enums were DERIVED (canonical
+        # v8 records carry neither field) rather than read from the raw
+        # record.
+        "n_records_derived_issues": 0, "n_records_derived_enums": 0,
     }
     with path.open(encoding="utf-8") as fh:
         for line in fh:
@@ -581,13 +1152,15 @@ def load_corpus_jsonl(
                 if strict:
                     raise
                 continue
-            text = (raw.get("text") or "").strip()
+            text = (raw.get("text") or raw.get("question_text") or "").strip()
             if not text:
                 report["n_skipped"] += 1
                 continue
             rec_id = str(raw.get("id") or f"line-{report['n_lines']}")
-            lang = str(raw.get("lang") or "en").lower()
+            lang = str(raw.get("lang") or raw.get("language") or "en").lower()
             report["langs"][lang] = report["langs"].get(lang, 0) + 1
+            sv = str(raw.get("schema_version") or "v7.1")
+            report["schema_versions"][sv] = report["schema_versions"].get(sv, 0) + 1
 
             issues: dict[str, str] = {}
             for key, val in (raw.get("issues") or {}).items():
@@ -603,35 +1176,137 @@ def load_corpus_jsonl(
             for name in ISSUES:
                 issues.setdefault(name, "uncertain")
 
-            facts: dict[str, str] = {}
-            for key, val in (raw.get("facts") or {}).items():
-                canon = _FACT_ALIASES.get(key, key)
-                if canon not in FACT_INDEX:
-                    report["unknown_fact_keys"][key] = (
-                        report["unknown_fact_keys"].get(key, 0) + 1
+            # --- facts: v7.1 dict (unchanged path) or v8 list (bound) ---
+            raw_facts = raw.get("facts")
+            facts_bound: list[dict[str, Any]] = []
+            if isinstance(raw_facts, list):
+                # v8: list of bound fact objects — NO .items() call (a list
+                # has none; the old code crashed here with AttributeError).
+                report["n_v8_records"] += 1
+                for bf_raw in raw_facts:
+                    bf = _normalise_bound_fact(bf_raw)
+                    if bf is None:
+                        report["malformed_facts"] += 1
+                        continue
+                    facts_bound.append(bf)
+                    report["n_bound_facts"] += 1
+                    if bf.get("proceeding_id") is not None:
+                        report["n_bound_facts_with_proceeding"] += 1
+                    if bf["fact_key"] not in FACT_INDEX:
+                        report["unknown_fact_keys"][bf["fact_key"]] = (
+                            report["unknown_fact_keys"].get(bf["fact_key"], 0) + 1
+                        )
+                        continue
+                    report["facts_seen"][bf["fact_key"]] = (
+                        report["facts_seen"].get(bf["fact_key"], 0) + 1
                     )
-                    continue
-                state = _normalise_label(val, FACT_STATES, "unknown")
-                facts[canon] = state
-                report["facts_seen"][canon] = report["facts_seen"].get(canon, 0) + 1
-            for name in FACTS:
-                facts.setdefault(name, "unknown")
+                # Flat dict for the existing 28 heads, via the Lane 2 §1.3
+                # derivation rule; facts_bound above keeps every bound
+                # fact, so nothing collapses.
+                flat_facts, _prov = derive_flat_facts_with_provenance({
+                    "facts": facts_bound,
+                    "scenario": raw.get("scenario") or {},
+                    "proceedings": raw.get("proceedings") or [],
+                    # Fix Lane 3 (P2): people table feeds the
+                    # minor_child_under_five backstop derivation.
+                    "people": raw.get("people") or [],
+                    # Fix Lane 1 (rebuild, 2026-11-30): top-level
+                    # in_scope feeds the False fallback in the
+                    # derivation (bound in_scope facts still win).
+                    "in_scope": raw.get("in_scope"),
+                })
+                facts = flat_facts
+            else:
+                report["n_v71_records"] += 1
+                facts = {}
+                for key, val in (raw_facts or {}).items():
+                    canon = _FACT_ALIASES.get(key, key)
+                    if canon not in FACT_INDEX:
+                        report["unknown_fact_keys"][key] = (
+                            report["unknown_fact_keys"].get(key, 0) + 1
+                        )
+                        continue
+                    state = _normalise_label(val, FACT_STATES, "unknown")
+                    facts[canon] = state
+                    report["facts_seen"][canon] = report["facts_seen"].get(canon, 0) + 1
+                for name in FACTS:
+                    facts.setdefault(name, "unknown")
+            # "facts" count = bound fact objects (v8) or flat dict entries (v7.1).
+            report["n_facts_total"] += (
+                len(facts_bound) if facts_bound
+                else len(raw_facts or {})
+            )
 
+            # Lane F6: canonical v8 records carry no `issues` field, so
+            # the loop above leaves every issue "uncertain". Derive
+            # intents from the (now polarity-mapped) bound facts for v8
+            # records only; Lane-2 / v7.1 records carry issues and keep
+            # them exactly as read.
+            if isinstance(raw_facts, list) and not raw.get("issues"):
+                derived_issues = _derive_issues_from_facts(facts_bound)
+                for _name, _intent in derived_issues.items():
+                    issues[_name] = _intent
+                    report["issues_seen"][_name] = (
+                        report["issues_seen"].get(_name, 0) + 1
+                    )
+                if derived_issues:
+                    report["n_records_derived_issues"] += 1
+
+            # Canonical v8 records carry no `enums` field either; derive
+            # sex/role from the people table (OD-2 rule) for any head the
+            # raw record does not supply a valid value for. Raw enums
+            # always win per head when valid.
+            people = [p for p in (raw.get("people") or [])
+                      if isinstance(p, dict)]
+            derived_enums = (derive_enums_from_people(people)
+                             if people else {})
+            # Fix Lane 3 (P2): governing_act is derived from the two
+            # solemnized-under heads when the record does not supply it
+            # as a raw enum (generator record enums still win per head).
+            # Both supported = conflict -> "unknown", never a guess.
+            _fact_derived_enums: dict[str, str] = {}
+            if "governing_act" in ENUMS:
+                _hma = facts.get("marriage_solemnized_under_hma") == "supported"
+                _sma = facts.get("marriage_solemnized_under_sma") == "supported"
+                if _hma and not _sma:
+                    _fact_derived_enums["governing_act"] = "hma"
+                elif _sma and not _hma:
+                    _fact_derived_enums["governing_act"] = "sma"
             enums: dict[str, str] = {}
+            _derived_enum_used = False
             for head, values in ENUMS.items():
                 raw_val = (raw.get("enums") or {}).get(head)
                 if isinstance(raw_val, str) and raw_val in values:
                     enums[head] = raw_val
+                elif head in derived_enums:
+                    enums[head] = derived_enums[head]
+                    _derived_enum_used = True
+                elif head in _fact_derived_enums:
+                    enums[head] = _fact_derived_enums[head]
+                    _derived_enum_used = True
                 else:
                     if raw_val is not None:
                         report["unknown_enum_values"][f"{head}={raw_val!r}"] = (
                             report["unknown_enum_values"].get(f"{head}={raw_val!r}", 0) + 1
                         )
                     # "general" (laya_v7_schema ModalityTime) maps to present.
-                    enums[head] = (
-                        "present" if head == "modality_time"
-                        else ("U" if head == "claimant_sex" else "other")
-                    )
+                    # Fix Lane 3 (P2): the old fallback ("other" for every
+                    # head but modality_time/claimant_sex) is not a member
+                    # of the new enum domains — "other" would KeyError at
+                    # encode time (ENUM_INDEX lookup). New heads default
+                    # to "unknown" when it is a declared value.
+                    if head == "modality_time":
+                        enums[head] = "present"
+                    elif head == "claimant_sex":
+                        enums[head] = "U"
+                    elif head == "claimant_role":
+                        enums[head] = "other"
+                    elif "unknown" in values:
+                        enums[head] = "unknown"
+                    else:
+                        enums[head] = values[0]
+            if _derived_enum_used:
+                report["n_records_derived_enums"] += 1
 
             clauses = split_clauses(text)
             spans: list[dict[str, Any]] = []
@@ -655,14 +1330,49 @@ def load_corpus_jsonl(
                     "kind": sp.get("kind"),
                     "clause_idx": ci,
                     "label": sp.get("label"),
+                    # v8 span binding (Lane 2 §1.6) — RETAINED, not dropped.
+                    # v7.1 spans carry none of these; they stay None.
+                    "person_id": sp.get("person_id"),
+                    "proceeding_id": sp.get("proceeding_id"),
+                    "subject_id": sp.get("subject_id"),
+                    "about_id": sp.get("about_id"),
                 })
             report["n_spans"] += len(spans)
+
+            # --- v8 supervision / structure (READ, not ignored) ---
+            raw_enums = raw.get("enums") if isinstance(raw.get("enums"), dict) else {}
+            claimant_person_id = raw_enums.get("claimant_person_id")
+            if claimant_person_id is None:
+                # Lane F6: canonical records carry no enums dict, so the
+                # claimant id comes from the people table instead.
+                claimant_person_id = _claimant_person_id_from_people(people)
+            section_context = [e for e in (raw.get("section_context") or [])
+                               if isinstance(e, dict)]
+            expected_sections = sorted({
+                str(s) for s in (raw.get("expected_sections") or [])
+                if isinstance(s, str) and s
+            })
+            proceedings = [p for p in (raw.get("proceedings") or [])
+                           if isinstance(p, dict)]
+            scenario = raw.get("scenario") if isinstance(raw.get("scenario"), dict) else {}
+            report["n_expected_sections"] += len(expected_sections)
+            report["n_section_context"] += len(section_context)
+            report["n_people"] += len(people)
+            report["n_proceedings"] += len(proceedings)
 
             records.append({
                 "id": rec_id, "lang": lang, "text": text,
                 "issues": issues, "facts": facts, "enums": enums,
+                "facts_bound": facts_bound,
+                "claimant_person_id": (str(claimant_person_id)
+                                       if claimant_person_id is not None else None),
                 "spans": spans,
                 "clauses": clauses,
+                "scenario": scenario,
+                "people": people,
+                "proceedings": proceedings,
+                "section_context": section_context,
+                "expected_sections": expected_sections,
                 "meta": raw.get("meta") if isinstance(raw.get("meta"), dict)
                 else {},
             })

@@ -371,6 +371,25 @@ KNOWN_FACT_KEYS: tuple[str, ...] = (
     "new_route_period_start",
     "new_route_period_end",
     "new_route_section",
+    # Fix Lane 3 (P2, 2026-11-30, 10x gap hunt): keys the P2 producers emit.
+    # Appended, never inserted: Lane E's "159 new keys = KNOWN_FACT_KEYS[40:]"
+    # analysis depends on the first 40 entries keeping their order.
+    # adoption_asked / succession_share / succession_will_validity were
+    # PRODUCER_MISSING in the v8 schema registry but absent here entirely.
+    "minor_child_under_five",
+    "lockout_is_threat_only",
+    "protection_asked",
+    "pending_dv_proceeding",
+    "injury_medical_cost",
+    "marriage_void_asked",
+    "annulment_fraud_asked",
+    "void_voidable_ground",
+    "lived_apart_duration",
+    "adoption_asked",
+    "child_marriage_relief_asked",
+    "birth_registration_asked",
+    "succession_share",
+    "succession_will_validity",
 )
 
 #: Fact key -> issue name for the bi-directional override sync in

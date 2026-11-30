@@ -1,0 +1,57 @@
+{
+  "schema_version": "8.0",
+  "id": "LAYA8-SUC-9001",
+  "scenario_bundle_id": "SC-SAMPLE-OOS-0001",
+  "scenario_family_id": "SF-SAMPLE-OOS-0001",
+  "language": "en",
+  "question_text": "My father died last month without leaving a will. My brother says the whole house is his because he is the son. As his daughter, do I get an equal share of my father's house?",
+  "in_scope": false,
+  "people": [
+    {
+      "person_id": "P1",
+      "role": "speaker_claimant",
+      "relation": "daughter",
+      "sex": "female",
+      "age_band": "adult",
+      "notes": "claims equal share"
+    },
+    {
+      "person_id": "P2",
+      "role": "other",
+      "relation": "brother",
+      "sex": "male",
+      "age_band": "adult",
+      "notes": "claims the whole house"
+    }
+  ],
+  "proceedings": [],
+  "section_context": [
+    {
+      "keyword_id": "succession_daughter_share",
+      "act": "Hindu Succession Act, 1956",
+      "act_short": "HSA",
+      "section": "6",
+      "section_id": null,
+      "meaning": "A daughter has the same share as a son in her father's property. Exact section and share rules to be verified against the statute before any training use.",
+      "conditions": "To be supplied from verified statute text; no conditions are asserted here.",
+      "why_applies_here": "P1 is the daughter of the deceased; P2 (brother) claims everything. The section would apply, but the graph has no record for it, so this record is out-of-scope for the v8 classifier.",
+      "applies": false,
+      "graph_status": "missing_from_graph",
+      "note": "missing_from_graph — no section record exists for this keyword in graph v4.2 (Lane 1 M1); no section id is fabricated; record is out-of-scope for training until a verified record exists."
+    }
+  ],
+  "facts": [],
+  "expected_sections": [],
+  "what_they_want": {
+    "proceeding_id": null,
+    "summary": "Equal share of father's house after his death without a will.",
+    "relief": "succession share (out of scope for v8)"
+  },
+  "provenance": {
+    "source": "fact_bundle",
+    "generator_version": "manual-sample-v1",
+    "seed_scenario_id": "SC-SAMPLE-OOS-0001",
+    "text_mentions_act": false,
+    "created": "2026-11-29"
+  }
+}

@@ -27,12 +27,16 @@ automatically mean better semantics).
 Part (b) — 1-fold smoke-F1 code path (needs torch + a GPU): train all
 three backbones on the SAME grouped 2,000-example subset with identical
 exposure, loss and partitions, and report per-language section-exact via
-Graph v4. Grouping is by template-block signature (``meta.blocks``) —
-the corpus carries no ``template_family_id`` (see A5 audit), so the fold
-holds out whole block-signatures, not random rows. This is a smoke test
-(20-minute compatibility check), NOT a reliable winner decision: prefer
-the model with the highest worst-language exact match among comparable
-candidates; if the difference is < ~3pp, repeat with more seeds/data.
+Graph v4. Grouping is by scenario family (``scenario_family_id`` — the
+v8 grouping key, Lane 2 §1.8; accepted at top level or inside ``meta``):
+the fold holds out whole scenario families, not random rows, so
+parallel-language siblings of one scenario never split across
+train/dev. For a v7.1-shaped record (``meta.blocks`` but no
+``scenario_family_id``) it falls back to the old block-signature
+grouping. This is a smoke test (20-minute compatibility check), NOT a
+reliable winner decision: prefer the model with the highest
+worst-language exact match among comparable candidates; if the
+difference is < ~3pp, repeat with more seeds/data.
 
 This VM has NO transformers and NO torch, so part (a) cannot run here:
 the script exits 2 with "code ready, run on Colab" and prints the plan.
@@ -75,6 +79,133 @@ BACKBONES = [
 
 MAX_SEQ_LEN = 320  # adopted (FALLBACK-2); supersedes the plan's 288.
 SMOKE_N_TRAIN = 2000
+
+
+# ---------------------------------------------------------------------------
+# Grouped holdout (Part (b)) — pure functions, no torch / transformers.
+# Lane C rewrite (2026-11-29): group by scenario_family_id, NOT by
+# meta.blocks. Lane 2 deletes meta.blocks in v8, so the old grouping
+# collapsed every v8 record into the single empty signature () and the
+# "every 7th signature" holdout yielded an empty or whole-corpus dev
+# set (Lane 4 §3.1, L3-2). The new grouping holds out whole scenario
+# families, deterministically: families sorted largest-first (ties by
+# key), every 7th family to dev — the same cadence as before.
+# Backward compatibility: a record with meta.blocks but no
+# scenario_family_id (v7.1 shape) falls back to its block signature.
+# A record with neither gets a singleton group keyed by its id, so it
+# can never collapse a whole corpus into one group.
+# These helpers run on RAW records (plain JSONL dicts), not on
+# load_corpus_jsonl output: the v7.1 loader crashes on v8 records
+# (facts is a list, not a dict — Lane B's fix, PG-1 item 1), and it
+# would also drop a top-level scenario_family_id. Grouping must not
+# depend on the loader.
+# ---------------------------------------------------------------------------
+
+def scenario_family_id_of(record: dict) -> str | None:
+    """Scenario-family id of a record, v8 (Lane 2) or canonical shape.
+
+    Lane 2 §1.8 carries it as ``meta.scenario_family_id``; the swarm
+    shared state lists it as a top-level ``scenario_family_id``. Accept
+    either; top level wins if both are present. Returns None when the
+    record carries no family id (v7.1 shape).
+    """
+    fam = record.get("scenario_family_id")
+    if isinstance(fam, str) and fam.strip():
+        return fam.strip()
+    meta = record.get("meta") or {}
+    if isinstance(meta, dict):
+        fam = meta.get("scenario_family_id")
+        if isinstance(fam, str) and fam.strip():
+            return fam.strip()
+    return None
+
+
+def record_lang(record: dict) -> str:
+    """Record language: ``lang`` (Lane 2) or ``language`` (canonical)."""
+    lang = record.get("lang") or record.get("language") or "en"
+    return str(lang).lower()
+
+
+def group_key_of(record: dict) -> tuple:
+    """Grouped-holdout key for one raw record.
+
+    ("scenario_family_id", id) when the record has one; otherwise
+    ("meta.blocks", signature) for v7.1-shaped records; otherwise
+    ("record", id) — a singleton group, never a shared empty bucket.
+    """
+    fam = scenario_family_id_of(record)
+    if fam is not None:
+        return ("scenario_family_id", fam)
+    meta = record.get("meta") or {}
+    blocks = meta.get("blocks") if isinstance(meta, dict) else None
+    if blocks:
+        return ("meta.blocks", tuple(sorted(str(b) for b in blocks)))
+    return ("record", str(record.get("id") or ""))
+
+
+def load_raw_jsonl(path: str | Path) -> list[dict]:
+    """Load a corpus JSONL file as raw dicts (no normalisation)."""
+    records: list[dict] = []
+    with Path(path).open(encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                records.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    return records
+
+
+def split_grouped_holdout(records: list[dict],
+                          n_train: int = SMOKE_N_TRAIN) -> dict:
+    """Deterministic grouped train/dev split.
+
+    Groups are whole scenario families (v8) or whole block signatures
+    (v7.1 fallback). Groups sorted largest-first, ties broken by key
+    repr (fully deterministic, independent of file order); every 7th
+    group goes to dev; train is capped at ``n_train``. Returns the
+    split plus grouping statistics — no model, no scores.
+    """
+    groups: dict[tuple, list] = defaultdict(list)
+    for i, r in enumerate(records):
+        key = group_key_of(r)
+        if key[0] == "record" and not key[1]:
+            key = ("record", f"line-{i}")
+        groups[key].append(r)
+    keys = sorted(groups, key=lambda k: (-len(groups[k]), repr(k)))
+    dev_keys = set(keys[::7])  # ~1/7 of groups held out
+    dev = [r for k in keys if k in dev_keys for r in groups[k]]
+    train = [r for k in keys if k not in dev_keys for r in groups[k]][:n_train]
+
+    kinds = {k[0] for k in groups}
+    if kinds == {"scenario_family_id"}:
+        grouping = "scenario_family_id"
+    elif kinds == {"meta.blocks"}:
+        grouping = "meta.blocks"
+    else:
+        grouping = "mixed:" + ",".join(sorted(kinds))
+
+    def _per_lang(recs: list) -> dict[str, int]:
+        counts: dict[str, int] = defaultdict(int)
+        for r in recs:
+            counts[record_lang(r)] += 1
+        return dict(sorted(counts.items()))
+
+    return {
+        "grouping": grouping,
+        "n_records": len(records),
+        "n_groups": len(groups),
+        "n_dev_groups": len(dev_keys),
+        "dev_group_keys": [repr(k) for k in keys if k in dev_keys],
+        "n_train": len(train),
+        "n_dev": len(dev),
+        "per_language_train": _per_lang(train),
+        "per_language_dev": _per_lang(dev),
+        "train": train,
+        "dev": dev,
+    }
 
 
 def require_transformers():
@@ -173,53 +304,72 @@ def part_a_tokenizer_audit(train_file: str, val_file: str,
 
 def part_b_smoke_f1(train_file: str, val_file: str, n_train: int,
                     epochs: int, work_dir: str = "/tmp/smoke_backbones") -> dict:
-    """1-fold smoke-F1 on a grouped 2k subset. Torch + GPU required.
+    """1-fold smoke-F1 on a grouped 2k subset. Torch + GPU required
+    for the training/scoring loop; the grouped split itself is pure
+    Python (see split_grouped_holdout) and runs anywhere.
 
-    Real code path (Colab): builds grouped subset files (whole
-    template-block signatures held out — see A5 audit, the corpus has no
-    template_family_id), then drives the Lane 04 train script once per
-    backbone with identical exposure, and scores per-language section-exact
-    via the Lane 07 harness. Pre-flight: the train script must accept all
-    three backbones in its --backbone choices (Lane B owns that change —
-    today it accepts only ModernBERT / DeBERTa / PIXMELT). If a backbone
-    is not accepted, that backbone is reported NOT-RUN with the exact
-    missing change, and no number is faked for it.
+    Real code path (Colab): builds grouped subset files (whole scenario
+    families held out — v8 grouping key is scenario_family_id, with a
+    meta.blocks fallback for v7.1-shaped records), then drives the Lane
+    04 train script once per backbone with identical exposure, and scores
+    per-language section-exact via the Lane 07 harness. Pre-flight: the
+    train script must accept all three backbones in its --backbone
+    choices (Lane B owns that change — today it accepts only ModernBERT /
+    DeBERTa / PIXMELT). If a backbone is not accepted, that backbone is
+    reported NOT-RUN with the exact missing change, and no number is
+    faked for it. Subset files are dumped as raw records (verbatim), so
+    v8 fields (section_context, expected_sections, scenario_family_id)
+    survive the split; the train script's loader must accept v8 (Lane B,
+    PG-1 item 1) or that backbone reports NOT-RUN with the loader error.
     """
-    try:
-        import torch  # noqa: F401
-    except ImportError as exc:
-        print(f"ERROR: part (b) needs torch ({exc}). Do not run here; "
-              "run on Colab T4.", file=sys.stderr)
-        return {"error": "torch not installed"}
     import subprocess
     import importlib.util
 
     work = Path(work_dir)
     work.mkdir(parents=True, exist_ok=True)
-    train, _ = load_corpus_jsonl(train_file)
-    groups: dict[tuple, list] = defaultdict(list)
-    for r in train:
-        groups[tuple(sorted((r.get("meta") or {}).get("blocks", [])))].append(r)
-    sigs = sorted(groups, key=lambda s: -len(groups[s]))
-    dev_sigs = set(sigs[::7])  # ~1/7 of signatures held out
-    smoke_train = [r for s in sigs if s not in dev_sigs
-                   for r in groups[s]][:n_train]
-    smoke_dev = [r for s in dev_sigs for r in groups[s]]
+    raw_train = load_raw_jsonl(train_file)
+    split = split_grouped_holdout(raw_train, n_train=n_train)
+    smoke_train = split["train"]
+    smoke_dev = split["dev"]
 
     def _dump(recs: list, path: Path) -> None:
+        # Raw records, verbatim: the split must not drop v8 fields.
         with path.open("w", encoding="utf-8") as fh:
             for r in recs:
-                fh.write(json.dumps({
-                    "id": r["id"], "lang": r["lang"], "text": r["text"],
-                    "issues": r["issues"], "facts": r["facts"],
-                    "enums": r["enums"], "spans": r["spans"],
-                    "meta": r.get("meta") or {},
-                }, ensure_ascii=False) + "\n")
+                fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     train_path = work / "smoke_train.jsonl"
     dev_path = work / "smoke_dev.jsonl"
     _dump(smoke_train, train_path)
     _dump(smoke_dev, dev_path)
+
+    results: dict = {
+        "grouping": split["grouping"],
+        "n_records": split["n_records"],
+        "n_groups_total": split["n_groups"],
+        "n_dev_groups_held_out": split["n_dev_groups"],
+        # Kept name for consumers of the old report shape.
+        "n_dev_signatures_held_out": split["n_dev_groups"],
+        "dev_group_keys": split["dev_group_keys"],
+        "n_smoke_train": len(smoke_train),
+        "n_smoke_dev": len(smoke_dev),
+        "per_language_train": split["per_language_train"],
+        "per_language_dev": split["per_language_dev"],
+        "subset_files": [str(train_path), str(dev_path)],
+        "backbones": {},
+    }
+
+    try:
+        import torch  # noqa: F401
+    except ImportError as exc:
+        print(f"ERROR: part (b) needs torch ({exc}). Grouping + subset "
+              "files are done (see results above); training needs torch "
+              "+ GPU — run on Colab T4. No scores computed.",
+              file=sys.stderr)
+        results["error"] = (f"torch not installed ({exc}) — grouping and "
+                            "subset files done, training not run, no "
+                            "scores computed")
+        return results
 
     # Pre-flight: which backbones does the train script accept?
     # Authoritative check: parse_args() with the backbone — argparse
@@ -237,13 +387,6 @@ def part_b_smoke_f1(train_file: str, val_file: str, n_train: int,
         except SystemExit:
             accepted[bb] = False
 
-    results: dict = {
-        "n_smoke_train": len(smoke_train),
-        "n_smoke_dev": len(smoke_dev),
-        "n_dev_signatures_held_out": len(dev_sigs),
-        "subset_files": [str(train_path), str(dev_path)],
-        "backbones": {},
-    }
     # Load the harness for per-language section-exact scoring.
     spec_h = importlib.util.spec_from_file_location(
         "recall_eval_smoke", REPO_ROOT / "tests" / "recall_eval.py")

@@ -83,10 +83,16 @@ class DeadKeyDerivationTests(unittest.TestCase):
         # interim_asked is a classifier FACT head; the other 7 are
         # derived by derive_dead_keys; all 8 are emitted by the
         # evidence extractor (checked in TestEvidenceEmitsDeadKeys).
+        # Fix Lane 3 (P2) adds two more derivations
+        # (domestic_violence_prima_facie, existing_orders) — the set
+        # is 9 derived keys + interim_asked.
         from src.laya_v7_classifier import FACTS
 
         self.assertIn("interim_asked", FACTS)
-        self.assertEqual(DEAD_KEY_DERIVATIONS, DEAD_8 - {"interim_asked"})
+        self.assertEqual(
+            DEAD_KEY_DERIVATIONS,
+            (DEAD_8 - {"interim_asked"})
+            | {"domestic_violence_prima_facie", "existing_orders"})
 
     def test_money_child_or_parallel_mirrors_evidence_child_only(self):
         # Evidence: bool(child_only). NOT money+no-order (the bridge's
@@ -274,7 +280,9 @@ class RuntimeLoadingTests(unittest.TestCase):
     def test_evaluate_cross_checks_kept_sections_against_loaded_graph(self):
         facts = _base_facts(money_fact=_fe("money_fact", "supported"))
         dec = evaluate_stage2_v7(_issues("maintenance"), facts)
-        self.assertEqual(dec["graph_version"], "v4.2")
+        # v4.4 (Fix Lane 2, P1): the live registry is v4.4; v4.3 stays frozen and
+        # loadable via load_graph_v43() (see test_v42_builder_... above).
+        self.assertEqual(dec["graph_version"], "v4.4")
         self.assertTrue(dec["graph_loaded"])
         self.assertEqual(dec["graph_unknown_sections"], [])
         self.assertEqual(dec["graph_sections_checked"], len(dec["kept_statutory_ids"]))
@@ -343,7 +351,10 @@ class FactBindingTests(unittest.TestCase):
         )
         dec = evaluate_stage2_v7(_issues("maintenance"), facts)
         self.assertIn("bnss-144", dec["kept_ids"])
-        self.assertIn("pwdva-20", dec["kept_ids"])
+        # v4.3 (Lane F4, PG-2 M1): this fixture carries money for the
+        # claimant and no DV signal, so pwdva-20 is gated out. The binding
+        # behaviour under test is the bnss-144 routing, which is unchanged.
+        self.assertNotIn("pwdva-20", dec["kept_ids"])
 
     def test_child_only_money_still_routes_the_childs_maintenance(self):
         # child_only explicitly set: the child route is unchanged.

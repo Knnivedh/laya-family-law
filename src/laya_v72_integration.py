@@ -82,6 +82,16 @@ _LANE_01_OWNED = {"sma-23", "hma-10"}
 # hmga-1956-s6 gates the existing v3_bundled companion (graph file §3);
 # it is never added to kept_ids by this module.
 _HMGA_GATED = {"hmga-1956-s6"}
+# V4.4 (Fix Lane 2, P1 C7): pwdva-23 is NEVER added to kept_ids.
+# Lane C verified it appears in NO expected set anywhere in the
+# post-F4 corpus (0 records expect it) yet the graph emits it 20x.
+# The predicate (src/laya_v72_children.py::pwdva_section_23) is
+# preserved unchanged — only the emission is suppressed here — so a
+# future `interim_order_asked` key can re-gate it instead of the
+# rule being deleted. Its disposition stays in `dispositions`
+# (diagnostics / candidates_before_gate) with its eligible status;
+# the suppression is recorded in `gated_out`.
+_V44_SUPPRESSED = {"pwdva-23"}
 
 _GAP_ROUTERS = (
     route_regime_case,
@@ -178,6 +188,13 @@ def evaluate_v72_routes(
     children = evaluate_v72_children(facts, _issues_as_dict(issues))
     for section_id, disp in children.items():
         dispositions[section_id] = disp
+        if section_id in _V44_SUPPRESSED and disp.status == "eligible":
+            # V4.4 (Fix Lane 2, P1 C7): pwdva-23 is suppressed — never
+            # kept. See _V44_SUPPRESSED above.
+            gated_out.append(
+                "pwdva-23: gated (v4.4 — suppressed, no corpus record expects it)"
+            )
+            continue
         if (
             disp.status == "eligible"
             and section_id in KNOWN_SECTIONS
@@ -257,6 +274,13 @@ def judicial_separation_facts(facts: dict[str, Any]) -> dict[str, Any]:
 
 
 def _parse_date(value: Any) -> date | None:
+    # Fix Lane 3 (P2): the date producers emit FactEvidence whose value
+    # is an ISO string — unwrap it (and plain {"value": ...} dicts) before
+    # parsing, so the typed date keys work end-to-end.
+    if hasattr(value, "value"):
+        value = getattr(value, "value")
+    if isinstance(value, dict) and "value" in value:
+        value = value.get("value")
     if value is None:
         return None
     if isinstance(value, date):
@@ -273,10 +297,15 @@ def existing_orders_from_facts(facts: dict[str, Any]) -> list[ExistingOrder]:
     """Defensively build typed ExistingOrder objects from Stage 1 facts.
 
     Returns [] when the ``existing_orders`` fact is absent or malformed.
-    Stage 1 does not emit this key yet; this is the hook the guard
-    waits on.
+    Stage 1 now emits this key (evidence + graph derivation); this is
+    the hook the guard waits on. The fact value may be a raw list or a
+    FactEvidence wrapping one — both are accepted.
     """
     raw = facts.get("existing_orders")
+    if hasattr(raw, "value"):
+        raw = getattr(raw, "value")
+    if isinstance(raw, dict) and "value" in raw:
+        raw = raw.get("value")
     if not isinstance(raw, list):
         return []
     orders: list[ExistingOrder] = []

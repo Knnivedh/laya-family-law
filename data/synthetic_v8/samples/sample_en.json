@@ -1,0 +1,106 @@
+{
+  "schema_version": "8.0",
+  "id": "LAYA8-MAINT-9001",
+  "scenario_bundle_id": "SC-SAMPLE-EN-0001",
+  "scenario_family_id": "SF-SAMPLE-EN-0001",
+  "language": "en",
+  "question_text": "My husband stopped giving me money four months ago after a big fight. I do not work, and I moved to my mother's house with my five-year-old daughter. I just need monthly money to live on. We have not gone to any court yet. What can I do?",
+  "in_scope": true,
+  "people": [
+    {
+      "person_id": "P1",
+      "role": "speaker_claimant",
+      "relation": "wife",
+      "sex": "female",
+      "age_band": "adult",
+      "notes": "does not earn"
+    },
+    {
+      "person_id": "P2",
+      "role": "spouse",
+      "relation": "husband",
+      "sex": "male",
+      "age_band": "adult",
+      "notes": "employed, earns salary"
+    },
+    {
+      "person_id": "P3",
+      "role": "child",
+      "relation": "daughter",
+      "sex": "female",
+      "age_band": "minor_0_5",
+      "notes": "5 years old, lives with mother"
+    }
+  ],
+  "proceedings": [],
+  "section_context": [
+    {
+      "keyword_id": "maintenance_monthly",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "act_short": "BNSS",
+      "section": "144",
+      "section_id": "bnss-144",
+      "meaning": "A wife, child or parent who cannot support themselves can ask a Magistrate to order monthly maintenance from the person legally bound to maintain them.",
+      "conditions": [
+        "claimant cannot maintain themselves",
+        "respondent has sufficient means",
+        "respondent neglected or refused to maintain"
+      ],
+      "why_applies_here": "P1 does not earn; P2 earns and stopped giving money 4 months ago; no order exists yet.",
+      "applies": true,
+      "graph_status": "verified"
+    },
+    {
+      "keyword_id": "dv_compensation",
+      "act": "Protection of Women from Domestic Violence Act, 2005",
+      "act_short": "PWDVA",
+      "section": "20",
+      "section_id": "pwdva-20",
+      "meaning": "A woman facing domestic violence can ask the court for money to cover her living expenses and losses caused by the violence.",
+      "conditions": [
+        "applicant is an aggrieved woman under the Act",
+        "monetary relief is needed for maintenance/losses"
+      ],
+      "why_applies_here": "No violence is stated in this scenario, so pwdva-20 is listed as considered-and-rejected, not as applying.",
+      "applies": false,
+      "graph_status": "verified"
+    }
+  ],
+  "facts": [
+    {
+      "fact_key": "money_fact",
+      "person_id": "P2",
+      "proceeding_id": null,
+      "polarity": "positive",
+      "note": "P2 stopped money to P1.",
+      "span_start": 11,
+      "span_end": 50,
+      "span_text": "stopped giving me money four months ago"
+    },
+    {
+      "fact_key": "minor_child",
+      "person_id": "P3",
+      "proceeding_id": null,
+      "polarity": "positive",
+      "note": "Child is a minor.",
+      "span_start": 126,
+      "span_end": 148,
+      "span_text": "five-year-old daughter"
+    }
+  ],
+  "expected_sections": [
+    "bnss-144"
+  ],
+  "what_they_want": {
+    "proceeding_id": null,
+    "summary": "Monthly money to live on.",
+    "relief": "monthly maintenance"
+  },
+  "provenance": {
+    "source": "fact_bundle",
+    "generator_version": "manual-sample-v1",
+    "seed_scenario_id": "SC-SAMPLE-EN-0001",
+    "text_mentions_act": false,
+    "created": "2026-11-29"
+  }
+}

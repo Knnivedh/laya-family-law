@@ -1088,6 +1088,25 @@ def main(argv=None) -> int:
     if args.check_data_only:
         train_recs, val_recs, report = load_splits(args)
         print(json.dumps(report, indent=2, ensure_ascii=False)[:6000])
+        # Per-file v8 counts (PG-1 item 1 acceptance: counts must match the
+        # corpus manifest). load_splits returns {"train": rep, "val": rep}
+        # for --train-file/--val-file, or {"all": rep, ...} for --data.
+        per_file = {}
+        if isinstance(report, dict):
+            if "train" in report and "val" in report:
+                per_file = {"train": report["train"], "val": report["val"]}
+            elif "all" in report:
+                per_file = {"all": report["all"]}
+        for name, rep in per_file.items():
+            print(f"{name}: records={rep.get('n_ok', 0)} "
+                  f"facts={rep.get('n_facts_total', 0)} "
+                  f"bound_facts={rep.get('n_bound_facts', 0)} "
+                  f"bound_facts_with_proceeding="
+                  f"{rep.get('n_bound_facts_with_proceeding', 0)} "
+                  f"sections={rep.get('n_expected_sections', 0)} "
+                  f"section_context={rep.get('n_section_context', 0)} "
+                  f"(v8={rep.get('n_v8_records', 0)} "
+                  f"v7.1={rep.get('n_v71_records', 0)})")
         print(f"OK: train={len(train_recs)} val={len(val_recs)} "
               f"(torch NOT needed for this mode).")
         return 0

@@ -1,0 +1,1862 @@
+{
+  "generator": "gen_v8_en-1.0-deterministic-bundles",
+  "created": "2026-11-29",
+  "schema": "data/synthetic_v8/schema_v8.json (Lane A; additionalProperties:false)",
+  "sources": {
+    "lane_01_keywords": "docs/hardcore-plan-lanes/lane-01-keywords.md",
+    "lane_02_template": "docs/hardcore-plan-lanes/lane-02-template.md",
+    "lane_D_prompt": "NOT PRESENT at generation time (docs/hardcore/prompts/ did not exist; scenario_bundles/ empty) — bundles authored inline in this script from Lane 1/2; see notes.",
+    "lane_D_bundles_found": 0
+  },
+  "targets": {
+    "residence_lockout": 390,
+    "joint_property_stridhan": 320,
+    "custody_welfare": 320,
+    "divorce_stage": 250,
+    "maintenance_enforcement": 160,
+    "multi_issue": 140,
+    "scope_negation": 105
+  },
+  "total_target": 1685,
+  "total_generated": 1685,
+  "counts_per_cluster": {
+    "residence_lockout": 390,
+    "joint_property_stridhan": 320,
+    "custody_welfare": 320,
+    "divorce_stage": 250,
+    "maintenance_enforcement": 160,
+    "multi_issue": 140,
+    "scope_negation": 105
+  },
+  "counts_per_cluster_vs_target": {
+    "residence_lockout": {
+      "target": 390,
+      "actual": 390,
+      "delta": 0
+    },
+    "joint_property_stridhan": {
+      "target": 320,
+      "actual": 320,
+      "delta": 0
+    },
+    "custody_welfare": {
+      "target": 320,
+      "actual": 320,
+      "delta": 0
+    },
+    "divorce_stage": {
+      "target": 250,
+      "actual": 250,
+      "delta": 0
+    },
+    "maintenance_enforcement": {
+      "target": 160,
+      "actual": 160,
+      "delta": 0
+    },
+    "multi_issue": {
+      "target": 140,
+      "actual": 140,
+      "delta": 0
+    },
+    "scope_negation": {
+      "target": 105,
+      "actual": 105,
+      "delta": 0
+    }
+  },
+  "minimal_pairs": {
+    "count": 100,
+    "strict_ask_identical": 40,
+    "ask_following": 60,
+    "definition": "Pair members share template + slots + all non-decisive facts; exactly one decisive bound fact is flipped and expected_sections change with it. STRICT pairs keep the ask sentence identical; ASK-FOLLOWING pairs rewrite the ask to follow the flipped fact (e.g. no money needed -> no money asked). Pair members have distinct scenario families (SF-PR-xxA / SF-PR-xxB) so a pair never splits across train/val; the link lives only here.",
+    "pairs": [
+      {
+        "pair_id": "PR-01-V0",
+        "archetype": "PR-01",
+        "record_a": "LAYA8-MNT-0001",
+        "record_b": "LAYA8-MNT-0002",
+        "flipped_fact": "violence",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": [
+          "bnss-144",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-01-V1",
+        "archetype": "PR-01",
+        "record_a": "LAYA8-MNT-0003",
+        "record_b": "LAYA8-MNT-0004",
+        "flipped_fact": "violence",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": [
+          "bnss-144",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-01-V2",
+        "archetype": "PR-01",
+        "record_a": "LAYA8-MNT-0005",
+        "record_b": "LAYA8-MNT-0006",
+        "flipped_fact": "violence",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": [
+          "bnss-144",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-01-V3",
+        "archetype": "PR-01",
+        "record_a": "LAYA8-MNT-0007",
+        "record_b": "LAYA8-MNT-0008",
+        "flipped_fact": "violence",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": [
+          "bnss-144",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-01-V4",
+        "archetype": "PR-01",
+        "record_a": "LAYA8-MNT-0009",
+        "record_b": "LAYA8-MNT-0010",
+        "flipped_fact": "violence",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": [
+          "bnss-144",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-02-V0",
+        "archetype": "PR-02",
+        "record_a": "LAYA8-DIV-0001",
+        "record_b": "LAYA8-DIV-0002",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-02-V1",
+        "archetype": "PR-02",
+        "record_a": "LAYA8-DIV-0003",
+        "record_b": "LAYA8-DIV-0004",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-02-V2",
+        "archetype": "PR-02",
+        "record_a": "LAYA8-DIV-0005",
+        "record_b": "LAYA8-DIV-0006",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-02-V3",
+        "archetype": "PR-02",
+        "record_a": "LAYA8-DIV-0007",
+        "record_b": "LAYA8-DIV-0008",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-02-V4",
+        "archetype": "PR-02",
+        "record_a": "LAYA8-DIV-0009",
+        "record_b": "LAYA8-DIV-0010",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-03-V0",
+        "archetype": "PR-03",
+        "record_a": "LAYA8-CUS-0001",
+        "record_b": "LAYA8-CUS-0002",
+        "flipped_fact": "minor_child",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-03-V1",
+        "archetype": "PR-03",
+        "record_a": "LAYA8-CUS-0003",
+        "record_b": "LAYA8-CUS-0004",
+        "flipped_fact": "minor_child",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-03-V2",
+        "archetype": "PR-03",
+        "record_a": "LAYA8-CUS-0005",
+        "record_b": "LAYA8-CUS-0006",
+        "flipped_fact": "minor_child",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-03-V3",
+        "archetype": "PR-03",
+        "record_a": "LAYA8-CUS-0007",
+        "record_b": "LAYA8-CUS-0008",
+        "flipped_fact": "minor_child",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-03-V4",
+        "archetype": "PR-03",
+        "record_a": "LAYA8-CUS-0009",
+        "record_b": "LAYA8-CUS-0010",
+        "flipped_fact": "minor_child",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-04-V0",
+        "archetype": "PR-04",
+        "record_a": "LAYA8-JNT-0001",
+        "record_b": "LAYA8-JNT-0002",
+        "flipped_fact": "demand_made",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-04-V1",
+        "archetype": "PR-04",
+        "record_a": "LAYA8-JNT-0003",
+        "record_b": "LAYA8-JNT-0004",
+        "flipped_fact": "demand_made",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-04-V2",
+        "archetype": "PR-04",
+        "record_a": "LAYA8-JNT-0005",
+        "record_b": "LAYA8-JNT-0006",
+        "flipped_fact": "demand_made",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-04-V3",
+        "archetype": "PR-04",
+        "record_a": "LAYA8-JNT-0007",
+        "record_b": "LAYA8-JNT-0008",
+        "flipped_fact": "demand_made",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-04-V4",
+        "archetype": "PR-04",
+        "record_a": "LAYA8-JNT-0009",
+        "record_b": "LAYA8-JNT-0010",
+        "flipped_fact": "demand_made",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-05-V0",
+        "archetype": "PR-05",
+        "record_a": "LAYA8-DIV-0011",
+        "record_b": "LAYA8-DIV-0012",
+        "flipped_fact": "interim_asked",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-13",
+          "hma-24"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-05-V1",
+        "archetype": "PR-05",
+        "record_a": "LAYA8-DIV-0013",
+        "record_b": "LAYA8-DIV-0014",
+        "flipped_fact": "interim_asked",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-13",
+          "hma-24"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-05-V2",
+        "archetype": "PR-05",
+        "record_a": "LAYA8-DIV-0015",
+        "record_b": "LAYA8-DIV-0016",
+        "flipped_fact": "interim_asked",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-13",
+          "hma-24"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-05-V3",
+        "archetype": "PR-05",
+        "record_a": "LAYA8-DIV-0017",
+        "record_b": "LAYA8-DIV-0018",
+        "flipped_fact": "interim_asked",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-13",
+          "hma-24"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-05-V4",
+        "archetype": "PR-05",
+        "record_a": "LAYA8-DIV-0019",
+        "record_b": "LAYA8-DIV-0020",
+        "flipped_fact": "interim_asked",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-13",
+          "hma-24"
+        ],
+        "expected_b": [
+          "hma-13"
+        ]
+      },
+      {
+        "pair_id": "PR-06-V0",
+        "archetype": "PR-06",
+        "record_a": "LAYA8-RES-0001",
+        "record_b": "LAYA8-RES-0002",
+        "flipped_fact": "coercive_eviction_or_lockout",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "pwdva-17",
+          "pwdva-19"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-06-V1",
+        "archetype": "PR-06",
+        "record_a": "LAYA8-RES-0003",
+        "record_b": "LAYA8-RES-0004",
+        "flipped_fact": "coercive_eviction_or_lockout",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "pwdva-17",
+          "pwdva-19"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-06-V2",
+        "archetype": "PR-06",
+        "record_a": "LAYA8-RES-0005",
+        "record_b": "LAYA8-RES-0006",
+        "flipped_fact": "coercive_eviction_or_lockout",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "pwdva-17",
+          "pwdva-19"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-06-V3",
+        "archetype": "PR-06",
+        "record_a": "LAYA8-RES-0007",
+        "record_b": "LAYA8-RES-0008",
+        "flipped_fact": "coercive_eviction_or_lockout",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "pwdva-17",
+          "pwdva-19"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-06-V4",
+        "archetype": "PR-06",
+        "record_a": "LAYA8-RES-0009",
+        "record_b": "LAYA8-RES-0010",
+        "flipped_fact": "coercive_eviction_or_lockout",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "pwdva-17",
+          "pwdva-19"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-07-V0",
+        "archetype": "PR-07",
+        "record_a": "LAYA8-JNT-0011",
+        "record_b": "LAYA8-JNT-0012",
+        "flipped_fact": "stridhan_sold_or_mortgaged",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "bns-316",
+          "hma-27"
+        ],
+        "expected_b": [
+          "hma-27"
+        ]
+      },
+      {
+        "pair_id": "PR-07-V1",
+        "archetype": "PR-07",
+        "record_a": "LAYA8-JNT-0013",
+        "record_b": "LAYA8-JNT-0014",
+        "flipped_fact": "stridhan_sold_or_mortgaged",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "bns-316",
+          "hma-27"
+        ],
+        "expected_b": [
+          "hma-27"
+        ]
+      },
+      {
+        "pair_id": "PR-07-V2",
+        "archetype": "PR-07",
+        "record_a": "LAYA8-JNT-0015",
+        "record_b": "LAYA8-JNT-0016",
+        "flipped_fact": "stridhan_sold_or_mortgaged",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "bns-316",
+          "hma-27"
+        ],
+        "expected_b": [
+          "hma-27"
+        ]
+      },
+      {
+        "pair_id": "PR-07-V3",
+        "archetype": "PR-07",
+        "record_a": "LAYA8-JNT-0017",
+        "record_b": "LAYA8-JNT-0018",
+        "flipped_fact": "stridhan_sold_or_mortgaged",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "bns-316",
+          "hma-27"
+        ],
+        "expected_b": [
+          "hma-27"
+        ]
+      },
+      {
+        "pair_id": "PR-07-V4",
+        "archetype": "PR-07",
+        "record_a": "LAYA8-JNT-0019",
+        "record_b": "LAYA8-JNT-0020",
+        "flipped_fact": "stridhan_sold_or_mortgaged",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "bns-316",
+          "hma-27"
+        ],
+        "expected_b": [
+          "hma-27"
+        ]
+      },
+      {
+        "pair_id": "PR-08-V0",
+        "archetype": "PR-08",
+        "record_a": "LAYA8-CUS-0011",
+        "record_b": "LAYA8-CUS-0012",
+        "flipped_fact": "custody_claim",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-08-V1",
+        "archetype": "PR-08",
+        "record_a": "LAYA8-CUS-0013",
+        "record_b": "LAYA8-CUS-0014",
+        "flipped_fact": "custody_claim",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-08-V2",
+        "archetype": "PR-08",
+        "record_a": "LAYA8-CUS-0015",
+        "record_b": "LAYA8-CUS-0016",
+        "flipped_fact": "custody_claim",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-08-V3",
+        "archetype": "PR-08",
+        "record_a": "LAYA8-CUS-0017",
+        "record_b": "LAYA8-CUS-0018",
+        "flipped_fact": "custody_claim",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-08-V4",
+        "archetype": "PR-08",
+        "record_a": "LAYA8-CUS-0019",
+        "record_b": "LAYA8-CUS-0020",
+        "flipped_fact": "custody_claim",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "gwa-1890",
+          "hmga-1956-s6",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-09-V0",
+        "archetype": "PR-09",
+        "record_a": "LAYA8-MNT-0011",
+        "record_b": "LAYA8-MNT-0012",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-09-V1",
+        "archetype": "PR-09",
+        "record_a": "LAYA8-MNT-0013",
+        "record_b": "LAYA8-MNT-0014",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-09-V2",
+        "archetype": "PR-09",
+        "record_a": "LAYA8-MNT-0015",
+        "record_b": "LAYA8-MNT-0016",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-09-V3",
+        "archetype": "PR-09",
+        "record_a": "LAYA8-MNT-0017",
+        "record_b": "LAYA8-MNT-0018",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-09-V4",
+        "archetype": "PR-09",
+        "record_a": "LAYA8-MNT-0019",
+        "record_b": "LAYA8-MNT-0020",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-10-V0",
+        "archetype": "PR-10",
+        "record_a": "LAYA8-MNT-0021",
+        "record_b": "LAYA8-MNT-0022",
+        "flipped_fact": "interim_asked",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-24"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-10-V1",
+        "archetype": "PR-10",
+        "record_a": "LAYA8-MNT-0023",
+        "record_b": "LAYA8-MNT-0024",
+        "flipped_fact": "interim_asked",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-24"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-10-V2",
+        "archetype": "PR-10",
+        "record_a": "LAYA8-MNT-0025",
+        "record_b": "LAYA8-MNT-0026",
+        "flipped_fact": "interim_asked",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-24"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-10-V3",
+        "archetype": "PR-10",
+        "record_a": "LAYA8-MNT-0027",
+        "record_b": "LAYA8-MNT-0028",
+        "flipped_fact": "interim_asked",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-24"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-10-V4",
+        "archetype": "PR-10",
+        "record_a": "LAYA8-MNT-0029",
+        "record_b": "LAYA8-MNT-0030",
+        "flipped_fact": "interim_asked",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-24"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-11-V0",
+        "archetype": "PR-11",
+        "record_a": "LAYA8-JNT-0021",
+        "record_b": "LAYA8-JNT-0022",
+        "flipped_fact": "joint_property_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-11-V1",
+        "archetype": "PR-11",
+        "record_a": "LAYA8-JNT-0023",
+        "record_b": "LAYA8-JNT-0024",
+        "flipped_fact": "joint_property_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-11-V2",
+        "archetype": "PR-11",
+        "record_a": "LAYA8-JNT-0025",
+        "record_b": "LAYA8-JNT-0026",
+        "flipped_fact": "joint_property_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-11-V3",
+        "archetype": "PR-11",
+        "record_a": "LAYA8-JNT-0027",
+        "record_b": "LAYA8-JNT-0028",
+        "flipped_fact": "joint_property_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-11-V4",
+        "archetype": "PR-11",
+        "record_a": "LAYA8-JNT-0029",
+        "record_b": "LAYA8-JNT-0030",
+        "flipped_fact": "joint_property_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-12-V0",
+        "archetype": "PR-12",
+        "record_a": "LAYA8-MNT-0031",
+        "record_b": "LAYA8-MNT-0032",
+        "flipped_fact": "existing_order_enforcement",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144-3"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-12-V1",
+        "archetype": "PR-12",
+        "record_a": "LAYA8-MNT-0033",
+        "record_b": "LAYA8-MNT-0034",
+        "flipped_fact": "existing_order_enforcement",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144-3"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-12-V2",
+        "archetype": "PR-12",
+        "record_a": "LAYA8-MNT-0035",
+        "record_b": "LAYA8-MNT-0036",
+        "flipped_fact": "existing_order_enforcement",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144-3"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-12-V3",
+        "archetype": "PR-12",
+        "record_a": "LAYA8-MNT-0037",
+        "record_b": "LAYA8-MNT-0038",
+        "flipped_fact": "existing_order_enforcement",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144-3"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-12-V4",
+        "archetype": "PR-12",
+        "record_a": "LAYA8-MNT-0039",
+        "record_b": "LAYA8-MNT-0040",
+        "flipped_fact": "existing_order_enforcement",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144-3"
+        ],
+        "expected_b": [
+          "bnss-144"
+        ]
+      },
+      {
+        "pair_id": "PR-13-V0",
+        "archetype": "PR-13",
+        "record_a": "LAYA8-RES-0011",
+        "record_b": "LAYA8-RES-0012",
+        "flipped_fact": "residence_claim",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-19"
+        ],
+        "expected_b": [
+          "pwdva-18"
+        ]
+      },
+      {
+        "pair_id": "PR-13-V1",
+        "archetype": "PR-13",
+        "record_a": "LAYA8-RES-0013",
+        "record_b": "LAYA8-RES-0014",
+        "flipped_fact": "residence_claim",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-19"
+        ],
+        "expected_b": [
+          "pwdva-18"
+        ]
+      },
+      {
+        "pair_id": "PR-13-V2",
+        "archetype": "PR-13",
+        "record_a": "LAYA8-RES-0015",
+        "record_b": "LAYA8-RES-0016",
+        "flipped_fact": "residence_claim",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-19"
+        ],
+        "expected_b": [
+          "pwdva-18"
+        ]
+      },
+      {
+        "pair_id": "PR-13-V3",
+        "archetype": "PR-13",
+        "record_a": "LAYA8-RES-0017",
+        "record_b": "LAYA8-RES-0018",
+        "flipped_fact": "residence_claim",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-19"
+        ],
+        "expected_b": [
+          "pwdva-18"
+        ]
+      },
+      {
+        "pair_id": "PR-13-V4",
+        "archetype": "PR-13",
+        "record_a": "LAYA8-RES-0019",
+        "record_b": "LAYA8-RES-0020",
+        "flipped_fact": "residence_claim",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-19"
+        ],
+        "expected_b": [
+          "pwdva-18"
+        ]
+      },
+      {
+        "pair_id": "PR-14-V0",
+        "archetype": "PR-14",
+        "record_a": "LAYA8-RES-0021",
+        "record_b": "LAYA8-RES-0022",
+        "flipped_fact": "dv_injury_comp_asked",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-20",
+          "pwdva-22"
+        ],
+        "expected_b": [
+          "pwdva-18",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-14-V1",
+        "archetype": "PR-14",
+        "record_a": "LAYA8-RES-0023",
+        "record_b": "LAYA8-RES-0024",
+        "flipped_fact": "dv_injury_comp_asked",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-20",
+          "pwdva-22"
+        ],
+        "expected_b": [
+          "pwdva-18",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-14-V2",
+        "archetype": "PR-14",
+        "record_a": "LAYA8-RES-0025",
+        "record_b": "LAYA8-RES-0026",
+        "flipped_fact": "dv_injury_comp_asked",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-20",
+          "pwdva-22"
+        ],
+        "expected_b": [
+          "pwdva-18",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-14-V3",
+        "archetype": "PR-14",
+        "record_a": "LAYA8-RES-0027",
+        "record_b": "LAYA8-RES-0028",
+        "flipped_fact": "dv_injury_comp_asked",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-20",
+          "pwdva-22"
+        ],
+        "expected_b": [
+          "pwdva-18",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-14-V4",
+        "archetype": "PR-14",
+        "record_a": "LAYA8-RES-0029",
+        "record_b": "LAYA8-RES-0030",
+        "flipped_fact": "dv_injury_comp_asked",
+        "cluster": "residence_lockout",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "pwdva-18",
+          "pwdva-20",
+          "pwdva-22"
+        ],
+        "expected_b": [
+          "pwdva-18",
+          "pwdva-20"
+        ]
+      },
+      {
+        "pair_id": "PR-15-V0",
+        "archetype": "PR-15",
+        "record_a": "LAYA8-DIV-0021",
+        "record_b": "LAYA8-DIV-0022",
+        "flipped_fact": "lump_sum_settlement",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-25"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-15-V1",
+        "archetype": "PR-15",
+        "record_a": "LAYA8-DIV-0023",
+        "record_b": "LAYA8-DIV-0024",
+        "flipped_fact": "lump_sum_settlement",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-25"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-15-V2",
+        "archetype": "PR-15",
+        "record_a": "LAYA8-DIV-0025",
+        "record_b": "LAYA8-DIV-0026",
+        "flipped_fact": "lump_sum_settlement",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-25"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-15-V3",
+        "archetype": "PR-15",
+        "record_a": "LAYA8-DIV-0027",
+        "record_b": "LAYA8-DIV-0028",
+        "flipped_fact": "lump_sum_settlement",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-25"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-15-V4",
+        "archetype": "PR-15",
+        "record_a": "LAYA8-DIV-0029",
+        "record_b": "LAYA8-DIV-0030",
+        "flipped_fact": "lump_sum_settlement",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-25"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-16-V0",
+        "archetype": "PR-16",
+        "record_a": "LAYA8-DIV-0031",
+        "record_b": "LAYA8-DIV-0032",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-16-V1",
+        "archetype": "PR-16",
+        "record_a": "LAYA8-DIV-0033",
+        "record_b": "LAYA8-DIV-0034",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-16-V2",
+        "archetype": "PR-16",
+        "record_a": "LAYA8-DIV-0035",
+        "record_b": "LAYA8-DIV-0036",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-16-V3",
+        "archetype": "PR-16",
+        "record_a": "LAYA8-DIV-0037",
+        "record_b": "LAYA8-DIV-0038",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-16-V4",
+        "archetype": "PR-16",
+        "record_a": "LAYA8-DIV-0039",
+        "record_b": "LAYA8-DIV-0040",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-17-V0",
+        "archetype": "PR-17",
+        "record_a": "LAYA8-JNT-0031",
+        "record_b": "LAYA8-JNT-0032",
+        "flipped_fact": "stridhan_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-17-V1",
+        "archetype": "PR-17",
+        "record_a": "LAYA8-JNT-0033",
+        "record_b": "LAYA8-JNT-0034",
+        "flipped_fact": "stridhan_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-17-V2",
+        "archetype": "PR-17",
+        "record_a": "LAYA8-JNT-0035",
+        "record_b": "LAYA8-JNT-0036",
+        "flipped_fact": "stridhan_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-17-V3",
+        "archetype": "PR-17",
+        "record_a": "LAYA8-JNT-0037",
+        "record_b": "LAYA8-JNT-0038",
+        "flipped_fact": "stridhan_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-17-V4",
+        "archetype": "PR-17",
+        "record_a": "LAYA8-JNT-0039",
+        "record_b": "LAYA8-JNT-0040",
+        "flipped_fact": "stridhan_claim",
+        "cluster": "joint_property_stridhan",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "hma-27"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-18-V0",
+        "archetype": "PR-18",
+        "record_a": "LAYA8-CUS-0021",
+        "record_b": "LAYA8-CUS-0022",
+        "flipped_fact": "proceeding_pending_hma",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hma-26",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-18-V1",
+        "archetype": "PR-18",
+        "record_a": "LAYA8-CUS-0023",
+        "record_b": "LAYA8-CUS-0024",
+        "flipped_fact": "proceeding_pending_hma",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hma-26",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-18-V2",
+        "archetype": "PR-18",
+        "record_a": "LAYA8-CUS-0025",
+        "record_b": "LAYA8-CUS-0026",
+        "flipped_fact": "proceeding_pending_hma",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hma-26",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-18-V3",
+        "archetype": "PR-18",
+        "record_a": "LAYA8-CUS-0027",
+        "record_b": "LAYA8-CUS-0028",
+        "flipped_fact": "proceeding_pending_hma",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hma-26",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-18-V4",
+        "archetype": "PR-18",
+        "record_a": "LAYA8-CUS-0029",
+        "record_b": "LAYA8-CUS-0030",
+        "flipped_fact": "proceeding_pending_hma",
+        "cluster": "custody_welfare",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "gwa-1890",
+          "hma-26",
+          "welfare-principle"
+        ],
+        "expected_b": [
+          "gwa-1890",
+          "welfare-principle"
+        ]
+      },
+      {
+        "pair_id": "PR-19-V0",
+        "archetype": "PR-19",
+        "record_a": "LAYA8-DIV-0041",
+        "record_b": "LAYA8-DIV-0042",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "sma-28"
+        ]
+      },
+      {
+        "pair_id": "PR-19-V1",
+        "archetype": "PR-19",
+        "record_a": "LAYA8-DIV-0043",
+        "record_b": "LAYA8-DIV-0044",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "sma-28"
+        ]
+      },
+      {
+        "pair_id": "PR-19-V2",
+        "archetype": "PR-19",
+        "record_a": "LAYA8-DIV-0045",
+        "record_b": "LAYA8-DIV-0046",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "sma-28"
+        ]
+      },
+      {
+        "pair_id": "PR-19-V3",
+        "archetype": "PR-19",
+        "record_a": "LAYA8-DIV-0047",
+        "record_b": "LAYA8-DIV-0048",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "sma-28"
+        ]
+      },
+      {
+        "pair_id": "PR-19-V4",
+        "archetype": "PR-19",
+        "record_a": "LAYA8-DIV-0049",
+        "record_b": "LAYA8-DIV-0050",
+        "flipped_fact": "mutual_consent",
+        "cluster": "divorce_stage",
+        "strict_ask_identical": true,
+        "expected_a": [
+          "hma-13b"
+        ],
+        "expected_b": [
+          "sma-28"
+        ]
+      },
+      {
+        "pair_id": "PR-20-V0",
+        "archetype": "PR-20",
+        "record_a": "LAYA8-MNT-0041",
+        "record_b": "LAYA8-MNT-0042",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-20-V1",
+        "archetype": "PR-20",
+        "record_a": "LAYA8-MNT-0043",
+        "record_b": "LAYA8-MNT-0044",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-20-V2",
+        "archetype": "PR-20",
+        "record_a": "LAYA8-MNT-0045",
+        "record_b": "LAYA8-MNT-0046",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-20-V3",
+        "archetype": "PR-20",
+        "record_a": "LAYA8-MNT-0047",
+        "record_b": "LAYA8-MNT-0048",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      },
+      {
+        "pair_id": "PR-20-V4",
+        "archetype": "PR-20",
+        "record_a": "LAYA8-MNT-0049",
+        "record_b": "LAYA8-MNT-0050",
+        "flipped_fact": "money_fact",
+        "cluster": "maintenance_enforcement",
+        "strict_ask_identical": false,
+        "expected_a": [
+          "bnss-144"
+        ],
+        "expected_b": []
+      }
+    ]
+  },
+  "ban_list_no_act_names": {
+    "count": 1556,
+    "share": 0.9234,
+    "mentions_act_count": 129,
+    "mentions_act_share": 0.0766,
+    "note": "Task requires >=40% with no act/section names; Lane 2 allows <=20% to mention an act. This corpus is at 92.3% ban-list."
+  },
+  "span_check": {
+    "checked": 6000,
+    "exact": 6000,
+    "failed": 0,
+    "method": "text.find() after composition, re-verified independently in main(); never hand-written."
+  },
+  "word_counts": {
+    "min": 30,
+    "max": 113,
+    "mean": 61.4
+  },
+  "fact_polarity_counts": {
+    "positive": 4980,
+    "negative": 1020
+  },
+  "multi_section_records_ge2": {
+    "count": 920,
+    "share": 0.546
+  },
+  "multi_domain_records_ge2": {
+    "count": 1455,
+    "share": 0.8635
+  },
+  "records_with_ge2_people": {
+    "count": 1645,
+    "share": 0.9763
+  },
+  "records_with_ge2_proceedings": 70,
+  "empty_expected_in_scope": 55,
+  "out_of_scope_records": 10,
+  "conflicting_account_records": {
+    "count": 50,
+    "note": "Lane A polarity enum has NO 'conflicting' value, so genuinely disputed facts are encoded as TWO bound facts on the same key with different person_ids (one per account), e.g. JNT-13 / CUS-13 / MUL-08. The Lane 2 §6 minimum (>=300 'conflicting' fact labels corpus-wide) cannot be expressed under this schema and needs a Lane A / coordinator decision."
+  },
+  "section_distribution": {
+    "bnss-144": 260,
+    "pwdva-20": 125,
+    "hma-13b": 35,
+    "hma-13": 165,
+    "gwa-1890": 315,
+    "hmga-1956-s6": 70,
+    "welfare-principle": 315,
+    "hma-27": 355,
+    "hma-24": 80,
+    "pwdva-17": 295,
+    "pwdva-19": 340,
+    "bns-316": 85,
+    "bnss-144-3": 15,
+    "pwdva-18": 240,
+    "pwdva-22": 25,
+    "hma-25": 15,
+    "hma-26": 65,
+    "sma-28": 25,
+    "pwdva-12": 30,
+    "pwdva-21": 20,
+    "hma-10": 20,
+    "hma-9": 30,
+    "hma-11": 20,
+    "hma-12": 20,
+    "bnss-146": 10,
+    "mwpsc-4": 10,
+    "hama-19": 10,
+    "jj-adoption-s61": 20,
+    "pcma-2006-s3": 10,
+    "pcma-2006-s12": 10,
+    "rbd-1969-s13": 10,
+    "rbd-1969-s15": 5
+  },
+  "templates_per_cluster": {
+    "residence_lockout": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 42,
+        "1": 42,
+        "2": 42,
+        "3": 42,
+        "4": 42,
+        "5": 36,
+        "6": 36,
+        "7": 36,
+        "8": 36,
+        "9": 36
+      }
+    },
+    "joint_property_stridhan": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 36,
+        "1": 36,
+        "2": 36,
+        "3": 36,
+        "4": 36,
+        "5": 28,
+        "6": 28,
+        "7": 28,
+        "8": 28,
+        "9": 28
+      }
+    },
+    "custody_welfare": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 35,
+        "1": 35,
+        "2": 35,
+        "3": 35,
+        "4": 35,
+        "5": 29,
+        "6": 29,
+        "7": 29,
+        "8": 29,
+        "9": 29
+      }
+    },
+    "divorce_stage": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 30,
+        "1": 30,
+        "2": 30,
+        "3": 30,
+        "4": 30,
+        "5": 20,
+        "6": 20,
+        "7": 20,
+        "8": 20,
+        "9": 20
+      }
+    },
+    "maintenance_enforcement": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 21,
+        "1": 21,
+        "2": 21,
+        "3": 21,
+        "4": 21,
+        "5": 11,
+        "6": 11,
+        "7": 11,
+        "8": 11,
+        "9": 11
+      }
+    },
+    "multi_issue": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 14,
+        "1": 14,
+        "2": 14,
+        "3": 14,
+        "4": 14,
+        "5": 14,
+        "6": 14,
+        "7": 14,
+        "8": 14,
+        "9": 14
+      }
+    },
+    "scope_negation": {
+      "templates_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "n_templates": 10,
+      "counts": {
+        "0": 11,
+        "1": 11,
+        "2": 11,
+        "3": 11,
+        "4": 11,
+        "5": 10,
+        "6": 10,
+        "7": 10,
+        "8": 10,
+        "9": 10
+      }
+    }
+  },
+  "modality_counts": {
+    "quoted_template_T4": 177,
+    "hypothetical_template_T5": 148,
+    "present": 1360,
+    "quoted_kernel_records": 20,
+    "note": "Modality is carried by the prose only — the Lane A schema has no modality field. T4 = relayed by a relative (quoted); T5 = hypothetical. quoted_kernel = records from the two kernels flagged quoted_kernel (SCP-01 elder sister relay, SCP-02 neighbour relay); that count overlaps with the template counts."
+  },
+  "skipped": {
+    "duplicate": 0,
+    "build_error": 0
+  },
+  "self_overlap": {
+    "records_sharing_at_least_one_8gram": 1685,
+    "share": 1.0,
+    "mean_within_family_trigram_overlap": 0.3949,
+    "max_within_family_trigram_overlap": 0.9176,
+    "note": "8-gram sharing is expected: same-family paraphrases reuse evidence phrases (e.g. 'stopped giving me money'). Lane 2 §5.2.4 caps shared TRIGRAM overlap across paraphrases of one seed at <0.55; mean within-family trigram overlap is reported here. The MAX is driven by minimal-pair members, which are near-identical by design (one flipped fact only) — they are contrastive pairs, not paraphrases. No record is an exact duplicate (deduped by question_text)."
+  },
+  "validation_errors": [],
+  "validation_error_count": 0,
+  "notes": [
+    "Deterministic generator (seed 20261129): same script + same inputs reproduce the same corpus byte-for-byte.",
+    "No LLM was used for diversification here; LLM-diversified paraphrases and the dual-verifier round-trip are Lane D/E pipeline steps still to run on this corpus (provenance.generator_version names this script).",
+    "No sealed material opened; no Kaanoon/Brutal item paraphrased; no accuracy claimed anywhere.",
+    "Out-of-scope records (succession, Lane 1 M1) follow Lane A's sample_oos_en.json pattern exactly: in_scope=false, facts=[], expected=[], one missing_from_graph entry with section_id null.",
+    "what_they_want.proceeding_id is set only when the ask is inside a named proceeding (Lane B derivation rule); otherwise null.",
+    "Modality (quoted/hypothetical) is carried by the prose only — the Lane A schema has no enums/modality field. Template 4 renders are relayed (quoted): 177 records; template 5 renders are hypothetical: 148 records (see modality_counts).",
+    "keyword_id and graph_status follow Lane A's canonical keyword_registry (schema_v8.json), not Lane 1's per-section notes: the registry disagreed with Lane 1 on 9 sections (bnss-144-3, bnss-146, hma-26: verified -> present_unreviewed; pwdva-22: present_unreviewed -> verified; sma-27/28: present_unreviewed -> present_staged_not_wired; hmga-1956-s6, gwa-1890, welfare-principle: verified -> present_unreviewed) and the registry governs. 16 keyword_ids were remapped to the registry enum (incl. mwpsc-4 senior_maintenance -> senior_citizen_maintenance), and HMA s.27 is split by scenario: joint_property_division (70 records: JNT-04/08/10 + pair P11) vs stridhan_hma27 (320 records).",
+    "Keyword coverage gaps in this EN corpus (not errors): muslim_personal_law and non_hindu_divorce (both present_handoff_only in the registry) and forum_family_court have no EN records; the 6 verified-missing Lane 1 keywords (M1-M6) appear only as applies:false entries per the registry's representation rule — M1 succession in the 10 out-of-scope records."
+  ]
+}

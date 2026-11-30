@@ -138,7 +138,23 @@ BALANCED_SPECS: list[dict[str, Any]] = [
         "id": "bal_deny_violence_maint",
         "cluster": "bal_neg",
         "issues": {"violence": "denied", "maintenance": "requested"},
-        "facts": {"violence": "denied", "money_fact": "supported", "child_safety_risk": "denied"},
+        # Fix Lane 3 (P2): denied coverage for the new harm/ask heads.
+        # The text explicitly denies violence ("no physical cruelty or
+        # threat", "never assaulted or intimidated") and asks only for
+        # maintenance — no protection/DV/lockout/custody/void/adoption/
+        # succession ask, no Act named (governing act unconfirmed), no
+        # dates (nothing to conflict or reconcile).
+        "facts": {"violence": "denied", "money_fact": "supported", "child_safety_risk": "denied",
+                  "harm_physical": "denied", "harm_sexual": "denied",
+                  "harm_verbal_emotional": "denied", "harm_economic": "denied",
+                  "protection_asked": "denied", "pending_dv_proceeding": "denied",
+                  "lockout_is_threat_only": "denied", "injury_medical_cost": "denied",
+                  "marriage_void_asked": "denied", "annulment_fraud_asked": "denied",
+                  "temporary_custody_asked": "denied", "adoption_asked": "denied",
+                  "child_marriage_relief_asked": "denied", "birth_registration_asked": "denied",
+                  "succession_share": "denied", "succession_will_validity": "denied",
+                  "governing_act_confirmed": "denied", "dates_conflicting": "denied",
+                  "reconciled_dates": "denied"},
         "templates": {
             "en": [
                 "There is [[violence:no physical cruelty or threat anywhere at home]], and our home is safe. I only ask for [[maintenance:monthly maintenance]] because my husband [[money_fact:stopped sending living money]] since {months}.",
@@ -198,8 +214,19 @@ BALANCED_SPECS: list[dict[str, Any]] = [
     {
         "id": "bal_deny_js_and_divorce_for_restitution",
         "cluster": "bal_neg",
-        "issues": {"restitution": "requested", "divorce": "denied"},
-        "facts": {"restitution_asked": "supported", "divorce_asked": "denied", "judicial_separation_only": "denied", "mutual_consent": "denied"},
+        # Fix Lane 3 (P2): the new judicial_separation ISSUE needs a
+        # denied example too — the templates already refuse judicial
+        # separation ("I do not want judicial separation"), so the
+        # issue and its fact are denied on the same text.
+        "issues": {"restitution": "requested", "divorce": "denied", "judicial_separation": "denied"},
+        # Fix Lane 3 (P2): denied coverage for the ask heads — a
+        # restitution-only record asks for none of these reliefs.
+        "facts": {"restitution_asked": "supported", "divorce_asked": "denied", "judicial_separation_only": "denied", "judicial_separation_requested": "denied", "mutual_consent": "denied",
+                  "maintenance_asked": "denied", "marriage_void_asked": "denied",
+                  "annulment_fraud_asked": "denied", "temporary_custody_asked": "denied",
+                  "adoption_asked": "denied", "child_marriage_relief_asked": "denied",
+                  "birth_registration_asked": "denied", "succession_share": "denied",
+                  "succession_will_validity": "denied", "reconciled_dates": "denied"},
         "templates": {
             "en": [
                 "My wife moved to {city} {months} ago without reason. I want [[restitution_asked:her to resume living with me as my spouse]] — I refuse [[divorce:divorce]] and I do [[judicial_separation_only:not want judicial separation or living apart]].",
@@ -219,6 +246,10 @@ BALANCED_SPECS: list[dict[str, Any]] = [
         "id": "bal_deny_lump_interim_existing_prospective",
         "cluster": "bal_neg",
         "issues": {"maintenance": "requested"},
+        # Fix Lane 3 (P2): denied coverage — "no children at all",
+        # "no earlier court order yet", "no matrimonial suit pending",
+        # and a fresh order (no existing order, so no new route for
+        # the same claimant and no legacy-order procedure to verify).
         "facts": {
             "money_fact": "supported",
             "lump_sum_settlement": "denied",
@@ -230,6 +261,12 @@ BALANCED_SPECS: list[dict[str, Any]] = [
             "minor_child": "denied",
             "child_maintenance_only": "denied",
             "school_fees_fact": "denied",
+            "minor_child_under_five": "denied",
+            "existing_order_statute_bnss144": "denied",
+            "issuing_forum": "denied",
+            "pending_at_commencement": "denied",
+            "legacy_order_procedure_verified": "denied",
+            "new_route_same_claimant": "denied",
         },
         "templates": {
             "en": [
@@ -278,7 +315,9 @@ BALANCED_SPECS: list[dict[str, Any]] = [
         "sex": "M",
         "role": "spouse",
         "issues": {"maintenance": "requested", "divorce": "incidental", "procedure": "requested"},
-        "facts": {"proceeding_pending_hma": "supported", "money_fact": "supported", "interim_asked": "supported", "divorce_asked": "denied", "child_maintenance_only": "denied"},
+        # Fix Lane 3 (P2): an HMA divorce petition is pending, so the
+        # marriage is under HMA — solemnised-under-SMA is denied.
+        "facts": {"proceeding_pending_hma": "supported", "money_fact": "supported", "interim_asked": "supported", "divorce_asked": "denied", "child_maintenance_only": "denied", "marriage_solemnized_under_sma": "denied"},
         "templates": {
             "en": [
                 "I am the husband; my wife earns {amt} while I am unemployed after surgery. Her [[proceeding_pending_hma:HMA divorce petition is already pending]] in {city}. Can I request [[interim_asked:interim maintenance and litigation expenses]] while the suit continues?",
@@ -465,7 +504,21 @@ BALANCED_SPECS: list[dict[str, Any]] = [
         "role": "other",
         "in_scope": "denied",
         "issues": {},
-        "facts": {"in_scope": "denied"},
+        # Fix Lane 3 (P2): denied coverage for the marriage/forum
+        # heads — vacuous on out-of-scope records (a shop tenancy, an
+        # employment bonus, a traffic challan): there is no marriage to
+        # solemnise under HMA and no aggrieved person, residence,
+        # marriage place or respondent to ground any forum fact. These
+        # are coverage denials only; in-scope denied examples must come
+        # from the P2K kernels on corpus rebuild (see fix-p2.md).
+        "facts": {"in_scope": "denied",
+                  "marriage_solemnized_under_hma": "denied",
+                  "forum_aggrieved_resides": "denied",
+                  "forum_cause_arose": "denied",
+                  "forum_place_last_resided": "denied",
+                  "forum_place_marriage": "denied",
+                  "forum_place_residence": "denied",
+                  "forum_respondent_resides": "denied"},
         "templates": {
             "en": [
                 "A commercial tenant in my {city} shop stopped paying rent for {months} and broke the shutter lock.",
@@ -481,6 +534,39 @@ BALANCED_SPECS: list[dict[str, Any]] = [
                 "{city} alli nanna shop tenant {months} inda rent koduttilla mattu lock break maadiddare.",
                 "Nanna old IT company resignation aadmele salary bonus mattu deposit tadediddare.",
                 "{city} hatra traffic police nanna bike mele wrong fine challan haakiddare.",
+            ],
+        },
+    },
+    # Fix Lane 5 (P5.7, 2026-11-30) / Lane 1 rebuild: grounded denied
+    # examples for `family_court_established` — the one missing denial
+    # in test_balanced_split_eliminates_zero_denied_and_keeps_dev_disjoint.
+    # Mirrors the v8 A4D records: in-scope, no Family Court established
+    # in the district, maintenance case before the Judicial Magistrate.
+    # Deliberately NOT faked with an out-of-scope record (that does not
+    # entail `family_court_established` denied). Spec text verbatim from
+    # docs/hardcore/gap-hunt-10x/fix-p4.md §5.
+    {
+        "id": "bal_no_family_court_magistrate",
+        "cluster": "bal_forum",
+        "modality": "present",
+        "issues": {"maintenance": "requested"},
+        "facts": {
+            "family_court_established": "denied",
+            "money_fact": "supported",
+            "maintenance_asked": "supported",
+        },
+        "templates": {
+            "en": [
+                "There is no [[family_court_established:Family Court in our district]] in {city}. My [[maintenance_asked:maintenance]] case is before the Judicial Magistrate there. My husband gives me [[money_fact:nothing every month]]. What can the Magistrate order for me?",
+                "Our district has no [[family_court_established:Family Court]], so my [[maintenance_asked:maintenance]] case is heard by the Judicial Magistrate in {city}. My husband pays [[money_fact:nothing every month]]. What order can the Magistrate make?",
+            ],
+            "kn": [
+                "ನಮ್ಮ ಜಿಲ್ಲೆಯಲ್ಲಿ [[family_court_established:ಕುಟುಂಬ ನ್ಯಾಯಾಲಯ ಇಲ್ಲ]], {city}ನಲ್ಲಿ. ನನ್ನ [[maintenance_asked:ಜೀವನಾಂಶ]] ಪ್ರಕರಣ ಅಲ್ಲಿನ ನ್ಯಾಯಾಂಗ ದಂಡಾಧಿಕಾರಿಯ ಮುಂದಿದೆ. ಗಂಡ ನನಗೆ [[money_fact:ತಿಂಗಳಿಗೆ ಏನೂ ಕೊಡುತ್ತಿಲ್ಲ]]. ದಂಡಾಧಿಕಾರಿ ಏನು ಆದೇಶ ಮಾಡಬಹುದು?",
+                "{city} ಜಿಲ್ಲೆಯಲ್ಲಿ [[family_court_established:ಕುಟುಂಬ ನ್ಯಾಯಾಲಯ ಇಲ್ಲದ ಕಾರಣ]], ನನ್ನ [[maintenance_asked:ಜೀವನಾಂಶ]] ಪ್ರಕರಣವನ್ನು ನ್ಯಾಯಾಂಗ ದಂಡಾಧಿಕಾರಿ ವಿಚಾರಿಸುತ್ತಿದ್ದಾರೆ. ಗಂಡ [[money_fact:ತಿಂಗಳಿಗೆ ಏನೂ ಕೊಡುತ್ತಿಲ್ಲ]]. ಏನು ಪರಿಹಾರ ಸಿಗಬಹುದು?",
+            ],
+            "kn_roman": [
+                "Namma district nalli [[family_court_established:Family Court illa]], {city} nalli. Nanna [[maintenance_asked:maintenance]] case alli Judicial Magistrate munde ide. Ganda nanage [[money_fact:tingalige enu koduttilla]]. Magistrate nanage enu order madabahudu?",
+                "{city} district nalli [[family_court_established:Family Court illa]] adarinda, nanna [[maintenance_asked:maintenance]] case Judicial Magistrate vicharisuttiddare. Ganda [[money_fact:tingalige enu koduttilla]]. Enu parihara sigabahudu?",
             ],
         },
     },
