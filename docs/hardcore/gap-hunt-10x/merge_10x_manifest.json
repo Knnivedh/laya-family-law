@@ -1,0 +1,162 @@
+{
+  "inputs": {
+    "merged_post_f4": "data/synthetic_v8/merged_post_f4.jsonl",
+    "tier1_10x": "data/synthetic_v8/tier1_10x.jsonl",
+    "tier2_10x": "data/synthetic_v8/tier2_10x.jsonl"
+  },
+  "inputs_sha256": {
+    "merged_post_f4": "b4e76d8dd84c00add0a798040e2eb6b29313ddb99d158e6bd87d5f06b201481e",
+    "tier1_10x": "4284e24070d41ac89605e48bfad245c27a946aa398310b7a92c1d5ad7af43d77",
+    "tier2_10x": "b69fd713f926371c694d76cd8d3cee92cd9f0ea3b11491990217e048530b709c",
+    "tier3_kn_10x": "f4b85415f193ff897488fce6649a959091f5fb02047f0dc9ef244d45f425b48c"
+  },
+  "tier3_source": "data/synthetic_v8/tier3_kn_10x.jsonl",
+  "merged_records": 10087,
+  "per_source_merged": {
+    "merged_post_f4": 3857,
+    "tier1_10x": 4200,
+    "tier2_10x": 2030
+  },
+  "held_hma27_records": 200,
+  "held_hma27_file": "data/synthetic_v8/tier2_hma27_held.jsonl",
+  "held_hma27_families": [
+    "SF-T2-HMA-H1-000",
+    "SF-T2-HMA-H1-001",
+    "SF-T2-HMA-H1-002",
+    "SF-T2-HMA-H1-003",
+    "SF-T2-HMA-H1-004",
+    "SF-T2-HMA-H1-005",
+    "SF-T2-HMA-H1-006",
+    "SF-T2-HMA-H1-007",
+    "SF-T2-HMA-H3-000",
+    "SF-T2-HMA-H3-001",
+    "SF-T2-HMA-H3-002",
+    "SF-T2-HMA-H3-003",
+    "SF-T2-HMA-H3-004",
+    "SF-T2-HMA-H3-005",
+    "SF-T2-HMA-H3-006",
+    "SF-T2-HMA-H3-007",
+    "SF-T2-HMA-KN-H1-000",
+    "SF-T2-HMA-KN-H1-001",
+    "SF-T2-HMA-KN-H1-002",
+    "SF-T2-HMA-KN-H1-003",
+    "SF-T2-HMA-KN-H1-004",
+    "SF-T2-HMA-KN-H1-005",
+    "SF-T2-HMA-KN-H3-000",
+    "SF-T2-HMA-KN-H3-001",
+    "SF-T2-HMA-KN-H3-002",
+    "SF-T2-HMA-KN-H3-003",
+    "SF-T2-HMA-KN-H3-004",
+    "SF-T2-HMA-KN-H3-005",
+    "SF-T2-HMA-RM-H1-000",
+    "SF-T2-HMA-RM-H1-001",
+    "SF-T2-HMA-RM-H1-002",
+    "SF-T2-HMA-RM-H1-003",
+    "SF-T2-HMA-RM-H1-004",
+    "SF-T2-HMA-RM-H1-005",
+    "SF-T2-HMA-RM-H3-000",
+    "SF-T2-HMA-RM-H3-001",
+    "SF-T2-HMA-RM-H3-002",
+    "SF-T2-HMA-RM-H3-003",
+    "SF-T2-HMA-RM-H3-004",
+    "SF-T2-HMA-RM-H3-005"
+  ],
+  "succession_verified_train_as_is": {
+    "succession_share_records": 59,
+    "succession_will_validity_records": 96,
+    "succession_union_records": 155,
+    "succession_union_expected_empty": 155,
+    "succession_union_top_level_in_scope_true": 155,
+    "succession_union_bound_in_scope_negative": 155,
+    "succession_union_section_context_null": 155
+  },
+  "quarantined_tier3_records": 150,
+  "quarantined_tier3_file": "data/synthetic_v8/tier3_kn_10x_quarantined.jsonl",
+  "quarantined_tier3_sha256_matches_source": true,
+  "merged_per_language": {
+    "en": 3755,
+    "kn": 3291,
+    "kn_roman": 3041
+  },
+  "merged_per_cluster": {
+    "maintenance_enforcement": 1306,
+    "divorce_stage": 1472,
+    "custody_welfare": 1879,
+    "joint_property_stridhan": 1198,
+    "residence_lockout": 1786,
+    "multi_issue": 1131,
+    "scope_negation_role": 815,
+    "None": 500
+  },
+  "merged_in_scope_top_level": {
+    "true": 10012,
+    "false": 75
+  },
+  "merged_empty_expected": 970,
+  "merged_hma27_expected": 0,
+  "p5_fact_polarity_merged": {
+    "birth_cert_asked": {
+      "positive": 15
+    },
+    "in_scope": {
+      "positive": 160,
+      "negative": 255
+    },
+    "joint_property_claim": {
+      "negative": 5,
+      "positive": 126
+    }
+  },
+  "reid_map_file": "docs/hardcore/gap-hunt-10x/merge_10x_reid_map.json",
+  "reid_count": 0,
+  "refamily_count": 0,
+  "merged_sha256": "68414b370fa38a4b9bf4dfb4caff21f5b3e8869f3c282b104f0ac3e05fa83b22",
+  "held_sha256": "2ad80d96094230127aab2dd85f2fb8789ca733c5478cd7b984c828ebe3bc18b0",
+  "p5_fact_polarity_by_source": {
+    "merged_post_f4": {
+      "birth_cert_asked": {
+        "positive": 15
+      },
+      "in_scope": {
+        "positive": 60
+      },
+      "joint_property_claim": {
+        "negative": 5
+      }
+    },
+    "tier1_10x": {
+      "birth_cert_asked": {},
+      "in_scope": {},
+      "joint_property_claim": {}
+    },
+    "tier2_10x": {
+      "birth_cert_asked": {},
+      "in_scope": {
+        "positive": 100,
+        "negative": 255
+      },
+      "joint_property_claim": {
+        "positive": 326
+      }
+    },
+    "tier2_held_hma27": {
+      "birth_cert_asked": {},
+      "in_scope": {},
+      "joint_property_claim": {
+        "positive": 200
+      }
+    },
+    "merged_succession_records": {
+      "birth_cert_asked": {},
+      "in_scope": {
+        "negative": 155
+      },
+      "joint_property_claim": {}
+    },
+    "tier3_quarantined": {
+      "birth_cert_asked": {},
+      "in_scope": {},
+      "joint_property_claim": {}
+    }
+  }
+}

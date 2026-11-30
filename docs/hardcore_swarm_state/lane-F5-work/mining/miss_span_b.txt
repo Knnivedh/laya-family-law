@@ -1,0 +1,30 @@
+   30  coercive_eviction_or_lockout | en | asserted | changed the locks while i was away
+   26  school_fees_fact | en | asserted | i need money for my daughter's school fees
+   22  violence | en | asserted | he shouts at me and pushes me around
+   18  school_fees_fact | en | asserted | i need money for my son's school fees
+   11  custody_claim | kn | asserted | ನನ್ನ ಮಗಳು ನನ್ನ ಬಳಿಯೇ ಇರಬೇಕು.
+   10  interim_asked | en | denied | i do not need any money during the case
+   10  custody_claim | kn_roman | asserted | nanna magalu nanna baliye irabeku.
+    7  child_fact | kn_roman | asserted | nanna maga dodda kelasidalliddane, avanige duddina korate illa.
+    5  money_fact | en | asserted | i need monthly money for my daughter and me
+    5  joint_property_claim | en | denied | the flat is in his name alone; i have no share in it
+    4  coercive_eviction_or_lockout | en | denied | i left on my own; nobody locked me out
+    4  money_fact | en | denied | he gives me money every month without fail
+    4  stridhan_claim | en | denied | my jewellery is already back with me
+    4  demand_made | en | asserted | i have asked for my jewellery back
+    3  minor_child | kn_roman | asserted | ganda maneyannu bittu hodanu, nanna entu varshada maga nanna jote iddane.
+    2  minor_child | kn | asserted | ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    2  minor_child | kn | asserted | ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    2  minor_child | kn_roman | asserted | ganda maneyannu bittu hodanu, nanna eelu varshada maga nanna jote iddane.
+    1  child_fact | kn | asserted | ಎರಡು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn | asserted | ಮೂರು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn | asserted | ನಾಲ್ಕು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn | asserted | ನಾಲ್ಕು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn | asserted | ಆರು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn | asserted | ಆರು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ.
+    1  child_fact | kn_roman | asserted | eradu tingalu hinde ganda maneyannu bittu hodanu, nanna eelu varshada maga nanna jote iddane.
+    1  child_fact | kn_roman | asserted | eradu tingalu hinde ganda maneyannu bittu hodanu, nanna entu varshada maga nanna jote iddane.
+    1  child_fact | kn_roman | asserted | mooru tingalu hinde ganda maneyannu bittu hodanu, nanna eelu varshada maga nanna jote iddane.
+    1  child_fact | kn_roman | asserted | mooru tingalu hinde ganda maneyannu bittu hodanu, nanna entu varshada maga nanna jote iddane.
+    1  child_fact | kn_roman | asserted | nalku tingalu hinde ganda maneyannu bittu hodanu, nanna eelu varshada maga nanna jote iddane.
+    1  child_fact | kn_roman | asserted | nalku tingalu hinde ganda maneyannu bittu hodanu, nanna entu varshada maga nanna jote iddane.

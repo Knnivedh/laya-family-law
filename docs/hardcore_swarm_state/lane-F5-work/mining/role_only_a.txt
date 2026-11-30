@@ -1,0 +1,5 @@
+   13  money_fact gold_subj=speaker ext_subj=spouse
+    9  coercive_eviction_or_lockout gold_subj=in_law ext_subj=spouse
+    5  money_fact gold_subj=other ext_subj=speaker
+    4  money_fact gold_subj=spouse ext_subj=speaker
+    4  money_fact gold_subj=speaker ext_subj=in_law

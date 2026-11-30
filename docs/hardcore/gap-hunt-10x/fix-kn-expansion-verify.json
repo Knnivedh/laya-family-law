@@ -1,0 +1,288 @@
+{
+ "n": 750,
+ "errors": [],
+ "warnings": [],
+ "schema_errors": 0,
+ "by_family_lang": {
+  "s1-custody|kn": 30,
+  "s1-custody|kn_roman": 30,
+  "s1-divorce|kn": 30,
+  "s1-divorce|kn_roman": 30,
+  "s1-maintenance|kn": 30,
+  "s1-maintenance|kn_roman": 30,
+  "s1-residence|kn": 30,
+  "s1-residence|kn_roman": 30,
+  "s1-stridhan|kn": 30,
+  "s1-stridhan|kn_roman": 30,
+  "s2-custody-para|kn": 25,
+  "s2-custody-para|kn_roman": 25,
+  "s2-lockout-para|kn": 25,
+  "s2-lockout-para|kn_roman": 25,
+  "s2-money-para|kn": 25,
+  "s2-money-para|kn_roman": 25,
+  "s3-demand-pair|kn": 14,
+  "s3-demand-pair|kn_roman": 16,
+  "s3-maint-pair|kn": 16,
+  "s3-maint-pair|kn_roman": 14,
+  "s3-violence-pair|kn": 20,
+  "s3-violence-pair|kn_roman": 20,
+  "s4-father-custody|kn": 10,
+  "s4-father-custody|kn_roman": 10,
+  "s4-father-divorce|kn": 5,
+  "s4-father-divorce|kn_roman": 5,
+  "s4-grandfather-guardian|kn": 10,
+  "s4-grandfather-guardian|kn_roman": 10,
+  "s4-husband-maintenance|kn": 5,
+  "s4-husband-maintenance|kn_roman": 5,
+  "s4-husband-restitution|kn": 10,
+  "s4-husband-restitution|kn_roman": 10,
+  "s4-parent-maintenance|kn": 10,
+  "s4-parent-maintenance|kn_roman": 10,
+  "s5-filed-dv|kn": 13,
+  "s5-filed-dv|kn_roman": 12,
+  "s5-order-arrears|kn": 12,
+  "s5-order-arrears|kn_roman": 13,
+  "s5-pending-custody|kn": 12,
+  "s5-pending-custody|kn_roman": 13,
+  "s5-pending-interim|kn": 13,
+  "s5-pending-interim|kn_roman": 12
+ },
+ "by_cluster_lang": {
+  "custody_welfare|kn": 67,
+  "custody_welfare|kn_roman": 68,
+  "divorce_stage|kn": 30,
+  "divorce_stage|kn_roman": 30,
+  "joint_property_stridhan|kn": 30,
+  "joint_property_stridhan|kn_roman": 30,
+  "maintenance_enforcement|kn": 80,
+  "maintenance_enforcement|kn_roman": 80,
+  "residence_lockout|kn": 68,
+  "residence_lockout|kn_roman": 67,
+  "scope_negation_role|kn": 100,
+  "scope_negation_role|kn_roman": 100
+ },
+ "expected_sections": {
+  "bns-316": 75,
+  "bnss-144": 155,
+  "bnss-146": 25,
+  "gwa-1890": 175,
+  "hama-20": 20,
+  "hma-13": 76,
+  "hma-13b": 12,
+  "hma-24": 25,
+  "hma-26": 25,
+  "hma-9": 20,
+  "hmga-1956-s6": 130,
+  "mwpsc-4": 20,
+  "pwdva-17": 150,
+  "pwdva-18": 45,
+  "pwdva-19": 150,
+  "sma-27": 12,
+  "welfare-principle": 130
+ },
+ "fact_keys": {
+  "child_fact": 189,
+  "child_maintenance_only": 14,
+  "coercive_eviction_or_lockout": 150,
+  "custody_claim": 175,
+  "demand_made": 90,
+  "divorce_asked": 100,
+  "existing_order_enforcement": 25,
+  "harm_verbal_emotional": 25,
+  "interim_asked": 25,
+  "lockout_is_threat_only": 150,
+  "maintenance_asked": 170,
+  "marriage_solemnized_under_hma": 12,
+  "marriage_solemnized_under_sma": 12,
+  "minor_child": 189,
+  "minor_child_under_five": 189,
+  "money_fact": 210,
+  "mutual_consent": 12,
+  "pending_dv_proceeding": 25,
+  "proceeding_pending_hma": 50,
+  "protection_asked": 65,
+  "residence_claim": 150,
+  "restitution_asked": 20,
+  "school_fees_fact": 34,
+  "stridhan_claim": 90,
+  "stridhan_sold_or_mortgaged": 30,
+  "violence": 65
+ },
+ "fact_polarity": {
+  "negative": 258,
+  "positive": 2008
+ },
+ "enums": {
+  "claimant_role=other": 20,
+  "claimant_role=parent": 20,
+  "claimant_role=spouse": 60,
+  "claimant_sex=F": 10,
+  "claimant_sex=M": 90,
+  "governing_act=hma": 12,
+  "governing_act=sma": 12
+ },
+ "empty_expected": 15,
+ "with_proceedings": 100,
+ "pending_verification": 750,
+ "p2_keys": {
+  "lockout_is_threat_only": {
+   "negative": 118,
+   "positive": 32
+  },
+  "protection_asked": {
+   "positive": 65
+  },
+  "pending_dv_proceeding": {
+   "positive": 25
+  },
+  "maintenance_asked": {
+   "positive": 155,
+   "negative": 15
+  },
+  "minor_child_under_five": {
+   "positive": 99,
+   "negative": 90
+  },
+  "proceeding_pending_hma": {
+   "positive": 50
+  },
+  "mutual_consent": {
+   "positive": 12
+  },
+  "interim_asked": {
+   "positive": 25
+  },
+  "marriage_solemnized_under_hma": {
+   "positive": 12
+  },
+  "marriage_solemnized_under_sma": {
+   "positive": 12
+  },
+  "existing_order_enforcement": {
+   "positive": 25
+  },
+  "harm_verbal_emotional": {
+   "positive": 25
+  },
+  "restitution_asked": {
+   "positive": 20
+  },
+  "demand_made": {
+   "positive": 75,
+   "negative": 15
+  }
+ },
+ "s1_words": {
+  "n": 300,
+  "n<=25": 300,
+  "n>25": 0,
+  "min": 11,
+  "max": 25
+ },
+ "s1_word_violations": [],
+ "all_words": {
+  "min": 11,
+  "max": 27
+ },
+ "s2_forbidden_hits": {
+  "s2-custody-para": [],
+  "s2-money-para": [],
+  "s2-lockout-para": []
+ },
+ "s2_forbidden_total": 0,
+ "pair_groups": 50,
+ "pair_group_sizes": {
+  "2": 50
+ },
+ "v1_bad": [],
+ "v1_clean_pairs": 50,
+ "pairs_with_different_expected": {
+  "d": 15,
+  "m": 15,
+  "v": 20
+ },
+ "normalized": 750,
+ "refs_loaded": 436,
+ "refs_missing": [],
+ "refs_8gram": {
+  "status": "pass",
+  "shared_record_pairs": 0,
+  "n_ref_questions": 436,
+  "per_ref_file": {
+   "ground-truth/ground-truth-v2-hma27-A.json": {
+    "ref_questions": 16,
+    "corpus_ids_with_overlap": []
+   },
+   "test-bank/brutal-bank-v1-frozen.json": {
+    "ref_questions": 230,
+    "corpus_ids_with_overlap": []
+   },
+   "data/kaanoon_eval/heldout.jsonl": {
+    "ref_questions": 28,
+    "corpus_ids_with_overlap": []
+   },
+   "tests/fixtures/laya_maintenance_development.json": {
+    "ref_questions": 48,
+    "corpus_ids_with_overlap": []
+   },
+   "tests/fixtures/laya_maintenance_verification.json": {
+    "ref_questions": 46,
+    "corpus_ids_with_overlap": []
+   },
+   "tests/fixtures/laya_maintenance_challenge.json": {
+    "ref_questions": 34,
+    "corpus_ids_with_overlap": []
+   },
+   "tests/fixtures/laya_maintenance_final_check.json": {
+    "ref_questions": 34,
+    "corpus_ids_with_overlap": []
+   }
+  },
+  "scope": "full_corpus",
+  "n_corpus_records_checked": 750
+ },
+ "refs_cosine": {
+  "status": "pass",
+  "max_cosine": 0.603,
+  "worst": [
+   "LAYA8-KNX-0015",
+   "test-bank/brutal-bank-v1-frozen.json",
+   "B-213"
+  ],
+  "threshold": 0.8,
+  "scope": "full_corpus",
+  "n_corpus_records_checked": 750
+ },
+ "refs_8gram_detail": {
+  "ground-truth/ground-truth-v2-hma27-A.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "test-bank/brutal-bank-v1-frozen.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "data/kaanoon_eval/heldout.jsonl": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "tests/fixtures/laya_maintenance_development.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "tests/fixtures/laya_maintenance_verification.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "tests/fixtures/laya_maintenance_challenge.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  },
+  "tests/fixtures/laya_maintenance_final_check.json": {
+   "records_with_overlap": 0,
+   "examples": []
+  }
+ },
+ "lane_ab_8gram_records": 0,
+ "lane_ab_8gram_examples": []
+}

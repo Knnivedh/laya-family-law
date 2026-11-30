@@ -25,6 +25,16 @@
       "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
     },
     {
+      "key": "adoption_asked",
+      "meaning": "Adoption of a child is asked for.",
+      "fires_when": "Supported when the text asks to adopt a child.",
+      "statutory_basis": "HAMA 1956 ss.6-12 (Hindu adoption); JJ Act 2015 s.61 / CARA (official-process adoption)",
+      "verification": "unverified",
+      "source": "Lane E D1 PRODUCER_MISSING — HAMA/JJ adoption route decision (plan §5 C-06) still open; no statutory text re-read",
+      "verification_note": "HAMA ss.6-12 / JJ s.61 text not re-read; HAMA-vs-JJ/CARA route decision open (C-06).",
+      "producer": "classifier_head — evidence regex ('want to adopt'); generator binds in scope adoption kernels"
+    },
+    {
       "key": "adoption_path_hint",
       "meaning": "Hint about which adoption path applies: HAMA or JJ/CARA.",
       "fires_when": "Set to 'hama' when a Hindu adoption is indicated, 'jj-cara' for the JJ/CARA path, 'unknown' otherwise.",
@@ -61,7 +71,8 @@
       "statutory_basis": "BNS 2023 s.358 — savings for offences committed before commencement (dealt with under IPC 1860)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "BNS s.358 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "BNS s.358 text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "typed_extraction (laya_v7_evidence date parser) — FactEvidence value is an ISO date string parsed from text; generator binds a span fact on the date phrase; NOT a 4-state head"
     },
     {
       "key": "alternate_relief_requested",
@@ -71,6 +82,16 @@
       "verification": "verified",
       "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
       "verification_note": "HMA s.13A text read; SMA s.27A title confirmed in arrangement, text not re-read."
+    },
+    {
+      "key": "annulment_fraud_asked",
+      "meaning": "Annulment of the marriage on the ground of fraud is asked for.",
+      "fires_when": "Supported when the claimant asks for annulment on fraud grounds.",
+      "statutory_basis": "HMA 1955 s.12 — voidable marriages (fraud); SMA 1954 s.25 — voidable marriages",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G8/D9b; HMA s.12 / SMA s.25 operative text not re-read",
+      "verification_note": "HMA s.12 / SMA s.25 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex ('annul ... fraud'); generator binds in divorce voidable kernels"
     },
     {
       "key": "being_filed",
@@ -89,6 +110,16 @@
       "verification": "unverified",
       "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
       "verification_note": "Operative text of HMA s.5(iii) / SMA s.4(c) not re-read."
+    },
+    {
+      "key": "birth_registration_asked",
+      "meaning": "Registration of a birth is asked for.",
+      "fires_when": "Supported when the claimant asks for a birth to be registered.",
+      "statutory_basis": "RBD Act 1969 ss.13/15 — registration of births",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G10/D12; RBD ss.13/15 operative text not re-read",
+      "verification_note": "RBD ss.13/15 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (register a birth); generator binds in scope RBD kernels"
     },
     {
       "key": "bnss_144_claim_parallel",
@@ -117,7 +148,8 @@
       "values": [
         "under_five",
         "five_or_over"
-      ]
+      ],
+      "producer": "enum_head (laya_v7_classifier.ENUMS: under_five / five_or_over) — loader derives from people; generator record enums"
     },
     {
       "key": "child_hindu",
@@ -144,6 +176,16 @@
       "statutory_basis": "HAMA 1956 s.20(1) — maintenance of children (operative text read from India Code by Lane 05)",
       "verification": "verified",
       "source": "HAMA 1956 operative text read from India Code (AA1956____78.pdf) by v7.2 Lane 05, docs/v72_swarm_state/lane-05-children.md §3"
+    },
+    {
+      "key": "child_marriage_relief_asked",
+      "meaning": "Relief against a child marriage is asked for.",
+      "fires_when": "Supported when the claimant asks for relief from a child marriage.",
+      "statutory_basis": "PCMA 2006 s.3 — voidability of child marriage; s.12 — voidness in certain cases",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G10/D12; PCMA ss.3/12 operative text not re-read",
+      "verification_note": "PCMA ss.3/12 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (stop a minor's marriage); generator binds in scope PCMA kernels"
     },
     {
       "key": "child_safety_risk",
@@ -286,7 +328,8 @@
       "statutory_basis": "No statute — evidence-quality flag for the date assessment (BNSS s.531 / BNS s.358 savings analysis)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Evidence-quality flag; no statutory provision."
+      "verification_note": "Evidence-quality flag; no statutory provision.",
+      "producer": "classifier_head — evidence regex (dates do not match / contradictory dates); generator binds in transition kernels"
     },
     {
       "key": "deceased_hindu",
@@ -334,7 +377,8 @@
       "fires_when": "Supported when the facts show, on a prima facie view, that domestic violence has taken place or is likely to take place.",
       "statutory_basis": "PWDVA 2005 s.18 — protection order on being 'prima facie satisfied that domestic violence has taken place or is likely to take place' (text read)",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "derivation (laya_v7_graph.derive_dead_keys + bridge) — supported iff any harm_* supported AND domestic relationship; never generator-bound"
     },
     {
       "key": "dv_injury",
@@ -405,7 +449,8 @@
       "statutory_basis": "BNSS 2023 s.144(3) — enforcement / coercive recovery of maintenance orders, one-year arrears limit; s.146 — alteration / variation of maintenance",
       "verification": "verified",
       "source": "Lane 03 (graph-10x) mirror-verified reading of BNSS s.144(3): coercive recovery and the one-year arrears limit sit in s.144(3), not s.147; s.146 variation per v7.2 post-order split",
-      "verification_note": "Operative text read via public bare-act mirrors in Lane 03; direct India Code re-check still owed before release."
+      "verification_note": "Operative text read via public bare-act mirrors in Lane 03; direct India Code re-check still owed before release.",
+      "producer": "classifier_head (laya_v7_classifier.FACTS) — pre-P2 head; producer field was null (stale registry, fix-p4 §3.6)"
     },
     {
       "key": "existing_order_issuing_statute",
@@ -422,7 +467,8 @@
       "fires_when": "Supported when an existing order cites BNSS s.144 — post-order routes (ss.146/147) attach.",
       "statutory_basis": "BNSS 2023 s.144 — order for maintenance (confirmed via secondary source); ss.146-147 alteration / enforcement",
       "verification": "verified",
-      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "producer": "classifier_head — evidence regex (existing order under BNSS s.144); generator binds in existing-order kernels"
     },
     {
       "key": "existing_orders",
@@ -431,7 +477,8 @@
       "statutory_basis": "BNSS 2023 s.531 (proceedings savings) + s.144(3) (arrears); BNS 2023 s.358 (offence savings); CrPC 1973 s.125 (legacy orders)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "BNSS s.531 confirmed via secondary source; BNS s.358 text not re-read; s.144(3) text not re-read."
+      "verification_note": "BNSS s.531 confirmed via secondary source; BNS s.358 text not re-read; s.144(3) text not re-read.",
+      "producer": "derivation (laya_v7_graph.derive_dead_keys + bridge) — structured list assembled only when an issued order is evidenced; never generator-bound"
     },
     {
       "key": "explicit_residence_order_only",
@@ -449,7 +496,8 @@
       "statutory_basis": "Family Courts Act 1984 ss.3, 7, 8 — establishment and jurisdiction of Family Courts",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "classifier_head — evidence regex (Family Court mention); generator binds in forum kernels"
     },
     {
       "key": "father_in_law_coparcenary_means",
@@ -465,7 +513,8 @@
       "fires_when": "Set to the filing date when known; pre-1-Jul-2024 filings pending at commencement continue under the CrPC.",
       "statutory_basis": "BNSS 2023 s.531 — savings for proceedings pending under the CrPC at commencement (confirmed via secondary source)",
       "verification": "verified",
-      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "producer": "typed_extraction (laya_v7_evidence date parser) — FactEvidence value is an ISO date string parsed from text; generator binds a span fact on the date phrase; NOT a 4-state head"
     },
     {
       "key": "forum_aggrieved_resides",
@@ -474,7 +523,8 @@
       "statutory_basis": "PWDVA 2005 s.27 — jurisdiction (Magistrate where aggrieved person resides / respondent resides / DV took place)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (aggrieved person resides in a place); generator binds in forum kernels"
     },
     {
       "key": "forum_cause_arose",
@@ -483,7 +533,8 @@
       "statutory_basis": "PWDVA 2005 s.27 — jurisdiction",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (cause of action arose in a place); generator binds in forum kernels"
     },
     {
       "key": "forum_place_last_resided",
@@ -492,7 +543,8 @@
       "statutory_basis": "HMA 1955 s.19(iii); SMA 1954 s.31(1) — last resided together",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (spouses last resided together in a place); generator binds in forum kernels"
     },
     {
       "key": "forum_place_marriage",
@@ -501,7 +553,8 @@
       "statutory_basis": "HMA 1955 s.19(i); SMA 1954 s.31(1) — marriage solemnised",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (marriage solemnized in a place); generator binds in forum kernels"
     },
     {
       "key": "forum_place_residence",
@@ -510,7 +563,8 @@
       "statutory_basis": "HMA 1955 s.19(ii)-(iv); SMA 1954 s.31(1) — residence limbs",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
+      "verification_note": "HMA s.19 / SMA s.31 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (place of residence); generator binds in forum kernels"
     },
     {
       "key": "forum_respondent_resides",
@@ -519,7 +573,8 @@
       "statutory_basis": "PWDVA 2005 s.27 — jurisdiction",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-02.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read."
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release. PWDVA s.27 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (respondent resides in a place); generator binds in forum kernels"
     },
     {
       "key": "governing_act",
@@ -537,7 +592,8 @@
         "hma",
         "sma",
         "unknown"
-      ]
+      ],
+      "producer": "enum_head (laya_v7_classifier.ENUMS: muslim / christian / parsi / foreign-marriage / hma / sma / unknown) — evidence from Act-name anchors; loader derives from the solemnized-under heads"
     },
     {
       "key": "governing_act_confirmed",
@@ -546,7 +602,8 @@
       "statutory_basis": "HMA 1955 s.2; SMA 1954 s.2 — application of the Act (governing-law determination)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "classifier_head — evidence regex (any matrimonial Act explicitly named); generator binds alongside the solemnized-under heads"
     },
     {
       "key": "governing_act_conflict",
@@ -646,7 +703,8 @@
       "fires_when": "Supported when the facts allege economic abuse (e.g. deprivation of resources, disposal of stridhan/property, denial of maintenance); denied when none is alleged.",
       "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... economic abuse'",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "classifier_head — evidence regex (money control / barred from work); generator binds in violence/DV kernels"
     },
     {
       "key": "harm_physical",
@@ -654,7 +712,8 @@
       "fires_when": "Supported when the facts allege physical abuse, injury, or endangerment of the aggrieved person's health, safety, life, limb or well-being; denied when no physical harm is alleged.",
       "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing physical abuse, sexual abuse, verbal and emotional abuse and economic abuse'",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "classifier_head — evidence regex (beating/hitting/slapping); generator binds in violence/DV kernels"
     },
     {
       "key": "harm_sexual",
@@ -662,7 +721,8 @@
       "fires_when": "Supported when the facts allege sexual abuse; denied when no sexual harm is alleged.",
       "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... sexual abuse ...'",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "classifier_head — evidence regex (sexual harm anchors); generator binds in violence/DV kernels"
     },
     {
       "key": "harm_verbal_emotional",
@@ -670,7 +730,8 @@
       "fires_when": "Supported when the facts allege verbal or emotional abuse; denied when none is alleged.",
       "statutory_basis": "PWDVA 2005 s.3(a) — 'includes causing ... verbal and emotional abuse ...'",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "classifier_head — evidence regex (verbal / emotional harm anchors, incl. past-tense threats); generator binds in violence/DV kernels"
     },
     {
       "key": "hmga_applicable",
@@ -726,6 +787,16 @@
       "verification_note": "Operative text not re-read."
     },
     {
+      "key": "injury_medical_cost",
+      "meaning": "The claimant has injury or medical costs from domestic violence (distinct from subsistence money_fact).",
+      "fires_when": "Supported when injury/medical costs are stated.",
+      "statutory_basis": "PWDVA 2005 s.20 — monetary relief (medical expenses / loss of earnings)",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G5; PWDVA s.20 operative text not re-read",
+      "verification_note": "PWDVA s.20 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (injury/medical costs); generator binds in injury-cost kernels (P2K-10)"
+    },
+    {
       "key": "intercourse_after_discovery_with_consent",
       "meaning": "The petitioner, after discovering the coercion/fraud, lived with the other party as husband/wife with consent (bars the s.12(1)(c) ground).",
       "fires_when": "Supported when post-discovery cohabitation with consent is shown.",
@@ -758,7 +829,8 @@
       "statutory_basis": "BNSS 2023 s.531 — forum of the pending proceeding",
       "verification": "verified",
       "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
-      "verification_note": "Forum fact; BNSS s.531 confirmed."
+      "verification_note": "Forum fact; BNSS s.531 confirmed.",
+      "producer": "classifier_head (enum-valued fact) — evidence from statute/forum anchors incl. 'passed … by the Family Court' form"
     },
     {
       "key": "issuing_statute",
@@ -776,7 +848,8 @@
         "pwdva-20",
         "mwpsc-2007",
         "unknown"
-      ]
+      ],
+      "producer": "enum_head (laya_v7_classifier.ENUMS: bnss-144 / crpc-125 / hma-24 / hma-25 / pwdva-20 / mwpsc-2007 / unknown) — evidence from statute/forum anchors"
     },
     {
       "key": "judicial_separation_act",
@@ -803,7 +876,8 @@
       "statutory_basis": "HMA 1955 s.10; SMA 1954 s.23 — judicial separation on petition",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-01.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.10 / SMA s.23 operative text not re-read (SMA s.23 title confirmed)."
+      "verification_note": "HMA s.10 / SMA s.23 operative text not re-read (SMA s.23 title confirmed).",
+      "producer": "classifier_head — evidence follows the runtime judicial_separation_intent() helper; generator binds in judicial-separation kernels (P2K-01)"
     },
     {
       "key": "legacy_order_procedure_verified",
@@ -811,7 +885,23 @@
       "fires_when": "True when verified; None when unverified (never assumed).",
       "statutory_basis": "BNSS 2023 s.531 — savings turn on the proceeding having been instituted under the CrPC (confirmed via secondary source)",
       "verification": "verified",
-      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "producer": "classifier_head — evidence regex (legacy-order procedure anchors); generator binds in legacy-order kernels (P2K-24); read by derive_dead_keys"
+    },
+    {
+      "key": "lived_apart_duration",
+      "meaning": "How long the spouses have lived apart (enum: under vs at least one year).",
+      "fires_when": "Set to 'ge_1_year' when the spouses have lived apart for a year or more, 'lt_1_year' when less, 'unknown' otherwise.",
+      "statutory_basis": "HMA 1955 s.13(1)(ib) (desertion) / s.13B (mutual consent, one year lived apart); SMA 1954 ss.27/28 — lived-apart duration",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G8/D11b; HMA ss.13/13B operative text not re-read",
+      "verification_note": "Duration thresholds are a P2 enum design; HMA ss.13/13B operative text not re-read in this lane.",
+      "producer": "enum_head (laya_v7_classifier.ENUMS: lt_1_year / ge_1_year / unknown) — evidence from numeric and number-less duration forms; generator binds via kernel enums",
+      "values": [
+        "lt_1_year",
+        "ge_1_year",
+        "unknown"
+      ]
     },
     {
       "key": "lived_together_after_knowledge_free_consent",
@@ -841,13 +931,24 @@
       "verification_note": "HMA s.19 / SMA s.31 operative text not re-read."
     },
     {
+      "key": "lockout_is_threat_only",
+      "meaning": "The lockout is a threat only — the claimant has been threatened with eviction/lockout but no completed lockout has occurred.",
+      "fires_when": "Supported when a lockout threat is present and no completed lockout; denied for a completed lockout.",
+      "statutory_basis": "PWDVA 2005 ss.17-19 — residence / protection orders (threat vs completed dispossession)",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G4/C4a; PWDVA ss.17-19 operative text not re-read",
+      "verification_note": "Threat-vs-completed distinction is a P2 fact-key design; PWDVA ss.17-19 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (threat verbs vs completed lockout); generator binds in threat-only lockout kernels (P2K-05)"
+    },
+    {
       "key": "lump_sum_settlement",
       "meaning": "The question involves a lump-sum settlement, typically permanent alimony / maintenance settled as a lump sum at divorce.",
       "fires_when": "Supported when the question states a lump sum was paid, agreed, or sought as settlement of maintenance / alimony.",
       "statutory_basis": "HMA 1955 s.25 — permanent alimony and maintenance, including lump-sum provision",
       "verification": "verified",
       "source": "Lane 01 (graph-10x) read of HMA s.25 operative text this session; code use routes to hma-25 eligible when decree, or lump sum + divorce asked / HMA active",
-      "verification_note": "HMA s.25 text read in Lane 01 this session."
+      "verification_note": "HMA s.25 text read in Lane 01 this session.",
+      "producer": "classifier_head (laya_v7_classifier.FACTS) — pre-P2 head; producer field was null (stale registry, fix-p4 §3.6)"
     },
     {
       "key": "maintenance_asked",
@@ -856,7 +957,8 @@
       "statutory_basis": "HMA 1955 ss.24, 25; SMA 1954 ss.36, 37 — maintenance / alimony",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.24 opening text read; ss.25/36/37 operative text not re-read."
+      "verification_note": "HMA s.24 opening text read; ss.25/36/37 operative text not re-read.",
+      "producer": "classifier_head — evidence regex (explicit maintenance ask vs mere money mention); generator binds in maintenance kernels + no-ask variants"
     },
     {
       "key": "marriage_date",
@@ -937,7 +1039,8 @@
       "statutory_basis": "HMA 1955 ss.5-7 — conditions and ceremonies of a Hindu marriage",
       "verification": "unverified",
       "source": "HMA 1955 arrangement of sections + ss.13/13A/24/25 text read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf",
-      "verification_note": "HMA ss.5-7 operative text not re-read in full (s.5 title confirmed)."
+      "verification_note": "HMA ss.5-7 operative text not re-read in full (s.5 title confirmed).",
+      "producer": "classifier_head — evidence regex (HMA Act-name anchors); generator binds in HMA kernels (P2K-04) with SMA counterpart negative"
     },
     {
       "key": "marriage_solemnized_under_sma",
@@ -946,7 +1049,18 @@
       "statutory_basis": "SMA 1954 ss.4, 12 — conditions and place/form of solemnization (titles confirmed)",
       "verification": "unverified",
       "source": "SMA 1954 arrangement of sections read 2026-11-28 (concordant copies); India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act_1954.pdf",
-      "verification_note": "SMA ss.4/12 operative text not re-read in full (titles confirmed)."
+      "verification_note": "SMA ss.4/12 operative text not re-read in full (titles confirmed).",
+      "producer": "classifier_head — evidence regex (SMA Act-name anchors); generator binds in SMA kernels (P2K-02/03) with HMA counterpart negative"
+    },
+    {
+      "key": "marriage_void_asked",
+      "meaning": "A declaration that the marriage is void is asked for.",
+      "fires_when": "Supported when the claimant asks for the marriage to be declared void.",
+      "statutory_basis": "HMA 1955 s.11 — void marriages; SMA 1954 s.24 — void marriages",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G8/D9a; HMA s.11 / SMA s.24 operative text not re-read",
+      "verification_note": "HMA s.11 / SMA s.24 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (void/annulment text anchors); generator binds in void-marriage kernels (P2K-11)"
     },
     {
       "key": "mental_disorder_at_marriage",
@@ -973,6 +1087,16 @@
       "statutory_basis": "PWDVA 2005 s.2(b) — 'child means any person below the age of eighteen years' (read); HMA 1955 s.26",
       "verification": "verified",
       "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "minor_child_under_five",
+      "meaning": "A minor child of the parties is under five years old.",
+      "fires_when": "Supported when any minor child has age_band minor_0_5; denied when a minor child exists but none is under five.",
+      "statutory_basis": "HMGA 1956 s.6 proviso — custody of a child who has not completed five years shall ordinarily be with the mother",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G2 (hmga-1956-s6 age gate); age-band derivation from the people table",
+      "verification_note": "Age-band derivation from the people table; HMGA s.6 proviso text as in child_age_band (verified via secondary sources).",
+      "producer": "classifier_head (laya_v7_classifier.FACTS) — gold label derived from people[].age_band == 'minor_0_5' at generation (gen_v8 build_record) and at load time (derive_flat_facts_with_provenance backstop); evidence regex from the stated child age"
     },
     {
       "key": "minor_currently_at_risk",
@@ -1072,7 +1196,8 @@
       "statutory_basis": "BNSS 2023 s.144(2) — maintenance period",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "typed_extraction (laya_v7_evidence date parser) — FactEvidence value is an ISO date string parsed from text; generator binds a span fact on the date phrase; NOT a 4-state head"
     },
     {
       "key": "new_route_period_start",
@@ -1081,7 +1206,8 @@
       "statutory_basis": "BNSS 2023 s.144(2) — maintenance from date of order or application",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "BNSS s.144(2) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "typed_extraction (laya_v7_evidence date parser) — FactEvidence value is an ISO date string parsed from text; generator binds a span fact on the date phrase; NOT a 4-state head"
     },
     {
       "key": "new_route_same_claimant",
@@ -1090,7 +1216,8 @@
       "statutory_basis": "BNSS 2023 s.144(3) — arrears / overlap guard",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "BNSS s.144(3) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release."
+      "verification_note": "BNSS s.144(3) text not re-read. Operative text not re-read in this lane; verify against India Code / Gazette before release.",
+      "producer": "classifier_head — no text anchor; generator-bound only when data lanes supply text"
     },
     {
       "key": "new_route_section",
@@ -1098,7 +1225,8 @@
       "fires_when": "Set to the new route's section id when a double-recovery guard is run.",
       "statutory_basis": "BNSS 2023 s.144 — the new route under assessment",
       "verification": "verified",
-      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "producer": "route-supplied — a section-id string supplied by the Stage 2 caller, never a Stage 1 head; never generator-bound"
     },
     {
       "key": "non_consummation_wilful_refusal",
@@ -1156,7 +1284,18 @@
       "fires_when": "True when pending at commencement; False when not pending; None when unknown (never coerced to False).",
       "statutory_basis": "BNSS 2023 s.531 — proceedings instituted under CrPC and pending at commencement continue under the old Code (confirmed via secondary source)",
       "verification": "verified",
-      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf"
+      "source": "BNSS 2023 s.144 / s.531 confirmed 2026-11-28 via secondary source; India Code PDF https://www.indiacode.nic.in/bitstream/123456789/20340/1/bnss%2C_2023.pdf",
+      "producer": "classifier_head — evidence regex (pending-at-commencement anchors); generator binds in dates/transition kernels (P2K-21)"
+    },
+    {
+      "key": "pending_dv_proceeding",
+      "meaning": "A domestic-violence proceeding is pending.",
+      "fires_when": "Supported when a PWDVA proceeding is pending.",
+      "statutory_basis": "PWDVA 2005 s.12 — application to Magistrate (pending proceeding)",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G4; PWDVA s.12 operative text not re-read",
+      "verification_note": "PWDVA s.12 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (pending-proceeding anchors); generator binds in pending-DV kernels (P2K-07)"
     },
     {
       "key": "petitioner_knew_pregnancy_at_marriage",
@@ -1231,6 +1370,16 @@
       "verification_note": "Operative text not re-read in this lane; verify against India Code / Gazette before release."
     },
     {
+      "key": "protection_asked",
+      "meaning": "A protection order under PWDVA s.18 is asked for.",
+      "fires_when": "Supported when the claimant asks for a protection order.",
+      "statutory_basis": "PWDVA 2005 s.18 — protection order",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G4/D4; PWDVA s.18 operative text not re-read",
+      "verification_note": "PWDVA s.18 operative text not re-read in this lane.",
+      "producer": "classifier_head — evidence regex (protection-order ask); generator binds in protection-ask kernels (P2K-06)"
+    },
+    {
       "key": "pwdva_application_pending",
       "meaning": "A PWDVA application (for relief under ss.18-22) is pending before the Magistrate.",
       "fires_when": "Supported when an application under PWDVA s.12 has been filed and is still pending; denied when no such application is pending.",
@@ -1273,7 +1422,8 @@
       "statutory_basis": "No statute — evidence-quality flag for the date assessment",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-03.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "Evidence-quality flag; no statutory provision."
+      "verification_note": "Evidence-quality flag; no statutory provision.",
+      "producer": "classifier_head — no text anchor; generator-bound only when data lanes supply text"
     },
     {
       "key": "recurrent_insanity_at_marriage",
@@ -1394,7 +1544,8 @@
       "statutory_basis": "HMA 1955 s.9 — restitution of conjugal rights; SMA 1954 s.22 (title confirmed)",
       "verification": "unverified",
       "source": "docs/v72_swarm_state/routes-lane-04.json — India Code URL cited; operative text NOT re-read in this lane",
-      "verification_note": "HMA s.9 / SMA s.22 operative text not re-read (SMA s.22 title confirmed)."
+      "verification_note": "HMA s.9 / SMA s.22 operative text not re-read (SMA s.22 title confirmed).",
+      "producer": "classifier_head (laya_v7_classifier.FACTS) — pre-P2 head; producer field was null (stale registry, fix-p4 §3.6)"
     },
     {
       "key": "sapinda_relationship",
@@ -1528,12 +1679,33 @@
       ]
     },
     {
+      "key": "succession_share",
+      "meaning": "A share in a deceased person's estate by succession is claimed.",
+      "fires_when": "Supported when the claimant claims a succession share (e.g. a daughter's equal share in her father's property).",
+      "statutory_basis": "Hindu Succession Act 1956 ss.6/8/10/15 — succession shares (M1: section text NOT verified against India Code)",
+      "verification": "unverified",
+      "source": "Lane E D1 PRODUCER_MISSING — registered first by Fix Lane 3 (P2, 2026-11-30); no graph route (M1 missing)",
+      "verification_note": "HSA ss.6/8/10/15 operative text not re-read; M1 section-id verification still open (Lane F §6).",
+      "producer": "classifier_head — evidence regex (succession-share ask); generator binds in succession kernels (out-of-scope prose only until the M1 route lands)"
+    },
+    {
+      "key": "succession_will_validity",
+      "meaning": "Whether a will disposing of a Hindu's property is valid.",
+      "fires_when": "Supported when the claimant asks whether a will is valid / can be challenged; denied when the will's validity is affirmed against challenge.",
+      "statutory_basis": "Hindu Succession Act 1956 s.30 (testamentary succession) + Indian Succession Act 1925 — will validity (M1: section text NOT verified)",
+      "verification": "unverified",
+      "source": "Lane E D1 PRODUCER_MISSING — registered first by Fix Lane 3 (P2, 2026-11-30); no graph route (M1 missing)",
+      "verification_note": "Will-validity section text not re-read; M1 verification still open.",
+      "producer": "classifier_head — evidence regex (will-validity ask); generator binds in will-validity kernels (out-of-scope prose only until the M1 route lands)"
+    },
+    {
       "key": "temporary_custody_asked",
       "meaning": "Temporary custody of a child is asked for in a PWDVA proceeding.",
       "fires_when": "Supported when the aggrieved person asks the Magistrate for temporary custody of a child.",
       "statutory_basis": "PWDVA 2005 s.21 — custody orders; s.2(d) 'custody order means an order granted in terms of section 21' (read)",
       "verification": "verified",
-      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+      "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release",
+      "producer": "classifier_head — evidence regex ('temporar*' text); generator binds in temporary-custody kernels (P2K-13)"
     },
     {
       "key": "third_party_report",
@@ -1592,6 +1764,16 @@
       "statutory_basis": "PWDVA 2005 s.3 — definition of domestic violence",
       "verification": "verified",
       "source": "PWDVA 2005 Act text read 2026-11-28 (PRS/WHO/Wikisource copies concordant); direct India Code PDF fetch timed out — re-check against the India Code copy before release"
+    },
+    {
+      "key": "void_voidable_ground",
+      "meaning": "Whether the void/voidable ground is 'void' or 'voidable' (derived, string-valued).",
+      "fires_when": "Set to 'void' when marriage_void_asked is supported, 'voidable' when annulment_fraud_asked is supported, 'unknown' otherwise (both supported = unknown, never guessed).",
+      "statutory_basis": "HMA 1955 ss.11-12; SMA 1954 ss.24-25 — void vs voidable grounds",
+      "verification": "unverified",
+      "source": "Fix Lane 3 (P2, 2026-11-30, 10x gap hunt) — Lane F G8; HMA ss.11-12 / SMA ss.24-25 operative text not re-read",
+      "verification_note": "Derived key; HMA ss.11-12 / SMA ss.24-25 operative text not re-read in this lane.",
+      "producer": "derivation (laya_v7_graph.derive_dead_keys + bridge) — 'void' / 'voidable' / 'unknown' from marriage_void_asked / annulment_fraud_asked; never generator-bound"
     },
     {
       "key": "voidability_limitation_expired",
