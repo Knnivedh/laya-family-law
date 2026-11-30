@@ -1,0 +1,126 @@
+{
+  "mode": "dry-run-cpu",
+  "gpu": false,
+  "config": "/home/hatch/workspace/laya-v71-work/scripts/smoke_backbone_10x_config.json",
+  "checks": {
+    "grouped_split": {
+      "grouping": "scenario_family_id",
+      "n_records": 9466,
+      "n_groups": 1040,
+      "n_dev_groups_held_out": 149,
+      "n_train_capped": 2000,
+      "n_dev": 1490,
+      "per_language_train": {
+        "en": 794,
+        "kn": 608,
+        "kn_roman": 598
+      },
+      "per_language_dev": {
+        "en": 560,
+        "kn": 495,
+        "kn_roman": 435
+      }
+    },
+    "loader_and_encoding": {
+      "train_records": 9466,
+      "val_records": 621,
+      "issues": 12,
+      "facts": 64,
+      "enums": [
+        "claimant_sex",
+        "claimant_role",
+        "modality_time",
+        "governing_act",
+        "child_age_band",
+        "lived_apart_duration",
+        "issuing_statute"
+      ],
+      "encode_failures": 0,
+      "note": "Run #1 label space was 11 issues / 28 facts / 3 enums; the current loader is 12 / 64 / 7. Smoke trains the current head sizes."
+    },
+    "kaanoon_loads": {
+      "n": 28,
+      "langs": {
+        "en": 28,
+        "kn": 0,
+        "kn_roman": 0
+      },
+      "note": "Load check only — no Kaanoon score exists without a GPU."
+    },
+    "dummy_metrics_first_200_val": {
+      "perfect_mean_macro_f1_issue_fact": 0.875,
+      "null_mean_macro_f1_issue_fact": 0.2381,
+      "perfect_section_exact": "200/200",
+      "quirk": "Macro-F1 counts classes absent from the slice as F1 0, so perfect predictions score < 1.0 on a small slice (0.875 here). Compare macro-F1 ONLY across backbones on the SAME dev set."
+    },
+    "fail_loud_probes": {
+      "missing_train_file": "FileNotFoundError raised OK",
+      "missing_checkpoint": "RuntimeError raised OK: torch/transformers are not installed on this VM. Do not train here. Run scripts/train_v71_classifier.py in Google Colab ",
+      "smoke_cli_on_cpu": {
+        "exit_code": 2,
+        "expected": "2 (no transformers/torch on this VM); no scores reported from this VM."
+      }
+    },
+    "decision_function_self_test": {
+      "winner_case": {
+        "decision": "WINNER",
+        "winner": "a",
+        "reason": "a has the highest worst-language section-exact rate (0.6000), 0.1000 above the runner-up.",
+        "ranked": [
+          {
+            "backbone": "a",
+            "worst_language_exact_rate": 0.6,
+            "licence": "MATCH"
+          },
+          {
+            "backbone": "b",
+            "worst_language_exact_rate": 0.5,
+            "licence": "MATCH"
+          }
+        ],
+        "not_run": []
+      },
+      "tie_case": {
+        "decision": "INCONCLUSIVE",
+        "winner": null,
+        "reason": "Top two worst-language rates differ by 0.0100 (< 0.03 margin). Per plan §3.2 the smoke is inconclusive — repeat with more seeds (43, 44) and/or larger n_train (4000); do NOT declare a winner.",
+        "ranked": [
+          {
+            "backbone": "a",
+            "worst_language_exact_rate": 0.6,
+            "licence": "MATCH"
+          },
+          {
+            "backbone": "b",
+            "worst_language_exact_rate": 0.59,
+            "licence": "MATCH"
+          }
+        ],
+        "not_run": [],
+        "gap_top_two": 0.01
+      },
+      "not_run_case": {
+        "decision": "PROVISIONAL-WINNER",
+        "winner": "a",
+        "reason": "a has the highest worst-language section-exact rate (0.6000). NOTE: ['b'] did NOT run — this winner is PROVISIONAL until the NOT-RUN backbone is re-run on the identical split; the full run must not start on a provisional winner without coordinator sign-off.",
+        "ranked": [
+          {
+            "backbone": "a",
+            "worst_language_exact_rate": 0.6,
+            "licence": "MATCH"
+          }
+        ],
+        "not_run": [
+          "b"
+        ]
+      }
+    }
+  },
+  "gpu_only_remaining": [
+    "VRAM smoke per backbone (scripts/vram_smoke_v8.py)",
+    "Part (a) tokenizer audit (needs transformers)",
+    "Part (b) 1-epoch smoke-F1 for all three backbones (needs torch+GPU)",
+    "Post-smoke evals: fixed dev 617, Kaanoon-28, Brutal-230, 16-Q",
+    "Decision application on measured (not dummy) numbers"
+  ]
+}

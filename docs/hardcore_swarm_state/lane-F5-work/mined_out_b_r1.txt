@@ -1,0 +1,20 @@
+missed gold facts with spans: 309
+accepted candidates: 202
+kept anchors: 16
+by key: {'child_fact': 1, 'coercive_eviction_or_lockout': 1, 'custody_claim': 1, 'demand_made': 1, 'divorce_asked': 1, 'in_scope': 2, 'joint_property_claim': 1, 'money_fact': 3, 'restitution_asked': 1, 'school_fees_fact': 1, 'stridhan_claim': 1, 'violence': 2}
+   7 1.00 child_fact                       supported child    pk=None | korate
+  78 1.00 coercive_eviction_or_lockout     supported spouse   pk=None | locks
+  17 1.00 custody_claim                    supported speaker  pk=None | temporary
+   4 1.00 demand_made                      supported speaker  pk=None | jewellery
+  19 1.00 divorce_asked                    supported speaker  pk=None | left me
+  19 1.00 in_scope                         supported speaker  pk=None | when i was
+   9 1.00 in_scope                         supported speaker  pk=None | where the
+   5 1.00 joint_property_claim             denied    speaker  pk=None | flat
+  83 1.00 money_fact                       supported speaker  pk=None | income of
+  10 1.00 money_fact                       supported speaker  pk=None | lost
+  10 1.00 money_fact                       denied    speaker  pk=None | any monthly
+  19 1.00 restitution_asked                supported speaker  pk=None | husband to come
+  18 1.00 school_fees_fact                 supported speaker  pk=None | for my son s
+   4 1.00 stridhan_claim                   denied    speaker  pk=None | jewellery
+  32 1.00 violence                         supported spouse   pk=None | at me
+  17 1.00 violence                         supported spouse   pk=None | hits

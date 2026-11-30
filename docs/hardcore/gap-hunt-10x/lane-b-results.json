@@ -1,0 +1,2999 @@
+{
+ "mode": "rule-based",
+ "entry": "src/laya_integrated.run_question",
+ "n": 40,
+ "rows": [
+  {
+   "id": "B-KN-01",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡನ ವಿರುದ್ಧ ವಿಚ್ಛೇದನ ಕೇಸು ಫ್ಯಾಮಿಲಿ ಕೋರ್ಟಿನಲ್ಲಿ 2025ರ ಮಾರ್ಚ್‌ನಿಂದ ನಡೆಯುತ್ತಿದೆ. ಕಳೆದ ತಿಂಗಳು ಅವನು ಮನೆಯ ಬೀಗ ಬದಲಾಯಿಸಿ ನನ್ನನ್ನು ಹೊರಗೆ ಹಾಕಿದನು. ನನ್ನ ಮದುವೆಯ ಚಿನ್ನದ ಬಳೆಗಳು, ಸುಮಾರು 20 ಸವರನ್, ನನ್ನ ಅತ್ತೆಯ ಬಳಿ ಇದೆ, ಕೇಳಿದರೂ ಕೊಡುತ್ತಿಲ್ಲ. ನನ್ನ 4 ವರ್ಷದ ಮಗಳು ನನ್ನ ಜೊತೆಯಲ್ಲೇ ಇದ್ದಾಳೆ. 2026ರ ಜನವರಿಯಿಂದ ಅವನು ಒಂದೂ ರೂಪಾಯಿ ಕೊಡುತ್ತಿಲ್ಲ. ನನಗೆ ಮಧ್ಯಂತರ ಜೀವನಾಂಶ, ಮಗಳು ನನ್ನ ಬಳಿಯೇ ಇರಬೇಕು, ಚಿನ್ನ ವಾಪಸ್ ಬೇಕು, ಮನೆಗೆ ಹೋಗುವ ಹಕ್ಕು ಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hma-27",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hma-27",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 38.9,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-02",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ ಕುಡಿದು ಬಂದು ಪ್ರತಿ ವಾರ ಹೊಡೆಯುತ್ತಾನೆ. ಕಳೆದ ವಾರ ಹೊಡೆದು ಕೈ ಮುರಿದು ಆಸ್ಪತ್ರೆಯಲ್ಲಿ 80,000 ರೂಪಾಯಿ ಖರ್ಚಾಯಿತು. ನಾನು ಇನ್ನೂ ಅದೇ ಮನೆಯಲ್ಲಿ ಇರಬೇಕು, ಅವನು ಹತ್ತಿರ ಬರಬಾರದು, ಆಸ್ಪತ್ರೆ ಖರ್ಚು ಮತ್ತು ಹೊಡೆದಿದ್ದಕ್ಕೆ ಪರಿಹಾರ ಬೇಕು. ಇನ್ನೂ ಯಾವ ಕೇಸೂ ಹಾಕಿಲ್ಲ. ಯಾವ ಕಾನೂನಿನಡಿ ಕೇಸು ಹಾಕಬೇಕು?",
+   "gold": [
+    "pwdva-12",
+    "pwdva-17",
+    "pwdva-18",
+    "pwdva-20",
+    "pwdva-22"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "pwdva-12",
+    "pwdva-17",
+    "pwdva-18",
+    "pwdva-20",
+    "pwdva-22"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.7,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-03",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ 2023ರ ಜೂನ್‌ನಲ್ಲಿ ಮನೆ ಬಿಟ್ಟು ಹೋದನು, ಅಂದಿನಿಂದ ವಾಪಸ್ ಬಂದಿಲ್ಲ. 2025ರಲ್ಲಿ ಅವನು ಇನ್ನೊಂದು ಮದುವೆಯಾಗಿದ್ದಾನೆ ಎಂದು ಕೇಳಿದೆ. ನಮ್ಮಿಬ್ಬರ ಹೆಸರಿನಲ್ಲಿ ಬೆಂಗಳೂರಿನಲ್ಲಿ ಒಂದು ಫ್ಲ್ಯಾಟ್ ಇದೆ. ನನ್ನ 10 ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ನನಗೆ ವಿಚ್ಛೇದನ ಬೇಕು, ಫ್ಲ್ಯಾಟಿನಲ್ಲಿ ನನ್ನ ಪಾಲು ಬೇಕು, ಮಗನ ಖರ್ಚಿಗೆ ದುಡ್ಡು ಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "hma-11",
+    "hma-13",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-11",
+    "hma-13",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.7,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-04",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು 68 ವರ್ಷದ ಅಜ್ಜಿ. ನನ್ನ ಮಗಳು ತೀರಿಕೊಂಡು ಎರಡು ವರ್ಷವಾಯಿತು. ನನ್ನ 7 ವರ್ಷದ ಮೊಮ್ಮಗ ಅಂದಿನಿಂದ ನನ್ನ ಜೊತೆಯಲ್ಲೇ ಇದ್ದಾನೆ, ನಾನೇ ಊಟ, ಸ್ಕೂಲು ಎಲ್ಲ ನೋಡಿಕೊಳ್ಳುತ್ತೇನೆ. ಅವನ ಅಪ್ಪ ಕುಡಿದು ಮಗುವನ್ನು ನೋಡಿಕೊಳ್ಳುವುದಿಲ್ಲ, ಈಗ ಮಗುವನ್ನು ತನ್ನ ಬಳಿ ಕರೆದುಕೊಂಡು ಹೋಗುತ್ತೇನೆ ಎನ್ನುತ್ತಿದ್ದಾನೆ. ಮಗು ನನ್ನ ಬಳಿಯೇ ಇರಬೇಕು, ಅವನ ಸ್ಕೂಲು ಫೀಸಿಗೆ ಅಪ್ಪನಿಂದ ದುಡ್ಡು ಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "gwa-1890"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "gwa-1890"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 8.2,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-05",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ ದುಬೈನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತಾನೆ. 8 ತಿಂಗಳಿಂದ ಒಂದೂ ದುಡ್ಡು ಕಳಿಸುತ್ತಿಲ್ಲ. ನಾನು ಬೆಂಗಳೂರಿನಲ್ಲಿ ಇಬ್ಬರು ಮಕ್ಕಳ ಜೊತೆ ಇದ್ದೇನೆ — ಮಗ 8 ವರ್ಷ, ಮಗಳು 4 ವರ್ಷ. ಮಗಳ ಸ್ಕೂಲು ಫೀಸು, ಮನೆ ಬಾಡಿಗೆ ಏನೂ ಕಟ್ಟಲು ಆಗುತ್ತಿಲ್ಲ. ನನಗೆ ವಿಚ್ಛೇದನವೂ ಬೇಕು, ಮಕ್ಕಳು ನನ್ನ ಜೊತೆಯೇ ಇರಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "hma-13",
+    "hmga-1956-s6"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-13",
+    "hmga-1956-s6"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.4,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-06",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ ನನ್ನ ಮದುವೆಯ ಚಿನ್ನವನ್ನು ತನ್ನ ಬಿಸಿನೆಸ್ ಸಾಲಕ್ಕೆ ಅಡವಿಟ್ಟು ಮಾರಿಬಿಟ್ಟನು, ನನಗೆ ಕೇಳದೆಯೇ. ಕುಡಿದಾಗಲೆಲ್ಲ ಹೊಡೆಯುತ್ತಾನೆ. ನನಗೆ ಚಿನ್ನದ ಬೆಲೆ ವಾಪಸ್ ಬೇಕು, ಅವನಿಂದ ರಕ್ಷಣೆ ಬೇಕು, ವಿಚ್ಛೇದನ ಬೇಕು. ಇನ್ನೂ ಕೋರ್ಟಿಗೆ ಹೋಗಿಲ್ಲ.",
+   "gold": [
+    "bns-316",
+    "hma-13",
+    "pwdva-18"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "hma-13",
+    "pwdva-18"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.9,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-07",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು ಮತ್ತು ನನ್ನ ಗಂಡ ಇಬ್ಬರೂ ಒಪ್ಪಿ ವಿಚ್ಛೇದನ ಪಡೆಯಲು ನಿರ್ಧರಿಸಿದ್ದೇವೆ, ಜಗಳ ಇಲ್ಲ. ನಮ್ಮ 6 ವರ್ಷದ ಮಗಳು ನನ್ನ ಜೊತೆ ಇರಬೇಕು, ಅವನಿಗೆ ಭೇಟಿಯಾಗಲು ಅವಕಾಶ ಇರಬೇಕು. ನಮ್ಮಿಬ್ಬರ ಹೆಸರಿನಲ್ಲಿರುವ ಫ್ಲ್ಯಾಟು ಮತ್ತು ಒಟ್ಟು 25 ಲಕ್ಷ ರೂಪಾಯಿ ಒಂದೇ ಸಲದ ಪರಿಹಾರವಾಗಿ ನನಗೆ ಬೇಕೆಂದು ಒಪ್ಪಿದ್ದೇವೆ. ಇದನ್ನು ಕೋರ್ಟಿನಲ್ಲಿ ಹೇಗೆ ಮುಗಿಸಬೇಕು?",
+   "gold": [
+    "hma-13b",
+    "hma-26",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-13b",
+    "hma-26",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 7.1,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-08",
+   "language": "kn",
+   "parallel": null,
+   "text": "2025ರಲ್ಲಿ ಕೋರ್ಟು ನನ್ನ ಗಂಡನಿಗೆ ತಿಂಗಳಿಗೆ 15,000 ರೂಪಾಯಿ ಜೀವನಾಂಶ ಕೊಡಬೇಕೆಂದು ಆದೇಶ ಮಾಡಿತು. 6 ತಿಂಗಳಿಂದ ಒಂದೂ ರೂಪಾಯಿ ಕೊಟ್ಟಿಲ್ಲ. ಅವನು ಈಗ ನನ್ನನ್ನು ವಾಪಸ್ ಬರುವಂತೆ ಕೋರ್ಟಿನಲ್ಲಿ ಕೇಸು ಹಾಕಿದ್ದಾನೆ, ಅದು ನನಗೆ ಕಿರುಕುಳ ಅನಿಸುತ್ತಿದೆ. ನನಗೆ ಬಾಕಿ ದುಡ್ಡು ಬೇಕು, ಮತ್ತು ಅವನ ಜೊತೆ ಇರಲು ಇಷ್ಟ ಇಲ್ಲದ ಕಾರಣ ಬೇರೆ ಇರಲು ಕಾನೂನುಬದ್ಧ ಅನುಮತಿ ಬೇಕು.",
+   "gold": [
+    "bnss-146",
+    "hma-10"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-146",
+    "hma-10"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 7.3,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-09",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು ಮುಸ್ಲಿಂ ಹೆಂಗಸು. ನನ್ನ ಗಂಡ 2025ರಲ್ಲಿ ಫೋನಿನಲ್ಲಿ ಮೂರು ಸಲ ತಲಾಖ್ ಹೇಳಿ ಬಿಟ್ಟುಹೋದನು. ಇದ್ದತ್ ಮುಗಿದು ತಿಂಗಳುಗಳಾದರೂ ಒಂದೂ ಜೀವನಾಂಶ ಕೊಟ್ಟಿಲ್ಲ. ನನ್ನ ಇಬ್ಬರು ಮಕ್ಕಳು ನನ್ನ ಜೊತೆ ಇದ್ದಾರೆ. ನನ್ನ ಮೆಹರ್ ಹಣವೂ ಇನ್ನೂ ಕೊಟ್ಟಿಲ್ಲ. ನನಗೆ ಇದ್ದತ್ ನಂತರವೂ ಜೀವನಾಂಶ ಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.0,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-10",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು 72 ವರ್ಷದ ತಾಯಿ, ಮೈಸೂರಿನಲ್ಲಿ ಒಬ್ಬಳೇ ಇದ್ದೇನೆ. ನನ್ನ ಮಗ ಅಮೆರಿಕದಲ್ಲಿ ಚೆನ್ನಾಗಿ ಸಂಪಾದಿಸುತ್ತಾನೆ, ಆದರೆ 3 ವರ್ಷದಿಂದ ಒಂದೂ ರೂಪಾಯಿ ಕಳಿಸುತ್ತಿಲ್ಲ. ನನ್ನ ಔಷಧಿ, ಊಟದ ಖರ್ಚಿಗೆ ದುಡ್ಡು ಇಲ್ಲ. ಮಗ ನನ್ನ ಮನೆಯನ್ನು ಮಾರಲು ಹೊರಟಿದ್ದಾನೆ. ನನಗೆ ಮಗನಿಂದ ಜೀವನಾಂಶ ಬೇಕು, ನನ್ನ ಮನೆಯಲ್ಲಿ ನಾನೇ ಇರಬೇಕು.",
+   "gold": [
+    "hama-20",
+    "mwpsc-4"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hama-20",
+    "mwpsc-4"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.5,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-11",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ 2024ರಲ್ಲಿ ತೀರಿಕೊಂಡನು. ಅಂದಿನಿಂದ ನನ್ನ ಅತ್ತೆ-ಮಾವ ನನ್ನನ್ನು ಮತ್ತು ನನ್ನ 3 ವರ್ಷದ ಮಗನನ್ನು ಮನೆಯಿಂದ ಹೊರಹಾಕಿದರು. ನನ್ನ ಮದುವೆಯ ಚಿನ್ನವನ್ನೆಲ್ಲ ಅವರೇ ಇಟ್ಟುಕೊಂಡಿದ್ದಾರೆ, ಕೇಳಿದರೂ ಕೊಡುತ್ತಿಲ್ಲ. ನನ್ನ ಮಾವನ ಆಸ್ತಿಯಿಂದ ನನಗೆ ಮತ್ತು ಮಗನಿಗೆ ಜೀವನಾಂಶ ಬೇಕು.",
+   "gold": [
+    "bns-316",
+    "hama-19",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "hama-19",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 6.1,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-12",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು ಗಂಡ. ನನ್ನ ಹೆಂಡತಿ ಒಂದು ವರ್ಷದ ಹಿಂದೆ ನಮ್ಮ 8 ವರ್ಷದ ಮಗನನ್ನು ಕರೆದುಕೊಂಡು ಅವಳ ತವರು ಮನೆಗೆ ಹೋದಳು, ವಾಪಸ್ ಬರುತ್ತಿಲ್ಲ. ನಾನು ಪ್ರತಿ ತಿಂಗಳು ಜೀವನಾಂಶ ಕೊಡುತ್ತಿದ್ದೇನೆ. ಅವಳು ವಾಪಸ್ ಬರಬೇಕು, ಮಗನನ್ನು ನನಗೆ ಭೇಟಿಯಾಗಲು ಬಿಡಬೇಕು, ಮಗನ ಕಸ್ಟಡಿ ವಿಷಯವೂ ತೀರ್ಮಾನವಾಗಬೇಕು.",
+   "gold": [
+    "hma-26",
+    "hma-9"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-26",
+    "hma-9"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.9,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-13",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ವಿಚ್ಛೇದನ ಕೇಸು ಇನ್ನೂ ನಡೆಯುತ್ತಿದೆ. ನನ್ನ ಗಂಡ ನಮ್ಮಿಬ್ಬರ ಹೆಸರಿನ ಫ್ಲ್ಯಾಟನ್ನು ನನಗೆ ಗೊತ್ತಿಲ್ಲದೇ ಮಾರಲು ಹೊರಟಿದ್ದಾನೆ. ನನಗೆ ಈಗಿನಿಂದಲೇ ಮಧ್ಯಂತರ ಜೀವನಾಂಶ ಬೇಕು, ಫ್ಲ್ಯಾಟು ಮಾರುವುದನ್ನು ತಡೆಯಬೇಕು, ಅದರಲ್ಲಿ ನನ್ನ ಪಾಲು ಬೇಕು.",
+   "gold": [
+    "hma-13",
+    "hma-24",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-13",
+    "hma-24",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.6,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-14",
+   "language": "kn",
+   "parallel": null,
+   "text": "2023ರಲ್ಲಿ ಕೋರ್ಟು ನನ್ನ ಮಗನ ಕಸ್ಟಡಿಯನ್ನು ಅವನ ತಾಯಿಗೆ ಕೊಟ್ಟಿತು. ಈಗ ಅವಳು ಮಗನನ್ನು ಚೆನ್ನೈಗೆ ಕರೆದುಕೊಂಡು ಹೋಗುತ್ತಿದ್ದೇನೆ ಎನ್ನುತ್ತಿದ್ದಾಳೆ, ಅಲ್ಲಿ ಅವಳ ಹೊಸ ಗಂಡ ಕುಡಿದು ಜಗಳ ಮಾಡುತ್ತಾನೆ. ನನ್ನ ಮಗನ ಸ್ಕೂಲು ಬೆಂಗಳೂರಿನಲ್ಲೇ ಇದೆ. ನನಗೆ ಕಸ್ಟಡಿ ಬದಲಾಯಿಸಬೇಕು, ಕನಿಷ್ಠ ನನ್ನ ಭೇಟಿಯ ಹಕ್ಕಾದರೂ ಜಾರಿಯಾಗಬೇಕು — 4 ತಿಂಗಳಿಂದ ಮಗನನ್ನು ನೋಡಲು ಬಿಡುತ್ತಿಲ್ಲ.",
+   "gold": [
+    "hma-26"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-26"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 7.3,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-15",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನಾನು ಮತ್ತು ನನ್ನ ಗಂಡ ಸ್ಪೆಷಲ್ ಮ್ಯಾರೇಜ್ ಆಕ್ಟ್ ಅಡಿ ಮದುವೆಯಾಗಿದ್ದೇವೆ, ಬೇರೆ ಬೇರೆ ಧರ್ಮದವರು. ಅವನು ದಿನಾ ಜಗಳ ಮಾಡಿ ಹೊಡೆಯುತ್ತಾನೆ, ಮನೆ ಖರ್ಚಿಗೆ ದುಡ್ಡು ಕೊಡುವುದಿಲ್ಲ. ಮಕ್ಕಳಿಲ್ಲ. ನನಗೆ ವಿಚ್ಛೇದನ ಬೇಕು ಮತ್ತು ಅವನಿಂದ ಜೀವನಾಂಶ ಬೇಕು.",
+   "gold": [
+    "sma-23",
+    "sma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "sma-23",
+    "sma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.4,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-KN-16",
+   "language": "kn",
+   "parallel": null,
+   "text": "ನನ್ನ ಗಂಡ ಎರಡು ವರ್ಷದ ಹಿಂದೆ ಮನೆ ಬಿಟ್ಟು ಬೇರೆ ಹೆಂಗಸಿನ ಜೊತೆ ಇದ್ದಾನೆ. ನಾನು ಅವನ ಅಪ್ಪ-ಅಮ್ಮನ ಮನೆಯಲ್ಲೇ ಇದ್ದೇನೆ, ಅದು ನಮ್ಮ ಸಂಸಾರದ ಮನೆ. ನನ್ನ ಚಿನ್ನವನ್ನು ಅತ್ತೆ ಇಟ್ಟುಕೊಂಡಿದ್ದಾಳೆ, ಕಳೆದ ತಿಂಗಳು ಕೇಳಿದೆ, ಕೊಡುವುದಿಲ್ಲ ಎಂದಳು. ನನಗೆ ವಿಚ್ಛೇದನ ಬೇಕು, ಜೀವನಾಂಶ ಬೇಕು, ಮನೆಯಲ್ಲಿ ಇರುವ ಹಕ್ಕು ಬೇಕು, ಚಿನ್ನ ವಾಪಸ್ ಬೇಕು.",
+   "gold": [
+    "bnss-144",
+    "hma-13",
+    "hma-27",
+    "pwdva-17"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-13",
+    "hma-27",
+    "pwdva-17"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 7.4,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-01",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda nannannu prati dina hoditaane, ratri mane inda horahaakidanu. Nanna ibbaru makkalu — maga 9 varsha, magalu 6 varsha — nanna jothe iddaare. Avarige oota kooda kottilla, mane kharchige duddu kottilla. Naanu ade maneyalli irabeku, avanu hattira barabaradu, makkalu mattu nanage jeevanamsha beku. Innu yaava case-u haakilla, yaava kanoonina di haakbeku?",
+   "gold": [
+    "bnss-144",
+    "pwdva-12",
+    "pwdva-17",
+    "pwdva-18",
+    "pwdva-19"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "pwdva-12",
+    "pwdva-17",
+    "pwdva-18",
+    "pwdva-19"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.4,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-02",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda 2024 inda nanna jothe mataduttilla, manege duddu kottilla, nanna magalu 4 varshadawalu nanna jothe ide. Nammibbara hesarinalli Hubballiyalli ondu plot ide, adannu avanu tanage beku antiddane. Naanu divorce beku, magalu nanna jothe irabeku, plot nalli nanna paalu beku, jeevanamsha beku.",
+   "gold": [
+    "bnss-144",
+    "hma-13",
+    "hma-27",
+    "hmga-1956-s6"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-13",
+    "hma-27",
+    "hmga-1956-s6"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 4.5,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-03",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna divorce case family court nalli 2025 inda nadita ide. Nanna ganda nanna maduveya chinnavannu kelade, tanna saalake adave ittu maaribitta. Naanu chinnada bele vaapas beku, innu interim jeevanamsha beku, divorce beku. Avaru bank loan document nalli nanna sahiyannu kooda fake maadiddaare.",
+   "gold": [
+    "bns-316",
+    "hma-13",
+    "hma-24",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "hma-13",
+    "hma-24",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 4.2,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-04",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda innobba hennannu maduveyagiddane, adu nange 2025 nalli gottaytu. Naanu innum avana henati, divorce aagilla. Nammibbara hesarinalli mane ide, naanu ade maneyalli iddene, avanu nange jeevanamsha kottilla. Nange divorce beku, mane nalli nanna paalu beku, jeevanamsha beku.",
+   "gold": [
+    "bnss-144",
+    "hma-11",
+    "hma-13",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-11",
+    "hma-13",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.6,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-05",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda Canada nalli iddane, ondu varshadinda duddu kalisuttilla. Naanu Bengaluru nalli nanna maga 4 varshadawna jothe iddene. Avana school fees, mane baadige kattalu aaguttilla. Maga nanna jothe irabeku, ganda inda jeevanamsha beku.",
+   "gold": [
+    "bnss-144",
+    "hmga-1956-s6"
+   ],
+   "got": [
+    "bnss-144"
+   ],
+   "tp": [
+    "bnss-144"
+   ],
+   "fp": [],
+   "fn": [
+    "hmga-1956-s6"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "maintenance"
+   ],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum"
+   ],
+   "latency_ms": 4.8,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-06",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda Gulf nalli iddane. Nanna atte manege baagilu haaki nannannu mattu nanna magalu 3 varshadawlanu horahaakidalu. Nanna maduveya chinnavannu atte ittukondiddalu, kelidre kodalla. Naanu manege vaapas hogbeku, chinnabharana beku, magalige mattu nanage jeevanamsha beku.",
+   "gold": [
+    "bns-316",
+    "bnss-144",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "bnss-144",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 4.1,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-07",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Naanu mattu nanna ganda ibbaru oppi divorce padedu. Jagala illa. Nanna maga 7 varshadawanu nanna jothe irabeku, appa ge weekend nalli meet maaduva avakasha irabeku. Nammibbara hesarinalli flat ide, plus 20 lakh lump sum nange koduvudu anta oppiddaare. Court nalli hege mugisbeku?",
+   "gold": [
+    "hma-13b",
+    "hma-26",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-13b",
+    "hma-26",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope",
+    "lump_sum_settlement"
+   ],
+   "issues_detected": [
+    "maintenance"
+   ],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 4.2,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [
+     "hma-25"
+    ],
+    "dispositions": {
+     "hma-25": {
+      "section_id": "hma-25",
+      "status": "conditional",
+      "reason_codes": [
+       "lump_sum_without_decree_or_hma_proceeding"
+      ],
+      "missing_facts": [
+       "hma_decree_or_pending"
+      ],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "hma-25: gated (pre_decree_without_hma)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-08",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Court nanna gandana nange tingalige 12,000 jeevanamsha kodabeku anta 2025 nalli order maaditu. 8 tingalinda ondu rupayee kottilla. Avaru innobba maduveyagiddare. Nange baaki duddu beku, mattu divorce beku.",
+   "gold": [
+    "bnss-146",
+    "hma-13"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-146",
+    "hma-13"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 3.6,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-09",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Naanu 75 varshada tande, Belagavi nalli obbane iddene. Nanna ibbaru magandiru chennagi sampadistare, aadre 2 varshadinda duddu kottilla. Nanna aushadhi, oota kharchige duddu illa. Magandirinda jeevanamsha beku, nanna mane nalli naane irabeku.",
+   "gold": [
+    "hama-20",
+    "mwpsc-4"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hama-20",
+    "mwpsc-4"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 3.8,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-10",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Naanu Muslim hennu, nanna ganda divorce kottu 2024 nalli bittu hoda. Iddat mugitu, aadre jeevanamsha kottilla. Nanna maga 6 varshadawanu nanna jothe iddane, avana school fees kattalu aaguttilla. Nange iddat nantara kooda jeevanamsha beku.",
+   "gold": [
+    "bnss-144",
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "got": [
+    "bnss-144"
+   ],
+   "tp": [
+    "bnss-144"
+   ],
+   "fp": [],
+   "fn": [
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "maintenance"
+   ],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum"
+   ],
+   "latency_ms": 4.8,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-11",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda divorce case haakiddane, case family court nalli nadita ide. Nanna ibbaru makkalu — magalu 8 varsha, maga 11 varsha — nanna jothe iddaare. Avaru manege duddu kottilla, mane inda horahogalu helta iddaare. Nange interim jeevanamsha beku, makkalu nanna jothe irabeku, maneyalli irabeku.",
+   "gold": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 5.2,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-12",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda kudidu bandu hodita, naanu mane bittu nanna tande maneg banden. Avana jothe iralu ishta illa, aadre divorce bekaagilla, bere irabeku. Nanna maduveya chinnavannu avana mane nalli bittu banden, avaru koduttilla. Nange bere iralu anumati, jeevanamsha, chinnabharana vaapas beku.",
+   "gold": [
+    "bns-316",
+    "bnss-144",
+    "hma-10"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "bnss-144",
+    "hma-10"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 4.1,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-13",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Naanu ganda. Nanna hendati nanna magalu 6 varshadawlanu karakondu avaLa tavaru manege hodaLu, vaapas baruttilla. Naanu prati tingalu duddu kottidde. Aval vaapas barbeku, magalanu nange meet madalu bidbeku, magala custody vishayavu teermanavagbeku.",
+   "gold": [
+    "hma-26",
+    "hma-9"
+   ],
+   "got": [
+    "gwa-1890",
+    "hmga-1956-s6",
+    "welfare-principle"
+   ],
+   "tp": [],
+   "fp": [
+    "gwa-1890",
+    "hmga-1956-s6",
+    "welfare-principle"
+   ],
+   "fn": [
+    "hma-26",
+    "hma-9"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": true,
+   "supported_facts": [
+    "child_fact",
+    "custody_claim",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [
+    "custody"
+   ],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "custody"
+   ],
+   "latency_ms": 4.9,
+   "route_trace": {
+    "kept_ids": [
+     "gwa-1890",
+     "hmga-1956-s6",
+     "welfare-principle"
+    ],
+    "candidates_before_gate": [
+     "gwa-1890",
+     "hma-26",
+     "hmga-1956-s6",
+     "welfare-principle"
+    ],
+    "dispositions": {
+     "gwa-1890": {
+      "section_id": "gwa-1890",
+      "status": "eligible",
+      "reason_codes": [
+       "standalone_guardianship_custody"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": [
+       "hmga-1956-s6",
+       "welfare-principle"
+      ]
+     },
+     "hma-26": {
+      "section_id": "hma-26",
+      "status": "conditional",
+      "reason_codes": [
+       "no_pending_or_being_filed_hma"
+      ],
+      "missing_facts": [
+       "proceeding_pending_hma"
+      ],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hmga-1956-s6": {
+      "section_id": "hmga-1956-s6",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "welfare-principle": {
+      "section_id": "welfare-principle",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-14",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda 2024 nalli tirikonda. Avara tande-tayi nannannu mattu nanna maga 5 varshadawna nnu mane inda horahaakidru. Nanna maduveya chinnavannu avare ittukondiddaare, kelidre kodalla. Nanna maava aasti inda nanage mattu maganige jeevanamsha beku, manege vaapas hogbeku.",
+   "gold": [
+    "bns-316",
+    "hama-19",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "hama-19",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 3.9,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-15",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Naanu mattu nanna ganda Special Marriage Act di maduveyagiddevi. Avaru kruravagi nadkondru, mane kharchige duddu kodalla, nanna chinnavannu kooda avare ittukondru. MakkaLilla. Nange divorce beku, jeevanamsha beku, chinnabharana vaapas beku.",
+   "gold": [
+    "bns-316",
+    "sma-23",
+    "sma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bns-316",
+    "sma-23",
+    "sma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 3.5,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-RM-16",
+   "language": "kn_roman",
+   "parallel": null,
+   "text": "Nanna ganda 4 varshadinda mane bittu innobba hennina jothe iddane. Naanu nanna magalu 9 varshadawla jothe iddene. Nammibbara hesarinalli ondu angadi ide. Nange divorce beku, jeevanamsha beku, angadi nalli nanna paalu beku, magalu nanna jothe irabeku.",
+   "gold": [
+    "bnss-144",
+    "hma-13",
+    "hma-26",
+    "hma-27"
+   ],
+   "got": [],
+   "tp": [],
+   "fp": [],
+   "fn": [
+    "bnss-144",
+    "hma-13",
+    "hma-26",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": true,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "domestic_relationship",
+    "in_scope"
+   ],
+   "issues_detected": [],
+   "detected_language": "kn_roman",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "procedure",
+    "court"
+   ],
+   "latency_ms": 3.7,
+   "route_trace": {
+    "kept_ids": [],
+    "candidates_before_gate": [],
+    "dispositions": {},
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-01",
+   "language": "en",
+   "parallel": "B-KN-01",
+   "text": "My divorce case against my husband has been going on in the Family Court since March 2025. Last month he changed the locks and threw me out of the house. My wedding gold bangles, about 20 sovereigns, are with my mother-in-law, and she refuses to return them even when I ask. My 4-year-old daughter lives with me. He has not given me a single rupee since January 2026. I want interim maintenance, my daughter to stay with me, my gold back, and the right to go back to the house.",
+   "gold": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hma-27",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [
+    "bns-316",
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-18",
+    "pwdva-19",
+    "pwdva-20",
+    "welfare-principle"
+   ],
+   "tp": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "fp": [
+    "bns-316",
+    "pwdva-18",
+    "pwdva-20",
+    "welfare-principle"
+   ],
+   "fn": [
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": true,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "coercive_eviction_or_lockout",
+    "custody_claim",
+    "domestic_relationship",
+    "in_scope",
+    "interim_asked",
+    "minor_child",
+    "money_fact",
+    "proceeding_pending_hma",
+    "residence_claim",
+    "school_fees_fact",
+    "stridhan_claim",
+    "stridhan_held_by_inlaws_refused",
+    "stridhan_held_or_disposed"
+   ],
+   "issues_detected": [
+    "custody",
+    "maintenance",
+    "residence",
+    "stridhan",
+    "violence"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "custody",
+    "residence",
+    "safety",
+    "recovery"
+   ],
+   "latency_ms": 13.4,
+   "route_trace": {
+    "kept_ids": [
+     "hma-24",
+     "bnss-144",
+     "pwdva-20",
+     "hma-26",
+     "bns-316",
+     "pwdva-17",
+     "pwdva-19",
+     "pwdva-18",
+     "hmga-1956-s6",
+     "welfare-principle"
+    ],
+    "candidates_before_gate": [
+     "bns-316",
+     "bnss-144",
+     "gwa-17",
+     "gwa-1890",
+     "gwa-7",
+     "hma-24",
+     "hma-26",
+     "hmga-1956-s6",
+     "pwdva-17",
+     "pwdva-18",
+     "pwdva-19",
+     "pwdva-20",
+     "pwdva-21",
+     "welfare-principle"
+    ],
+    "dispositions": {
+     "hma-24": {
+      "section_id": "hma-24",
+      "status": "eligible",
+      "reason_codes": [
+       "pending_hma_interim"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "eligible",
+      "reason_codes": [
+       "pwdva_s20_monetary_relief"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "hma-26": {
+      "section_id": "hma-26",
+      "status": "eligible",
+      "reason_codes": [
+       "custody_inside_hma_proceeding"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": [
+       "hmga-1956-s6",
+       "welfare-principle"
+      ]
+     },
+     "gwa-1890": {
+      "section_id": "gwa-1890",
+      "status": "inapplicable",
+      "reason_codes": [
+       "superseded_by_hma26_pending"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "bns-316": {
+      "section_id": "bns-316",
+      "status": "eligible",
+      "reason_codes": [
+       "stridhan_withheld_or_disposed_criminal_trust"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS Sch. I / BNS s.316 (civil property claim in Family Court FCA s.7 Expl.(c))",
+      "applied_principles": []
+     },
+     "pwdva-17": {
+      "section_id": "pwdva-17",
+      "status": "eligible",
+      "reason_codes": [
+       "shared_household_right_pwdva17"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "pwdva-19": {
+      "section_id": "pwdva-19",
+      "status": "eligible",
+      "reason_codes": [
+       "residence_order_pwdva19"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "pwdva-18": {
+      "section_id": "pwdva-18",
+      "status": "eligible",
+      "reason_codes": [
+       "protection_order_independent_pwdva18"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "gwa-7": {
+      "section_id": "gwa-7",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s7_subject_unknown"
+      ],
+      "missing_facts": [
+       "guardianship_subject"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.7 / FCA ss.7–8 (Family Court where established)",
+      "applied_principles": []
+     },
+     "gwa-17": {
+      "section_id": "gwa-17",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s17_welfare_not_assessed"
+      ],
+      "missing_facts": [
+       "welfare_assessment"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.17 / FCA ss.7–8",
+      "applied_principles": []
+     },
+     "pwdva-21": {
+      "section_id": "pwdva-21",
+      "status": "conditional",
+      "reason_codes": [
+       "pwdva_s21_no_pending_application"
+      ],
+      "missing_facts": [
+       "pwdva_application_pending"
+      ],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "hmga-1956-s6": {
+      "section_id": "hmga-1956-s6",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "welfare-principle": {
+      "section_id": "welfare-principle",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-02",
+   "language": "en",
+   "parallel": "B-KN-03",
+   "text": "My husband left home in June 2023 and has never come back. In 2025 I heard he married another woman. There is a flat in Bengaluru in both our names. My 10-year-old son lives with me. I want a divorce, my share in the flat, and money for my son's expenses.",
+   "gold": [
+    "bnss-144",
+    "hma-11",
+    "hma-13",
+    "hma-27"
+   ],
+   "got": [
+    "bnss-144",
+    "hma-13"
+   ],
+   "tp": [
+    "bnss-144",
+    "hma-13"
+   ],
+   "fp": [],
+   "fn": [
+    "hma-11",
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "divorce_asked",
+    "domestic_relationship",
+    "in_scope",
+    "joint_property_claim",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "divorce",
+    "joint_property",
+    "maintenance"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "fact"
+   ],
+   "latency_ms": 6.9,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144",
+     "hma-13"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "hma-13",
+     "hma-13b",
+     "hma-27",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hma-13": {
+      "section_id": "hma-13",
+      "status": "eligible",
+      "reason_codes": [
+       "contested_divorce_asked"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "hma-13b": {
+      "section_id": "hma-13b",
+      "status": "inapplicable",
+      "reason_codes": [
+       "no_mutual_consent"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hma-27": {
+      "section_id": "hma-27",
+      "status": "conditional",
+      "reason_codes": [
+       "d2_no_hma_pending_or_being_filed"
+      ],
+      "missing_facts": [
+       "proceeding_pending_hma"
+      ],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "hma-27: gated (D2) — no HMA proceeding pending or being filed",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-03",
+   "language": "en",
+   "parallel": "B-KN-06",
+   "text": "My husband mortgaged and sold my wedding gold for his business loan without asking me. Whenever he drinks he beats me. I want the value of the gold back, protection from him, and a divorce. I have not gone to court yet.",
+   "gold": [
+    "bns-316",
+    "hma-13",
+    "pwdva-18"
+   ],
+   "got": [
+    "bns-316"
+   ],
+   "tp": [
+    "bns-316"
+   ],
+   "fp": [],
+   "fn": [
+    "hma-13",
+    "pwdva-18"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "claimant_role",
+    "claimant_sex",
+    "demand_made",
+    "domestic_relationship",
+    "in_scope",
+    "stridhan_claim",
+    "stridhan_held_or_disposed",
+    "stridhan_sold_or_mortgaged",
+    "violence"
+   ],
+   "issues_detected": [
+    "stridhan",
+    "violence"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "safety",
+    "recovery",
+    "fact"
+   ],
+   "latency_ms": 5.8,
+   "route_trace": {
+    "kept_ids": [
+     "bns-316"
+    ],
+    "candidates_before_gate": [
+     "bns-316",
+     "pwdva-18"
+    ],
+    "dispositions": {
+     "bns-316": {
+      "section_id": "bns-316",
+      "status": "eligible",
+      "reason_codes": [
+       "stridhan_withheld_or_disposed_criminal_trust"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS Sch. I / BNS s.316 (civil property claim in Family Court FCA s.7 Expl.(c))",
+      "applied_principles": []
+     },
+     "pwdva-18": {
+      "section_id": "pwdva-18",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_18_gated_no_protection_ask"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-18: gated (v4.3 — stated violence, no protection ask / s.12 signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-04",
+   "language": "en",
+   "parallel": "B-KN-09",
+   "text": "I am a Muslim woman. My husband divorced me over the phone in 2025 by saying talaq three times, and left. My iddat is long over but he has given me no maintenance. My two children live with me. He has not even paid my mehr money. I want maintenance even after iddat.",
+   "gold": [
+    "bnss-144",
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "got": [
+    "bnss-144"
+   ],
+   "tp": [
+    "bnss-144"
+   ],
+   "fp": [],
+   "fn": [
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "domestic_relationship",
+    "in_scope",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "maintenance"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum"
+   ],
+   "latency_ms": 5.6,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-05",
+   "language": "en",
+   "parallel": "B-RM-02",
+   "text": "My husband has not spoken to me since 2024, gives no money for the house, and my 4-year-old daughter lives with me. There is a plot in Hubballi in both our names, and he wants it for himself. I want a divorce, my daughter to stay with me, my share in the plot, and maintenance.",
+   "gold": [
+    "bnss-144",
+    "hma-13",
+    "hma-27",
+    "hmga-1956-s6"
+   ],
+   "got": [
+    "bnss-144",
+    "gwa-1890",
+    "hma-13",
+    "hmga-1956-s6",
+    "welfare-principle"
+   ],
+   "tp": [
+    "bnss-144",
+    "hma-13",
+    "hmga-1956-s6"
+   ],
+   "fp": [
+    "gwa-1890",
+    "welfare-principle"
+   ],
+   "fn": [
+    "hma-27"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": true,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "custody_claim",
+    "divorce_asked",
+    "domestic_relationship",
+    "in_scope",
+    "joint_property_claim",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "custody",
+    "divorce",
+    "joint_property",
+    "maintenance"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "custody",
+    "fact"
+   ],
+   "latency_ms": 7.7,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144",
+     "hma-13",
+     "gwa-1890",
+     "hmga-1956-s6",
+     "welfare-principle"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "gwa-17",
+     "gwa-1890",
+     "gwa-7",
+     "hma-13",
+     "hma-13b",
+     "hma-26",
+     "hma-27",
+     "hmga-1956-s6",
+     "pwdva-20",
+     "pwdva-21",
+     "welfare-principle"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hma-13": {
+      "section_id": "hma-13",
+      "status": "eligible",
+      "reason_codes": [
+       "contested_divorce_asked"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "hma-13b": {
+      "section_id": "hma-13b",
+      "status": "inapplicable",
+      "reason_codes": [
+       "no_mutual_consent"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "gwa-1890": {
+      "section_id": "gwa-1890",
+      "status": "eligible",
+      "reason_codes": [
+       "standalone_guardianship_custody"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": [
+       "hmga-1956-s6",
+       "welfare-principle"
+      ]
+     },
+     "hma-26": {
+      "section_id": "hma-26",
+      "status": "conditional",
+      "reason_codes": [
+       "no_pending_or_being_filed_hma"
+      ],
+      "missing_facts": [
+       "proceeding_pending_hma"
+      ],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hma-27": {
+      "section_id": "hma-27",
+      "status": "conditional",
+      "reason_codes": [
+       "d2_no_hma_pending_or_being_filed"
+      ],
+      "missing_facts": [
+       "proceeding_pending_hma"
+      ],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "gwa-7": {
+      "section_id": "gwa-7",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s7_subject_unknown"
+      ],
+      "missing_facts": [
+       "guardianship_subject"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.7 / FCA ss.7–8 (Family Court where established)",
+      "applied_principles": []
+     },
+     "gwa-17": {
+      "section_id": "gwa-17",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s17_welfare_not_assessed"
+      ],
+      "missing_facts": [
+       "welfare_assessment"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.17 / FCA ss.7–8",
+      "applied_principles": []
+     },
+     "pwdva-21": {
+      "section_id": "pwdva-21",
+      "status": "conditional",
+      "reason_codes": [
+       "pwdva_s21_no_pending_application"
+      ],
+      "missing_facts": [
+       "pwdva_application_pending"
+      ],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "hmga-1956-s6": {
+      "section_id": "hmga-1956-s6",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "welfare-principle": {
+      "section_id": "welfare-principle",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "hma-27: gated (D2) — no HMA proceeding pending or being filed",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-06",
+   "language": "en",
+   "parallel": "B-RM-06",
+   "text": "My husband is in the Gulf. My mother-in-law locked the house and threw me and my 3-year-old daughter out. My wedding gold is with my mother-in-law, and she refuses to return it when I ask. I want to go back to the house, my gold back, and maintenance for my daughter and me.",
+   "gold": [
+    "bns-316",
+    "bnss-144",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "got": [
+    "bns-316",
+    "bnss-144",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "tp": [
+    "bns-316",
+    "bnss-144",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "fp": [],
+   "fn": [],
+   "exact": true,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "domestic_relationship",
+    "in_scope",
+    "minor_child",
+    "money_fact",
+    "residence_claim",
+    "school_fees_fact",
+    "stridhan_claim",
+    "stridhan_held_by_inlaws_refused",
+    "stridhan_held_or_disposed"
+   ],
+   "issues_detected": [
+    "maintenance",
+    "residence",
+    "stridhan"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "residence",
+    "recovery"
+   ],
+   "latency_ms": 8.4,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144",
+     "bns-316",
+     "pwdva-17",
+     "pwdva-19"
+    ],
+    "candidates_before_gate": [
+     "bns-316",
+     "bnss-144",
+     "pwdva-17",
+     "pwdva-19",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "bns-316": {
+      "section_id": "bns-316",
+      "status": "eligible",
+      "reason_codes": [
+       "stridhan_withheld_or_disposed_criminal_trust"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS Sch. I / BNS s.316 (civil property claim in Family Court FCA s.7 Expl.(c))",
+      "applied_principles": []
+     },
+     "pwdva-17": {
+      "section_id": "pwdva-17",
+      "status": "eligible",
+      "reason_codes": [
+       "shared_household_right_pwdva17"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "pwdva-19": {
+      "section_id": "pwdva-19",
+      "status": "eligible",
+      "reason_codes": [
+       "residence_order_pwdva19"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-07",
+   "language": "en",
+   "parallel": "B-RM-11",
+   "text": "My husband has filed a divorce case, and it is going on in the Family Court. My two children — my daughter is 8, my son is 11 — live with me. He gives no money for the house and is telling me to leave the house. I want interim maintenance, my children to stay with me, and to keep living in the house.",
+   "gold": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "got": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hmga-1956-s6",
+    "pwdva-17",
+    "pwdva-19",
+    "welfare-principle"
+   ],
+   "tp": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "fp": [
+    "bnss-144",
+    "hmga-1956-s6",
+    "pwdva-19",
+    "welfare-principle"
+   ],
+   "fn": [],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": true,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "custody_claim",
+    "domestic_relationship",
+    "in_scope",
+    "interim_asked",
+    "minor_child",
+    "money_fact",
+    "proceeding_pending_hma",
+    "residence_claim",
+    "school_fees_fact"
+   ],
+   "issues_detected": [
+    "custody",
+    "maintenance",
+    "residence"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "custody",
+    "residence"
+   ],
+   "latency_ms": 9.9,
+   "route_trace": {
+    "kept_ids": [
+     "hma-24",
+     "bnss-144",
+     "hma-26",
+     "pwdva-17",
+     "pwdva-19",
+     "hmga-1956-s6",
+     "welfare-principle"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "gwa-17",
+     "gwa-1890",
+     "gwa-7",
+     "hma-24",
+     "hma-26",
+     "hmga-1956-s6",
+     "pwdva-17",
+     "pwdva-19",
+     "pwdva-20",
+     "pwdva-21",
+     "welfare-principle"
+    ],
+    "dispositions": {
+     "hma-24": {
+      "section_id": "hma-24",
+      "status": "eligible",
+      "reason_codes": [
+       "pending_hma_interim"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_s20_gated_no_dv_or_s12_signal"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "hma-26": {
+      "section_id": "hma-26",
+      "status": "eligible",
+      "reason_codes": [
+       "custody_inside_hma_proceeding"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": [
+       "hmga-1956-s6",
+       "welfare-principle"
+      ]
+     },
+     "gwa-1890": {
+      "section_id": "gwa-1890",
+      "status": "inapplicable",
+      "reason_codes": [
+       "superseded_by_hma26_pending"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "pwdva-17": {
+      "section_id": "pwdva-17",
+      "status": "eligible",
+      "reason_codes": [
+       "shared_household_right_pwdva17"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "pwdva-19": {
+      "section_id": "pwdva-19",
+      "status": "eligible",
+      "reason_codes": [
+       "residence_order_pwdva19"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "gwa-7": {
+      "section_id": "gwa-7",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s7_subject_unknown"
+      ],
+      "missing_facts": [
+       "guardianship_subject"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.7 / FCA ss.7–8 (Family Court where established)",
+      "applied_principles": []
+     },
+     "gwa-17": {
+      "section_id": "gwa-17",
+      "status": "conditional",
+      "reason_codes": [
+       "gwa_s17_welfare_not_assessed"
+      ],
+      "missing_facts": [
+       "welfare_assessment"
+      ],
+      "forum": "District Court",
+      "forum_authority": "GWA s.17 / FCA ss.7–8",
+      "applied_principles": []
+     },
+     "pwdva-21": {
+      "section_id": "pwdva-21",
+      "status": "conditional",
+      "reason_codes": [
+       "pwdva_s21_no_pending_application"
+      ],
+      "missing_facts": [
+       "pwdva_application_pending"
+      ],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "hmga-1956-s6": {
+      "section_id": "hmga-1956-s6",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "welfare-principle": {
+      "section_id": "welfare-principle",
+      "status": "eligible",
+      "reason_codes": [
+       "v3_bundled_custody_companion"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  },
+  {
+   "id": "B-EN-08",
+   "language": "en",
+   "parallel": "B-KN-15",
+   "text": "My husband and I married under the Special Marriage Act; we are from different religions. He fights and beats me every day and gives no money for household expenses. We have no children. I want a divorce and maintenance from him.",
+   "gold": [
+    "sma-23",
+    "sma-27"
+   ],
+   "got": [
+    "bnss-144",
+    "hma-13",
+    "pwdva-20"
+   ],
+   "tp": [],
+   "fp": [
+    "bnss-144",
+    "hma-13",
+    "pwdva-20"
+   ],
+   "fn": [
+    "sma-23",
+    "sma-27"
+   ],
+   "exact": false,
+   "silent": false,
+   "welfare_principle_emitted": false,
+   "supported_facts": [
+    "child_fact",
+    "claimant_role",
+    "claimant_sex",
+    "divorce_asked",
+    "domestic_relationship",
+    "in_scope",
+    "minor_child",
+    "money_fact",
+    "school_fees_fact",
+    "violence"
+   ],
+   "issues_detected": [
+    "divorce",
+    "maintenance",
+    "violence"
+   ],
+   "detected_language": "en",
+   "extractor": "rule_based",
+   "fallback_reason": null,
+   "prose_present": true,
+   "escalations": [
+    "quantum",
+    "safety"
+   ],
+   "latency_ms": 6.2,
+   "route_trace": {
+    "kept_ids": [
+     "bnss-144",
+     "pwdva-20",
+     "hma-13"
+    ],
+    "candidates_before_gate": [
+     "bnss-144",
+     "hma-13",
+     "hma-13b",
+     "pwdva-18",
+     "pwdva-20"
+    ],
+    "dispositions": {
+     "bnss-144": {
+      "section_id": "bnss-144",
+      "status": "eligible",
+      "reason_codes": [
+       "subsistence_maintenance_bnss144"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "BNSS s.144 / JMFC (note: FCA s.7(2)(a) where Family Court established)",
+      "applied_principles": []
+     },
+     "pwdva-20": {
+      "section_id": "pwdva-20",
+      "status": "eligible",
+      "reason_codes": [
+       "pwdva_s20_monetary_relief"
+      ],
+      "missing_facts": [],
+      "forum": "Magistrate",
+      "forum_authority": "PWDVA s.27 / JMFC",
+      "applied_principles": []
+     },
+     "hma-13": {
+      "section_id": "hma-13",
+      "status": "eligible",
+      "reason_codes": [
+       "contested_divorce_asked"
+      ],
+      "missing_facts": [],
+      "forum": "Family Court",
+      "forum_authority": "FCA s.7(1)",
+      "applied_principles": []
+     },
+     "hma-13b": {
+      "section_id": "hma-13b",
+      "status": "inapplicable",
+      "reason_codes": [
+       "no_mutual_consent"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     },
+     "pwdva-18": {
+      "section_id": "pwdva-18",
+      "status": "inapplicable",
+      "reason_codes": [
+       "pwdva_18_gated_no_protection_ask"
+      ],
+      "missing_facts": [],
+      "forum": null,
+      "forum_authority": null,
+      "applied_principles": []
+     }
+    },
+    "gated_out": [
+     "pwdva-18: gated (v4.3 — stated violence, no protection ask / s.12 signal)",
+     "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+    ],
+    "prose_fp_hits": [],
+    "prose_quality_flags": []
+   }
+  }
+ ]
+}

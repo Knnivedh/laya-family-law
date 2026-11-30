@@ -1,0 +1,6 @@
+   15  money_fact gold=(supported,asserted) ext=(denied,denied)
+    6  divorce_asked gold=(supported,asserted) ext=(denied,denied)
+    5  in_scope gold=(supported,asserted) ext=(denied,denied)
+    4  coercive_eviction_or_lockout gold=(denied,denied) ext=(supported,asserted)
+    3  restitution_asked gold=(supported,asserted) ext=(denied,denied)
+    1  in_scope gold=(supported,asserted) ext=(supported,hypothetical)
