@@ -1,0 +1,318 @@
+sample failures (A-facts or B-facts false): 37
+A-facts fail: 20  B-facts fail: 36
+====================================================================================================
+LAYA8-RES-0002 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: I am writing because I do not know where to turn. I left on my own; nobody locked me out. I have nowhere else to go, and I want to live in my own house. To be clear, I do not want a divorce. Can the court help me stay in my own house? What are my options?
+GOLD: [('coercive_eviction_or_lockout', 'spouse', None, 'denied', 'denied'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted')]
+A   : [('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted')]
+A miss: [('coercive_eviction_or_lockout', 'spouse', None, 'denied', 'denied')]
+A extr: [('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted')]
+B   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted')]
+B miss: [('coercive_eviction_or_lockout', 'spouse', None, 'denied', 'denied')]
+B extr: []
+====================================================================================================
+LAYA8-MNT-0014 en | A_facts: False B_facts: False A_issues: True B_issues: False
+TEXT: Please tell me whether I need to file any case at all. To be clear, he gives me money every month without fail. My four-year-old daughter lives with me, and I look after her alone. She is only four years old. I do not want a divorce; I only need money to live on. Please tell me what steps I can take. Someone told me about section 125. Is that the right law for this?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'denied', 'denied')]
+A   : [('child_fact', 'child', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'speaker', None, 'denied', 'denied')]
+A miss: [('money_fact', 'spouse', None, 'denied', 'denied')]
+A extr: [('money_fact', 'speaker', None, 'denied', 'denied')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('minor_child', 'child', None, 'supported', 'asserted')]
+B miss: [('money_fact', 'spouse', None, 'denied', 'denied')]
+B extr: []
+====================================================================================================
+LAYA8-RES-0024 en | A_facts: False B_facts: True A_issues: False B_issues: True
+TEXT: Can the court order protection and my hospital bills paid? He beats me and threatens to kill me, and I am scared for my life. The hospital cost a lot, and I need money for my hospital bills. I do not want any money for my injuries; I only want safety and my bills paid. I do not want a divorce yet; I only want safety and money. Please tell me what steps I can take.
+GOLD: [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('dv_injury_comp_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A miss: [('dv_injury_comp_asked', 'speaker', None, 'denied', 'denied')]
+A extr: []
+====================================================================================================
+LAYA8-DIV-0021 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: The divorce decree was passed last month, and the marriage is over now. I want a lump sum settlement instead of monthly payments, so I can start afresh. I have no income of my own. Please help me get a lump sum settlement now that the divorce is over. Can the court help me with this? My neighbour said I can get a lump sum after divorce. Is that true?
+GOLD: [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', None, 'supported', 'asserted')]
+A   : [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+A miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+A extr: [('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B   : [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+B extr: [('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-JNT-0032 en | A_facts: False B_facts: False A_issues: False B_issues: False
+TEXT: I do not know what to do. My jewellery is already back with me. I have asked for my jewellery back many times. My divorce case is still pending in the family court. Can the court help with the divorce to be finished soon? Please tell me what steps I can take.
+GOLD: [('demand_made', 'speaker', 'divorce', 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('stridhan_claim', 'speaker', 'divorce', 'denied', 'denied')]
+A   : [('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted')]
+A miss: [('demand_made', 'speaker', 'divorce', 'supported', 'asserted'), ('stridhan_claim', 'speaker', 'divorce', 'denied', 'denied')]
+A extr: []
+B   : [('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('demand_made', 'speaker', 'divorce', 'supported', 'asserted'), ('stridhan_claim', 'speaker', 'divorce', 'denied', 'denied')]
+B extr: []
+====================================================================================================
+LAYA8-CUS-0026 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: I do not know what to do. In the divorce case I want custody of my daughter. I need money for my daughter's school fees. My seven-year-old daughter lives with me. She is only seven years old. No case has been filed yet, and I have not gone to any court. Please help me get custody of my daughter and her school fees. What can I do?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', None, 'denied', 'denied'), ('school_fees_fact', 'speaker', None, 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', None, 'denied', 'denied')]
+B miss: [('school_fees_fact', 'speaker', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUS-0027 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: Please help me understand what I can do. I want custody of my daughter. I need money for my daughter's school fees. My seven-year-old daughter lives with me, and she goes to school near my house. She is only seven years old. My divorce case is still pending in the family court. Can the court give me custody of my daughter and her school fees? Can the court help me with this?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUS-0029 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: I am asking for my sister. She told me this in her own words: I want custody of my daughter. Her school fees are due, and I need money for my daughter's school fees. My eight-year-old daughter lives with me, and she goes to school near my house. She is only eight years old. My divorce case is still pending in the family court. I want custody of my daughter and her school fees. What are my options?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-RES-0049 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: To be clear, I do not want a divorce. Yesterday my mother-in-law bolted the door and would not let me in. He keeps threatening to throw me out. All I ask is that I want to stay in the house I live in. All I ask is to live in my own house without fear. What are my options?
+GOLD: [('coercive_eviction_or_lockout', 'in_law', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('coercive_eviction_or_lockout', 'in_law', None, 'supported', 'asserted'), ('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-RES-0050 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: Yesterday my mother-in-law bolted the door and would not let me in. He keeps threatening to throw me out every time we argue. I want to stay in the house I live in without being harassed. To be clear, I do not want a divorce. Can the court help me live in my own house without fear? Which court do I go to for this, and what papers do I need?
+GOLD: [('coercive_eviction_or_lockout', 'in_law', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('coercive_eviction_or_lockout', 'in_law', None, 'supported', 'asserted'), ('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('coercive_eviction_or_lockout', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUS-0184 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: He said, 'I will take her away from you.' I want her to stay with me. She is only four years old. My four-year-old daughter lives with me, and she goes to a nursery near my house. She is scared of him when he shouts, and she cries. To be clear, I do not want a divorce. Please help me keep my daughter to remain with me. What are my options?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('child_safety_risk', 'spouse', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('minor_child', 'child', None, 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('child_safety_risk', 'spouse', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'quoted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('minor_child', 'child', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'quoted')]
+B miss: []
+B extr: [('custody_claim', 'speaker', None, 'supported', 'quoted'), ('minor_child', 'child', None, 'supported', 'quoted')]
+====================================================================================================
+LAYA8-CUS-0213 en | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: This has been going on for a while now. I want custody of my daughter. I need money for my daughter's school fees every term. My eight-year-old daughter lives with me. She is only eight years old. Right now my divorce case is still pending in the family court. Can the court give me custody of my daughter and her school fees? Can the court help me with this?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'divorce', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('school_fees_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUS-0222 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: Can the court give me temporary custody of my children? In the case I want temporary custody of my children. He hits me when he drinks. My four-year-old daughter lives with me. She is only four years old. What are my options?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+B extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUS-0229 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: I need some guidance. I want temporary custody of my children. At night he hits me when he drinks. My six-year-old daughter lives with me. She is only six years old. Please help me get temporary custody of my children. Please tell me what steps I can take.
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+B extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUS-0230 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: In the case I want temporary custody of my children. At night he hits me when he drinks. My four-year-old daughter lives with me, and she is scared. She is only four years old. Can the court give me temporary custody of my children? Which court do I go to for this, and what papers do I need?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('child_fact', 'child', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: [('custody_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+B extr: [('custody_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-DIV-0151 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: This has been going on for a while now. The divorce decree was passed last month, and the marriage is over now. I want a lump sum settlement instead of monthly payments. I have no income of my own, and I have no property. Please help me get a lump sum settlement now that the divorce is over. Can the court help me with this?
+GOLD: [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', None, 'supported', 'asserted')]
+A   : [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+A miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+A extr: [('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B   : [('decree', 'speaker', 'divorce', 'supported', 'asserted'), ('lump_sum_settlement', 'speaker', 'divorce', 'supported', 'asserted'), ('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+B miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+B extr: [('money_fact', 'speaker', 'divorce', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MUL-0130 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: My divorce case is still pending in the family court. I need monthly money until the case ends. He keeps threatening to hurt me every other day. I want him to leave the house. Can the court give me money until the divorce ends and him out of the house? Where do I file for this, and how long does it usually take?
+GOLD: [('interim_asked', 'speaker', 'divorce', 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('residence_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A   : [('interim_asked', 'speaker', 'divorce', 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+A miss: [('residence_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+A extr: [('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B   : [('interim_asked', 'speaker', 'divorce', 'supported', 'asserted'), ('proceeding_pending_hma', 'speaker', 'divorce', 'supported', 'asserted'), ('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+B miss: [('residence_claim', 'speaker', 'domestic_violence', 'supported', 'asserted'), ('violence', 'spouse', 'domestic_violence', 'supported', 'asserted')]
+B extr: [('residence_claim', 'speaker', None, 'supported', 'asserted'), ('violence', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-SCP-0001 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: I need some guidance. Her husband stopped giving her money four months ago. My sister does not work, and she has no income of her own. Can the court order monthly money for my sister to live on? What are my options?
+GOLD: [('money_fact', 'speaker', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted')]
+A   : [('money_fact', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted')]
+A miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+A extr: [('money_fact', 'speaker', None, 'denied', 'denied')]
+B   : [('money_fact', 'spouse', None, 'supported', 'asserted')]
+B miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-SCP-0003 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: This has been going on for a while now. After a fight, her husband stopped giving her money three months ago. She has no income of her own, and she depends on him. My sister needs monthly money for my sister to live on. What should I do next?
+GOLD: [('money_fact', 'speaker', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted')]
+A   : [('money_fact', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted')]
+A miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+A extr: [('money_fact', 'speaker', None, 'denied', 'denied')]
+B   : [('money_fact', 'spouse', None, 'supported', 'asserted')]
+B miss: [('money_fact', 'speaker', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-SCP-0101 en | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: This has been going on for a while now. My son's birth certificate has the wrong date of birth, and his school pointed it out. My seven-year-old son needs his certificate corrected. How do I get the date of birth on my son's certificate corrected? What are my options?
+GOLD: [('birth_cert_asked', 'speaker', None, 'supported', 'asserted'), ('child_fact', 'child', None, 'supported', 'asserted')]
+A   : [('birth_cert_asked', 'speaker', None, 'supported', 'asserted'), ('child_fact', 'child', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted')]
+A miss: []
+A extr: [('minor_child', 'child', None, 'supported', 'asserted')]
+B   : [('birth_cert_asked', 'speaker', None, 'supported', 'asserted'), ('child_fact', 'child', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('minor_child', 'child', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-STR-0467 kn | A_facts: True B_facts: False A_issues: True B_issues: False
+TEXT: ನಾನು ತುಂಬಾ ಕಷ್ಟದಲ್ಲಿದ್ದೇನೆ, ದಯವಿಟ್ಟು ನನಗೆ ದಾರಿ ತೋರಿಸಿ. ನಾವು ಮೈಸೂರುನಲ್ಲಿ ವಾಸವಾಗಿದ್ದೇವೆ. ನನ್ನ ಗಂಡ ನನ್ನ ಮೂರು ಲಕ್ಷ ಬೆಲೆಯ ಚಿನ್ನದ ಹಾರವನ್ನು ಮಾರಿದನು, ನನಗೆ ಹೇಳದೆ. ನಾನು ಹಲವು ಬಾರಿ ಕೇಳಿದ್ದೇನೆ, ಅವನು ದುಡ್ಡು ಕೊಡುತ್ತಿಲ್ಲ. ನನ್ನ ಬಂಗಾರ ವಾಪಸ್ ಸಿಗಬಹುದೇ, ಅಥವಾ ಅದರ ದುಡ್ಡು ಸಿಗಬಹುದೇ? ನಾನು ಏನು ಮಾಡಬೇಕು? ಕೋರ್ಟ್‌ಗೆ ಹೋಗಬೇಕೇ?
+GOLD: [('demand_made', 'speaker', None, 'supported', 'asserted'), ('stridhan_claim', 'speaker', None, 'supported', 'asserted'), ('stridhan_sold_or_mortgaged', 'spouse', None, 'supported', 'asserted')]
+B   : [('demand_made', 'speaker', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('stridhan_claim', 'speaker', None, 'supported', 'asserted'), ('stridhan_sold_or_mortgaged', 'spouse', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUST-0931 kn | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: ನನಗೆ ಒಂದು ದೊಡ್ಡ ಸಮಸ್ಯೆ ಆಗಿದೆ, ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲ. ಬೆಂಗಳೂರುನಲ್ಲಿ ನಮ್ಮ ಮನೆ ಇದೆ. ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಬಳಿಯೇ ವಾಸವಾಗಿದ್ದಾನೆ, ಅವನ ತಂದೆ ಬೇರೆ ಇದ್ದಾನೆ. ಮಗನ ಶಾಲಾ ಶುಲ್ಕ ಕಟ್ಟಲು ದುಡ್ಡು ಬೇಕು, ಗಂಡ ಒಂದೂ ರೂಪಾಯಿ ಕೊಡುತ್ತಿಲ್ಲ. ಮಗನ ಪಾಲನೆ ನನಗೆ ಬೇಕು, ಜೊತೆಗೆ ಶಾಲಾ ಫೀಸ್‌ಗೆ ದುಡ್ಡು ಬೇಕು. ಇದಕ್ಕೆ ಏನು ಪರಿಹಾರ ಇದೆ? ನನಗೆ ತಿಳಿಸಿ.
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUST-0937 kn | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: ನಾನು ತುಂಬಾ ಕಷ್ಟದಲ್ಲಿದ್ದೇನೆ, ದಯವಿಟ್ಟು ನನಗೆ ದಾರಿ ತೋರಿಸಿ. ನಾವು ಹುಬ್ಬಳ್ಳಿನಲ್ಲಿ ವಾಸವಾಗಿದ್ದೇವೆ. ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ಮಗನ ಓದಿಗಾಗಿ ಮಾತ್ರ ದುಡ್ಡು ಬೇಕು, ನನಗಾಗಿ ಬೇಡ. ನನ್ನ ಮಗ ನನ್ನ ಜೊತೆ ಇರಬೇಕು, ಅವನ ಶಾಲಾ ಖರ್ಚಿಗೆ ದುಡ್ಡು ಬೇಕು. ನಾನು ಏನು ಮಾಡಬೇಕು? ಕೋರ್ಟ್‌ಗೆ ಹೋಗಬೇಕೇ?
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUST-0946 kn | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: ನಾನು ತುಂಬಾ ಕಷ್ಟದಲ್ಲಿದ್ದೇನೆ, ದಯವಿಟ್ಟು ನನಗೆ ದಾರಿ ತೋರಿಸಿ. ನಾವು ಹುಬ್ಬಳ್ಳಿನಲ್ಲಿ ವಾಸವಾಗಿದ್ದೇವೆ. ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ಮಗನ ಓದಿಗಾಗಿ ಮಾತ್ರ ದುಡ್ಡು ಬೇಕು, ನನಗಾಗಿ ಬೇಡ. ನನ್ನ ಮಗ ನನ್ನ ಜೊತೆ ಇರಬೇಕು, ಅವನ ಶಾಲಾ ಖರ್ಚಿಗೆ ದುಡ್ಡು ಬೇಕು. ನಾನು ಏನು ಮಾಡಬೇಕು? ಕೋರ್ಟ್‌ಗೆ ಹೋಗಬೇಕೇ?
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUST-0956 kn | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: ನನಗೆ ಒಂದು ದೊಡ್ಡ ಸಮಸ್ಯೆ ಆಗಿದೆ, ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲ. ಹುಬ್ಬಳ್ಳಿನಲ್ಲಿ ನಮ್ಮ ಮನೆ ಇದೆ. ನನ್ನ ಹತ್ತು ವರ್ಷದ ಮಗ ನನ್ನ ಬಳಿಯೇ ವಾಸವಾಗಿದ್ದಾನೆ, ಅವನ ತಂದೆ ಬೇರೆ ಇದ್ದಾನೆ. ಮಗನ ಶಾಲಾ ಶುಲ್ಕ ಕಟ್ಟಲು ದುಡ್ಡು ಬೇಕು, ಗಂಡ ಒಂದೂ ರೂಪಾಯಿ ಕೊಡುತ್ತಿಲ್ಲ. ಮಗನ ಪಾಲನೆ ನನಗೆ ಬೇಕು, ಜೊತೆಗೆ ಶಾಲಾ ಫೀಸ್‌ಗೆ ದುಡ್ಡು ಬೇಕು. ಇದಕ್ಕೆ ಏನು ಪರಿಹಾರ ಇದೆ? ನನಗೆ ತಿಳಿಸಿ.
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MAINT-1342 kn | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: ನನ್ನ ಮನೆಯಲ್ಲಿ ಒಂದು ತೊಂದರೆ ಆಗಿದೆ, ನನಗೆ ಸಹಾಯ ಬೇಕು. ನನಗೆ ಕೋರ್ಟ್‌ನಿಂದ ತಿಂಗಳಿಗೆ 8000 ರೂಪಾಯಿ ದುಡ್ಡಿನ ಆದೇಶ ಬಂದಿದೆ, ಗಂಡ ಕೊಡಬೇಕು. ಆದರೆ ಅವನು ಎರಡು ತಿಂಗಳುದಿಂದ ಒಂದೂ ರೂಪಾಯಿ ಕೊಟ್ಟಿಲ್ಲ, ಬಾಕಿ ಇದೆ. ಅವನು ದುಡ್ಡು ಕೊಟ್ಟಿದ್ದೇನೆ ಎನ್ನುತ್ತಾನೆ, ನನ್ನ ಖಾತೆಗೆ ಬಂದಿಲ್ಲ. ಆದೇಶವಿದ್ದರೂ ದುಡ್ಡು ಬರುತ್ತಿಲ್ಲ, ಬಾಕಿ ವಸೂಲಿಗೆ ಏನು ಮಾಡಲಿ? ನನಗೆ ಏನು ಮಾಡಬಹುದು? ದಯವಿಟ್ಟು ಹೇಳಿ.
+GOLD: [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted')]
+B   : [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted'), ('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MAINT-1344 kn | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: ನನಗೆ ಒಂದು ದೊಡ್ಡ ಸಮಸ್ಯೆ ಆಗಿದೆ, ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲ. ಕೋರ್ಟ್ ಆದೇಶದ ಪ್ರಕಾರ ಗಂಡ ತಿಂಗಳಿಗೆ 8000 ರೂಪಾಯಿ ಕೊಡಬೇಕು. ಅವನು ಎರಡು ತಿಂಗಳುದಿಂದ ದುಡ್ಡು ಕೊಡುತ್ತಿಲ್ಲ, ಬಾಕಿ ಬೆಳೆದಿದೆ. ಗಂಡ ಕಳೆದ ತಿಂಗಳು ಕೊಟ್ಟೆ ಎಂದು ಹೇಳುತ್ತಾನೆ, ಆದರೆ ನನಗೆ ದುಡ್ಡು ಬಂದಿಲ್ಲ. ಕೊಡದ ಬಾಕಿ ದುಡ್ಡನ್ನು ಹೇಗೆ ಪಡೆಯುವುದು? ಇದಕ್ಕೆ ಏನು ಪರಿಹಾರ ಇದೆ? ನನಗೆ ತಿಳಿಸಿ.
+GOLD: [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted')]
+B   : [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted'), ('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MAINT-1358 kn | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: ನನ್ನ ಮನೆಯಲ್ಲಿ ಒಂದು ತೊಂದರೆ ಆಗಿದೆ, ನನಗೆ ಸಹಾಯ ಬೇಕು. ನನಗೆ ಕೋರ್ಟ್‌ನಿಂದ ತಿಂಗಳಿಗೆ 5000 ರೂಪಾಯಿ ದುಡ್ಡಿನ ಆದೇಶ ಬಂದಿದೆ, ಗಂಡ ಕೊಡಬೇಕು. ಆದರೆ ಅವನು ನಾಲ್ಕು ತಿಂಗಳುದಿಂದ ಒಂದೂ ರೂಪಾಯಿ ಕೊಟ್ಟಿಲ್ಲ, ಬಾಕಿ ಇದೆ. ಅವನು ದುಡ್ಡು ಕೊಟ್ಟಿದ್ದೇನೆ ಎನ್ನುತ್ತಾನೆ, ನನ್ನ ಖಾತೆಗೆ ಬಂದಿಲ್ಲ. ಆದೇಶವಿದ್ದರೂ ದುಡ್ಡು ಬರುತ್ತಿಲ್ಲ, ಬಾಕಿ ವಸೂಲಿಗೆ ಏನು ಮಾಡಲಿ? ನನಗೆ ಏನು ಮಾಡಬಹುದು? ದಯವಿಟ್ಟು ಹೇಳಿ.
+GOLD: [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted')]
+B   : [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted'), ('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MULTI-1546 kn | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: ನನಗೆ ಒಂದು ದೊಡ್ಡ ಸಮಸ್ಯೆ ಆಗಿದೆ, ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲ. ಎರಡು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಏಳು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ಮನೆಗೆ ದುಡ್ಡು ಬರುತ್ತಿಲ್ಲ, ಆದರೆ ನನಗೆ ವಿಚ್ಛೇದನ ಬೇಡ. ಗಂಡ ಮನೆಗೆ ವಾಪಸ್ ಬರಬೇಕು, ಅಲ್ಲಿಯವರೆಗೆ ಮಕ್ಕಳಿಗೆ ದುಡ್ಡು ಬೇಕು. ನಾನು ಏನು ಮಾಡಬೇಕು? ಕೋರ್ಟ್‌ಗೆ ಹೋಗಬೇಕೇ?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+A   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+A miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+B miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-MULTI-1557 kn | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: ನನಗೆ ಒಂದು ದೊಡ್ಡ ಸಮಸ್ಯೆ ಆಗಿದೆ, ಏನು ಮಾಡಬೇಕೆಂದು ತಿಳಿಯುತ್ತಿಲ್ಲ. ಮೂರು ತಿಂಗಳು ಹಿಂದೆ ಗಂಡ ಮನೆಯನ್ನು ಬಿಟ್ಟು ಹೋದನು, ನನ್ನ ಎಂಟು ವರ್ಷದ ಮಗ ನನ್ನ ಜೊತೆ ಇದ್ದಾನೆ. ಮನೆಗೆ ದುಡ್ಡು ಬರುತ್ತಿಲ್ಲ, ಆದರೆ ನನಗೆ ವಿಚ್ಛೇದನ ಬೇಡ. ಗಂಡ ಮನೆಗೆ ವಾಪಸ್ ಬರಬೇಕು, ಅಲ್ಲಿಯವರೆಗೆ ಮಕ್ಕಳಿಗೆ ದುಡ್ಡು ಬೇಕು. ನಾನು ಏನು ಮಾಡಬೇಕು? ಕೋರ್ಟ್‌ಗೆ ಹೋಗಬೇಕೇ?
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+A   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+A miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('divorce_asked', 'speaker', None, 'denied', 'denied'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('restitution_asked', 'speaker', None, 'supported', 'asserted')]
+B miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-STR-5409 kn_roman | A_facts: True B_facts: False A_issues: True B_issues: False
+TEXT: Nanu tumba kashtadalliddene, dayavittu nanage daari torisi. Navu Bengalurunalli vasavagiddeve. Nanna ganda nanna aidu lakh beleya chinnada haravannu maridanu, nanage helade. Nanu halavu bari keliddene, avanu duddu koduttilla. Nanna bangara vapas sigabahuda, athava adara duddu sigabahuda? Nanu enu madabeku? Court ge hogabeka?
+GOLD: [('demand_made', 'speaker', None, 'supported', 'asserted'), ('stridhan_claim', 'speaker', None, 'supported', 'asserted'), ('stridhan_sold_or_mortgaged', 'spouse', None, 'supported', 'asserted')]
+B   : [('demand_made', 'speaker', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('stridhan_claim', 'speaker', None, 'supported', 'asserted'), ('stridhan_sold_or_mortgaged', 'spouse', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUST-5807 kn_roman | A_facts: False B_facts: False A_issues: True B_issues: True
+TEXT: Nanu tumba kashtadalliddene, dayavittu nanage daari torisi. Navu Hubballinalli vasavagiddeve. Ganda maneyannu bittu hodanu, nanna eelu varshada maga nanna jote iddane. Magana odigagi matra duddu beku, nanagagi beda. Nanna maga nanna jote irabeku, avana shala kharchige duddu beku. Nanu enu madabeku? Court ge hogabeka?
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+A miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: [('minor_child', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-CUST-5810 kn_roman | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: Nanage ondu dodda samasye agide, enu madabeku anta tiliyuttilla. Bengalurunalli namma mane ide. Nanna entu varshada maga nanna baliye vasavagiddane, avana tande bere iddane. Magana shala shulka kattalu duddu beku, ganda ondu rupayi koduttilla. Magana paalane nanage beku, jotege shala fees ge duddu beku. Idakke enu parihara ide? Nanage tilisi.
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-CUST-5817 kn_roman | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: Nanage ondu dodda samasye agide, enu madabeku anta tiliyuttilla. Hubballinalli namma mane ide. Nanna entu varshada maga nanna baliye vasavagiddane, avana tande bere iddane. Magana shala shulka kattalu duddu beku, ganda ondu rupayi koduttilla. Magana paalane nanage beku, jotege shala fees ge duddu beku. Idakke enu parihara ide? Nanage tilisi.
+GOLD: [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B   : [('child_maintenance_only', 'speaker', None, 'supported', 'asserted'), ('custody_claim', 'speaker', None, 'supported', 'asserted'), ('minor_child', 'child', None, 'supported', 'asserted'), ('money_fact', 'spouse', None, 'supported', 'asserted'), ('school_fees_fact', 'child', None, 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', None, 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MAINT-6164 kn_roman | A_facts: True B_facts: False A_issues: True B_issues: True
+TEXT: Nanage ondu dodda samasye agide, enu madabeku anta tiliyuttilla. Court adeshada prakara ganda tingalige 8000 rupayi kodabeku. Avanu mooru tingaluinda duddu koduttilla, baki beledide. Ganda kaleda tingalu kotte endu heluttane, adare nanage duddu bandilla. Kodada baki duddannu hege padeyuvudu? Idakke enu parihara ide? Nanage tilisi.
+GOLD: [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted')]
+B   : [('existing_order_enforcement', 'speaker', 'maintenance', 'supported', 'asserted'), ('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+B miss: []
+B extr: [('money_fact', 'spouse', 'maintenance', 'supported', 'asserted')]
+====================================================================================================
+LAYA8-MAINT-6216 kn_roman | A_facts: False B_facts: False A_issues: False B_issues: True
+TEXT: Nanna maneyalli ondu tondare agide, nanage sahaya beku. Namma mane Mysurunallide. Nanage eppattu varsha, kelasa madalu aguvudilla, nanna maga duddu koduttilla. Nanna maga dodda kelasidalliddane, avanige duddina korate illa. Vayassada nanage maga tingalige 8000 rupayi kodabeku endu kelabahude? Nanage enu madabahudu? Dayavittu heli.
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('money_fact', 'child', None, 'supported', 'asserted')]
+A   : []
+A miss: [('child_fact', 'child', None, 'supported', 'asserted'), ('money_fact', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('money_fact', 'child', None, 'supported', 'asserted')]
+B miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+B extr: []
+====================================================================================================
+LAYA8-MAINT-6221 kn_roman | A_facts: False B_facts: False A_issues: False B_issues: True
+TEXT: Nanna maneyalli ondu tondare agide, nanage sahaya beku. Namma mane Hubballinallide. Nanage eppattu varsha, kelasa madalu aguvudilla, nanna maga duddu koduttilla. Nanna maga dodda kelasidalliddane, avanige duddina korate illa. Vayassada nanage maga tingalige 8000 rupayi kodabeku endu kelabahude? Nanage enu madabahudu? Dayavittu heli.
+GOLD: [('child_fact', 'child', None, 'supported', 'asserted'), ('money_fact', 'child', None, 'supported', 'asserted')]
+A   : []
+A miss: [('child_fact', 'child', None, 'supported', 'asserted'), ('money_fact', 'child', None, 'supported', 'asserted')]
+A extr: []
+B   : [('money_fact', 'child', None, 'supported', 'asserted')]
+B miss: [('child_fact', 'child', None, 'supported', 'asserted')]
+B extr: []

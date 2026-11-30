@@ -1,0 +1,4 @@
+   36  violence gold_pk=domestic_violence ext_pk=None
+   23  money_fact gold_pk=None ext_pk=divorce
+   19  residence_claim gold_pk=domestic_violence ext_pk=None
+   17  custody_claim gold_pk=domestic_violence ext_pk=None

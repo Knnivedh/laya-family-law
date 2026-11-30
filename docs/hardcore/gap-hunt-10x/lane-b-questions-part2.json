@@ -1,0 +1,392 @@
+{
+ "questions": [
+  {
+   "gold": [
+    "pwdva-12",
+    "pwdva-18",
+    "pwdva-17",
+    "pwdva-19",
+    "bnss-144"
+   ],
+   "id": "B-RM-01",
+   "language": "kn_roman",
+   "text": "Nanna ganda nannannu prati dina hoditaane, ratri mane inda horahaakidanu. Nanna ibbaru makkalu — maga 9 varsha, magalu 6 varsha — nanna jothe iddaare. Avarige oota kooda kottilla, mane kharchige duddu kottilla. Naanu ade maneyalli irabeku, avanu hattira barabaradu, makkalu mattu nanage jeevanamsha beku. Innu yaava case-u haakilla, yaava kanoonina di haakbeku?",
+   "why": {
+    "bnss-144": "maintenance for wife and minor children",
+    "pwdva-12": "asks under which law to file a DV application",
+    "pwdva-17": "right to stay in the shared house",
+    "pwdva-18": "protection order against daily beating",
+    "pwdva-19": "residence order after being thrown out at night"
+   }
+  },
+  {
+   "gold": [
+    "hma-13",
+    "bnss-144",
+    "hmga-1956-s6",
+    "hma-27"
+   ],
+   "id": "B-RM-02",
+   "language": "kn_roman",
+   "text": "Nanna ganda 2024 inda nanna jothe mataduttilla, manege duddu kottilla, nanna magalu 4 varshadawalu nanna jothe ide. Nammibbara hesarinalli Hubballiyalli ondu plot ide, adannu avanu tanage beku antiddane. Naanu divorce beku, magalu nanna jothe irabeku, plot nalli nanna paalu beku, jeevanamsha beku.",
+   "why": {
+    "bnss-144": "maintenance for wife and 4-year-old daughter",
+    "hma-13": "divorce on cruelty/desertion",
+    "hma-27": "division of joint plot in divorce being filed",
+    "hmga-1956-s6": "mother is natural guardian of daughter below five"
+   }
+  },
+  {
+   "gold": [
+    "bns-316",
+    "hma-27",
+    "hma-13",
+    "hma-24"
+   ],
+   "id": "B-RM-03",
+   "language": "kn_roman",
+   "text": "Nanna divorce case family court nalli 2025 inda nadita ide. Nanna ganda nanna maduveya chinnavannu kelade, tanna saalake adave ittu maaribitta. Naanu chinnada bele vaapas beku, innu interim jeevanamsha beku, divorce beku. Avaru bank loan document nalli nanna sahiyannu kooda fake maadiddaare.",
+   "why": {
+    "bns-316": "stridhan sold/mortgaged without consent — breach of trust",
+    "hma-13": "divorce proceeding pending",
+    "hma-24": "interim maintenance while case pending",
+    "hma-27": "stridhan return in pending HMA proceeding"
+   }
+  },
+  {
+   "gold": [
+    "hma-11",
+    "hma-13",
+    "bnss-144",
+    "hma-27"
+   ],
+   "id": "B-RM-04",
+   "language": "kn_roman",
+   "text": "Nanna ganda innobba hennannu maduveyagiddane, adu nange 2025 nalli gottaytu. Naanu innum avana henati, divorce aagilla. Nammibbara hesarinalli mane ide, naanu ade maneyalli iddene, avanu nange jeevanamsha kottilla. Nange divorce beku, mane nalli nanna paalu beku, jeevanamsha beku.",
+   "why": {
+    "bnss-144": "maintenance from husband",
+    "hma-11": "second marriage while first subsists is void",
+    "hma-13": "divorce on adultery / second marriage",
+    "hma-27": "division of jointly owned house in divorce being filed"
+   }
+  },
+  {
+   "gold": [
+    "bnss-144",
+    "hmga-1956-s6"
+   ],
+   "id": "B-RM-05",
+   "language": "kn_roman",
+   "text": "Nanna ganda Canada nalli iddane, ondu varshadinda duddu kalisuttilla. Naanu Bengaluru nalli nanna maga 4 varshadawna jothe iddene. Avana school fees, mane baadige kattalu aaguttilla. Maga nanna jothe irabeku, ganda inda jeevanamsha beku.",
+   "why": {
+    "bnss-144": "maintenance for wife and minor son from NRI husband",
+    "hmga-1956-s6": "mother is natural guardian of 4-year-old son below five"
+   }
+  },
+  {
+   "gold": [
+    "pwdva-19",
+    "pwdva-17",
+    "bns-316",
+    "bnss-144"
+   ],
+   "id": "B-RM-06",
+   "language": "kn_roman",
+   "text": "Nanna ganda Gulf nalli iddane. Nanna atte manege baagilu haaki nannannu mattu nanna magalu 3 varshadawlanu horahaakidalu. Nanna maduveya chinnavannu atte ittukondiddalu, kelidre kodalla. Naanu manege vaapas hogbeku, chinnabharana beku, magalige mattu nanage jeevanamsha beku.",
+   "why": {
+    "bns-316": "stridhan kept by mother-in-law and refused; no HMA proceeding",
+    "bnss-144": "maintenance for wife and 3-year-old daughter",
+    "pwdva-17": "right to reside in the shared household",
+    "pwdva-19": "residence order for mother-in-law lockout (M7 relabel)"
+   }
+  },
+  {
+   "gold": [
+    "hma-13b",
+    "hma-27",
+    "hma-26"
+   ],
+   "id": "B-RM-07",
+   "language": "kn_roman",
+   "text": "Naanu mattu nanna ganda ibbaru oppi divorce padedu. Jagala illa. Nanna maga 7 varshadawanu nanna jothe irabeku, appa ge weekend nalli meet maaduva avakasha irabeku. Nammibbara hesarinalli flat ide, plus 20 lakh lump sum nange koduvudu anta oppiddaare. Court nalli hege mugisbeku?",
+   "why": {
+    "hma-13b": "mutual-consent divorce, both agree",
+    "hma-26": "custody of 7-year-old and father's visitation in the proceeding",
+    "hma-27": "joint flat and lump-sum settlement in the HMA proceeding"
+   }
+  },
+  {
+   "gold": [
+    "bnss-146",
+    "hma-13"
+   ],
+   "id": "B-RM-08",
+   "language": "kn_roman",
+   "text": "Court nanna gandana nange tingalige 12,000 jeevanamsha kodabeku anta 2025 nalli order maaditu. 8 tingalinda ondu rupayee kottilla. Avaru innobba maduveyagiddare. Nange baaki duddu beku, mattu divorce beku.",
+   "why": {
+    "bnss-146": "enforcement of maintenance order, 8 months arrears",
+    "hma-13": "divorce on adultery / second marriage"
+   }
+  },
+  {
+   "gold": [
+    "hama-20",
+    "mwpsc-4"
+   ],
+   "id": "B-RM-09",
+   "language": "kn_roman",
+   "text": "Naanu 75 varshada tande, Belagavi nalli obbane iddene. Nanna ibbaru magandiru chennagi sampadistare, aadre 2 varshadinda duddu kottilla. Nanna aushadhi, oota kharchige duddu illa. Magandirinda jeevanamsha beku, nanna mane nalli naane irabeku.",
+   "why": {
+    "hama-20": "maintenance of aged parents from children under HAMA",
+    "mwpsc-4": "maintenance of senior citizen parent under MWPSC Act"
+   }
+  },
+  {
+   "gold": [
+    "mwprda-1986-s3",
+    "mwprda-1986-s4",
+    "bnss-144"
+   ],
+   "id": "B-RM-10",
+   "language": "kn_roman",
+   "text": "Naanu Muslim hennu, nanna ganda divorce kottu 2024 nalli bittu hoda. Iddat mugitu, aadre jeevanamsha kottilla. Nanna maga 6 varshadawanu nanna jothe iddane, avana school fees kattalu aaguttilla. Nange iddat nantara kooda jeevanamsha beku.",
+   "why": {
+    "bnss-144": "divorced Muslim woman can claim maintenance under BNSS s.144",
+    "mwprda-1986-s3": "maintenance during iddat",
+    "mwprda-1986-s4": "Magistrate order for maintenance beyond iddat"
+   }
+  },
+  {
+   "gold": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "id": "B-RM-11",
+   "language": "kn_roman",
+   "text": "Nanna ganda divorce case haakiddane, case family court nalli nadita ide. Nanna ibbaru makkalu — magalu 8 varsha, maga 11 varsha — nanna jothe iddaare. Avaru manege duddu kottilla, mane inda horahogalu helta iddaare. Nange interim jeevanamsha beku, makkalu nanna jothe irabeku, maneyalli irabeku.",
+   "why": {
+    "hma-24": "interim maintenance while husband's divorce case pending",
+    "hma-26": "custody of minor children in pending HMA proceeding",
+    "pwdva-17": "right to reside in the shared household"
+   }
+  },
+  {
+   "gold": [
+    "hma-10",
+    "bnss-144",
+    "bns-316"
+   ],
+   "id": "B-RM-12",
+   "language": "kn_roman",
+   "text": "Nanna ganda kudidu bandu hodita, naanu mane bittu nanna tande maneg banden. Avana jothe iralu ishta illa, aadre divorce bekaagilla, bere irabeku. Nanna maduveya chinnavannu avana mane nalli bittu banden, avaru koduttilla. Nange bere iralu anumati, jeevanamsha, chinnabharana vaapas beku.",
+   "why": {
+    "bns-316": "stridhan left behind and refused; no HMA proceeding to carry hma-27",
+    "bnss-144": "maintenance from husband",
+    "hma-10": "judicial separation — wants to live apart without divorce"
+   }
+  },
+  {
+   "gold": [
+    "hma-9",
+    "hma-26"
+   ],
+   "id": "B-RM-13",
+   "language": "kn_roman",
+   "text": "Naanu ganda. Nanna hendati nanna magalu 6 varshadawlanu karakondu avaLa tavaru manege hodaLu, vaapas baruttilla. Naanu prati tingalu duddu kottidde. Aval vaapas barbeku, magalanu nange meet madalu bidbeku, magala custody vishayavu teermanavagbeku.",
+   "why": {
+    "hma-26": "custody/visitation of 6-year-old in the HMA proceeding",
+    "hma-9": "restitution of conjugal rights — husband asks wife to return"
+   }
+  },
+  {
+   "gold": [
+    "hama-19",
+    "pwdva-17",
+    "pwdva-19",
+    "bns-316"
+   ],
+   "id": "B-RM-14",
+   "language": "kn_roman",
+   "text": "Nanna ganda 2024 nalli tirikonda. Avara tande-tayi nannannu mattu nanna maga 5 varshadawna nnu mane inda horahaakidru. Nanna maduveya chinnavannu avare ittukondiddaare, kelidre kodalla. Nanna maava aasti inda nanage mattu maganige jeevanamsha beku, manege vaapas hogbeku.",
+   "why": {
+    "bns-316": "stridhan kept by in-laws and refused; no HMA proceeding possible",
+    "hama-19": "maintenance of widowed daughter-in-law from father-in-law",
+    "pwdva-17": "widow's right to reside in the shared household",
+    "pwdva-19": "residence order after in-laws threw her out"
+   }
+  },
+  {
+   "gold": [
+    "sma-27",
+    "sma-23",
+    "bns-316"
+   ],
+   "id": "B-RM-15",
+   "language": "kn_roman",
+   "text": "Naanu mattu nanna ganda Special Marriage Act di maduveyagiddevi. Avaru kruravagi nadkondru, mane kharchige duddu kodalla, nanna chinnavannu kooda avare ittukondru. MakkaLilla. Nange divorce beku, jeevanamsha beku, chinnabharana vaapas beku.",
+   "why": {
+    "bns-316": "stridhan kept and refused; SMA has no s.27 equivalent in the graph",
+    "sma-23": "maintenance of wife under Special Marriage Act",
+    "sma-27": "divorce under Special Marriage Act on cruelty"
+   }
+  },
+  {
+   "gold": [
+    "hma-13",
+    "bnss-144",
+    "hma-27",
+    "hma-26"
+   ],
+   "id": "B-RM-16",
+   "language": "kn_roman",
+   "text": "Nanna ganda 4 varshadinda mane bittu innobba hennina jothe iddane. Naanu nanna magalu 9 varshadawla jothe iddene. Nammibbara hesarinalli ondu angadi ide. Nange divorce beku, jeevanamsha beku, angadi nalli nanna paalu beku, magalu nanna jothe irabeku.",
+   "why": {
+    "bnss-144": "maintenance from deserting husband",
+    "hma-13": "divorce on desertion (4 years) and adultery",
+    "hma-26": "custody of 9-year-old in the divorce being filed",
+    "hma-27": "division of joint shop in divorce being filed"
+   }
+  },
+  {
+   "gold": [
+    "bnss-144",
+    "hma-24",
+    "hma-26",
+    "hmga-1956-s6",
+    "hma-27",
+    "pwdva-17",
+    "pwdva-19"
+   ],
+   "id": "B-EN-01",
+   "language": "en",
+   "parallel": "B-KN-01",
+   "text": "My divorce case against my husband has been going on in the Family Court since March 2025. Last month he changed the locks and threw me out of the house. My wedding gold bangles, about 20 sovereigns, are with my mother-in-law, and she refuses to return them even when I ask. My 4-year-old daughter lives with me. He has not given me a single rupee since January 2026. I want interim maintenance, my daughter to stay with me, my gold back, and the right to go back to the house.",
+   "why": {
+    "bnss-144": "wife asks maintenance, no money since Jan 2026",
+    "hma-24": "interim maintenance while HMA divorce case pending",
+    "hma-26": "custody of minor child in pending HMA proceeding",
+    "hma-27": "stridhan return in pending HMA proceeding",
+    "hmga-1956-s6": "mother is natural guardian of child below five",
+    "pwdva-17": "right to reside in shared household",
+    "pwdva-19": "lockout / residence order after husband changed locks"
+   }
+  },
+  {
+   "gold": [
+    "hma-13",
+    "hma-11",
+    "hma-27",
+    "bnss-144"
+   ],
+   "id": "B-EN-02",
+   "language": "en",
+   "parallel": "B-KN-03",
+   "text": "My husband left home in June 2023 and has never come back. In 2025 I heard he married another woman. There is a flat in Bengaluru in both our names. My 10-year-old son lives with me. I want a divorce, my share in the flat, and money for my son's expenses.",
+   "why": {
+    "bnss-144": "maintenance for wife and minor son",
+    "hma-11": "second marriage while first subsists is void",
+    "hma-13": "divorce on desertion (gone since Jun 2023, 3+ years)",
+    "hma-27": "division of jointly owned flat in divorce being filed"
+   }
+  },
+  {
+   "gold": [
+    "bns-316",
+    "pwdva-18",
+    "hma-13"
+   ],
+   "id": "B-EN-03",
+   "language": "en",
+   "parallel": "B-KN-06",
+   "text": "My husband mortgaged and sold my wedding gold for his business loan without asking me. Whenever he drinks he beats me. I want the value of the gold back, protection from him, and a divorce. I have not gone to court yet.",
+   "why": {
+    "bns-316": "stridhan sold/mortgaged without consent — criminal breach of trust; no HMA proceeding pending to carry hma-27",
+    "hma-13": "divorce on cruelty",
+    "pwdva-18": "protection order against beating"
+   }
+  },
+  {
+   "gold": [
+    "bnss-144",
+    "mwprda-1986-s3",
+    "mwprda-1986-s4"
+   ],
+   "id": "B-EN-04",
+   "language": "en",
+   "parallel": "B-KN-09",
+   "text": "I am a Muslim woman. My husband divorced me over the phone in 2025 by saying talaq three times, and left. My iddat is long over but he has given me no maintenance. My two children live with me. He has not even paid my mehr money. I want maintenance even after iddat.",
+   "why": {
+    "bnss-144": "divorced Muslim woman can claim maintenance under BNSS s.144",
+    "mwprda-1986-s3": "maintenance during iddat under MWPRD Act",
+    "mwprda-1986-s4": "Magistrate order for maintenance beyond iddat"
+   }
+  },
+  {
+   "gold": [
+    "hma-13",
+    "bnss-144",
+    "hmga-1956-s6",
+    "hma-27"
+   ],
+   "id": "B-EN-05",
+   "language": "en",
+   "parallel": "B-RM-02",
+   "text": "My husband has not spoken to me since 2024, gives no money for the house, and my 4-year-old daughter lives with me. There is a plot in Hubballi in both our names, and he wants it for himself. I want a divorce, my daughter to stay with me, my share in the plot, and maintenance.",
+   "why": {
+    "bnss-144": "maintenance for wife and 4-year-old daughter",
+    "hma-13": "divorce on cruelty/desertion",
+    "hma-27": "division of joint plot in divorce being filed",
+    "hmga-1956-s6": "mother is natural guardian of daughter below five"
+   }
+  },
+  {
+   "gold": [
+    "pwdva-19",
+    "pwdva-17",
+    "bns-316",
+    "bnss-144"
+   ],
+   "id": "B-EN-06",
+   "language": "en",
+   "parallel": "B-RM-06",
+   "text": "My husband is in the Gulf. My mother-in-law locked the house and threw me and my 3-year-old daughter out. My wedding gold is with my mother-in-law, and she refuses to return it when I ask. I want to go back to the house, my gold back, and maintenance for my daughter and me.",
+   "why": {
+    "bns-316": "stridhan kept by mother-in-law and refused; no HMA proceeding",
+    "bnss-144": "maintenance for wife and 3-year-old daughter",
+    "pwdva-17": "right to reside in the shared household",
+    "pwdva-19": "residence order for mother-in-law lockout (M7 relabel)"
+   }
+  },
+  {
+   "gold": [
+    "hma-24",
+    "hma-26",
+    "pwdva-17"
+   ],
+   "id": "B-EN-07",
+   "language": "en",
+   "parallel": "B-RM-11",
+   "text": "My husband has filed a divorce case, and it is going on in the Family Court. My two children — my daughter is 8, my son is 11 — live with me. He gives no money for the house and is telling me to leave the house. I want interim maintenance, my children to stay with me, and to keep living in the house.",
+   "why": {
+    "hma-24": "interim maintenance while husband's divorce case pending",
+    "hma-26": "custody of minor children in pending HMA proceeding",
+    "pwdva-17": "right to reside in the shared household"
+   }
+  },
+  {
+   "gold": [
+    "sma-23",
+    "sma-27"
+   ],
+   "id": "B-EN-08",
+   "language": "en",
+   "parallel": "B-KN-15",
+   "text": "My husband and I married under the Special Marriage Act; we are from different religions. He fights and beats me every day and gives no money for household expenses. We have no children. I want a divorce and maintenance from him.",
+   "why": {
+    "sma-23": "maintenance of wife under Special Marriage Act",
+    "sma-27": "divorce under Special Marriage Act on cruelty"
+   }
+  }
+ ]
+}
