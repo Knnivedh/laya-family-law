@@ -1,0 +1,43 @@
+[{"stream_name":"stderr","time":6.9692603,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.96932387,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":7.918835027,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.918876942,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.918880585,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.918883014,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.547563419,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.547598552,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.547602238,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.547605683,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.704897662,"data":"REPO_ROOT: /kaggle/working\n"}
+,{"stream_name":"stderr","time":9.934767173000001,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":9.935404008999999,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":9.935431121,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":9.935446336,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":9.935450708,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":9.935456555,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":9.935460194000001,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":9.935464461,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":9.935469029,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":9.935495181,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":9.935504255,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":9.935508615,"data":"Exception encountered at \"In [2]\":\n"}
+,{"stream_name":"stderr","time":9.93551289,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":9.935517017,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":9.935521233,"data":"/tmp/ipykernel_24/4272724037.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":9.935542553,"data":"     17 \n"}
+,{"stream_name":"stderr","time":9.935546245,"data":"     18 manifest_path = REPO_ROOT / SHA_MANIFEST\n"}
+,{"stream_name":"stderr","time":9.935548733,"data":"---\u003e 19 assert manifest_path.exists(), f\"STOP — SHA manifest missing: {manifest_path}\"\n"}
+,{"stream_name":"stderr","time":9.935552008,"data":"     20 manifest = json.loads(manifest_path.read_text(encoding=\"utf-8\"))\n"}
+,{"stream_name":"stderr","time":9.935555037,"data":"     21 print(\"SHA manifest:\", manifest.get(\"generated\"), \"| local HEAD:\",\n"}
+,{"stream_name":"stderr","time":9.935557799,"data":"\n"}
+,{"stream_name":"stderr","time":9.935560125,"data":"AssertionError: STOP — SHA manifest missing: /kaggle/working/packaged_sha_manifest.json\n"}
+,{"stream_name":"stderr","time":9.935562694,"data":"\n"}
+,{"stream_name":"stderr","time":12.287389611,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":12.287437332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":12.438762491,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":12.438790016,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":13.231898193,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":13.316342141,"data":"[NbConvertApp] Writing 64482 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":15.924092954,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16.546161352,"data":"[NbConvertApp] Writing 409390 bytes to __results__.html\n"}
+]

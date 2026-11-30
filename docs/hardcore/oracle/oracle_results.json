@@ -1,0 +1,1024 @@
+{
+  "fixture": "docs/hardcore/oracle/oracle_fixture_19.jsonl (19 records)",
+  "method": "tests/recall_eval.py::predict_sections_from_stage1 -> src/laya_v7_graph.py::evaluate_stage2_v7; gold issues + flat facts; enum M/F/U mapped; negated_issues from denied issues",
+  "n": 19,
+  "exact_v3_bundled": "11/19",
+  "exact_statutory_primary": "10/19",
+  "sensitivity_full28_same_as_listed_facts": false,
+  "rows": [
+    {
+      "example": "F1-E1",
+      "id": "LAYA8-MAINT-0001",
+      "expected": [
+        "bnss-144"
+      ],
+      "got_v3_bundled": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "got_statutory_primary": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "extra_v3_bundled": [
+        "pwdva-20"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "pwdva-20"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "bnss-144": [
+          "subsistence_maintenance_bnss144"
+        ],
+        "pwdva-20": [
+          "pwdva_s20_monetary_relief"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F1-E2",
+      "id": "LAYA8-MAINT-0002",
+      "expected": [
+        "hma-13b"
+      ],
+      "got_v3_bundled": [
+        "hma-13b"
+      ],
+      "got_statutory_primary": [
+        "hma-13b"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-13b"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-13b": [
+          "mutual_consent_divorce"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F1-E3",
+      "id": "LAYA8-MAINT-0003",
+      "expected": [
+        "hma-24"
+      ],
+      "got_v3_bundled": [
+        "bnss-144",
+        "hma-24",
+        "pwdva-20"
+      ],
+      "got_statutory_primary": [
+        "bnss-144",
+        "hma-24",
+        "pwdva-20"
+      ],
+      "extra_v3_bundled": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "bnss-144",
+        "hma-24",
+        "pwdva-20"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-24": [
+          "pending_hma_interim"
+        ],
+        "bnss-144": [
+          "subsistence_maintenance_bnss144"
+        ],
+        "pwdva-20": [
+          "pwdva_s20_monetary_relief"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F2-E1",
+      "id": "LAYA8-CUST-0001",
+      "expected": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "got_v3_bundled": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "got_statutory_primary": [
+        "gwa-1890"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "gwa-1890": [
+          "standalone_guardianship_custody"
+        ],
+        "hmga-1956-s6": [
+          "v3_bundled_custody_companion"
+        ],
+        "welfare-principle": [
+          "v3_bundled_custody_companion"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F2-E2",
+      "id": "LAYA8-CUST-0002",
+      "expected": [
+        "bnss-144"
+      ],
+      "got_v3_bundled": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "got_statutory_primary": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "extra_v3_bundled": [
+        "pwdva-20"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "pwdva-20"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": false,
+      "kept_reason_codes_v3_bundled": {
+        "bnss-144": [
+          "subsistence_maintenance_bnss144"
+        ],
+        "pwdva-20": [
+          "pwdva_s20_monetary_relief"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F2-E3",
+      "id": "LAYA8-CUST-0003",
+      "expected": [
+        "gwa-1890",
+        "welfare-principle"
+      ],
+      "got_v3_bundled": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "got_statutory_primary": [
+        "gwa-1890"
+      ],
+      "extra_v3_bundled": [
+        "hmga-1956-s6"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [
+        "welfare-principle"
+      ],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "gwa-1890": [
+          "standalone_guardianship_custody"
+        ],
+        "hmga-1956-s6": [
+          "v3_bundled_custody_companion"
+        ],
+        "welfare-principle": [
+          "v3_bundled_custody_companion"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F3-E1",
+      "id": "LAYA8-DIV-0001",
+      "expected": [
+        "hma-13"
+      ],
+      "got_v3_bundled": [
+        "hma-13",
+        "pwdva-18"
+      ],
+      "got_statutory_primary": [
+        "hma-13",
+        "pwdva-18"
+      ],
+      "extra_v3_bundled": [
+        "pwdva-18"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "pwdva-18"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "hma-13",
+        "pwdva-18"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-13": [
+          "contested_divorce_asked"
+        ],
+        "pwdva-18": [
+          "protection_order_independent_pwdva18"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F3-E2",
+      "id": "LAYA8-DIV-0002",
+      "expected": [
+        "hma-24"
+      ],
+      "got_v3_bundled": [
+        "hma-24"
+      ],
+      "got_statutory_primary": [
+        "hma-24"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-24"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-24": [
+          "pending_hma_interim"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F3-E3",
+      "id": "LAYA8-DIV-0003",
+      "expected": [
+        "hma-25"
+      ],
+      "got_v3_bundled": [
+        "hma-25"
+      ],
+      "got_statutory_primary": [
+        "hma-25"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-25"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-25": [
+          "decree_or_lump_sum_settlement"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F4-E1",
+      "id": "LAYA8-RES-0001",
+      "expected": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "got_v3_bundled": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "got_statutory_primary": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "pwdva-17": [
+          "shared_household_right_pwdva17"
+        ],
+        "pwdva-19": [
+          "residence_order_pwdva19"
+        ],
+        "pwdva-18": [
+          "protection_order_independent_pwdva18"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F4-E2",
+      "id": "LAYA8-RES-0002",
+      "expected": [
+        "pwdva-18",
+        "pwdva-20"
+      ],
+      "got_v3_bundled": [
+        "bnss-144",
+        "pwdva-18",
+        "pwdva-20",
+        "pwdva-22"
+      ],
+      "got_statutory_primary": [
+        "bnss-144",
+        "pwdva-18",
+        "pwdva-20",
+        "pwdva-22"
+      ],
+      "extra_v3_bundled": [
+        "bnss-144",
+        "pwdva-22"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "bnss-144",
+        "pwdva-22"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "bnss-144",
+        "pwdva-18",
+        "pwdva-20",
+        "pwdva-22"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "bnss-144": [
+          "subsistence_maintenance_bnss144"
+        ],
+        "pwdva-20": [
+          "pwdva_s20_monetary_relief"
+        ],
+        "pwdva-18": [
+          "protection_order_independent_pwdva18"
+        ],
+        "pwdva-22": [
+          "dv_injury_compensation_pwdva22"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F4-E3",
+      "id": "LAYA8-RES-0003",
+      "expected": [
+        "pwdva-17",
+        "pwdva-18"
+      ],
+      "got_v3_bundled": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "got_statutory_primary": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "extra_v3_bundled": [
+        "pwdva-19"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [
+        "pwdva-19"
+      ],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "pwdva-17": [
+          "shared_household_right_pwdva17"
+        ],
+        "pwdva-19": [
+          "residence_order_pwdva19"
+        ],
+        "pwdva-18": [
+          "protection_order_independent_pwdva18"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F5-E1",
+      "id": "LAYA8-STR-0001",
+      "expected": [
+        "bns-316"
+      ],
+      "got_v3_bundled": [
+        "bns-316"
+      ],
+      "got_statutory_primary": [
+        "bns-316"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "bns-316"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "bns-316": [
+          "stridhan_withheld_or_disposed_criminal_trust"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F5-E2",
+      "id": "LAYA8-STR-0002",
+      "expected": [
+        "hma-27"
+      ],
+      "got_v3_bundled": [
+        "hma-27"
+      ],
+      "got_statutory_primary": [
+        "hma-27"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-27"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-27": [
+          "d2_joint_property_in_hma_proceeding"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F5-E3",
+      "id": "LAYA8-STR-0003",
+      "expected": [
+        "bns-316"
+      ],
+      "got_v3_bundled": [
+        "bns-316"
+      ],
+      "got_statutory_primary": [
+        "bns-316"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "bns-316"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "bns-316": [
+          "stridhan_withheld_or_disposed_criminal_trust"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F6-E1",
+      "id": "LAYA8-RES2-0001",
+      "expected": [
+        "hma-9"
+      ],
+      "got_v3_bundled": [
+        "hma-9"
+      ],
+      "got_statutory_primary": [
+        "hma-9"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-9"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-9": [
+          "restitution_of_conjugal_rights"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F6-E2",
+      "id": "LAYA8-RES2-0002",
+      "expected": [
+        "hma-9"
+      ],
+      "got_v3_bundled": [
+        "hma-9"
+      ],
+      "got_statutory_primary": [
+        "hma-9"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-9"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-9": [
+          "restitution_of_conjugal_rights"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F6-E3",
+      "id": "LAYA8-RES2-0003",
+      "expected": [
+        "hma-9"
+      ],
+      "got_v3_bundled": [
+        "hma-9"
+      ],
+      "got_statutory_primary": [
+        "hma-9"
+      ],
+      "extra_v3_bundled": [],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [],
+      "exact_v3_bundled": true,
+      "exact_statutory_primary": true,
+      "got_v3_bundled_full28_unknown": [
+        "hma-9"
+      ],
+      "exact_v3_bundled_full28_unknown": true,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "hma-9": [
+          "restitution_of_conjugal_rights"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    },
+    {
+      "example": "F7-E3",
+      "id": "LAYA8-ADP-0003",
+      "expected": [
+        "gwa-1890",
+        "welfare-principle"
+      ],
+      "got_v3_bundled": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "got_statutory_primary": [
+        "gwa-1890"
+      ],
+      "extra_v3_bundled": [
+        "hmga-1956-s6"
+      ],
+      "missing_v3_bundled": [],
+      "extra_statutory_primary": [],
+      "missing_statutory_primary": [
+        "welfare-principle"
+      ],
+      "exact_v3_bundled": false,
+      "exact_statutory_primary": false,
+      "got_v3_bundled_full28_unknown": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "exact_v3_bundled_full28_unknown": false,
+      "sensitivity_full28_same_as_listed": true,
+      "kept_reason_codes_v3_bundled": {
+        "gwa-1890": [
+          "standalone_guardianship_custody"
+        ],
+        "hmga-1956-s6": [
+          "v3_bundled_custody_companion"
+        ],
+        "welfare-principle": [
+          "v3_bundled_custody_companion"
+        ]
+      },
+      "gated_out_v3_bundled": [
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ]
+    }
+  ],
+  "sma_probes": [
+    {
+      "probe": "P-SMA-36 (wife, SMA registered marriage, SMA Ch V/VI proceeding pending, no independent income, interim maintenance asked)",
+      "issues": {
+        "maintenance": "requested",
+        "custody": "uncertain",
+        "residence": "uncertain",
+        "divorce": "incidental",
+        "stridhan": "uncertain",
+        "joint_property": "uncertain",
+        "violence": "uncertain",
+        "dv_compensation": "uncertain",
+        "restitution": "uncertain",
+        "birth_certificate": "uncertain",
+        "procedure": "uncertain"
+      },
+      "facts": {
+        "governing_act": "sma",
+        "marriage_registered_under_sma": "supported",
+        "sma_proceeding_pending": "supported",
+        "wife_no_independent_income": "supported",
+        "money_fact": "supported",
+        "interim_asked": "supported"
+      },
+      "kept_ids": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "sma_in_kept_ids": [],
+      "staged_dispositions": {
+        "sma-36": {
+          "status": "eligible",
+          "reason_codes": [
+            "wife_no_independent_income_in_sma_proceeding"
+          ],
+          "missing_facts": []
+        },
+        "sma-37": {
+          "status": "conditional",
+          "reason_codes": [
+            "no_sma_decree_for_permanent_alimony"
+          ],
+          "missing_facts": [
+            "sma_decree_passed"
+          ]
+        },
+        "sma-38": {
+          "status": "inapplicable",
+          "reason_codes": [
+            "custody_not_asked"
+          ],
+          "missing_facts": []
+        }
+      },
+      "all_staged_keys": [
+        "sma-36",
+        "sma-37",
+        "sma-38"
+      ]
+    },
+    {
+      "probe": "P-SMA-37 (wife, SMA marriage, SMA decree passed, permanent alimony asked)",
+      "issues": {
+        "maintenance": "requested",
+        "custody": "uncertain",
+        "residence": "uncertain",
+        "divorce": "incidental",
+        "stridhan": "uncertain",
+        "joint_property": "uncertain",
+        "violence": "uncertain",
+        "dv_compensation": "uncertain",
+        "restitution": "uncertain",
+        "birth_certificate": "uncertain",
+        "procedure": "uncertain"
+      },
+      "facts": {
+        "governing_act": "sma",
+        "marriage_registered_under_sma": "supported",
+        "sma_decree_passed": "supported",
+        "money_fact": "supported",
+        "lump_sum_settlement": "supported"
+      },
+      "kept_ids": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "sma_in_kept_ids": [],
+      "staged_dispositions": {
+        "sma-36": {
+          "status": "conditional",
+          "reason_codes": [
+            "no_sma_chapter_v_vi_proceeding"
+          ],
+          "missing_facts": [
+            "sma_proceeding_pending"
+          ]
+        },
+        "sma-37": {
+          "status": "eligible",
+          "reason_codes": [
+            "sma_decree_for_permanent_alimony"
+          ],
+          "missing_facts": []
+        },
+        "sma-38": {
+          "status": "inapplicable",
+          "reason_codes": [
+            "custody_not_asked"
+          ],
+          "missing_facts": []
+        }
+      },
+      "all_staged_keys": [
+        "sma-36",
+        "sma-37",
+        "sma-38"
+      ]
+    },
+    {
+      "probe": "P-SMA-38 (SMA marriage, SMA proceeding pending, custody of minor child asked)",
+      "issues": {
+        "maintenance": "uncertain",
+        "custody": "requested",
+        "residence": "uncertain",
+        "divorce": "uncertain",
+        "stridhan": "uncertain",
+        "joint_property": "uncertain",
+        "violence": "uncertain",
+        "dv_compensation": "uncertain",
+        "restitution": "uncertain",
+        "birth_certificate": "uncertain",
+        "procedure": "uncertain"
+      },
+      "facts": {
+        "governing_act": "sma",
+        "marriage_registered_under_sma": "supported",
+        "sma_proceeding_pending": "supported",
+        "custody_claim": "supported",
+        "minor_child": "supported"
+      },
+      "kept_ids": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "sma_in_kept_ids": [],
+      "staged_dispositions": {
+        "sma-36": {
+          "status": "inapplicable",
+          "reason_codes": [
+            "maintenance_not_asked"
+          ],
+          "missing_facts": []
+        },
+        "sma-37": {
+          "status": "inapplicable",
+          "reason_codes": [
+            "maintenance_not_asked"
+          ],
+          "missing_facts": []
+        },
+        "sma-38": {
+          "status": "eligible",
+          "reason_codes": [
+            "minor_child_in_sma_proceeding"
+          ],
+          "missing_facts": []
+        }
+      },
+      "all_staged_keys": [
+        "sma-36",
+        "sma-37",
+        "sma-38"
+      ]
+    },
+    {
+      "probe": "P-SMA-36-NOREGIME (control: same maintenance facts as P-SMA-36 but NO governing_act / SMA facts at all)",
+      "issues": {
+        "maintenance": "requested",
+        "custody": "uncertain",
+        "residence": "uncertain",
+        "divorce": "uncertain",
+        "stridhan": "uncertain",
+        "joint_property": "uncertain",
+        "violence": "uncertain",
+        "dv_compensation": "uncertain",
+        "restitution": "uncertain",
+        "birth_certificate": "uncertain",
+        "procedure": "uncertain"
+      },
+      "facts": {
+        "money_fact": "supported",
+        "wife_no_independent_income": "supported",
+        "interim_asked": "supported"
+      },
+      "kept_ids": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "sma_in_kept_ids": [],
+      "staged_dispositions": {
+        "sma-36": {
+          "status": "needs_fact",
+          "reason_codes": [
+            "governing_act_unknown"
+          ],
+          "missing_facts": [
+            "governing_act"
+          ]
+        },
+        "sma-37": {
+          "status": "needs_fact",
+          "reason_codes": [
+            "governing_act_unknown"
+          ],
+          "missing_facts": [
+            "governing_act"
+          ]
+        },
+        "sma-38": {
+          "status": "needs_fact",
+          "reason_codes": [
+            "governing_act_unknown"
+          ],
+          "missing_facts": [
+            "governing_act"
+          ]
+        }
+      },
+      "all_staged_keys": [
+        "sma-36",
+        "sma-37",
+        "sma-38"
+      ]
+    }
+  ],
+  "f8e1_supplementary_probe": {
+    "probe": "F8-E1 (supplementary, provisional)",
+    "id": "LAYA8-SUC-0001",
+    "expected_sections": [
+      "PROVISIONAL - pending Lane 1"
+    ],
+    "got_v3_bundled": [
+      "bnss-144",
+      "pwdva-20"
+    ],
+    "kept_reason_codes": {
+      "bnss-144": [
+        "subsistence_maintenance_bnss144"
+      ],
+      "pwdva-20": [
+        "pwdva_s20_monetary_relief"
+      ]
+    }
+  },
+  "corpus_oracle": {
+    "status": "NOT RUN",
+    "reason": "no data/synthetic_v8/corpus_*.jsonl files exist yet",
+    "files": []
+  }
+}

@@ -6,8 +6,8 @@
 
 ## Provenance — read this first
 
-- **All run numbers below are LOG-DERIVED, not recomputed.** Source: `~/workspace/kaggle-logs/kernel-v1.log` (5,864 lines, pulled fresh 2026-11-29 with the Kaggle CLI wrapper from submitted kernel `knnivedhbhat/notebookc0ca5cf1b2`, status COMPLETE). Every number was re-read from that log and matches the 29 Nov morning log read — **no disagreement found**.
-- **Checkpoints and result JSONs are NOT on disk locally.** The Kaggle output download to `~/workspace/kaggle-output-v1` was still in progress at write time (188 MB downloaded, `results/` not yet present). So: per-item breakdowns beyond the log's printed first-10/first-8 miss lists are **not available yet** — the Kaanoon remaining 12 misses and the Brutal silent-by-category split are unknown until the JSONs land. Nothing in this file invents them.
+- **Run numbers were first read LOG-DERIVED, then RECOMPUTED from the downloaded artifacts** (see the Addendum) — every number matches; no disagreement found anywhere. Source log: `~/workspace/kaggle-logs/kernel-v1.log` (5,864 lines, pulled fresh 2026-11-29 with the Kaggle CLI wrapper from submitted kernel `knnivedhbhat/notebookc0ca5cf1b2`, status COMPLETE).
+- **Checkpoints and result JSONs are now ON DISK locally — see the Addendum at the end of this file.** The Kaggle output download to `~/workspace/kaggle-output-v1` completed after the first draft (11 GB, exit 0). All headline numbers were recomputed from the artifacts and match the log exactly; the full per-item miss lists are in the Addendum.
 - **Corpus counts in §2 and §5 were recomputed by Muse** from `data/synthetic_v7_1/train.jsonl` + `validation.jsonl` in the working copy (branch graph-10x, head b543919). Those are the only recomputed numbers here.
 - **Never open `test-bank/sealed/*.json` beyond aggregates already logged** — that guard was kept; sealed sets were not re-run in the kernel and are not opened here.
 - **No 70% claim is made anywhere in this file.** Nothing below says the target is reachable by any fix until a real run measures it.
@@ -200,15 +200,120 @@ The single most important fact in this file: **frozen-500 99.8% and Kaanoon 21.4
 | 9 | 3-backbone smoke: mmBERT 390/1137 (34.3%), XLM-R 327/1137 (28.8%), MuRIL 172/1137 (15.1%) | kernel log |
 | 10 | Config: mmBERT-base, 1-pass pooling, max_seq_len 320, max_clauses 8, bf16, micro-batch 8 / grad-accum 2, lr 2e-5 / head-lr 1e-4, wd 0.01, warmup 0.1, patience 2, max 4 epochs, seed 42, **loss weighted_ce** (focal-CE challenger never run) | kernel log |
 | 11 | Classifier Fb: 59 Brutal (statutory_prerequisite_gate 47, hma_13_13b 12), 4 on 16-Q; rule-based Fb: 59 Brutal (all statutory_prerequisite_gate), 3 on 16-Q | kernel log |
-| 12 | Kaggle output download: in progress at write time (188 MB, `results/` not yet present) — summary JSONs not yet available for full per-item recomputation | local filesystem, 2026-11-29 ~13:00 IST |
+| 12 | Kaggle output download: COMPLETE (11 GB, exit 0) — summary JSONs recomputed in the Addendum; checkpoint SHAs verified (2k 312f3215…, 4k cf07c295…) | local filesystem, 2026-11-29 ~14:00 IST |
 
 ## Appendix C — Files and sources consulted
 
 - `~/workspace/kaggle-logs/kernel-v1.log` / `kernel-v1.txt` (fresh pull, 2026-11-29)
 - `~/workspace/laya-v71-work` (branch graph-10x, head b543919): `src/laya_v7_classifier.py` (label vocab, ISSUE_INTENTS/FACT_STATES), `src/laya_integrated.py:186/198` (thresholds loading), `docs/v72_status.md`, `docs/v72_integration_report.md`, `docs/v72_route_registry.json`, `docs/impl_phaseA_A2_oracle.md`, `docs/recall_status.md`, `data/synthetic_v7_1/{train,validation}.jsonl` (recomputed counts), `data/kaanoon_eval/` (28 eval + 16 study)
 - `~/workspace/goals/english-family-law-chatbot-retest/files/laya-graph/70-percent-plan.md` (Phase A gates A1–A8, Phase B config/gates, Phase C/D/E)
-- NOT opened: `test-bank/sealed/*.json` (guard kept); the Kaggle result JSONs (not yet downloaded).
+- NOT opened: `test-bank/sealed/*.json` (guard kept). The Kaggle result JSONs were recomputed in the Addendum.
 
 ## Single biggest blocker
 
 **#1 — the synthetic corpus.** The classifier learned template grammar (99.8% frozen) instead of real family-law language (21.4% Kaanoon). Until Phase C's diversified narratives exist and Phase D's Human-300 can measure them, no amount of retraining, threshold tuning, or graph expansion will move the real number — and there is currently no valid unseen measure to prove any improvement at all.
+
+---
+
+## Addendum — artifacts downloaded, numbers recomputed (2026-11-29 ~14:00 IST)
+
+**Status change:** the Kaggle output download completed (11 GB, exit 0) at `~/workspace/kaggle-output-v1/laya-family-law/` — cloned repo + `models/` (all three checkpoints) + `results/`. Everything below was **recomputed from the downloaded artifacts**, not from the log. Checkpoint SHAs verified against the recorded values: 2k `312f3215…b568e7` ✓, 4k `cf07c295…e7aa9` ✓.
+
+**Note on this file's own provenance:** this diagnosis was already uploaded to GitHub as `docs/post-training-diagnosis.md` (head b8b3f2f, 67 commits, 29 Nov ~13:02 IST) by another agent. This addendum is local-only unless someone pushes it — I do not push, per the task guard.
+
+### A1. Headline numbers — log vs artifact (all match, zero disagreements)
+
+| Number | Log-derived | Recomputed from artifact | Artifact |
+|---|---|---|---|
+| 2k best mean val macro-F1 | 0.6753 | **0.6753** | `models/v71-classifier-2k/train_log.jsonl` (4 epochs) |
+| 4k best mean val macro-F1 | 0.8291 | **0.8291** | `models/v71-classifier-4k/train_log.jsonl` (4 epochs) |
+| 7.5k best mean val macro-F1 | 0.9888 | **0.9888** | `models/v71-classifier/train_log.jsonl` (epoch 4; train_loss 0.3371 → 0.0311 → 0.0109 → 0.008) |
+| Classifier frozen-500 | 499/500 | **499/500**, TP/FP/FN 935/1/1, Wilson [0.9888, 0.9996] | `results/laya_v71_backtest_classifier.json` |
+| Classifier Kaanoon | 6/28 | **6/28**, TP/FP/FN 15/35/30, Wilson [0.1021, 0.3954] | same |
+| Classifier 16-Q | 8/16, rating 4.1 | **8/16**, TP/FP/FN 33/3/20, rating 4.1, court 10/16 | same |
+| Classifier Brutal | 114/230 | **114/230**, TP/FP/FN 237/54/178, Wilson [0.4316, 0.5598] | same |
+| Rule-based frozen / Kaanoon / 16-Q / Brutal | 258 / 14/28 / 14/16 / 215/230 | **258/500, 14/28, 14/16, 215/230** (Brutal TP/FP/FN 387/0/28) | `results/laya_v71_backtest_rule_based.json` |
+
+Also confirmed from `train_log.jsonl`: clause_fact macro-F1 stays **0.5 at all 4 epochs** (the two zero-F1 clause-fact classes never learn — see §#6 in the main text). The 7.5k epoch-4 per-head macros (issue 0.9871, fact 0.9905) match the log.
+
+### A2. Kaanoon — full miss list (all 22, recomputed from the JSON rows)
+
+Per-cluster (classifier): custody **0/5**, eviction **0/3**, maintenance **1/5**, divorce **1/5**, restitution **1/4**, joint_property **1/2**, stridhan **1/2**, violence **1/2**. Total 6/28.
+
+| ID | Predicted | Expected | Note |
+|---|---|---|---|
+| KAN-E01 | *(silent)* | hma-26, hmga-1956-s6, welfare-principle | custody |
+| KAN-E02 | bnss-144, gwa-1890, hmga-1956-s6, pwdva-20, welfare-principle | gwa-1890, hmga-1956-s6, pwdva-18, welfare-principle | missed pwdva-18, extra bnss-144+pwdva-20 |
+| KAN-E03 | *(silent)* | gwa-1890, hmga-1956-s6, pwdva-18, welfare-principle | custody |
+| KAN-E05 | bnss-144, gwa-1890, hmga-1956-s6, pwdva-20, welfare-principle | gwa-1890, hmga-1956-s6, welfare-principle | extra default pair |
+| KAN-E06 | *(silent)* | gwa-1890, hmga-1956-s6, welfare-principle | custody |
+| KAN-E07 | bnss-144, pwdva-20 | hma-13 | default pair instead of divorce |
+| KAN-E09 | bnss-144, pwdva-20 | bnss-144 | extra pwdva-20 |
+| KAN-E10 | bnss-144 | *(empty — no section applies)* | over-fire on empty-expected |
+| KAN-E11 | bnss-144, pwdva-20 | *(empty)* | over-fire on empty-expected |
+| KAN-E12 | bnss-144, gwa-1890, hmga-1956-s6, pwdva-20, welfare-principle | gwa-1890, hma-13, hmga-1956-s6, welfare-principle | missed hma-13 |
+| KAN-E13 | bnss-144, pwdva-20 | hma-13b, hma-25 | mutual-consent divorce missed entirely |
+| KAN-E14 | bnss-144, pwdva-20 | hma-13b, hma-25 | same as E13 |
+| KAN-E16 | gwa-1890, hmga-1956-s6, welfare-principle | *(empty)* | over-fire (custody triple) on empty-expected |
+| KAN-E18 | bnss-144, pwdva-20 | bns-316 | Stridhan missed, default pair instead |
+| KAN-E19 | bnss-144, hma-9, pwdva-20 | *(empty)* | over-fire on empty-expected |
+| KAN-E20 | bnss-144, pwdva-20 | hma-13 | default pair instead of divorce |
+| KAN-E21 | bnss-144, pwdva-20 | *(empty)* | over-fire on empty-expected |
+| KAN-E22 | *(silent)* | gwa-1890, hma-9, hmga-1956-s6, welfare-principle | restitution/custody |
+| KAN-E23 | bnss-144, pwdva-20 | hma-9 | default pair instead of hma-9 |
+| KAN-E24 | *(silent)* | gwa-1890, hma-9, hmga-1956-s6, welfare-principle | restitution/custody |
+| KAN-E26 | bnss-144, pwdva-20 | hma-13b | default pair instead of mutual-consent divorce |
+| KAN-E29 | bnss-144, pwdva-18, pwdva-20 | hma-13 | default pair instead of divorce |
+
+**New findings from the full list:**
+- **Top extra sections:** bnss-144 (15 of 22 misses), pwdva-20 (15) — the default pair is the single biggest error source on real questions.
+- **Top missing sections:** hmga-1956-s6 (5), welfare-principle (5), gwa-1890 (4), hma-13 (4), hma-13b (3), hma-9 (3), pwdva-18 (2), hma-25 (2). The custody triple + divorce dominate the misses.
+- **5 empty-expected items** (E10, E11, E16, E19, E21 — the correct answer is no section): the classifier over-fires on **all 5**; rule-based gets 2/5 right (E11, E16 with empty predictions) and misses E10 (bnss-144), E19 (hma-13), E21 (pwdva-17/18/19). So the classifier's Kaanoon deficit vs rule-based (6 vs 14) includes 5 items where it invents sections for questions that have none.
+- **Silent 5:** E01, E03, E06, E22, E24 — every one expects the custody triple (gwa-1890 + hmga-1956-s6 + welfare-principle).
+- Failure tags (JSON): silent 5, missing_and_extra 10, extra_only 2, empty_expected_nonempty_pred 5, exact 6.
+
+### A3. Brutal — silent-by-category, full table (recomputed from the JSON rows)
+
+Classifier silent, total **53**: C1 multi-issue **12** (B-002, B-006, B-008, B-010, B-012, B-014, B-015, B-021, B-023, B-026, B-028, B-030); C5 custody vs residence **7** (B-091, B-092, B-098, B-099, B-100, B-104, B-105); C3 Stridhan vs maintenance **5** (B-055, B-056, B-057, B-060, B-063); C9 incidental money/gold **5** (B-155, B-158, B-159, B-160, B-162); C7 negation/contrast **4** (B-130, B-133, B-136, B-137); C11 court/forum traps **4** (B-186, B-189, B-192, B-193); C2 **3** (B-033, B-040, B-047); C4 **3** (B-071, B-074, B-088); C6 **3** (B-112, B-125, B-126); C14 **3** (B-222, B-226, B-227); C13 **2** (B-214, B-215); C8 **1** (B-151); C12 **1** (B-200).
+
+Rule-based silent, total **15**: **all 15 in C13 (Kannada)** — confirming the main text: rule-based Brutal fails only on Kannada.
+
+Classifier misses by category (total 116): C1 25, C3 12, C6 10, C7 10, C5 9, C8 8, C9 8, C14 8, C11 7, C12 6, C2 5, C4 5, C13 3.
+
+**Top false-negative sections (classifier, Brutal):** bnss-144 (24), pwdva-20 (23), pwdva-18 (22), bns-316 (20), pwdva-19 (18), pwdva-17 (18), gwa-1890 (17), hma-13 (12), hma-27 (7), hma-24 (5), hma-13b (4), hma-25 (4).
+**Top false-positive sections (classifier, Brutal):** pwdva-20 (21), bnss-144 (14), bns-316 (7), gwa-1890 (4), hma-13 (3).
+
+**New insight — the maintenance-pair paradox:** on Brutal the classifier UNDER-fires bnss-144/pwdva-20 (top false negatives, 24/23) while on Kaanoon it OVER-fires them (top extras, 15/15). It has no reliable signal for the maintenance pair — it guesses both ways depending on the question. This is the single most targetable failure signature for Phase C data: minimal pairs where maintenance is vs is not the answer.
+
+**§3.2 bar, row by row (from the JSON):** exact_ge_200 **N** (114), micro_f1_ge_0.95 **N** (0.6714), court_ge_200 **N** (162/230), esc_bool_ge_200 **Y** (218/230), silent_0 **N** (53), per_cat_min_ge_0.75 **N** (0.1667), errors_0 **Y**, fp_prose_0 **Y** — pass **False**.
+
+**16-Q Fb rows (from the JSON):** H1 (1), H2 (1), H5 (2) — total Fb 4, court 10/16. **Validation single miss confirmed:** SYN-VA-0105, kn_roman, hn_c cluster (45/46 — the only non-perfect cluster; per-language en 235/235, kn 153/153, kn_roman 111/112).
+
+### A4. Calibration — confirmed from the artifact, stronger than the log suggested
+
+`models/v71-classifier/best/thresholds.json`, `oof` block: n=7,500, exact=7,495, exact_rate=0.9993, micro_p=0.9997, micro_r=1.0. Kappas compared: 50 → 7,495 exact; 150 → 7,493; 300 → 7,493. **Calibration moved exact by 2 records out of 7,500.** (My direct comparison of `oof-preds.jsonl` gold vs pred dicts returned 0/7,500 — a format artifact: gold stores label strings, pred stores probability dicts. The thresholds.json `oof` block is the calibration script's own record and is authoritative; the near-vacuous conclusion stands and is, if anything, stronger.)
+
+### A5. Issue #9 RESOLVED — the MuRIL claim is the hybrid auto mode, not pure MuRIL
+
+The downloaded artifacts contain the other agent's run: `results/laya_v71_muril_auto.json`, `results/grouped_dev_auto.json`, `results/v71-muril-10x-report.md` (local Windows run, paths `C:\Users\LOQ\...`, git_head 2488d84, **git_dirty=true** — not independently re-executed here, and not a Kaggle/CI run).
+
+| System | Frozen-500 | Kaanoon-28 | 16-Q | Brutal-230 | Grouped dev (n=498, group-disjoint) |
+|---|---|---|---|---|---|
+| Pure mmBERT classifier (Kaggle) | 499/500 | 6/28 | 8/16 | 114/230 | — |
+| Pure MuRIL classifier (Windows) | 493/500 | — (not reported separately) | 10/16 | 129/230 | 374/498 (75.1%) |
+| Rule-based | 258/500 | 14/28 | 14/16 | 215/230 | 314/498 (63.1%) |
+| **Hybrid auto** (MuRIL + rule-based fallback) | 466/500 | **14/28** (TP/FP/FN identical to rule-based) | 14/16 | **227/230** | **418/498 (83.9%)** |
+
+- Auto mode definition (verified in `src/laya_integrated.py`): `auto` uses the classifier when a checkpoint exists and **falls back to rule-based**, never failing; `_auto_stage1` is "hybrid grounded-evidence + multilingual MuRIL extraction".
+- Auto Brutal (from the JSON): per_cat all 100% except C13 13/16; per_cat_min 0.8125 (≥0.75 ✓); court 228/230; esc_kinds_strict 164/230; only **3 misses** — B-206 (silent, expected bnss-144+pwdva-20), B-215 (missed bnss-144+pwdva-20), B-216 (missed hma-13). It fails §3.2 only on silent_0 (1 silent, B-206).
+- Auto grouped_dev per-language: EN 215/239 (90.0%), KN 102/131 (77.9%), kn_roman 101/128 (78.9%) — the best disjoint-synthetic number in the project, but still synthetic, not real questions.
+- **Correction to the main text's §#9:** pure MuRIL (129/230 Brutal, 10/16) is actually slightly *better* than pure mmBERT (114/230, 8/16) on the real sets. The 2k smoke benchmark's "MuRIL weakest" verdict does not transfer to the full-data models — the backbone question is **unsettled at full data**, not settled for mmBERT. The smoke test remains valid for what it was (equal-footing 2k comparison).
+- **What this does NOT change:** the auto mode's Kaanoon is identical to rule-based (14/28) — the best real-text evidence for ANY mode is still 50%, and the 70% target remains unreached. The auto mode is the best measured system on Brutal and on the disjoint synthetic set, and it is the system to beat — but it needs an independent re-run on a clean tree before it can be claimed as the live system.
+
+### A6. What the addendum changes in the main text
+
+- The "log-only" caveat is lifted for all backtest numbers and training F1s (A1). The headline verdict is unchanged — every recomputed number confirms it.
+- Issue #3's open items are closed: the Kaanoon remaining 12 misses and the Brutal silent-by-category split are now known (A2, A3).
+- Issue #5's calibration claim is strengthened (A4): 2 records out of 7,500.
+- Issue #9 is resolved and partly corrected (A5): the 227/230 is hybrid auto, not pure MuRIL; pure MuRIL slightly beats pure mmBERT at full data; the backbone is unsettled.
+- New sub-finding (A3): the maintenance-pair paradox — bnss-144/pwdva-20 are simultaneously the top false negatives (Brutal) and top false positives (Kaanoon). Phase C minimal pairs should target this pair first.
