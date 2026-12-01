@@ -89,9 +89,12 @@ BASE_FACTS = {
 
 class TestKannadaCoverage(unittest.TestCase):
     def test_67_sections_9_kinds(self):
-        self.assertEqual(len(KNOWN_SECTIONS_KN), 67)
+        from laya_prose_v2 import KNOWN_SECTIONS
+        # KN coverage must track the EN inventory (incl. graph v4.5 ids),
+        # not a hardcoded count.
+        self.assertEqual(len(KNOWN_SECTIONS_KN), len(KNOWN_SECTIONS))
         self.assertEqual(len(KNOWN_ESCALATION_KINDS_KN), 9)
-        self.assertEqual(len(TEMPLATE_COVERAGE_KN), 67)
+        self.assertEqual(len(TEMPLATE_COVERAGE_KN), len(KNOWN_SECTIONS_KN))
         self.assertTrue(all("DRAFT" in v and "P2.1" in v for v in TEMPLATE_COVERAGE_KN.values()))
         self.assertIn("DRAFT", DRAFT_STATUS)
         self.assertIn("P2.1", DRAFT_STATUS)
@@ -168,7 +171,7 @@ class TestKannadaSelfTest(unittest.TestCase):
         self.assertEqual(summary["fp_total"], 0)
         self.assertEqual(summary["quality_flags_total"], 0)
         self.assertEqual(summary["question_marks_total"], 0)
-        self.assertEqual(summary["sections_rendered"], 67)
+        self.assertEqual(summary["sections_rendered"], len(KNOWN_SECTIONS_KN))
 
 
 if __name__ == "__main__":

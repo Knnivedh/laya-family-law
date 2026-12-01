@@ -33,6 +33,7 @@ from .laya_v72_integration import (
     judicial_separation_facts,
 )
 from .laya_v72_safety import evaluate_safety
+from .laya_v7_rules_registry import build_rule_trace_entry
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 GRAPH_V4_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.json"
@@ -779,7 +780,10 @@ def evaluate_stage2_v7(
 
     negated = facts["negated_issues"]
     in_scope = not is_denied(facts, "in_scope")
+    dom_rel_present = "domestic_relationship" in facts
+    dom_rel_denied = is_denied(facts, "domestic_relationship")
     dom_rel = proved_true(facts, "domestic_relationship", default=True)
+    dom_rel_unknown = dom_rel_present and (not dom_rel) and (not dom_rel_denied)
     sex = _as_str(facts, "claimant_sex", "unknown").lower()
     role = _as_str(facts, "claimant_role", "unknown").lower()
 
@@ -825,6 +829,26 @@ def evaluate_stage2_v7(
     kept_stat: list[str] = []
     gated_out: list[str] = []
     applied_principles: list[str] = []
+    rule_trace: list[dict[str, Any]] = []
+
+    def _record_trace(
+        sec_id: str | None,
+        status: str,
+        reason: str,
+        missing: list[str] | None = None,
+        *,
+        rule_id: str | None = None,
+    ) -> None:
+        rule_trace.append(
+            build_rule_trace_entry(
+                sec_id,
+                status,
+                reason,
+                facts,
+                rule_id=rule_id,
+                missing_facts=missing,
+            )
+        )
 
     def _add_disp(sec_id: str, status: str, reason: str, missing: list[str] | None = None, principles: list[str] | None = None) -> None:
         forum, auth = SECTION_FORUM_AUTHORITY.get(sec_id, (None, None))
@@ -837,6 +861,7 @@ def evaluate_stage2_v7(
             forum_authority=auth if status == "eligible" else None,
             applied_principles=principles or [],
         )
+        _record_trace(sec_id, status, reason, missing)
         if status == "eligible" and sec_id not in kept_stat:
             kept_stat.append(sec_id)
 
@@ -853,6 +878,12 @@ def evaluate_stage2_v7(
         escalations: list[dict[str, str]] = []
         if urgent_safety or proved_true(facts, "child_safety_risk"):
             escalations.append({"kind": "safety", "text": "Safety risk indicated — escalate urgently for protection and safety help."})
+        _record_trace(
+            None,
+            "escalate" if escalations else "inapplicable",
+            "out_of_scope",
+            rule_id="oos_in_scope_denied",
+        )
         return {
             "in_scope": False,
             "kept_ids": [],
@@ -867,6 +898,7 @@ def evaluate_stage2_v7(
             "court_source": court_source,
             "escalations_typed": escalations,
             "escalation_kinds": [e["kind"] for e in escalations],
+            "rule_trace": rule_trace,
             "facts": facts,
         }
 
@@ -1041,9 +1073,14 @@ def evaluate_stage2_v7(
     if _dr_guard is not None and "bnss-144" in kept_stat:
         kept_stat.remove("bnss-144")
         dispositions["bnss-144"] = _dr_guard
+        _dr_reason = _dr_guard.reason_codes[0] if _dr_guard.reason_codes else "disclosure/election required"
+        _record_trace(
+            "bnss-144", _dr_guard.status, _dr_reason,
+            _dr_guard.missing_facts, rule_id="maint_v72_double_recovery_and_dates",
+        )
         gated_out.append(
             "bnss-144: gated (v72 double-recovery guard — "
-            f"{_dr_guard.reason_codes[0] if _dr_guard.reason_codes else 'disclosure/election required'})"
+            f"{_dr_reason})"
         )
     elif (
         _dr_guard is None
@@ -1106,12 +1143,20 @@ def evaluate_stage2_v7(
             ):
                 kept_stat.remove("bnss-144")
                 dispositions["bnss-144"] = _dd
+                _record_trace(
+                    "bnss-144", _dd.status, _dreason,
+                    _dd.missing_facts, rule_id="maint_v72_double_recovery_and_dates",
+                )
                 gated_out.append(f"bnss-144: gated (v72 dates — {_dreason})")
             elif (
                 _dd.section_id == "bns-316"
                 and _dreason == "offence_saved_bns358_ipc_continues"
             ):
                 dispositions.setdefault("bns-316", _dd)
+                _record_trace(
+                    "bns-316", _dd.status, _dreason,
+                    _dd.missing_facts, rule_id="maint_v72_double_recovery_and_dates",
+                )
 
     # --- 1b. Post-order enforcement sub-routes (v4.1: bnss-144-3 / bnss-146) ---
     # R-LANE08: before this lane, evaluate_stage2_v7 had NO disposition for
@@ -1351,6 +1396,10 @@ def evaluate_stage2_v7(
             _add_disp("pwdva-17", "eligible", "shared_household_right_pwdva17")
             if res_claim:
                 _add_disp("pwdva-19", "eligible", "residence_order_pwdva19")
+        elif dom_rel_unknown and (sex != "male"):
+            _add_disp("pwdva-17", "needs_fact", "domestic_relationship_unknown", ["domestic_relationship"])
+            if res_claim:
+                _add_disp("pwdva-19", "needs_fact", "domestic_relationship_unknown", ["domestic_relationship"])
         else:
             _add_disp("pwdva-17", "inapplicable", "pwdva_s2a_eligibility_failed")
             if res_claim:
@@ -1373,32 +1422,36 @@ def evaluate_stage2_v7(
     # claim only, no violence) still yields pwdva-17/19 only, no
     # pwdva-18, no safety escalation. The distinguishing fact is
     # violence, not the residence-only wording.
-    protection_trigger = (violence or coercive_lockout or stay_eviction_press) \
+    prot_asked = proved_true(facts, "protection_asked")
+    _prot_raw = facts.get("protection_asked")
+    prot_explicit_denial = (
+        (isinstance(_prot_raw, FactEvidence) and _prot_raw.status == "denied" and _prot_raw.source == "explicit_denial")
+        or (isinstance(_prot_raw, dict) and _prot_raw.get("status") == "denied" and _prot_raw.get("source") == "explicit_denial")
+    )
+    harm_signal = (
+        proved_true(facts, "harm_physical")
+        or proved_true(facts, "harm_sexual")
+        or proved_true(facts, "harm_verbal_emotional")
+        or proved_true(facts, "harm_economic")
+        or proved_true(facts, "domestic_violence_prima_facie")
+        or proved_true(facts, "urgent_safety_risk")
+    )
+    protection_trigger = (violence or coercive_lockout or stay_eviction_press or (prot_asked and harm_signal)) \
         and not (explicit_res_only and not violence)
-    # V4.3 (Lane F4, PG-2 M5): the pwdva-18 meaning requires an application
-    # under s.12 before the Magistrate AND prima facie satisfaction that
-    # domestic violence has taken place or is likely. The v4.2 code fired
-    # it on stated violence alone. The gate requires a protection-seeking
-    # signal in the 28-key vocab — a coercive lockout, stay-under-eviction
-    # pressure, a DV-injury-compensation ask, a residence claim, or an
-    # urgent-safety risk (imminent danger, e.g. a death threat today:
-    # s.18's "likely to take place" limb) — all of which entail seeking
-    # the Magistrate's protection. No dedicated protection_asked /
-    # s.12-application fact key exists, so this is the observable proxy;
-    # threat-only cases without any of these signals remain a known gap
-    # (filed in docs/hardcore/pg2-v43-change-log.md §6).
-    # The kept-case reason code keeps its historical name
-    # ("protection_order_independent_pwdva18") for stability; it is no
-    # longer independent of a protection signal.
     protection_signal = (coercive_lockout or stay_eviction_press or dv_comp
-                         or res_claim or proved_true(facts, "urgent_safety_risk"))
+                         or res_claim or prot_asked or proved_true(facts, "urgent_safety_risk"))
     if (_wanted("violence") or protection_trigger) and protection_trigger and ("violence" not in negated) and not proved_true(facts, "violence_negated"):
         if pwdva_eligible:
-            if protection_signal:
+            if prot_explicit_denial and not prot_asked:
+                _add_disp("pwdva-18", "inapplicable", "pwdva_18_explicitly_denied")
+                gated_out.append("pwdva-18: gated (explicitly declined protection order)")
+            elif protection_signal:
                 _add_disp("pwdva-18", "eligible", "protection_order_independent_pwdva18")
             else:
                 _add_disp("pwdva-18", "inapplicable", "pwdva_18_gated_no_protection_ask")
                 gated_out.append("pwdva-18: gated (v4.3 — stated violence, no protection ask / s.12 signal)")
+        elif dom_rel_unknown and (sex != "male"):
+            _add_disp("pwdva-18", "needs_fact", "domestic_relationship_unknown", ["domestic_relationship"])
         else:
             _add_disp("pwdva-18", "inapplicable", "pwdva_s2a_eligibility_failed")
             gated_out.append("pwdva-18: gated (PWDVA s.2(a) claimant/domestic check)")
@@ -1406,6 +1459,8 @@ def evaluate_stage2_v7(
     if (_wanted("dv_compensation") or dv_comp) and violence and dv_comp and ("violence" not in negated):
         if pwdva_eligible:
             _add_disp("pwdva-22", "eligible", "dv_injury_compensation_pwdva22")
+        elif dom_rel_unknown and (sex != "male"):
+            _add_disp("pwdva-22", "needs_fact", "domestic_relationship_unknown", ["domestic_relationship"])
         else:
             _add_disp("pwdva-22", "inapplicable", "pwdva_s2a_eligibility_failed")
 
@@ -1427,6 +1482,7 @@ def evaluate_stage2_v7(
             and "pwdva-18" in kept_stat):
         kept_stat.remove("pwdva-18")
         dispositions["pwdva-18"] = _p18
+        _record_trace("pwdva-18", _p18.status, _p18.reason_codes[0], _p18.missing_facts, rule_id="pwdva_18_protection_order")
         gated_out.append("pwdva-18: gated (v72 safety — harm denied, no current risk)")
     for _sec in ("pwdva-17", "pwdva-19"):
         _d = _v72_safety_disp.get(_sec)
@@ -1436,6 +1492,7 @@ def evaluate_stage2_v7(
                 and _sec in kept_stat):
             kept_stat.remove(_sec)
             dispositions[_sec] = _d
+            _record_trace(_sec, _d.status, _d.reason_codes[0], _d.missing_facts)
             gated_out.append(f"{_sec}: gated (v72 safety — former shared household, legal review)")
     _v72_safety_guidance = _v72_safety.safety.level.value in ("urgent", "guidance")
 
@@ -1461,6 +1518,19 @@ def evaluate_stage2_v7(
         # inflate Fb; they stay visible in result["v72"]["dispositions"].
         if _disp.status in ("eligible", "conditional"):
             dispositions[_sec] = _disp
+            _record_trace(
+                _sec,
+                _disp.status,
+                _disp.reason_codes[0] if _disp.reason_codes else "v72_route",
+                _disp.missing_facts,
+            )
+    if any(g.startswith("pwdva-23:") for g in _v72["gated_out"]):
+        _record_trace(
+            "pwdva-23",
+            "inapplicable",
+            "v44_pwdva23_suppressed_no_corpus_expectation",
+            rule_id="v72_routes_extension",
+        )
     for _sec in _v72["kept_ids"]:
         if _sec not in kept_stat:
             kept_stat.append(_sec)
@@ -1481,11 +1551,19 @@ def evaluate_stage2_v7(
                     # hmga_applicable (see hmga_companion_allowed).
                     _hmga_allowed, _hmga_disp = hmga_companion_allowed(facts)
                     if not _hmga_allowed:
+                        _hmga_reason = _hmga_disp.get("reason_codes", ["hmga_gate_inapplicable"])[0] if _hmga_disp.get("reason_codes") else "hmga_gate_inapplicable"
                         dispositions["hmga-1956-s6"] = RemedyDisposition(
                             section_id="hmga-1956-s6",
                             status="inapplicable",
                             reason_codes=_hmga_disp.get("reason_codes") or ["hmga_gate_inapplicable"],
                             missing_facts=_hmga_disp.get("missing_facts") or [],
+                        )
+                        _record_trace(
+                            "hmga-1956-s6",
+                            "inapplicable",
+                            _hmga_reason,
+                            _hmga_disp.get("missing_facts") or [],
+                            rule_id="custody_companions_hmga_welfare",
                         )
                         gated_out.append(
                             "hmga-1956-s6: gated (v72 HMGA gate — "
@@ -1541,6 +1619,7 @@ def evaluate_stage2_v7(
         "court_source": court_source,
         "escalations_typed": escalations,
         "escalation_kinds": [e["kind"] for e in escalations],
+        "rule_trace": rule_trace,
         "facts": facts,
         # v7.2 diagnostics (coordinator integration): new-route
         # dispositions, gap/handoff records, safety assessment and the

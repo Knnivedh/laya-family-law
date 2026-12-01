@@ -268,6 +268,23 @@ class V7RulesTests(unittest.TestCase):
 
 
 class V7EvidenceAnchorTests(unittest.TestCase):
+    def test_divorce_filing_as_context_is_distinct_from_a_divorce_request(self):
+        from src.laya_v7_evidence import extract_grounded_v7
+
+        question = (
+            "My wife lives in my flat. I have not filed for divorce. "
+            "Can I ask her to leave after filing for divorce?"
+        )
+        self.assertFalse(proved_true(extract_grounded_v7(question)["facts"], "divorce_asked"))
+        mixed = question + " I also want to file for divorce now."
+        facts = extract_grounded_v7(mixed)["facts"]
+        self.assertTrue(proved_true(facts, "divorce_asked"))
+        span = facts["divorce_asked"].span
+        self.assertIsNotNone(span)
+        self.assertEqual(span.text, "file for divorce")
+        self.assertEqual(mixed[span.start:span.end], span.text)
+        self.assertGreater(span.start, len(question))
+
     """Lane 03 (recall swarm, C4): regression tests for the hardened
     evidence anchors in src/laya_v7_evidence.py. Fact-level checks use
     extract_grounded_v7 directly; a few end-to-end checks use assess_v7
@@ -489,6 +506,196 @@ class V7EvidenceAnchorTests(unittest.TestCase):
             mode="evidence",
         )
         self.assertEqual(set(r["kept_ids"]), {"bnss-144"})
+
+    def test_interim_request_scope(self):
+        from src.laya_v7 import assess_v7
+
+        for text, expected in (
+            (
+                "My divorce case has been going on for a year and I have no income. "
+                "Can I get monthly money while the case is pending?",
+                {"hma-24"},
+            ),
+            (
+                "I am a wife. My Hindu Marriage Act divorce case is pending. I only want interim maintenance "
+                "in the divorce case, but I also need monthly support because my husband stopped paying me.",
+                {"bnss-144", "hma-24"},
+            ),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(set(assess_v7(text, mode="evidence")["kept_statutory_ids"]), expected)
+
+    def test_tenants_eviction_is_separate_from_speakers_protection_request(self):
+        from src.laya_v7 import assess_v7
+
+        result = assess_v7(
+            "Our tenant has an eviction notice. My husband threatened to hurt me, and I need a protection order.",
+            mode="evidence",
+        )
+        self.assertEqual(result["kept_statutory_ids"], ["pwdva-18"])
+        self.assertIn("safety", result["escalation_kinds"])
+
+    def test_divorce_request_survives_spouses_refused_consent(self):
+        from src.laya_v7 import assess_v7
+
+        result = assess_v7(
+            "My spouse and I have lived apart for a year. He is not agreeing on mutual divorce. "
+            "Can I file and ask for divorce or judicial separation?",
+            mode="evidence",
+        )
+        self.assertEqual(result["kept_statutory_ids"], ["hma-13"])
+
+    def test_custody_procedure_confusion_does_not_retract_request(self):
+        from src.laya_v7 import assess_v7
+
+        result = assess_v7(
+            "I need custody, but I am confused about custody procedure. I want custody of my son.",
+            mode="evidence",
+        )
+        self.assertIn("gwa-1890", result["kept_statutory_ids"])
+
+    def test_hybrid_preserves_grounded_conflicting_custody_intent(self):
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from src import laya_integrated
+
+        with patch.object(laya_integrated, "_predict_classifier", side_effect=AssertionError("grounded conflict overridden")):
+            issues, facts, _ = laya_integrated._auto_stage1(
+                "I want custody. Actually, no. I cannot decide.", "en", Path("unused"),
+            )
+        self.assertEqual(facts["custody_claim"].status, "conflicting")
+        self.assertEqual(issues["custody"].intent, "uncertain")
+
+    def test_first_person_threat_survives_background_and_followup_questions(self):
+        from src.laya_v7 import assess_v7
+
+        for text in (
+            "My sister's husband refuses to pay her maintenance. He is threatening to kill me tonight. I need protection.",
+            "My sister's husband is armed and says he will kill me tonight. I need a court order to protect me.",
+            "My husband is threatening to kill me tonight, so what if he comes back now?",
+        ):
+            with self.subTest(text=text):
+                self.assertIn("safety", assess_v7(text, mode="evidence")["escalation_kinds"])
+        hypothetical = "What if my husband threatens to kill me one day?"
+        self.assertNotIn("safety", assess_v7(hypothetical, mode="evidence")["escalation_kinds"])
+
+    def test_english_conflicts_procedure_incidental_and_kaanoon_guards(self):
+        from src.laya_v7 import assess_v7
+        from src.laya_v7_evidence import extract_grounded_v7
+
+        # Conflicted custody/maintenance/residence yield conflicting status and do not mint routes.
+        for txt, fact_key in (
+            (
+                "I want custody of my son. Actually, no, let my husband keep our son with him. I cannot decide what is best.",
+                "custody_claim",
+            ),
+            (
+                "One moment I want monthly support, the next moment I feel I should not take any money from him. I am confused about what to ask for.",
+                "money_fact",
+            ),
+            (
+                "One moment I want to stay in my home, the next moment I want to move out. I am confused about the house.",
+                "residence_claim",
+            ),
+        ):
+            with self.subTest(txt=txt):
+                ev = extract_grounded_v7(txt)
+                self.assertEqual(ev["facts"][fact_key].status, "conflicting")
+                self.assertEqual(assess_v7(txt, mode="evidence")["kept_statutory_ids"], [])
+
+        # Mixed custody conflict + unambiguous maintenance still keeps bnss-144 only.
+        mixed_txt = (
+            "One moment I feel my son belongs with me, then I wonder whether my son should stay with the father. "
+            "I am confused about custody. My husband earns thirty thousand rupees a month but sends me nothing for food and rent."
+        )
+        mixed_ev = extract_grounded_v7(mixed_txt)
+        self.assertEqual(mixed_ev["facts"]["custody_claim"].status, "conflicting")
+        self.assertEqual(assess_v7(mixed_txt, mode="evidence")["kept_statutory_ids"], ["bnss-144"])
+
+        # Procedure-only maintenance & third-party mother-in-law stories emit no substantive maintenance route.
+        for proc_or_3p in (
+            "What papers do I need to file a case for maintenance? I want to know which documents to carry to court.",
+            "How much does it cost to file a case in court? Do I have to pay any court fees for a maintenance case?",
+            "My mother-in-law is not treated well by her son and daughter-in-law. She gets no money for food or medicines. What help can she get?",
+        ):
+            with self.subTest(q=proc_or_3p):
+                self.assertEqual(assess_v7(proc_or_3p, mode="evidence")["kept_statutory_ids"], [])
+
+        # Incidental negative birth certificate and agreed settlement guards.
+        self.assertEqual(
+            assess_v7(
+                "My daughter has no birth certificate yet, but that is not my question today. "
+                "I only want to ask about maintenance for my daughter.",
+                mode="evidence",
+            )["kept_statutory_ids"],
+            ["bnss-144"],
+        )
+        self.assertEqual(
+            assess_v7(
+                "My husband and I both agree to end the marriage, and we have agreed on maintenance and our son's custody. "
+                "We want a mutual consent divorce.",
+                mode="evidence",
+            )["kept_statutory_ids"],
+            ["hma-13b"],
+        )
+        self.assertEqual(
+            set(assess_v7(
+                "My divorce case is already pending in the Family Court. I need money to live on while the case goes on.",
+                mode="evidence",
+            )["kept_statutory_ids"]),
+            {"bnss-144", "hma-24"},
+        )
+        # Minor speaker <=12 asking education support is not claiming child custody.
+        self.assertEqual(
+            assess_v7(
+                "I am a 4-year-old child, and my father gives nothing for my studies. I need maintenance for my education. "
+                "Which court should I go to for maintenance and my child's custody?",
+                mode="evidence",
+            )["kept_statutory_ids"],
+            ["bnss-144"],
+        )
+        # Historical empty threat followed by "nothing happened after that".
+        self.assertEqual(
+            assess_v7(
+                "Two years ago my husband threatened to throw me out of the house, but nothing happened after that. "
+                "I only want to know about getting a divorce now.",
+                mode="evidence",
+            )["kept_statutory_ids"],
+            ["hma-13"],
+        )
+        # Husband-side cruelty + eviction question should not receive PWDVA sections; landlord suit is OOS.
+        husband_r = assess_v7(
+            "I am married since last 10 yrs and living in a company provided residence. "
+            "I am planning for divorce on ground of mental cruelty caused by her due to her adulterous behaviour. "
+            "After filing of divorce can i force her to evict the house?",
+            mode="evidence",
+        )
+        self.assertEqual(husband_r["kept_statutory_ids"], ["hma-13"])
+        self.assertEqual(
+            assess_v7(
+                "Rent agreement expired and we served notice. Our tenant (husband) left and his wife lives in our flat "
+                "while their divorce case is ongoing. What are our chances of getting our flat fast by filing eviction suit?",
+                mode="evidence",
+            )["kept_statutory_ids"],
+            [],
+        )
+        # Mother custody questions and husband typo-laden child/wife recovery asks.
+        companions = {"hmga-1956-s6", "welfare-principle"}
+        e02 = assess_v7(
+            "Q1- How can i ensure that kids remain together and with mother? "
+            "Q2 - Can he forcefully take away kids either from my rented place or school? "
+            "If yes, what are my legal options to get kids?",
+            mode="evidence",
+        )["kept_statutory_ids"]
+        self.assertEqual(set(e02) - companions, {"gwa-1890"})
+        for rest_cust in (
+            "My father inlaw had forcefully taken my wfe to his home.incase i bring back her and my 9monthold child back to my home bysome way.wht i can do to get thm back safely and in less time",
+            "If i filed habeous writ against inlaws and they through some mediator are askng me to come to their home and take away my wfe and Child. Shall i go and brng her back?",
+        ):
+            with self.subTest(txt=rest_cust):
+                kept = set(assess_v7(rest_cust, mode="evidence")["kept_statutory_ids"])
+                self.assertEqual(kept - companions, {"gwa-1890", "hma-9"})
 
 
 if __name__ == "__main__":

@@ -181,13 +181,15 @@ def main() -> int:
         if not V43_PATH.exists():
             print("v4.3 file does not exist yet", file=sys.stderr)
             return 1
-        if V43_PATH.read_text(encoding="utf-8") != text:
-            print("v4.3 builder does NOT reproduce the on-disk JSON",
+        if V43_PATH.read_bytes() != text.encode("utf-8"):
+            print("v4.3 builder does NOT reproduce the on-disk JSON byte-for-byte",
                   file=sys.stderr)
             return 1
         print("v4.3 builder reproduces the on-disk JSON byte-for-byte")
         return 0
-    V43_PATH.write_text(text, encoding="utf-8")
+    # write_bytes, not write_text: text mode would translate LF -> CRLF on
+    # Windows and change the file's SHA-256 across platforms.
+    V43_PATH.write_bytes(text.encode("utf-8"))
     print(f"wrote {V43_PATH} (83 sections / 121 nodes / 157 edges, "
           f"version v4.3)")
     return 0

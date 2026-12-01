@@ -35,6 +35,7 @@ KNOWN_SECTIONS = frozenset({
     # UNREVIEWED unless noted in docs/graph10x_swarm_state/lane-04-prose.md;
     # the 9 Lane-06 gap routes are handoff-only templates (no disposition).
     "bnss-147",
+    "bnss-144-3", "bnss-146",
     "divorce-act-1869-s10",
     "dmma-1939-s2", "fma-1969-s18",
     "gwa-7", "gwa-9", "gwa-12", "gwa-17",
@@ -50,6 +51,21 @@ KNOWN_SECTIONS = frozenset({
     "sma-22", "sma-24", "sma-25", "sma-27", "sma-27a", "sma-28",
     "sma-36", "sma-37", "sma-38",
     "divorce-act-1869-s22", "pmda-1936-s34",
+    # G10X-L04.5 (graph v4.5 coverage expansion, 2026-11-30): handoff-only
+    # routes pending lawyer review — see scripts/build_graph_v45.py.
+    "hma-13a", "hma-19", "sma-31", "bnss-531", "bns-358", "crpc-125", "ipc-406",
+    # v7.3 expanded family & allied statutory sections
+    "bns-85", "dpa-3", "dpa-4", "bns-80", "bns-82", "bns-84", "bns-318",
+    "bns-351", "bns-356", "bns-115", "bns-308", "bns-61",
+    "hma-5", "hma-14", "hma-17", "hma-18", "hma-23", "hma-28",
+    "pwdva-2", "pwdva-25", "pwdva-31",
+    "fca-7", "fca-9", "cpc-9", "cpc-13",
+    "bnss-173", "bnss-175", "bnss-223", "bnss-379", "bnss-438", "bnss-528",
+})
+
+# Graph v4.5 handoff-only sections (unreviewed pending lawyer sign-off).
+V45_HANDOFF_SECTIONS = frozenset({
+    "hma-13a", "hma-19", "sma-31", "bnss-531", "bns-358", "crpc-125", "ipc-406",
 })
 
 COURT_FRAGMENTS = {
@@ -344,6 +360,20 @@ V72_SECTION_TEMPLATES = {
         "The existing order and its details must be available. "
         "The Magistrate decides how the order is enforced."
     ),
+    "bnss-144-3": (
+        "Where a maintenance order under Section 144 of the Bharatiya Nagarik "
+        "Suraksha Sanhita, 2023 already exists and instalments are due and unpaid, "
+        "you can ask the Magistrate to recover the amount due under Section 144(3) "
+        "of the same Act. Each amount is subject to the statutory one-year "
+        "limitation. The Magistrate decides how the amount due is recovered."
+    ),
+    "bnss-146": (
+        "Where a maintenance order under Section 144 of the Bharatiya Nagarik "
+        "Suraksha Sanhita, 2023 already exists and the circumstances of either "
+        "party have changed since the order was made, you can apply under Section 146 "
+        "of the same Act to vary the amount, whether to increase or reduce it. "
+        "The court decides on proof of the change in circumstances."
+    ),
     "divorce-act-1869-s10": (
         "For a Christian marriage, dissolution of marriage can be sought under "
         "Section 10 of the Indian Divorce Act, 1869. "
@@ -614,6 +644,174 @@ V72_SECTION_TEMPLATES = {
         "While a case under the Special Marriage Act, 1954, is pending, the court can pass orders "
         "about a minor child under Section 38 of the Special Marriage Act, 1954. "
         "The court acts consistently with the wishes of the child wherever possible."
+    ),
+    # Graph v4.5 handoff-only routes (unreviewed pending lawyer sign-off).
+    "hma-13a": (
+        "Where a divorce petition is already pending, Section 13A of the Hindu Marriage Act, "
+        "1955 lets the court pass a decree of judicial separation instead of divorce where it "
+        "considers it just. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "hma-19": (
+        "Section 19 of the Hindu Marriage Act, 1955 fixes the court where a matrimonial petition "
+        "may be presented: where the marriage was solemnized, where the respondent resides, where "
+        "the parties last resided together, or where the applicant wife resides. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "sma-31": (
+        "Under Section 31 of the Special Marriage Act, 1954, a petition is presented to the "
+        "district court where the petitioner resides; a Family Court has jurisdiction under "
+        "Section 7(1) of the Family Courts Act, 1984. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "bnss-531": (
+        "Section 531 of the Bharatiya Nagarik Suraksha Sanhita, 2023 is a savings clause: a "
+        "maintenance application under the old Code of Criminal Procedure, 1973 (s.125) that was "
+        "instituted before 1 July 2024 and was pending at the new Act's commencement continues "
+        "under the old law. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "bns-358": (
+        "Section 358 of the Bharatiya Nyaya Sanhita, 2023 is a savings clause: an offence "
+        "committed before 1 July 2024 continues to be dealt with under the Indian Penal Code, 1860. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "crpc-125": (
+        "For applications instituted before 1 July 2024 that were still pending when the "
+        "Bharatiya Nagarik Suraksha Sanhita, 2023 came into force, maintenance continues under "
+        "Section 125 of the Code of Criminal Procedure, 1973, by the savings rule (BNSS s.531). "
+        "New applications use BNSS s.144. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "ipc-406": (
+        "For Stridhan entrustment or misappropriation before 1 July 2024, the offence continues "
+        "under Section 406 of the Indian Penal Code, 1860, by the savings rule (BNS s.358). "
+        "Conduct after that date uses BNS s.316. "
+        "A human lawyer will need to look at the facts, because this route is recorded as a handoff only."
+    ),
+    "bns-85": (
+        "Cruelty by a spouse or relatives (formerly IPC Section 498A) falls under Section 85 of the "
+        "Bharatiya Nyaya Sanhita, 2023. The police or Magistrate examines allegations, evidence, and statutory elements."
+    ),
+    "dpa-3": (
+        "Giving or taking dowry in connection with a marriage is addressed under Section 3 of the "
+        "Dowry Prohibition Act, 1961. Customary un-demanded bridal presents are distinct from dowry."
+    ),
+    "dpa-4": (
+        "Demanding dowry directly or indirectly from parents, relatives, or guardians of a party to marriage "
+        "falls under Section 4 of the Dowry Prohibition Act, 1961."
+    ),
+    "bns-80": (
+        "Unnatural death within seven years of marriage linked to dowry cruelty falls under Section 80 of the "
+        "Bharatiya Nyaya Sanhita, 2023. Urgent police investigation and Sessions review apply."
+    ),
+    "bns-82": (
+        "Contracting a second marriage while an earlier valid marriage is subsisting falls under Section 82 of the "
+        "Bharatiya Nyaya Sanhita, 2023. Proof of both marriage ceremonies and status is assessed by the court."
+    ),
+    "bns-84": (
+        "Enticing or detaining a married woman with criminal intent falls under Section 84 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "bns-318": (
+        "Cheating or dishonest deception in matrimonial or financial representations falls under Section 318 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "bns-351": (
+        "Criminal intimidation or threats to cause injury to person, property, or reputation fall under Section 351 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "bns-356": (
+        "False imputations harming reputation fall under Section 356 of the Bharatiya Nyaya Sanhita, 2023, "
+        "subject to statutory exceptions examined by the Magistrate."
+    ),
+    "bns-115": (
+        "Voluntarily causing physical hurt or assault falls under Section 115 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "bns-308": (
+        "Putting someone in fear of injury to obtain property, money, or signed blank papers falls under Section 308 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "bns-61": (
+        "Criminal conspiracy involving two or more persons acting together in an offence falls under Section 61 of the "
+        "Bharatiya Nyaya Sanhita, 2023."
+    ),
+    "hma-5": (
+        "Section 5 of the Hindu Marriage Act, 1955 sets the essential conditions for a valid Hindu marriage, including "
+        "monogamy, mental capacity, age, and prohibited or sapinda relationships."
+    ),
+    "hma-14": (
+        "Under Section 14 of the Hindu Marriage Act, 1955, a contested divorce petition ordinarily requires one year "
+        "since marriage unless the Family Court grants leave for exceptional hardship or depravity."
+    ),
+    "hma-17": (
+        "Section 17 of the Hindu Marriage Act, 1955 declares any second Hindu marriage during the lifetime of a spouse void "
+        "and attracts statutory penal provisions for bigamy."
+    ),
+    "hma-18": (
+        "Section 18 of the Hindu Marriage Act, 1955 provides statutory penalties for contraventions of marriage age, "
+        "prohibited relationship, or sapinda conditions."
+    ),
+    "hma-23": (
+        "Section 23 of the Hindu Marriage Act, 1955 requires the Family Court to verify statutory bars such as condonation, "
+        "collusion, improper delay, own wrong, and settlement or cooling-off compliance before passing a decree."
+    ),
+    "hma-28": (
+        "Appeals against decrees and final orders under the Hindu Marriage Act lie within the statutory appeal period "
+        "under Section 28 of the Hindu Marriage Act, 1955."
+    ),
+    "pwdva-2": (
+        "Section 2 of the Protection of Women from Domestic Violence Act, 2005 defines aggrieved person, respondent, "
+        "domestic relationship, and shared household for statutory eligibility."
+    ),
+    "pwdva-25": (
+        "Alteration, modification, or revocation of an existing domestic violence order on change of circumstances is "
+        "governed by Section 25 of the Protection of Women from Domestic Violence Act, 2005."
+    ),
+    "pwdva-31": (
+        "Breach of a Magistrate protection order by the respondent is punishable under Section 31 of the "
+        "Protection of Women from Domestic Violence Act, 2005."
+    ),
+    "fca-7": (
+        "Section 7 of the Family Courts Act, 1984 defines the Family Court's exclusive jurisdiction over matrimonial "
+        "causes, maintenance, guardianship, and marital property suits."
+    ),
+    "fca-9": (
+        "Section 9 of the Family Courts Act, 1984 directs the Family Court to assist parties toward settlement and "
+        "reconciliation where appropriate."
+    ),
+    "cpc-9": (
+        "Section 9 of the Code of Civil Procedure, 1908 empowers civil courts to try civil suits unless expressly or "
+        "impliedly barred by another statute."
+    ),
+    "cpc-13": (
+        "Section 13 of the Code of Civil Procedure, 1908 sets the statutory test for whether a foreign divorce or "
+        "family judgment is conclusive and enforceable in India."
+    ),
+    "bnss-173": (
+        "Recording an FIR in cognizable matters (including Zero FIR or electronic information) is governed by Section 173 "
+        "of the Bharatiya Nagarik Suraksha Sanhita, 2023."
+    ),
+    "bnss-175": (
+        "Where police do not register an FIR on a cognizable complaint, the Magistrate's power to direct investigation is "
+        "under Section 175 of the Bharatiya Nagarik Suraksha Sanhita, 2023."
+    ),
+    "bnss-223": (
+        "Filing a direct criminal complaint before the Magistrate is governed by Section 223 of the "
+        "Bharatiya Nagarik Suraksha Sanhita, 2023."
+    ),
+    "bnss-379": (
+        "Court action on fabricated evidence or false statements on oath is governed by Section 379 of the "
+        "Bharatiya Nagarik Suraksha Sanhita, 2023."
+    ),
+    "bnss-438": (
+        "Challenging legality or propriety of a Magistrate order by criminal revision lies under Section 438 of the "
+        "Bharatiya Nagarik Suraksha Sanhita, 2023."
+    ),
+    "bnss-528": (
+        "Seeking quashing of an FIR, chargesheet, or abusive criminal proceedings before the High Court is governed by "
+        "Section 528 of the Bharatiya Nagarik Suraksha Sanhita, 2023."
     ),
 }
 
@@ -1035,6 +1233,38 @@ SECTION_PATTERNS = [
     (r"\bSection 36\b.{0,40}Special Marriage Act", "sma-36"),
     (r"\bSection 37\b.{0,40}Special Marriage Act", "sma-37"),
     (r"\bSection 38\b.{0,40}Special Marriage Act", "sma-38"),
+    # v7.3 expanded citations
+    (r"\bSection 85\b.{0,40}Bharatiya Nyaya Sanhita", "bns-85"),
+    (r"\bSection 3\b.{0,40}Dowry Prohibition Act", "dpa-3"),
+    (r"\bSection 4\b.{0,40}Dowry Prohibition Act", "dpa-4"),
+    (r"\bSection 80\b.{0,40}Bharatiya Nyaya Sanhita", "bns-80"),
+    (r"\bSection 82\b.{0,40}Bharatiya Nyaya Sanhita", "bns-82"),
+    (r"\bSection 84\b.{0,40}Bharatiya Nyaya Sanhita", "bns-84"),
+    (r"\bSection 318\b.{0,40}Bharatiya Nyaya Sanhita", "bns-318"),
+    (r"\bSection 351\b.{0,40}Bharatiya Nyaya Sanhita", "bns-351"),
+    (r"\bSection 356\b.{0,40}Bharatiya Nyaya Sanhita", "bns-356"),
+    (r"\bSection 115\b.{0,40}Bharatiya Nyaya Sanhita", "bns-115"),
+    (r"\bSection 308\b.{0,40}Bharatiya Nyaya Sanhita", "bns-308"),
+    (r"\bSection 61\b.{0,40}Bharatiya Nyaya Sanhita", "bns-61"),
+    (r"\bSection 5\b.{0,40}Hindu Marriage Act", "hma-5"),
+    (r"\bSection 14\b.{0,40}Hindu Marriage Act", "hma-14"),
+    (r"\bSection 17\b.{0,40}Hindu Marriage Act", "hma-17"),
+    (r"\bSection 18\b.{0,40}Hindu Marriage Act", "hma-18"),
+    (r"\bSection 23\b.{0,40}Hindu Marriage Act", "hma-23"),
+    (r"\bSection 28\b.{0,40}Hindu Marriage Act", "hma-28"),
+    (r"\bSection 2\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-2"),
+    (r"\bSection 25\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-25"),
+    (r"\bSection 31\b.{0,45}Protection of Women from Domestic Violence Act", "pwdva-31"),
+    (r"\bSection 7\b.{0,40}Family Courts Act", "fca-7"),
+    (r"\bSection 9\b.{0,40}Family Courts Act", "fca-9"),
+    (r"\bSection 9\b.{0,40}Code of Civil Procedure", "cpc-9"),
+    (r"\bSection 13\b.{0,40}Code of Civil Procedure", "cpc-13"),
+    (r"\bSection 173\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-173"),
+    (r"\bSection 175\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-175"),
+    (r"\bSection 223\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-223"),
+    (r"\bSection 379\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-379"),
+    (r"\bSection 438\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-438"),
+    (r"\bSection 528\b.{0,45}Bharatiya Nagarik Suraksha Sanhita", "bnss-528"),
 ]
 
 AMOUNT_WORDS = (

@@ -1,0 +1,1230 @@
+{
+  "schema_version": "1",
+  "routes": {
+    "Monthly maintenance": {
+      "label": "Monthly maintenance",
+      "source_kind": "live_runtime_trace",
+      "lines": [
+        "My husband moved out last year and stopped paying monthly support.",
+        "We are still married, and my wages do not cover my basic expenses.",
+        "There is no marriage case pending. How can I ask for regular support now?"
+      ],
+      "question": "My husband moved out last year and stopped paying monthly support. We are still married, and my wages do not cover my basic expenses. There is no marriage case pending. How can I ask for regular support now?",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "bnss-144"
+      ],
+      "escalation_kinds": [
+        "quantum"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [divorce_not_asked]",
+        "procedure:divorce-gate :: Mutual-consent divorce asked and both spouses agree -> HMA s.13B [divorce_not_asked]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "pwdva-20: gated (v4.3 — no domestic-violence / s.12-application signal)",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "money_fact",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 35,
+          "end": 65,
+          "text": "stopped paying monthly support"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "maint_subsistence_and_pending_hma",
+          "slice": "maintenance",
+          "issue": "maintenance",
+          "section_id": "bnss-144",
+          "status": "eligible",
+          "reason_code": "subsistence_maintenance_bnss144",
+          "missing_facts": [],
+          "matched_facts": {
+            "money_fact": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 35,
+                "end": 65,
+                "text": "stopped paying monthly support"
+              }
+            },
+            "child_maintenance_only": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "minor_child": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "proceeding_pending_hma": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "being_filed": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "interim_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "interim_only_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "bridge_or_evidence"
+            }
+          },
+          "source_refs": [
+            "bnss-144",
+            "hma-24",
+            "bnss-145"
+          ]
+        },
+        {
+          "rule_id": "maint_pwdva20_monetary",
+          "slice": "maintenance",
+          "issue": "maintenance",
+          "section_id": "pwdva-20",
+          "status": "inapplicable",
+          "reason_code": "pwdva_s20_gated_no_dv_or_s12_signal",
+          "missing_facts": [],
+          "matched_facts": {
+            "money_fact": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 35,
+                "end": 65,
+                "text": "stopped paying monthly support"
+              }
+            },
+            "child_maintenance_only": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "claimant_sex": {
+              "status": "supported",
+              "value": "female",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "claimant_role": {
+              "status": "supported",
+              "value": "spouse",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            },
+            "violence": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "dv_injury_comp_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "child_safety_risk": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "urgent_safety_risk": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "derived_dead_key"
+            }
+          },
+          "source_refs": [
+            "pwdva-20",
+            "pwdva-12",
+            "pwdva-3",
+            "pwdva-27"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "assessment",
+        "section_ids": [
+          "bnss-144"
+        ]
+      }
+    },
+    "Protection order": {
+      "label": "Protection order",
+      "source_kind": "live_runtime_trace",
+      "lines": [
+        "My spouse has been sending me threatening messages after arguments at home.",
+        "I still live in the house, and I need an order to stop the threats.",
+        "I want protection right now. I am not asking for rent or a different place to live."
+      ],
+      "question": "My spouse has been sending me threatening messages after arguments at home. I still live in the house, and I need an order to stop the threats. I want protection right now. I am not asking for rent or a different place to live.",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "pwdva-18"
+      ],
+      "escalation_kinds": [
+        "safety"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [divorce_not_asked]",
+        "procedure:divorce-gate :: Mutual-consent divorce asked and both spouses agree -> HMA s.13B [divorce_not_asked]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "harm_verbal_emotional",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 19,
+          "end": 50,
+          "text": "sending me threatening messages"
+        },
+        {
+          "fact_key": "protection_asked",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 109,
+          "end": 130,
+          "text": "need an order to stop"
+        },
+        {
+          "fact_key": "violence",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 30,
+          "end": 41,
+          "text": "threatening"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "pwdva_18_protection_order",
+          "slice": "pwdva",
+          "issue": "violence",
+          "section_id": "pwdva-18",
+          "status": "eligible",
+          "reason_code": "protection_order_independent_pwdva18",
+          "missing_facts": [],
+          "matched_facts": {
+            "protection_asked": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 109,
+                "end": 130,
+                "text": "need an order to stop"
+              }
+            },
+            "violence": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 30,
+                "end": 41,
+                "text": "threatening"
+              }
+            },
+            "coercive_eviction_or_lockout": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "stay_in_house_under_eviction_pressure": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "derived_dead_key"
+            },
+            "explicit_residence_order_only": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "harm_physical": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "harm_sexual": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "harm_verbal_emotional": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 19,
+                "end": 50,
+                "text": "sending me threatening messages"
+              }
+            },
+            "harm_economic": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "domestic_violence_prima_facie": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "derived_dead_key"
+            },
+            "urgent_safety_risk": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "derived_dead_key"
+            },
+            "claimant_sex": {
+              "status": "unknown",
+              "value": "unknown",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            }
+          },
+          "source_refs": [
+            "pwdva-18",
+            "pwdva-3",
+            "pwdva-12",
+            "pwdva-27"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "urgent",
+        "section_ids": [
+          "pwdva-18"
+        ]
+      }
+    },
+    "Clarifying a custody question": {
+      "label": "Clarifying a custody question",
+      "source_kind": "guided_demonstration_with_live_trace",
+      "lines": [
+        "My spouse and I have separated, and we disagree about custody of our child.",
+        "I want to know what rules the court would look at when deciding custody.",
+        "Our child’s current living arrangement is unclear, and I have not provided the school details."
+      ],
+      "question": "My spouse and I have separated, and we disagree about custody of our child. I want to know what rules the court would look at when deciding custody. Our child’s current living arrangement is unclear, and I have not provided the school details.",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "gwa-1890"
+      ],
+      "escalation_kinds": [
+        "custody"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [divorce_not_asked]",
+        "procedure:divorce-gate :: Mutual-consent divorce asked and both spouses agree -> HMA s.13B [divorce_not_asked]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "custody_claim",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 54,
+          "end": 61,
+          "text": "custody"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "custody_proceeding_choice",
+          "slice": "custody",
+          "issue": "custody",
+          "section_id": "gwa-1890",
+          "status": "eligible",
+          "reason_code": "standalone_guardianship_custody",
+          "missing_facts": [],
+          "matched_facts": {
+            "custody_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 54,
+                "end": 61,
+                "text": "custody"
+              }
+            },
+            "proceeding_pending_hma": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "being_filed": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "hma-26",
+            "gwa-1890",
+            "gwa-7",
+            "gwa-9"
+          ]
+        },
+        {
+          "rule_id": "custody_proceeding_choice",
+          "slice": "custody",
+          "issue": "custody",
+          "section_id": "hma-26",
+          "status": "conditional",
+          "reason_code": "no_pending_or_being_filed_hma",
+          "missing_facts": [
+            "proceeding_pending_hma"
+          ],
+          "matched_facts": {
+            "custody_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 54,
+                "end": 61,
+                "text": "custody"
+              }
+            },
+            "proceeding_pending_hma": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "being_filed": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "hma-26",
+            "gwa-1890",
+            "gwa-7",
+            "gwa-9"
+          ]
+        },
+        {
+          "rule_id": "v72_gwa_guardianship",
+          "slice": "custody",
+          "issue": "custody",
+          "section_id": "gwa-7",
+          "status": "conditional",
+          "reason_code": "gwa_s7_subject_unknown",
+          "missing_facts": [
+            "guardianship_subject"
+          ],
+          "matched_facts": {
+            "minor_child": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "custody_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 54,
+                "end": 61,
+                "text": "custody"
+              }
+            }
+          },
+          "source_refs": [
+            "gwa-7",
+            "gwa-17"
+          ]
+        },
+        {
+          "rule_id": "v72_gwa_guardianship",
+          "slice": "custody",
+          "issue": "custody",
+          "section_id": "gwa-17",
+          "status": "conditional",
+          "reason_code": "gwa_s17_welfare_not_assessed",
+          "missing_facts": [
+            "welfare_assessment"
+          ],
+          "matched_facts": {
+            "minor_child": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "custody_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 54,
+                "end": 61,
+                "text": "custody"
+              }
+            }
+          },
+          "source_refs": [
+            "gwa-7",
+            "gwa-17"
+          ]
+        },
+        {
+          "rule_id": "v72_pwdva21_temporary_custody",
+          "slice": "custody",
+          "issue": "custody",
+          "section_id": "pwdva-21",
+          "status": "conditional",
+          "reason_code": "pwdva_s21_no_pending_application",
+          "missing_facts": [
+            "pwdva_application_pending"
+          ],
+          "matched_facts": {
+            "claimant_sex": {
+              "status": "unknown",
+              "value": "unknown",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            },
+            "minor_child": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "custody_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 54,
+                "end": 61,
+                "text": "custody"
+              }
+            },
+            "temporary_custody_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "pwdva-12",
+            "pwdva-21"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "assessment",
+        "section_ids": [
+          "gwa-1890"
+        ]
+      }
+    },
+    "Locked out of the shared home": {
+      "label": "Locked out of the shared home",
+      "source_kind": "live_runtime_trace",
+      "lines": [
+        "I was living with my husband in our shared home when he changed the locks.",
+        "I have been locked out since yesterday, and my belongings are still inside.",
+        "I want access to the home and a residence order so I can stay there."
+      ],
+      "question": "I was living with my husband in our shared home when he changed the locks. I have been locked out since yesterday, and my belongings are still inside. I want access to the home and a residence order so I can stay there.",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "pwdva-17",
+        "pwdva-19"
+      ],
+      "escalation_kinds": [
+        "residence"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [divorce_not_asked]",
+        "procedure:divorce-gate :: Mutual-consent divorce asked and both spouses agree -> HMA s.13B [divorce_not_asked]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "coercive_eviction_or_lockout",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 56,
+          "end": 73,
+          "text": "changed the locks"
+        },
+        {
+          "fact_key": "residence_claim",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 36,
+          "end": 47,
+          "text": "shared home"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "pwdva_17_shared_household",
+          "slice": "pwdva",
+          "issue": "residence",
+          "section_id": "pwdva-17",
+          "status": "eligible",
+          "reason_code": "shared_household_right_pwdva17",
+          "missing_facts": [],
+          "matched_facts": {
+            "residence_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 36,
+                "end": 47,
+                "text": "shared home"
+              }
+            },
+            "coercive_eviction_or_lockout": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 56,
+                "end": 73,
+                "text": "changed the locks"
+              }
+            },
+            "claimant_sex": {
+              "status": "supported",
+              "value": "female",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            }
+          },
+          "source_refs": [
+            "pwdva-17",
+            "pwdva-12",
+            "pwdva-27"
+          ]
+        },
+        {
+          "rule_id": "pwdva_19_residence_order",
+          "slice": "pwdva",
+          "issue": "residence",
+          "section_id": "pwdva-19",
+          "status": "eligible",
+          "reason_code": "residence_order_pwdva19",
+          "missing_facts": [],
+          "matched_facts": {
+            "residence_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 36,
+                "end": 47,
+                "text": "shared home"
+              }
+            },
+            "claimant_sex": {
+              "status": "supported",
+              "value": "female",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            }
+          },
+          "source_refs": [
+            "pwdva-19",
+            "pwdva-12",
+            "pwdva-27"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "assessment",
+        "section_ids": [
+          "pwdva-17",
+          "pwdva-19"
+        ]
+      }
+    },
+    "Wedding jewellery retained": {
+      "label": "Wedding jewellery retained",
+      "source_kind": "guided_demonstration_with_live_trace",
+      "lines": [
+        "My family gave me wedding jewellery in my name, and I have the invoices.",
+        "I entrusted it to my husband’s family. I asked for it back and they refused.",
+        "A marriage case is pending. I want to ask about getting the jewellery back and making a complaint."
+      ],
+      "question": "My family gave me wedding jewellery in my name, and I have the invoices. I entrusted it to my husband’s family. I asked for it back and they refused. A marriage case is pending. I want to ask about getting the jewellery back and making a complaint.",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "bns-316"
+      ],
+      "escalation_kinds": [
+        "recovery"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [divorce_not_asked]",
+        "procedure:divorce-gate :: Mutual-consent divorce asked and both spouses agree -> HMA s.13B [divorce_not_asked]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "stridhan_claim",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 26,
+          "end": 35,
+          "text": "jewellery"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "stridhan_bns316_entrustment",
+          "slice": "stridhan",
+          "issue": "stridhan",
+          "section_id": "bns-316",
+          "status": "eligible",
+          "reason_code": "stridhan_withheld_or_disposed_criminal_trust",
+          "missing_facts": [],
+          "matched_facts": {
+            "stridhan_claim": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 26,
+                "end": 35,
+                "text": "jewellery"
+              }
+            },
+            "stridhan_held_or_disposed": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_derived"
+            },
+            "demand_made": {
+              "status": "supported",
+              "value": true,
+              "source": "default",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "domestic_relationship": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "normaliser_default"
+            },
+            "claimant_sex": {
+              "status": "supported",
+              "value": "female",
+              "source": "default",
+              "producer": "classifier_enum_or_evidence"
+            }
+          },
+          "source_refs": [
+            "bns-316",
+            "bns-358",
+            "bnss-173"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "assessment",
+        "section_ids": [
+          "bns-316"
+        ]
+      }
+    },
+    "Mutual-consent divorce under SMA": {
+      "label": "Mutual-consent divorce under SMA",
+      "source_kind": "guided_demonstration_with_live_trace",
+      "lines": [
+        "We married under the Special Marriage Act and have lived apart for over a year.",
+        "We both agree to end the marriage and want to file together.",
+        "We have discussed our arrangements and want to know which section the joint request goes under."
+      ],
+      "question": "We married under the Special Marriage Act and have lived apart for over a year. We both agree to end the marriage and want to file together. We have discussed our arrangements and want to know which section the joint request goes under.",
+      "extractor_mode": "evidence",
+      "kept_statutory_ids": [
+        "hma-13b"
+      ],
+      "escalation_kinds": [
+        "procedure"
+      ],
+      "gated_out": [
+        "custody:custody_sub_issue_choice :: A: Custody inside a matrimonial proceeding (HMA s.26) [no_pending_hma_for_hma26]",
+        "matrimonial:hma-9-choice :: yes — spouse left / refuses to return, and I want them back (HMA s.9) [divorce_asked_excludes_restitution]",
+        "maintenance:maintenance-root :: interim maintenance during a pending HMA proceeding [no_pending_or_being_filed_hma]",
+        "maintenance:maintenance-root :: permanent alimony at/after an HMA decree [no_decree_or_settlement]",
+        "procedure:divorce-gate :: Contested divorce expressly asked -> HMA s.13 [mutual_consent_exclusive]",
+        "maintenance:post-order-enforcement :: Magistrate order arrears / shortfall / schedule / payer reduction (BNSS s.144 only) [no_existing_order_for_post_order]",
+        "maintenance:post-order-enforcement :: Recovery of amounts already due under a BNSS s.144 order (BNSS s.144(3)) [no_arrears_recovery_ask]",
+        "maintenance:post-order-enforcement :: Variation of a BNSS s.144 order on change of circumstances (BNSS s.146) [no_maintenance_variation_ask]",
+        "sma-23: owned by Lane 01 judicial-separation disposition (graph §2); Lane 04 output not merged"
+      ],
+      "evidence_spans": [
+        {
+          "fact_key": "divorce_asked",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 97,
+          "end": 113,
+          "text": "end the marriage"
+        },
+        {
+          "fact_key": "mutual_consent",
+          "status": "supported",
+          "producer": "classifier_fact_or_evidence",
+          "start": 80,
+          "end": 113,
+          "text": "We both agree to end the marriage"
+        }
+      ],
+      "rule_trace": [
+        {
+          "rule_id": "matrimonial_divorce_hma",
+          "slice": "matrimonial",
+          "issue": "divorce",
+          "section_id": "hma-13b",
+          "status": "eligible",
+          "reason_code": "mutual_consent_divorce",
+          "missing_facts": [],
+          "matched_facts": {
+            "divorce_asked": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 97,
+                "end": 113,
+                "text": "end the marriage"
+              }
+            },
+            "mutual_consent": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 80,
+                "end": 113,
+                "text": "We both agree to end the marriage"
+              }
+            },
+            "judicial_separation_only": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "hma-13",
+            "hma-13b",
+            "hma-19"
+          ]
+        },
+        {
+          "rule_id": "matrimonial_divorce_hma",
+          "slice": "matrimonial",
+          "issue": "divorce",
+          "section_id": "hma-13",
+          "status": "inapplicable",
+          "reason_code": "superseded_by_mutual_consent_13b",
+          "missing_facts": [],
+          "matched_facts": {
+            "divorce_asked": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 97,
+                "end": 113,
+                "text": "end the marriage"
+              }
+            },
+            "mutual_consent": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 80,
+                "end": 113,
+                "text": "We both agree to end the marriage"
+              }
+            },
+            "judicial_separation_only": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "hma-13",
+            "hma-13b",
+            "hma-19"
+          ]
+        },
+        {
+          "rule_id": "v72_routes_extension",
+          "slice": "v72_routes",
+          "issue": null,
+          "section_id": "sma-27a",
+          "status": "conditional",
+          "reason_code": "alternate_relief_turns_on_court_discretion",
+          "missing_facts": [
+            "court_considers_alternate_relief_just"
+          ],
+          "matched_facts": {
+            "governing_act": {
+              "status": "supported",
+              "value": "sma",
+              "source": "user_text",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "governing_act_confirmed": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "marriage_solemnized_under_hma": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "marriage_solemnized_under_sma": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "marriage_void_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "annulment_fraud_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "void_voidable_ground": {
+              "status": "unknown",
+              "value": "unknown",
+              "source": "user_text",
+              "producer": "bridge_or_evidence"
+            },
+            "lived_apart_duration": {
+              "status": "supported",
+              "value": "ge_1_year",
+              "source": "user_text",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "minor_child_under_five": {
+              "status": "unknown",
+              "value": null,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "child_age_band": {
+              "status": "unknown",
+              "value": "unknown",
+              "source": "user_text",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "temporary_custody_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "pending_dv_proceeding": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "maintenance_asked": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "injury_medical_cost": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "adoption_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "child_marriage_relief_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "birth_registration_asked": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "succession_share": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "succession_will_validity": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_aggrieved_resides": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_respondent_resides": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_cause_arose": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_place_marriage": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_place_last_resided": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "forum_place_residence": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "family_court_established": {
+              "status": "unknown",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            }
+          },
+          "source_refs": [
+            "fca-7"
+          ]
+        },
+        {
+          "rule_id": "v72_sma28_mutual_consent",
+          "slice": "matrimonial",
+          "issue": "divorce",
+          "section_id": "sma-28",
+          "status": "conditional",
+          "reason_code": "mutual_consent_conditions_unproved",
+          "missing_facts": [
+            "living_separately_one_year_or_more",
+            "unable_to_live_together",
+            "mutual_agreement_to_dissolve"
+          ],
+          "matched_facts": {
+            "governing_act": {
+              "status": "supported",
+              "value": "sma",
+              "source": "user_text",
+              "producer": "classifier_enum_or_evidence"
+            },
+            "marriage_solemnized_under_sma": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "marriage_solemnized_under_hma": {
+              "status": "denied",
+              "value": false,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence"
+            },
+            "divorce_asked": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 97,
+                "end": 113,
+                "text": "end the marriage"
+              }
+            },
+            "mutual_consent": {
+              "status": "supported",
+              "value": true,
+              "source": "user_text",
+              "producer": "classifier_fact_or_evidence",
+              "span": {
+                "start": 80,
+                "end": 113,
+                "text": "We both agree to end the marriage"
+              }
+            },
+            "negated_issues": {
+              "status": "value",
+              "value": [],
+              "source": "plain",
+              "producer": "issue_denial_projection"
+            }
+          },
+          "source_refs": [
+            "sma-28",
+            "sma-31"
+          ]
+        }
+      ],
+      "chat_delivery": {
+        "status": "needs_review",
+        "section_ids": []
+      }
+    }
+  }
+}

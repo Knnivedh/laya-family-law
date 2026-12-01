@@ -1,0 +1,69 @@
+{
+  "seed": 20261130,
+  "input": "data\\synthetic_v8\\merged_post_f4.jsonl",
+  "input_sha256": "b4e76d8dd84c00add0a798040e2eb6b29313ddb99d158e6bd87d5f06b201481e",
+  "input_records": 3857,
+  "n": 8,
+  "tokenizer": "scripts/check_ngram_leakage.py TOKEN_RE (reused verbatim)",
+  "grouping": "pair_group first, then scenario_family_id; families and pair_groups sharing records are fused into atomic super-groups so neither straddles the split",
+  "train_target": 3240,
+  "dev_target": 617,
+  "train_records": 3792,
+  "dev_records": 65,
+  "train_per_language": {
+    "en": 1255,
+    "kn": 1366,
+    "kn_roman": 1171
+  },
+  "dev_per_language": {
+    "kn": 35,
+    "kn_roman": 30
+  },
+  "train_per_cluster": {
+    "maintenance_enforcement": 382,
+    "divorce_stage": 644,
+    "custody_welfare": 911,
+    "joint_property_stridhan": 429,
+    "residence_lockout": 960,
+    "multi_issue": 231,
+    "scope_negation_role": 235
+  },
+  "dev_per_cluster": {
+    "scope_negation_role": 65
+  },
+  "n_super_groups": 546,
+  "eight_gram_components": [
+    {
+      "records": 2537,
+      "super_groups": 452,
+      "in_dev": false
+    },
+    {
+      "records": 1255,
+      "super_groups": 82,
+      "in_dev": false
+    },
+    {
+      "records": 65,
+      "super_groups": 12,
+      "in_dev": true
+    }
+  ],
+  "dev_target_achieved": false,
+  "dev_size_note": "0 shared 8-grams is only achievable by moving whole 8-gram components; the largest dev <= dev_target achieving 0 is 65 records (train=3792).",
+  "family_cross_split": [],
+  "pair_group_cross_split": [],
+  "exact_text_overlap": 0,
+  "eight_gram_overlap": 0,
+  "train_sha256": "928e86096035986d43cadd43162246373cdb2515cf6f4ad0e51f0de563ab7ab5",
+  "dev_sha256": "4d0cbdcd10c0ebdb981e6a6b68ece65b7a532b1bdee26f331d58cb23d8e5b587",
+  "checks": {
+    "no_family_crosses": true,
+    "no_pair_group_crosses": true,
+    "zero_exact_text_overlap": true,
+    "eight_gram_overlap_zero": true,
+    "counts_sum_to_input": true,
+    "dev_nonempty": true,
+    "train_nonempty": true
+  }
+}

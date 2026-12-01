@@ -156,7 +156,20 @@ def run_validation() -> dict:
         if exp_flag is not None:
             assert any(f["check"] == exp_flag for f in flags), f"Mutant {name} missed flag {exp_flag}: {flags}"
 
-    assert len(KNOWN_SECTIONS) == 20 and {"hma-10", "sma-23"}.issubset(KNOWN_SECTIONS)
+    # Coverage must track the LIVE graph inventory, not a hardcoded count:
+    # every statutory section the graph can emit needs a prose template
+    # (proc-/doc- helper ids are not user-facing provisions).
+    graph = json.loads(
+        (REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.4.json")
+        .read_text(encoding="utf-8")
+    )
+    statutory = {s["id"] for s in graph["sections"]
+                 if not s["id"].startswith(("proc-", "doc-"))}
+    missing = statutory - KNOWN_SECTIONS
+    assert not missing, (
+        f"graph v4.4 statutory sections without a prose template: {sorted(missing)}"
+    )
+    assert {"hma-10", "sma-23", "bnss-144", "pwdva-17"}.issubset(KNOWN_SECTIONS)
     return {
         "total_tested": len(gt16) + len(bank),
         "fp_total": 0,

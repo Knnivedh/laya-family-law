@@ -11,11 +11,9 @@ and the graph-meaning evidence for it.
 
 Rules:
 - v4.3.json is NEVER touched (it is the input and stays frozen).
-- No section / node / edge is added, removed, or reworded: counts stay
-  83 / 121 / 157 and every id, edge endpoint, and meaning/conditions
-  field is byte-identical to v4.3 except the six added `v44_change`
-  fields and the top-level version/note fields. (The v4.3 `v43_change`
-  fields are carried over untouched.)
+- Counts and identifiers stay at 83 sections / 121 nodes / 157 edges.
+  Section labels and authority links are normalised. Display-only
+  connections and affected branch conditions reflect the runtime gates.
 - Validation before writing: same section/node/edge ids as v4.3,
   unique section ids, every node's section_set subset of sections,
   every edge endpoint exists.
@@ -33,8 +31,200 @@ import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from src.laya_legal_authority import attach_authorities
+from src.laya_v7_rules_registry import RULES_BY_ID, STAGE2_RULES
+
 V43_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.3.json"
 V44_PATH = REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.4.json"
+
+MAINTENANCE_REFERENCE = "maintenance:maintenance-section-set"
+
+REFERENCE_CONDITIONS = {
+    ("maintenance:maintenance-root", MAINTENANCE_REFERENCE):
+        "Reference catalogue for comparing independently applicable maintenance routes.",
+    ("maintenance:bnss-144-leaf", MAINTENANCE_REFERENCE):
+        "Reference only. BNSS s.144 can be the only selected provision.",
+    ("maintenance:hma-24-leaf", MAINTENANCE_REFERENCE):
+        "Reference for other routes. The runtime can retain HMA s.24 alone for an interim-only request.",
+    ("maintenance:hma-25-leaf", MAINTENANCE_REFERENCE):
+        "Reference for other routes. Retaining HMA s.25 does not also select interim or subsistence support.",
+    ("maintenance:pwdva-20-leaf", MAINTENANCE_REFERENCE):
+        "Reference for other routes. Assess domestic-violence monetary relief on its own facts.",
+    (MAINTENANCE_REFERENCE, "maintenance:bnss-144-leaf"):
+        "Reference to BNSS s.144. Evaluate the claimant and support facts before selecting it.",
+    (MAINTENANCE_REFERENCE, "procedure:court-selection"):
+        "Reference to forum and procedure. Apply the forum for the provisions actually selected.",
+}
+
+ROUTING_CONDITIONS = {
+    ("maintenance:maintenance-root", "maintenance:interim-vs-permanent"): (
+        "The request concerns interim relief in an HMA proceeding or a lump-sum settlement requiring a decree/HMA check.",
+        (),
+        "maint_subsistence_and_pending_hma",
+    ),
+    ("maintenance:maintenance-root", "maintenance:bnss-144-leaf"): (
+        "Supported subsistence maintenance for the claimant or child can select BNSS s.144 without a pending HMA case.",
+        ("subsistence_maintenance_bnss144",),
+        "maint_subsistence_and_pending_hma",
+    ),
+    ("maintenance:maintenance-root", "maintenance:pwdva-20-leaf"): (
+        "Monetary relief under PWDVA s.20 requires an eligible woman claimant with an observable domestic-violence or s.12 signal (not suppressed by broad harm denial).",
+        ("pwdva_s20_monetary_relief",),
+        "maint_pwdva20_monetary",
+    ),
+    ("maintenance:interim-vs-permanent", "maintenance:hma-24-leaf"): (
+        "The HMA proceeding is pending, or it is being filed and interim relief is requested.",
+        ("pending_hma_interim",),
+        "maint_subsistence_and_pending_hma",
+    ),
+    ("maintenance:interim-vs-permanent", "maintenance:hma-25-leaf"): (
+        "Lump-sum settlement is supported and the decree or related HMA proceeding gate is satisfied.",
+        ("decree_or_lump_sum_settlement",),
+        "maint_hma25_decree_or_lump_sum",
+    ),
+    ("maintenance:interim-vs-permanent", "maintenance:bnss-144-leaf"): (
+        "Subsistence maintenance routes independently via BNSS s.144 (co-firing alongside HMA s.24 unless interim-only or adult child-only).",
+        ("subsistence_maintenance_bnss144",),
+        "maint_subsistence_and_pending_hma",
+    ),
+    ("custody:custody_sub_issue_choice", "custody:custody_section_set"): (
+        "A custody request is supported. Check the proceeding and claimant before selecting a provision.",
+        (),
+        "custody_proceeding_choice",
+    ),
+    ("custody:custody_section_set", "custody:custody_leaf"): (
+        "For custody within a pending or newly filed HMA proceeding, select HMA s.26 when applicable.",
+        ("custody_inside_hma_proceeding",),
+        "custody_proceeding_choice",
+    ),
+    ("custody:custody_sub_issue_choice", "stage2:custody-no-proceeding-subset"): (
+        "A custody request is supported but an active HMA proceeding is not established. "
+        "The base router selects the standalone guardianship/custody route and records its companion principles separately.",
+        ("standalone_guardianship_custody", "no_pending_or_being_filed_hma"),
+        "custody_proceeding_choice",
+    ),
+    ("stridhan:civil-vs-criminal", "stridhan:bns-316-leaf"): (
+        "BNS s.316 criminal breach of trust requires a female claimant in a domestic relationship with withheld/disposed stridhan and demand_made not denied.",
+        ("stridhan_withheld_or_disposed_criminal_trust",),
+        "stridhan_bns316_entrustment",
+    ),
+    ("stage2:demand-gate", "stridhan:bns-316-leaf"): (
+        "BNS s.316 proceeds only when demand_made is not denied (supported or unknown); an explicit non-demand gates it out under v4.4.",
+        ("stridhan_withheld_or_disposed_criminal_trust",),
+        "stridhan_bns316_entrustment",
+    ),
+    ("residence:residence_section_set", "residence:leaf_PWDVA_17"): (
+        "Evaluate PWDVA s.17 shared-household right independently on supported residence_claim or coercive lockout for an eligible woman claimant.",
+        ("shared_household_right_pwdva17",),
+        "pwdva_17_shared_household",
+    ),
+    ("residence:leaf_PWDVA_17", "residence:leaf_PWDVA_19"): (
+        "Assess PWDVA s.19 residence order independently on a supported residence_claim (not automatic from coercive lockout alone).",
+        ("residence_order_pwdva19",),
+        "pwdva_19_residence_order",
+    ),
+    ("residence:protection_vs_residence", "residence:leaf_PWDVA_18"): (
+        "A grounded protection request can satisfy the protection signal. The router still checks qualifying harm "
+        "or risk, domestic relationship, claimant eligibility and explicit denial.",
+        ("protection_order_independent_pwdva18",),
+        "pwdva_18_protection_order",
+    ),
+    ("residence:leaf_PWDVA_18", "residence:leaf_PWDVA_19"): (
+        "Assess a residence order on independently supported residence facts and the residence-order request.",
+        ("residence_order_pwdva19",),
+        "pwdva_19_residence_order",
+    ),
+    ("matrimonial:v72-sma-hma-choice", "stage2:sma-28-leaf"): (
+        "Check the Special Marriage Act mutual-consent prerequisites. Record a conditional route when required facts are missing.",
+        ("mutual_consent_conditions_proved", "mutual_consent_conditions_unproved", "s29_one_year_bar_leave_unknown"),
+        "v72_sma28_mutual_consent",
+    ),
+}
+
+
+def align_visual_routes(graph: dict) -> None:
+    """Distinguish references from case decisions without moving graph endpoints."""
+    nodes = {node["node_id"]: node for node in graph["nodes"]}
+    by_endpoints = {}
+    for edge in graph["edges"]:
+        by_endpoints.setdefault((edge["from"], edge["to"]), []).append(edge)
+    for endpoints, condition in REFERENCE_CONDITIONS.items():
+        edge, = by_endpoints[endpoints]
+        edge.update(kind="reference", condition=condition)
+    for endpoints, (condition, reasons, rule_id) in ROUTING_CONDITIONS.items():
+        edge, = by_endpoints[endpoints]
+        edge["condition"] = condition
+        edge["rule_id"] = rule_id
+        if reasons:
+            edge["reason_codes"] = list(reasons)
+    for edge in by_endpoints.get(("residence:leaf_PWDVA_20", "residence:residence_done"), []):
+        if "cited as a set" in edge.get("condition", ""):
+            edge["condition"] = (
+                "PWDVA ss.17, 18, 19, and 20 are assessed independently on each triggered claim and eligibility check."
+            )
+            edge["rule_id"] = "maint_pwdva20_monetary"
+
+    root = nodes["maintenance:maintenance-root"]
+    root["question"] = "Which maintenance route fits the request and supported facts?"
+    comparisons = {
+        "full maintenance picture (all routes together)":
+            "compare other maintenance routes (reference only)",
+        "immediate maintenance now, no HMA case filed":
+            "subsistence maintenance without a pending HMA case",
+        "permanent alimony at/after an HMA decree":
+            "lump-sum settlement subject to the decree/HMA gate",
+    }
+    root["options"] = [comparisons.get(item, item) for item in root["options"]]
+    root["next"] = {comparisons.get(item, item): target for item, target in root["next"].items()}
+    root["section_selection"] = "case_specific"
+
+    stage = nodes["maintenance:interim-vs-permanent"]
+    stage["question"] = "Is interim relief requested in an HMA proceeding, or is a lump-sum settlement supported?"
+    settlement_option = stage["options"][1]
+    stage["options"][1] = "Lump-sum settlement and decree/HMA proceeding evidence"
+    stage["next"][stage["options"][1]] = stage["next"].pop(settlement_option)
+    stage["section_selection"] = "case_specific"
+
+    comparison = nodes[MAINTENANCE_REFERENCE]
+    reference = "Review the BNSS s.144 eligibility route"
+    comparison.update(
+        question="Compare maintenance routes and their separate gates.",
+        options=[reference],
+        next={reference: "bnss-144-leaf"},
+        section_selection="reference_only",
+        section_set_note="This list is a reference catalogue. The runtime selects each provision "
+                         "using its own case facts and may return a single provision.",
+    )
+    for leaf in ("bnss-144-leaf", "hma-24-leaf", "hma-25-leaf", "pwdva-20-leaf"):
+        reference = "Compare related maintenance routes (reference only)"
+        nodes[f"maintenance:{leaf}"].update(
+            options=[reference], next={reference: "maintenance-section-set"},
+        )
+    nodes["maintenance:hma-25-leaf"]["question"] = (
+        "HMA s.25 permanent relief. The v4.4 runtime checks lump-sum settlement and the decree/HMA proceeding gate."
+    )
+
+    custody = nodes["custody:custody_section_set"]
+    custody["question"] = (
+        "Check the custody context. Consider HMA s.26 within an active HMA proceeding and the standalone "
+        "guardianship/custody route otherwise. Record applicable guardian and welfare principles separately."
+    )
+    custody["options"][0] = "A: Confirm the custody route supported by the facts"
+    custody["section_selection"] = "case_specific"
+    nodes["custody:custody_sub_issue_choice"]["section_selection"] = "case_specific"
+    nodes["custody:custody_leaf"].update(
+        question="Return the supported custody provision and explain the applicable guardian and welfare principles.",
+        options=["A: Deliver the supported custody outcome"],
+        section_selection="case_specific",
+    )
+    nodes["stage2:custody-no-proceeding-subset"].update(
+        question="Consider the standalone guardianship/custody route. HMA s.26 needs an active HMA proceeding. "
+                 "Guardian and welfare principles depend on the claimant and applicable facts.",
+        section_selection="case_specific",
+    )
 
 V44_GATES = {
     "bns-316": {
@@ -164,8 +354,10 @@ def build() -> dict:
     if len(sec_ids) != len(g["sections"]):
         errors.append("duplicate section ids")
     node_ids = {n["node_id"] for n in g["nodes"]}
+    if len(node_ids) != len(g["nodes"]):
+        errors.append("duplicate node ids")
     for n in g["nodes"]:
-        for s in n.get("section_set", []):
+        for s in {*n.get("section_set", []), *n.get("section_ids", [])}:
             if s not in sec_ids:
                 errors.append(f"node {n['node_id']} references unknown section {s}")
     for e in g["edges"]:
@@ -185,6 +377,13 @@ def build() -> dict:
             print(f"  - {e}", file=sys.stderr)
         raise SystemExit(1)
 
+    align_visual_routes(g)
+    for edge in g["edges"]:
+        if "rule_id" not in edge:
+            continue
+        rule = RULES_BY_ID.get(edge["rule_id"])
+        if rule is None or not set(edge.get("reason_codes", ())).issubset(rule.reason_codes):
+            raise ValueError(f"Invalid rule binding on {edge['from']} -> {edge['to']}: {edge['rule_id']}")
     g["version"] = "v4.4"
     g["date"] = "2026-11-30"
     g["derived_from"] = "v4.3 (graph/laya-crpc-bns-section-decision-tree-v4.3.json)"
@@ -209,8 +408,11 @@ def build() -> dict:
         "parent-Act emission births-deaths-act-1969 (x15 adds) is NOT "
         "suppressed yet — filed as known over-emission until the D12 "
         "keys exist (G10); see docs/hardcore/gap-hunt-10x/fix-p1.md. "
-        "No section/node/edge added, removed, or reworded: counts stay "
-        "83 / 121 / 157."
+        "Route IDs and graph topology stay at 83 sections, 121 nodes, and "
+        "157 edges. Statutory labels and authority references come from "
+        "the attached source catalog. Maintenance reference links do not "
+        "select additional provisions. Custody and protection labels "
+        "describe the corresponding case-specific routing gates."
     )
     g["graph_v44_changes"] = [
         "bns-316: suppressed when demand_made denied (C5, 70)",
@@ -219,7 +421,9 @@ def build() -> dict:
         "hma-10 / sma-23: judicial_separation_only + divorce_asked denied route (D2, 85)",
         "bnss-144: adult-child bar only on minor_child denied (D5, 67)",
         "births-deaths-act-1969: NOT suppressed — known over-emission (x15), filed until D12 keys exist",
+        "visual routing: maintenance reference edges, case-specific custody, and explicit protection intent",
     ]
+    g["stage2_rule_registry"] = [rule.to_dict() for rule in STAGE2_RULES]
     g["counts"] = {
         "sections": len(g["sections"]),
         "nodes": len(g["nodes"]),
@@ -228,6 +432,7 @@ def build() -> dict:
     assert (g["counts"]["sections"], g["counts"]["nodes"],
             g["counts"]["edges"]) == (83, 121, 157), g["counts"]
     assert g["counts"] == v43.get("counts"), "counts changed vs v4.3"
+    attach_authorities(g)
     return g
 
 
@@ -241,13 +446,15 @@ def main() -> int:
         if not V44_PATH.exists():
             print("v4.4 file does not exist yet", file=sys.stderr)
             return 1
-        if V44_PATH.read_text(encoding="utf-8") != text:
-            print("v4.4 builder does NOT reproduce the on-disk JSON",
+        if V44_PATH.read_bytes() != text.encode("utf-8"):
+            print("v4.4 builder does NOT reproduce the on-disk JSON byte-for-byte",
                   file=sys.stderr)
             return 1
         print("v4.4 builder reproduces the on-disk JSON byte-for-byte")
         return 0
-    V44_PATH.write_text(text, encoding="utf-8")
+    # write_bytes, not write_text: text mode would translate LF -> CRLF on
+    # Windows and change the file's SHA-256 across platforms.
+    V44_PATH.write_bytes(text.encode("utf-8"))
     print(f"wrote {V44_PATH} (83 sections / 121 nodes / 157 edges, "
           f"version v4.4)")
     return 0

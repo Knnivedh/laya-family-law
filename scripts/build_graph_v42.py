@@ -398,8 +398,10 @@ def main() -> int:
         except (OSError, ValueError) as exc:  # keep the rebuild working
             print(f"warning: could not carry over Lane 03 fields: {exc}",
                   file=sys.stderr)
-    V42_PATH.write_text(
-        json.dumps(g, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    # write_bytes, not write_text: text mode would translate LF -> CRLF on
+    # Windows and change the file's SHA-256 across platforms.
+    V42_PATH.write_bytes(
+        (json.dumps(g, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     )
     print(f"wrote {V42_PATH}")
     return 0

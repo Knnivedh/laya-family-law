@@ -1,0 +1,140 @@
+{
+  "validation": {
+    "questions": 500,
+    "exact_provision_set": 344,
+    "exact_with_assessment_or_urgent_status": 167,
+    "answers_returned": 290,
+    "exact_with_answer": 223,
+    "micro_tp_fp_fn": [
+      481,
+      85,
+      104
+    ],
+    "status_counts": {
+      "needs_clarification": 268,
+      "urgent": 81,
+      "needs_review": 33,
+      "assessment": 91,
+      "out_of_scope": 27
+    },
+    "p50_ms": 75.77,
+    "p95_ms": 109.13,
+    "turn2_hma_true": {
+      "exact_provision_set": 403,
+      "exact_with_assessment_or_urgent_status": 220,
+      "exact_with_answer": 283,
+      "answerable_questions": 367,
+      "answerable_turn1_delivered": 223,
+      "answerable_turn2_delivered": 283
+    },
+    "stop_stage_counts": {
+      "ok": 344,
+      "chat_held_back": 88,
+      "extra_prediction": 66,
+      "routing_gated_out": 2
+    }
+  },
+  "kaanoon": {
+    "questions": 28,
+    "exact_provision_set": 15,
+    "exact_with_assessment_or_urgent_status": 7,
+    "answers_returned": 6,
+    "exact_with_answer": 6,
+    "micro_tp_fp_fn": [
+      9,
+      0,
+      15
+    ],
+    "status_counts": {
+      "needs_clarification": 11,
+      "urgent": 4,
+      "assessment": 4,
+      "needs_review": 8,
+      "out_of_scope": 1
+    },
+    "p50_ms": 40.27,
+    "p95_ms": 73.31,
+    "turn2_hma_true": {
+      "exact_provision_set": 24,
+      "exact_with_assessment_or_urgent_status": 17,
+      "exact_with_answer": 16,
+      "answerable_questions": 19,
+      "answerable_turn1_delivered": 6,
+      "answerable_turn2_delivered": 16
+    },
+    "stop_stage_counts": {
+      "chat_held_back": 10,
+      "ok": 15,
+      "extraction_missing": 2,
+      "routing_gated_out": 1
+    }
+  },
+  "16q": {
+    "questions": 16,
+    "exact_provision_set": 7,
+    "exact_with_assessment_or_urgent_status": 6,
+    "answers_returned": 12,
+    "exact_with_answer": 6,
+    "micro_tp_fp_fn": [
+      30,
+      0,
+      15
+    ],
+    "status_counts": {
+      "urgent": 5,
+      "assessment": 8,
+      "needs_review": 1,
+      "out_of_scope": 1,
+      "needs_clarification": 1
+    },
+    "p50_ms": 27.7,
+    "p95_ms": 52.89,
+    "turn2_hma_true": {
+      "exact_provision_set": 7,
+      "exact_with_assessment_or_urgent_status": 6,
+      "exact_with_answer": 6,
+      "answerable_questions": 15,
+      "answerable_turn1_delivered": 6,
+      "answerable_turn2_delivered": 6
+    },
+    "stop_stage_counts": {
+      "ok": 7,
+      "routing_gated_out": 9
+    }
+  },
+  "brutal": {
+    "questions": 230,
+    "exact_provision_set": 108,
+    "exact_with_assessment_or_urgent_status": 71,
+    "answers_returned": 154,
+    "exact_with_answer": 90,
+    "micro_tp_fp_fn": [
+      269,
+      0,
+      146
+    ],
+    "status_counts": {
+      "needs_clarification": 76,
+      "urgent": 33,
+      "assessment": 100,
+      "needs_review": 9,
+      "out_of_scope": 12
+    },
+    "p50_ms": 26.01,
+    "p95_ms": 79.85,
+    "turn2_hma_true": {
+      "exact_provision_set": 143,
+      "exact_with_assessment_or_urgent_status": 105,
+      "exact_with_answer": 125,
+      "answerable_questions": 212,
+      "answerable_turn1_delivered": 90,
+      "answerable_turn2_delivered": 125
+    },
+    "stop_stage_counts": {
+      "routing_gated_out": 84,
+      "chat_held_back": 35,
+      "ok": 108,
+      "extraction_missing": 3
+    }
+  }
+}

@@ -19,7 +19,10 @@ _QUOTE_RE = re.compile(r'"[^"\n]*"|“[^”\n]*”')
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?।;\n])\s+|\s*;\s*")
 
 _HYPOTHETICAL_RE = re.compile(
-    r"\b(?:if\s+i\s+(?:ever|later|someday|turn\s+out|file|apply|get)|what\s+if|suppose|pretend|"
+    r"\b(?:if\s+i\s+(?:ever|later|someday|turn\s+out|file|apply|get)|"
+    r"if\s+(?:someone|anyone|a\s+person)\b(?![^.!?;]*\b(?:me|my|our)\b)|"
+    r"would\s+(?:a|the)\s+(?:court|magistrate|judge)\s+(?:grant|order|allow|give)\b|"
+    r"what\s+if|suppose|pretend|"
     r"hypothetical(?:ly)?|in\s+case\s+i\s+(?:ever|later)|"
     r"may\s+file\s+someday|plan\s+to\s+eventually)\b",
     re.I,
@@ -27,7 +30,31 @@ _HYPOTHETICAL_RE = re.compile(
 _THIRD_PARTY_ACTOR_RE = re.compile(
     r"\b(?:my\s+(?:friend|sister|brother|colleague|neighbour|neighbor|dentist|cousin|aunt|uncle)['’]s?|"
     r"my\s+(?:daughter-in-law|son-in-law)\b|asking\s+for\s+(?:a\s+)?friend\b|"
+    r"my\s+(?:friend|neighbour|neighbor|colleague|cousin)\s+"
+    r"(?:says|said|told\s+me|asked\s+me|is\s+(?:facing|suffering|not\s+treated|beaten))\b"
+    r"(?![^.!?;]*\b(?:against\s+me|hurts?\s+me|beats?\s+me|threatens?\s+me|locked\s+me|my\s+own|my\s+husband|my\s+wife|my\s+spouse|i\s+(?:want|need))\b)|"
+    r"my\s+mother-in-law\s+is\s+(?:not\s+treated|beaten|facing|suffering)\b|"
+    r"(?:can|could|should)\s+(?:she|he)\s+(?:get|ask|claim|file|seek|obtain)\b|"
+    r"(?:she|he)\s+wants?\s+(?:to\s+know|a\s+protection\s+order|maintenance|custody|divorce)\b|"
     r"for\s+someone\s+else|someone\s+else['’]s|friend['’]s|colleague['’]s)\b",
+    re.I,
+)
+_THIRD_PARTY_CONTINUATION_RE = re.compile(r"^(?:she|he|they|her|his|their)\b", re.I)
+_LANDLORD_POSTURE_RE = re.compile(
+    r"\b(?:our|my)\s+tenant\b|\b(?:i\s+am|we\s+are)\s+(?:the\s+)?landlords?\b",
+    re.I,
+)
+_TENANCY_DISPUTE_RE = re.compile(
+    r"\b(?:rent(?:al)?\s+agreement|tenancy\s+agreement|eviction\s+(?:suit|notice)|serv(?:e|ed)\s+(?:a\s+|the\s+)?notice|vacat(?:e|ed|ing))\b",
+    re.I,
+)
+_PERSONAL_FAMILY_CASE_RE = re.compile(
+    r"\bmy\s+(?:husband|wife|spouse)\b|\bi\s+(?:need|want|seek)\s+(?:a\s+)?(?:divorce|custody|protection|maintenance)\b",
+    re.I,
+)
+_DIRECT_PERSONAL_HARM_RE = re.compile(
+    r"\b(?:(?:threaten(?:s|ed|ing)?\s+to|will|(?:is|are)\s+going\s+to)\s+(?:kill|harm|hurt|attack)\s+(?:me|us)|"
+    r"(?:hit|hurt|threatened|locked)\s+me)\b",
     re.I,
 )
 _LAW_EXAM_RE = re.compile(r"\b(?:law\s+exam|hypothetical\s+question|just\s+an\s+example|illustrat(?:e|ing)|does\s+not\s+describe\s+my)\b", re.I)
@@ -45,13 +72,18 @@ _OOS_DOMAIN_RE = re.compile(
     r"\b(?:sibling|brother|sister)\b.*\b(?:father['’]s|ancestral|agricultural)\s+(?:house|property|land)|bank\s+loan\s+dispute|neighbour|"
     r"income\s+tax|tax\s+(?:notice|department)|travel\s+abroad\s+for\s+(?:a\s+)?job|"
     r"partnership\s+firm|dissolve\s+(?:a\s+)?(?:business|firm|company|partnership)|"
-    r"traffic\s+police|driving\s+licen[cs]e|store\s+sold\s+me|damaged\s+(?:phone|product|item))\b",
+    r"traffic\s+police|driving\s+licen[cs]e|store\s+sold\s+me|damaged\s+(?:phone|product|item)|"
+    r"capital\s+of|population\s+of|currency\s+of|how\s+to\s+(?:cook|bake|make\s+\w*\s*(?:rice|dosa|curry))\b|"
+    r"weather\s+in|meaning\s+of\s+the\s+word|python\s+error|javascript\s+error|install\s+(?:node|npm|pip)\b|"
+    r"translate\s+this\s+to|write\s+an?\s+essay|homework|exam\s+prep|stock\s+price|crypto\s+price|"
+    r"who\s+(?:is|was)\s+the\s+(?:president|prime\s+minister|chief\s+minister)\b|"
+    r"score\s+of\s+(?:the\s+)?(?:match|cricket|game))\b",
     re.I,
 )
 _FAMILY_ANCHOR_RE = re.compile(
-    r"\b(?:husband|wife|ex-husband|ex-wife|spouse|marriage|married|divorce|matrimonial|hma|"
+    r"\b(?:husband|wife|wfe|ex-husband|ex-wife|spouse|marriage|married|divorce|matrimonial|hma|"
     r"stridhan|streedhan|dowry|alimony|maintenance|child|son|daughter|toddler|baby|minor|"
-    r"mother-in-law|father-in-law|sister-in-law|domestic\s+violence|pwdva|bnss\s*(?:s\.?|section)?\s*144|gwa|birth\s+(?:certificate|was\s+registered))\b",
+    r"mother-in-law|father-in-law|father\s+inlaw|inlaws?|sister-in-law|domestic\s+violence|pwdva|bnss\s*(?:s\.?|section)?\s*144|gwa|birth\s+(?:certificate|was\s+registered))\b",
     re.I,
 )
 
@@ -60,9 +92,9 @@ _MALE_SPEAKER_RE = re.compile(
     r"\b(?:i\s*(?:am|'m)\s+(?:the\s+|a\s+|his\s+|her\s+)?(?:husband|father|dad|man)|"
     r"^(?:father|husband)\s+here\b|i\s+am\s+his\s+father\b|"
     r"as\s+(?:the\s+|his\s+|a\s+)?(?:husband|father)|"
-    r"from\s+my\s+(?:wife|ex-wife|estranged\s+wife|wife['’]s)|"
-    r"against\s+my\s+(?:wife|ex-wife)|from\s+her\b|"
-    r"my\s+(?:wife|ex-wife)\s+(?:earns|works|left|refuses|gives\s+nothing|beats|hits|threw\s+me\s+out|abandoned|has\s+a\s+good\s+job|took\s+the\s+kids))\b",
+    r"from\s+my\s+(?:wife|wfe|ex-wife|estranged\s+wife|wife['’]s)|"
+    r"against\s+my\s+(?:wife|wfe|ex-wife)|from\s+her\b|"
+    r"my\s+(?:wife|wfe|ex-wife)\s+(?:earns|works|left|refuses|gives\s+nothing|beats|hits|threw\s+me\s+out|abandoned|has\s+a\s+good\s+job|took\s+the\s+kids))\b",
     re.I,
 )
 _FEMALE_SPEAKER_RE = re.compile(
@@ -183,11 +215,12 @@ _DIVORCE_ASKED_RE = re.compile(
     r"\b(?:want\s+(?:a\s+|to\s+)?divorce|want\s+to\s+know\s+about\s+divorce|"
     r"want\s+(?:custody|maintenance|my\s+gold|money)\b[^.!?;]{0,40}\band\s+(?:a\s+)?divorce|"
     r"seeking\s+(?:a\s+)?divorce|seek\s+(?:a\s+)?divorce|need\s+(?:a\s+)?divorce|"
-    r"fil(?:e|ing)\s+for\s+(?:a\s+)?divorce|applying\s+for\s+(?:a\s+)?divorce|asking\s+for\s+(?:a\s+)?divorce|"
+    r"ask(?:ing)?\s+for\s+(?:a\s+)?divorce|planning\s+(?:for|to\s+file\s+(?:for)?)\s+(?:a\s+)?(?:mutual(?:ly)?\s+consent(?:ed)?\s+)?divorce|"
+    r"fil(?:e|ing)\s+for\s+(?:a\s+)?divorce|applying\s+for\s+(?:a\s+)?divorce|"
     r"fil(?:e|ing)\s+(?:a\s+)?divorce\s+petition|going\s+to\s+file\s+(?:for\s+)?(?:a\s+)?divorce|"
     r"end\s+(?:the|our|this|my|it)\s+(?:marriage\s+)?legally|end\s+(?:the|our|this|my)\s+marriage|dissolve\s+(?:our|the)\s+marriage|"
     r"want\s+to\s+separate(?:\s+from\s+(?:my\s+)?(?:husband|wife|spouse))?|"
-    r"(?:mutual(?:-|\s+)?consent|mutual)\s+(?:divorce|separation)|separate\s+by\s+mutual\s+consent|"
+    r"(?:mutual(?:-|\s+)?consent|mutual|mutually\s+consented)\s+(?:divorce|separation)|separate\s+by\s+mutual\s+consent|"
     r"get(?:ting)?\s+(?:a\s+)?divorce|obtain\s+(?:a\s+)?divorce|only\s+about\s+(?:a\s+)?divorce|"
     r"final\s+settlement\b.{0,40}\bend\s+(?:the\s+)?litigations?\b|end\s+(?:the\s+)?litigations?\b.{0,30}\bfinal\s+settlement\b|final\s+settlement\b.{0,40}\blitigations?\s+end\b)\b",
     re.I,
@@ -207,24 +240,110 @@ _DIVORCE_NEG_RE = re.compile(
     r"not\s+agreed\s+to\s+(?:a\s+)?mutual\s+divorce)",
     re.I,
 )
-_DIVORCE_POST_CLAUSE_RE = re.compile(r"\b(?:after\s+(?:our|the|a)\s+divorce|when\s+we\s+divorce)\b", re.I)
+_DIVORCE_POST_CLAUSE_RE = re.compile(
+    r"\b(?:after\s+(?:(?:our|the|a)\s+divorce|"
+    r"(?:(?:i|we)\s+)?(?:file|filing|filed)\s+(?:for|of)\s+(?:a\s+)?divorce)|"
+    r"when\s+we\s+divorce)\b",
+    re.I,
+)
+_DIVORCE_NOT_FILED_RE = re.compile(
+    r"\b(?:have|has)\s+not\s+filed\s+for\s+(?:a\s+)?divorce\b",
+    re.I,
+)
 _MUTUAL_CONSENT_RE = re.compile(
-    r"\b(?:mutual(?:-|\s+)?consent|mutual\s+divorce|separate\s+by\s+mutual\s+consent|"
+    r"\b(?:mutual(?:-|\s+)?consent|mutual\s+divorce|mutually\s+consented\s+divorce|separate\s+by\s+mutual\s+consent|"
     r"both\s+(?:spouses|of\s+us|partners|sides)\s+(?:agree|agreed|consent|consented)|"
-    r"both\s+(?:want|agreed)\b.{0,20}\bmutual|amicably\s+(?:divorce|part)|joint\s+divorce\s+petition|agreed\s+together\s+to\s+(?:end|divorce))\b",
+    r"(?:we\s+)?both\s+(?:agree|agreed)\s+to\s+(?:end\s+(?:the|our)\s+marriage|divorce)|"
+    r"both\s+(?:want|agreed)\b.{0,20}\bmutual|amicably\s+(?:divorce|part)|joint\s+divorce\s+petition|"
+    r"agreed\s+together\s+to\s+(?:end|divorce)|want\s+to\s+file\s+(?:a\s+petition\s+)?together)\b",
     re.I,
 )
 _MUTUAL_NEG_RE = re.compile(
     r"\b(?:don['’]t|do\s+not|not)\s+want\s+(?:a\s+)?mutual\s+(?:consent\s+)?divorce\b|"
     r"\brefus\w*\s+to\s+agree\b|\bwill\s+not\s+agree\s+to\s+(?:a\s+)?mutual\b|"
     r"\bdoes\s+not\s+agree\b|\bwithout\s+(?:his|her|their)\s+consent\b|"
-    r"\bnot\s+agree\s+to\s+(?:a\s+)?mutual\b",
+    r"\bnot\s+agree(?:ing)?\s+(?:to|on|for)\s+(?:a\s+)?mutual(?:\s+consent)?(?:\s+divorce)?\b",
     re.I,
 )
 _JS_ONLY_RE = re.compile(r"\bjudicial\s+separation\b", re.I)
+_DIVORCE_OR_SEPARATION_RE = re.compile(
+    r"\b(?:ask(?:ing)?\s+for|file\s+for|want|seek(?:ing)?)\s+(?:a\s+)?divorce\s+or\s+judicial\s+separation\b",
+    re.I,
+)
 # "One moment ... next moment" states both divorce and restitution and
 # retracts neither cleanly: divorce is uncertain, restitution requested.
 _DIVORCE_CONFLICT_RE = re.compile(r"\bone\s+moment\b.{0,60}\bnext\s+moment\b", re.I)
+_INDECISION_CUE_RE = re.compile(
+    r"\b(?:one\s+moment\b.{0,95}\b(?:next\s+moment|then\s+i\s+wonder)|actually,\s*no\b|"
+    r"i\s+cannot\s+decide\b(?!\s+(?:where\s+to\s+file|which\s+(?:court|documents?|forms?)\b))|"
+    r"confused\s+about\s+(?:custody(?!\s+(?:procedure|process|paperwork|filing)\b)|the\s+(?:house|home)|what\s+to\s+ask\s+for)|"
+    r"undecided\b)\b",
+    re.I,
+)
+_INDECISION_ATTACH_BACK_RE = re.compile(
+    r"^(?:actually,\s*no\b|i\s+cannot\s+decide\b|i\s+am\s+confused\s+about\b)",
+    re.I,
+)
+_CUSTODY_CONFLICT_DOMAIN_RE = re.compile(
+    r"\b(?:custody|guardianship|son|daughter|child|children|kids|stay\s+with|keep\s+(?:our|my|the)\s+(?:child|son|daughter))\b",
+    re.I,
+)
+_MAINT_CONFLICT_DOMAIN_RE = re.compile(
+    r"\b(?:monthly\s+support|monthly\s+money|maintenance|alimony|financial\s+support|take\s+any\s+money|what\s+to\s+ask\s+for)\b",
+    re.I,
+)
+_RES_CONFLICT_DOMAIN_RE = re.compile(
+    r"\b(?:stay\s+in\s+(?:my|the|our)\s+(?:home|house)|move\s+out|residence|about\s+the\s+(?:house|home)|shared\s+house)\b",
+    re.I,
+)
+_MAINT_PROC_PHRASE_RE = re.compile(
+    r"\b(?:what\s+(?:papers|documents)\b[^.!?;]{0,45}\bmaintenance(?:\s+case)?\b|"
+    r"how\s+(?:do|can|should)\s+i\s+file\b[^.!?;]{0,35}\bmaintenance(?:\s+case)?\b|"
+    r"(?:how\s+much\s+does\s+it\s+cost\s+to\s+file|do\s+i\s+have\s+to\s+pay\s+(?:any\s+)?court\s+fees?)\b[^.!?;]{0,40}\b(?:for\s+(?:a\s+)?)?(?:maintenance(?:\s+case)?|court)?)\b",
+    re.I,
+)
+_CASE_BOUND_SUPPORT_ASK_RE = re.compile(
+    r"\b(?:can|could|may)\s+i\s+(?:get|seek|ask\s+for|apply\s+for)\s+"
+    r"(?:monthly\s+(?:money|support)|maintenance|support)\s+while\s+(?:the|my|our)\s+"
+    r"(?:divorce\s+)?(?:case|matter|proceedings?)\s+(?:is|are)\s+pending\b",
+    re.I,
+)
+_ADDITIONAL_SUPPORT_ASK_RE = re.compile(
+    r"\b(?:but|and)\s+(?=i\s+(?:also\s+)?(?:need|want|seek|ask|claim)\b)",
+    re.I,
+)
+_LIVING_SUPPORT_REQUEST_RE = re.compile(r"\b(?:want|need|seek)\s+money\s+to\s+live\b", re.I)
+_BIRTH_CERT_INCIDENTAL_CUE_RE = re.compile(
+    r"\b(?:not\s+my\s+question(?:\s+today)?|today\s+i\s+only\s+want|only\s+want\s+to\s+ask\s+about)\b",
+    re.I,
+)
+_BIRTH_CERT_NEG_EXISTS_RE = re.compile(
+    r"\b(?:not\s+made\s+(?:a\s+)?birth\s+certificate|no\s+birth\s+certificate(?:\s+yet|\s+so\s+far)?)\b",
+    re.I,
+)
+_BIRTH_CERT_ASK_ACTION_RE = re.compile(
+    r"\b(?:how\s+(?:do|can|should)\s+(?:i|we)\s+(?:register|get|obtain|make|correct|apply)\b[^.!?;]{0,40}\bbirth\b|"
+    r"(?:want|need|apply|asking|looking)\s+(?:for\s+|to\s+)?(?:a\s+|get\s+(?:a\s+)?|register\s+(?:a\s+)?|correct\s+(?:a\s+)?)?birth\s+(?:certificate|registr|record))\b",
+    re.I,
+)
+_AGREED_SETTLED_MAINT_RE = re.compile(
+    r"\bagreed\s+on\s+(?:(?:our\s+(?:son|daughter|child)['’]s\s+)?custody\s+and\s+)?maintenance\b",
+    re.I,
+)
+_AGREED_SETTLED_CUSTODY_RE = re.compile(
+    r"\bagreed\s+on\s+(?:maintenance\s+and\s+)?(?:(?:our|the)\s+(?:son|daughter|child)['’]s\s+)?custody\b",
+    re.I,
+)
+_PAST_NO_ACTION_RE = re.compile(
+    r"\b(?:two|several|\d+)\s+years?\s+ago\b[^.!?;]{0,80}\b(?:threaten\w*\s+to\s+(?:throw|lock)\s+(?:me|us)\s+out|throw\s+me\s+out)[^.!?;]{0,50}\bnothing\s+happened\s+after\s+that\b",
+    re.I,
+)
+_APPLICANT_EVICTION_RE = re.compile(
+    r"\b(?:can|may|could)\s+i\s+(?:evict\s+(?:her|him|my\s+(?:wife|husband|spouse))|"
+    r"force\s+(?:her|him|my\s+(?:wife|husband|spouse))\s+to\s+(?:evict|vacate|leave)(?:\s+the\s+(?:house|home))?)\b",
+    re.I,
+)
+_PLEADED_CRUELTY_RE = re.compile(r"\bon\s+(?:the\s+)?grounds?\s+of\s+(?:mental\s+)?cruelty\b", re.I)
 # Living apart under a court order while not ending the marriage is the
 # lay paraphrase of judicial separation (no "judicial separation" words).
 _JS_LIVE_APART_RE = re.compile(
@@ -241,8 +360,10 @@ _RESTITUTION_RE = re.compile(
     r"\b(?:restitution\s+of\s+conjugal\s+rights|come\s+back\s+to\s+(?:live\s+with\s+me|our\s+home)|"
     r"come\s+back\s+home\s+and\s+live\s+with\s+me|come\s+back\s+and\s+live\s+with\s+me|"
     r"return\s+home\s+and\s+live\s+with\s+me|live\s+with\s+me\s+as\s+(?:husband\s+and\s+wife|a\s+family)|"
-    r"ask\s+(?:him|her|my\s+(?:husband|wife|spouse))\s+to\s+(?:return\s+home|come\s+back\s+home)|"
-    r"want\s+(?:my\s+)?(?:husband|wife|spouse)\s+(?:to\s+return|back)\b|"
+    r"ask\s+(?:him|her|my\s+(?:husband|wife|wfe|spouse))\s+to\s+(?:return\s+home|come\s+back\s+home)|"
+    r"want\s+(?:my\s+)?(?:husband|wife|wfe|spouse)\s+(?:to\s+return|back)\b|"
+    r"(?:bring|brng)\s+(?:back\s+)?(?:her|him|my\s+(?:wife|wfe|husband|spouse))\b.{0,45}\b(?:back|home)\b|"
+    r"my\s+(?:wife|wfe|husband|spouse)\b.{0,55}\bget\s+(?:them|thm)\s+back\b|"
     r"left\s+(?:me|our\s+home)\b.{0,45}\bwant\s+(?:him|her|them)\s+(?:back|to\s+come\s+back)|"
     r"force\s+(?:him|her|my\s+spouse)\s+to\s+return\s+and\s+live\s+together|restore\s+marital\s+cohabitation)\b",
     re.I,
@@ -324,8 +445,12 @@ _CUSTODY_ASK_RE = re.compile(
     r"who\s+(?:will|should|gets?\s*(?:to)?)\s+(?:get|keep|have|the\s+kids)|"
     r"who\s+(?:my|our)\s+(?:\d{1,2}-?year-?old\s+)?(?:child|children|kids|son|daughter)\s+(?:lives?|stays?)\s+with|"
     r"who\s+keeps\s+(?:my|our)|"
-    r"(?:child|children|kids|kidz|son|daughter|baby|girl|boy|twins|toddler|she|he|him|her|them)\b.{0,38}\b(?:remain|continue\s+living|should\s+be|stay|stays)\s+(?:only\s+)?(?:wit|with)\s+me\b|"
+    r"(?:child|children|kids|kidz|son|daughter|baby|girl|boy|twins|toddler|she|he|him|her|them)\b.{0,38}\b(?:remain|continue\s+living|should\s+be|stay|stays)\s+(?:(?:together\s+and|only)\s+)?(?:wit|with)\s+(?:me|mother|the\s+mother)\b|"
     r"(?:want|wants|will|should|let|must|decid(?:e|ing)|decision\s+that|agree)\b[^.!?;]{0,40}\b(?:child|children|kids|kidz|son|daughter|baby|she|he|him|her|them)\b[^.!?;]{0,25}\blives?\s+with\s+me\b|"
+    r"(?:legal\s+)?options\s+to\s+get\s+(?:the\s+|my\s+|our\s+)?(?:child|children|kids|kidz|son|daughter|baby)\b|"
+    r"(?:bring|brng)\s+(?:back\s+)?(?:(?:her|him|my\s+(?:wife|wfe|husband|spouse))\s+and\s+)?(?:the\s+|my\s+|our\s+)?(?:\d{1,2}\s*(?:month|year)s?\s*-?\s*old\s+|\d+\w*old\s+)?(?:child|children|kids|kidz|son|daughter|baby)\s+back\b|"
+    r"(?:wife|wfe)\s+and\s+(?:the\s+|my\s+|our\s+)?(?:child|children|kids|son|daughter|baby)\b.{0,40}\b(?:bring|brng)\s+(?:her|him|them|thm)\s+back\b|"
+    r"take\s+away\s+(?:the\s+|my\s+|our\s+)?(?:child|children|kids|kidz|son|daughter|baby)\b|"
     r"\b(?:1[0-7]|[6-9])(?:-year-old)?\s+and\s+wants?\s+to\s+live\s+with\s+me\b|"
     r"(?:remain|be)\s+under\s+my\s+roof\b|keep\s+(?:the\s+|my\s+|our\s+|him|her|them)?(?:child|children|kids|son|daughter|baby)?\s*(?:wit|with)\s+me\b|"
     r"kept\s+(?:the\s+|my\s+|our\s+)?(?:child|children|kids|son|daughter|baby)\s+away\s+from\s+me\b|"
@@ -403,10 +528,11 @@ _EXPLICIT_RES_ONLY_RE = re.compile(
 # nobody/has-not shapes laypeople use ("Nobody has hit me", "he has not hit
 # me"). Without the latter, a denial sentence fires violence.
 _VIOLENCE_NEG_MASK_RE = re.compile(
-    r"\b(?:never\s+(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|stopped)|"
-    r"no\s+(?:violence|physical\s+harm|abuse)|has\s+never\s+hit|"
-    r"(?:nobody|no\s+one|no-one)\s+(?:has\s+|have\s+)?(?:ever\s+)?(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched)\s+(?:me|us|him|her|them)?|"
-    r"(?:has\s+not|hasn['’]t|have\s+not|haven['’]t)\s+(?:ever\s+)?(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched))\b",
+    r"\b(?:never\s+(?:(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted|stopped)(?:\s+(?:or|and)\s+(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted))*)|"
+    r"no\s+(?:violence|physical\s+harm|abuse|threats?)|has\s+never\s+hit|"
+    r"(?:nobody|no\s+one|no-one)\s+(?:has\s+|have\s+)?(?:ever\s+)?(?:(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted)(?:\s+(?:or|and)\s+(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted))*)(?:\s+(?:me|us|him|her|them))?|"
+    r"(?:has\s+not|hasn['’]t|have\s+not|haven['’]t)\s+(?:ever\s+)?(?:(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted)(?:\s+(?:or|and)\s+(?:hit|beat(?:en)?|slapped|abused|threatened|harassed|hurt|touched|assaulted))*)|"
+    r"den(?:y|ies|ied|ying)\s+(?:any\s+)?(?:domestic\s+)?(?:violence|physical\s+harm|harm|abuse|threats?|assault)(?:\s+(?:or|and)\s+(?:domestic\s+)?(?:violence|physical\s+harm|harm|abuse|threats?|assault))*)\b",
     re.I,
 )
 # These anchors distinguish evidence for withholding an automatic §20 route
@@ -611,32 +737,101 @@ _PROC_HOW_RE = re.compile(
 )
 
 
-def _first_span(raw: str, pattern: re.Pattern[str]) -> TextSpan | None:
-    m = pattern.search(raw)
+def _blank_preserving_offsets(text: str, pattern: re.Pattern[str]) -> str:
+    """Replace regex matches with equal-length spaces to preserve raw offsets."""
+    return pattern.sub(lambda m: " " * len(m.group(0)), text)
+
+
+def _first_span(raw: str, pattern: re.Pattern[str], *, scan_text: str | None = None) -> TextSpan | None:
+    target = raw if scan_text is None else scan_text
+    m = pattern.search(target)
     if not m:
         return None
     return TextSpan(start=m.start(), end=m.end(), text=raw[m.start():m.end()])
 
 
 def _mask_quotes_and_noise(text: str) -> str:
-    return _QUOTE_RE.sub(lambda m: " " * len(m.group(0)), text)
+    def _blank(m: re.Match[str]) -> str:
+        s = m.group(0)
+        if re.search(r"[.!?।]", s):
+            return (" " * (len(s) - 1)) + ";"
+        return " " * len(s)
+
+    return _QUOTE_RE.sub(_blank, text)
+
+
+def _is_landlord_dispute(text: str) -> bool:
+    return bool(_LANDLORD_POSTURE_RE.search(text) and _TENANCY_DISPUTE_RE.search(text))
+
+
+def _split_non_hypothetical_clauses_with_offsets(masked: str) -> tuple[list[str], bool, str]:
+    """Split clauses while flagging hypothetical / 3P contexts and preserving offsets."""
+    spans: list[tuple[int, int, str]] = []
+    pos = 0
+    for m in _SENT_SPLIT_RE.finditer(masked):
+        seg = masked[pos:m.start()]
+        stripped = seg.strip()
+        if stripped:
+            lead = len(seg) - len(seg.lstrip())
+            trail = len(seg) - len(seg.rstrip())
+            spans.append((pos + lead, m.start() - trail, stripped))
+        pos = m.end()
+    tail = masked[pos:]
+    if tail.strip():
+        lead = len(tail) - len(tail.lstrip())
+        trail = len(tail) - len(tail.rstrip())
+        spans.append((pos + lead, len(masked) - trail, tail.strip()))
+
+    active: list[str] = []
+    all_hyp = True
+    buf = list(masked)
+    third_party = False
+    landlord_dispute = _is_landlord_dispute(masked)
+    personal_family_case = bool(_PERSONAL_FAMILY_CASE_RE.search(masked))
+    for start, end, cl in spans:
+        hypothetical = _HYPOTHETICAL_RE.search(cl)
+        harm = _DIRECT_PERSONAL_HARM_RE.search(cl)
+        direct_harm = harm is not None and (hypothetical is None or harm.start() < hypothetical.start())
+        tenancy_context = landlord_dispute and not _PERSONAL_FAMILY_CASE_RE.search(cl) and (
+            not personal_family_case or bool(_TENANCY_DISPUTE_RE.search(cl)) or bool(re.search(r"\btenants?\b", cl, re.I))
+        )
+        third_party = bool(
+            (_THIRD_PARTY_ACTOR_RE.search(cl) or (third_party and _THIRD_PARTY_CONTINUATION_RE.match(cl)))
+            and not (direct_harm or re.search(r"\bmy\s+own\s+(?:case|petition|claim)\b", cl, re.I))
+        )
+        if ((third_party or tenancy_context or hypothetical) and not direct_harm) or _LAW_EXAM_RE.search(cl):
+            for idx in range(start, end):
+                buf[idx] = " "
+            continue
+        all_hyp = False
+        active.append(cl)
+    if not active and spans:
+        return [], all_hyp, " " * len(masked)
+    return active, False, "".join(buf)
 
 
 def _split_non_hypothetical_clauses(masked: str) -> tuple[list[str], bool]:
     """Split clauses while flagging hypothetical / third-party-only contexts."""
-    clauses = [c.strip() for c in _SENT_SPLIT_RE.split(masked) if c.strip()]
-    active: list[str] = []
-    all_hyp = True
-    for cl in clauses:
-        if _THIRD_PARTY_ACTOR_RE.search(cl) and not re.search(r"\bmy\s+own\s+(?:case|petition|claim)\b", cl, re.I):
-            continue
-        if _HYPOTHETICAL_RE.search(cl) or _LAW_EXAM_RE.search(cl):
-            continue
-        all_hyp = False
-        active.append(cl)
-    if not active and clauses:
-        return clauses, all_hyp
-    return active, False
+    active, all_hyp, _ = _split_non_hypothetical_clauses_with_offsets(masked)
+    return active, all_hyp
+
+
+def _conflicting_claims(clauses: list[str]) -> set[str]:
+    domains = {
+        "custody": _CUSTODY_CONFLICT_DOMAIN_RE,
+        "maintenance": _MAINT_CONFLICT_DOMAIN_RE,
+        "residence": _RES_CONFLICT_DOMAIN_RE,
+    }
+    conflicts: set[str] = set()
+    previous = ""
+    for clause in clauses:
+        if _INDECISION_CUE_RE.search(clause):
+            affected = {name for name, pattern in domains.items() if pattern.search(clause)}
+            if not affected and _INDECISION_ATTACH_BACK_RE.search(clause):
+                affected = {name for name, pattern in domains.items() if pattern.search(previous)}
+            conflicts.update(affected)
+        previous = clause
+    return conflicts
 
 
 _SEPARATION_TERM = r"(?:judicial|court[- ]ordered)\s+separation\b"
@@ -852,10 +1047,38 @@ def _find_date_near(text: str, anchor_re: re.Pattern[str], window: int = 60) -> 
 _TEMPORARY_CUSTODY_RE = re.compile(
     r"\btemporar\w*\b.{0,40}\b(?:custody|care)\b|\b(?:custody|care)\b.{0,40}\btemporar\w*\b", re.I)
 _PROTECTION_ASK_RE = re.compile(
-    r"\b(?:protect\s+me|protection\s+order|protective\s+order|"
-    r"stop\s+(?:him|her|them)\s+from\s+(?:threatening|hurting|harming|beating|harassing)|"
-    r"make\s+(?:him|her|them)\s+stop\s+(?:threatening|hurting|harming)|"
-    r"i\s+(?:want|need)\s+protection)\b", re.I)
+    r"\b(?:"
+    r"protect\s+me|"
+    r"(?:protection|protective|restraining|anti-?harassment|stay-?away|no-?contact)\s+order|"
+    r"(?:pwdva\s+(?:section|sec\.?|s\.?)\s*18|(?:section|sec\.?|s\.?)\s*18\s+(?:of\s+)?pwdva)|"
+    r"(?:i\s+(?:want|need|seek|am\s+seeking|am\s+asking\s+for|ask\s+for|request|apply\s+for)\s+"
+    r"(?:urgent\s+|immediate\s+|legal\s+|court\s+)?protection|"
+    r"need\s+protection\s+(?:from|against))|"
+    r"(?:(?:want|need|seek|seeking|asking\s+for|get|obtain|grant|pass)\s+(?:a\s+|an\s+)?"
+    r"(?:court\s+)?order\s+(?:to\s+(?:stop|prevent|restrain|keep\s+(?:him|her|them|my\s+\w+)\s+away)|"
+    r"protecting\s+me|against\s+(?:the\s+)?(?:threats?|harassment|violence|abuse|him|her)))|"
+    r"stop\s+(?:him|her|them|my\s+(?:husband|spouse|wife|partner|in-?laws?))\s+from\s+"
+    r"(?:threatening|hurting|harming|beating|hitting|harassing|abusing|stalking)|"
+    r"make\s+(?:him|her|them|my\s+(?:husband|spouse|wife|partner))\s+stop\s+"
+    r"(?:threatening|hurting|harming|beating|hitting|harassing|abusing)|"
+    r"(?:restrain\s+(?:him|her|them)|keep\s+(?:him|her|them)\s+away\s+from\s+me)"
+    r")\b",
+    re.I,
+)
+_PROTECTION_NEG_RE = re.compile(
+    r"\b(?:"
+    r"(?:(?:am\s+not|i['’]?m\s+not|not|do\s+not|don['’]?t|never|without|not\s+at\s+all)\s+"
+    r"(?:asking\s+for|seeking|want(?:ing)?|need(?:ing)?|requesting|applying\s+for|looking\s+for)\s+"
+    r"(?:any\s+|a\s+|an\s+)?"
+    r"(?:protection(?:\s+order)?|protective\s+order|restraining\s+order|stay-?away\s+order|"
+    r"court\s+order\s+to\s+stop\s+(?:the\s+)?(?:threats?|abuse|violence|harassment)|order\s+protecting\s+me))"
+    r"|"
+    r"(?:no|not\s+(?:asking\s+for|seeking|wanting|needing))\s+(?:any\s+)?(?:protection|protective|restraining)\s+order"
+    r"|"
+    r"decline(?:d|s)?\s+(?:a\s+|any\s+)?(?:protection|protective|restraining)\s+order"
+    r")\b",
+    re.I,
+)
 _LOCKOUT_THREAT_RE = re.compile(
     r"\bthreaten\w*\s+to\s+(?:throw|lock|kick|push|evict)\b|"
     r"\b(?:says?|said|told\s+me)\b[^.!?;]{0,45}\b(?:will\s+)?(?:throw\s+(?:me|us)\s+out|lock\s+(?:me|us)\s+out|change\s+the\s+locks)\b|"
@@ -900,7 +1123,14 @@ _HARM_PHYSICAL_RE = re.compile(
 _HARM_SEXUAL_RE = re.compile(
     r"\b(?:sexual\s+(?:abuse|assault|harassment)|forces?\s+me\s+(?:for\s+sex|into\s+sex|to\s+have\s+sex)|sexually\s+(?:abuses?|assaults?|harasses?))\b", re.I)
 _HARM_VERBAL_RE = re.compile(
-    r"\b(?:insults?|verbally\s+abuses?|shouts?\s+at\s+me|humiliates?|threatens?\s+to\s+(?:kill|harm|hurt|beat)|threatened\s+to\s+(?:kill|harm|hurt|beat)|threats?\s+to\s+(?:kill|harm|hurt|beat))\b", re.I)
+    r"\b(?:insults?|verbally\s+abuses?|shouts?\s+at\s+me|humiliates?|"
+    r"(?:sending\s+(?:me\s+)?|sent\s+(?:me\s+)?)?threatening\s+messages?|"
+    r"(?:issues?|issuing|makes?|making|sends?|sending)\s+threats?|"
+    r"threatens?\s+(?:me|to\s+(?:kill|harm|hurt|beat))|"
+    r"threatened\s+(?:me|to\s+(?:kill|harm|hurt|beat))|"
+    r"threats?\s+(?:to\s+(?:kill|harm|hurt|beat)|against\s+me))\b",
+    re.I,
+)
 _HARM_ECONOMIC_RE = re.compile(
     r"\b(?:controls?\s+(?:all\s+)?(?:the\s+)?money|won['’]t\s+let\s+me\s+work|takes?\s+my\s+(?:salary|earnings|money)|"
     r"stops?\s+me\s+from\s+working|does\s+not\s+give\s+me\s+(?:any\s+)?money\s+for)\b", re.I)
@@ -956,18 +1186,36 @@ def extract_grounded_v7(
     """
     text = (translated_text if translated_text is not None else raw_text).strip()
     masked = _mask_quotes_and_noise(text)
-    clauses, all_hyp_or_3p = _split_non_hypothetical_clauses(masked)
+    clauses, all_hyp_or_3p, active_offset_text = _split_non_hypothetical_clauses_with_offsets(masked)
     active_text = " ".join(clauses)
+    conflicting_claims = _conflicting_claims(clauses)
 
-    def _fact(key: str, status: str, value: Any, pat: re.Pattern[str] | None = None, **kw: Any) -> FactEvidence:
-        span = _first_span(text, pat) if (pat is not None and status == "supported") else None
+    def claim_status(issue: str, supported: bool) -> str:
+        if supported:
+            return "supported"
+        return "conflicting" if issue in conflicting_claims else "denied"
+
+    def _fact(
+        key: str,
+        status: str,
+        value: Any,
+        pat: re.Pattern[str] | None = None,
+        *,
+        scan_text: str | None = None,
+        span: TextSpan | None = None,
+        **kw: Any,
+    ) -> FactEvidence:
+        resolved_span = span
+        if resolved_span is None and pat is not None and status == "supported":
+            resolved_span = _first_span(text, pat, scan_text=(scan_text if scan_text is not None else active_offset_text))
+        source = kw.pop("source", "translated_text" if is_kannada_orig else "user_text")
         return FactEvidence(
             key=key,
             status=status,  # type: ignore[arg-type]
             value=value,
-            source="translated_text" if is_kannada_orig else "user_text",
+            source=source,
             confidence=1.0 if status in {"supported", "denied"} else 0.0,
-            span=span,
+            span=resolved_span,
             **kw,
         )
 
@@ -976,7 +1224,8 @@ def extract_grounded_v7(
         re.search(r"\b(?:husband|wife|marriage|wedding|stridhan|dowry|maintenance)\b", active_text, re.I)
     )
     has_family = bool(_FAMILY_ANCHOR_RE.search(active_text)) and not borrowed_loan
-    has_oos = bool(_OOS_DOMAIN_RE.search(active_text)) or borrowed_loan
+    has_oos = (bool(_OOS_DOMAIN_RE.search(active_text)) or _is_landlord_dispute(masked)
+               or (all_hyp_or_3p and bool(_OOS_DOMAIN_RE.search(masked))) or borrowed_loan)
     law_exam = bool(_LAW_EXAM_RE.search(text))
     if law_exam or (has_oos and not has_family):
         in_scope_ev = _fact("in_scope", "denied", False)
@@ -999,7 +1248,7 @@ def extract_grounded_v7(
     else:
         if re.search(r"\bmy\s+(?:husband|ex-husband)\b", active_text, re.I) and not re.search(r"\bi\s*(?:am|'m)\s+(?:the\s+)?husband\b", active_text, re.I):
             sex = "female"
-        elif re.search(r"\bmy\s+(?:wife|ex-wife)\b", active_text, re.I) and not re.search(r"\bi\s*(?:am|'m)\s+(?:the\s+)?wife\b", active_text, re.I):
+        elif re.search(r"\bmy\s+(?:wife|wfe|ex-wife)\b", active_text, re.I) and not re.search(r"\bi\s*(?:am|'m)\s+(?:the\s+)?wife\b", active_text, re.I):
             sex = "male"
         else:
             sex = "unknown"
@@ -1033,7 +1282,7 @@ def extract_grounded_v7(
     )
     if is_parent_claim:
         role = "parent"
-    elif sex in {"male", "female"} or re.search(r"\b(?:spouse|husband|wife|married|divorce)\b", active_text, re.I):
+    elif sex in {"male", "female"} or re.search(r"\b(?:spouse|husband|wife|wfe|married|divorce)\b", active_text, re.I):
         role = "spouse"
     else:
         role = "unknown"
@@ -1103,8 +1352,12 @@ def extract_grounded_v7(
     js_only = (
         bool(_JS_ONLY_RE.search(active_text))
         or (bool(_JS_LIVE_APART_RE.search(active_text)) and bool(_JS_NOT_ENDING_RE.search(active_text)))
-    ) and not _wants_divorce
-    div_scan_text = _DIVORCE_POST_CLAUSE_RE.sub(" ", active_text)
+    ) and not (_wants_divorce or _DIVORCE_OR_SEPARATION_RE.search(active_text))
+    div_scan_text = active_text
+    div_scan_offsets = active_offset_text
+    for pattern in (_DIVORCE_POST_CLAUSE_RE, _DIVORCE_NOT_FILED_RE, _MUTUAL_NEG_RE):
+        div_scan_text = pattern.sub(" ", div_scan_text)
+        div_scan_offsets = _blank_preserving_offsets(div_scan_offsets, pattern)
     divorce_neg = bool(_DIVORCE_NEG_RE.search(active_text))
     mutual_consent = bool(_MUTUAL_CONSENT_RE.search(active_text)) and not bool(_MUTUAL_NEG_RE.search(active_text))
     restitution_raw = bool(_RESTITUTION_RE.search(active_text))
@@ -1117,7 +1370,9 @@ def extract_grounded_v7(
         re.search(
             r"\b(?:restitution\s+of\s+conjugal\s+rights|as\s+husband\s+and\s+wife|"
             r"restore\s+marital\s+cohabitation|"
-            r"(?:husband|wife|spouse)\s+(?:to\s+(?:return|come\s+back)|back\s+home))\b",
+            r"(?:husband|wife|spouse)\s+(?:to\s+(?:return|come\s+back)|back\s+home)|"
+            r"my\s+(?:wife|wfe|husband|spouse)\b.{0,90}\b(?:bring|brng)\s+(?:back\s+)?her\b|"
+            r"(?:wife|wfe)\s+and\s+(?:the\s+|my\s+|our\s+)?(?:child|children|kids|son|daughter|baby)\b.{0,45}\b(?:bring|brng)\s+(?:her|them)\s+back)\b",
             active_text,
             re.I,
         )
@@ -1148,7 +1403,11 @@ def extract_grounded_v7(
 
     # Maintenance
     maint_neg = bool(_MAINT_NEG_RE.search(active_text))
-    money_fact = bool(_MAINT_CLAIM_RE.search(active_text)) and not maint_neg
+    maintenance_text = _MAINT_PROC_PHRASE_RE.sub(" ", _AGREED_SETTLED_MAINT_RE.sub(" ", active_text))
+    maintenance_offset_text = _blank_preserving_offsets(
+        _blank_preserving_offsets(active_offset_text, _AGREED_SETTLED_MAINT_RE), _MAINT_PROC_PHRASE_RE,
+    )
+    money_fact = bool(_MAINT_CLAIM_RE.search(maintenance_text)) and not maint_neg and "maintenance" not in conflicting_claims
     lump_sum = bool(_LUMP_SUM_RE.search(active_text)) and not maint_neg
     prospective_only = False
     if strict_pwdva and _PROSPECTIVE_MAINTENANCE_ORDER_RE.search(active_text):
@@ -1174,15 +1433,30 @@ def extract_grounded_v7(
     if interim_only_ord and not prospective_only:
         pending_hma = True
         existing_order = True
-    interim_while_pending = (
-        pending_hma
-        and not has_child_mention
-        and bool(re.search(r"\b(?:while\s+(?:the|our|my)\s+(?:divorce\s+)?(?:case|matter|petition|proceeding)\s+(?:is\s+|goes\s+)(?:pending|on|going\s+on)|until\s+(?:the\s+)?divorce\s+(?:ends|is\s+decided))\b", active_text, re.I))
-    )
+    explicit_interim_only = bool(re.search(
+        r"\b(?:only|just)\s+(?:need\s+|want\s+|ask(?:ing)?\s+for\s+)?interim\s+(?:maintenance|support)\b",
+        maintenance_text, re.I,
+    )) or bool(_CASE_BOUND_SUPPORT_ASK_RE.search(maintenance_text))
+    interim_while_pending = False
+    if pending_hma and not has_child_mention and explicit_interim_only:
+        independent_support = any(
+            (_MAINT_ASK_RE.search(part) or _LIVING_SUPPORT_REQUEST_RE.search(part))
+            and not (_INTERIM_ASKED_RE.search(part) or _CASE_BOUND_SUPPORT_ASK_RE.search(part))
+            for clause in clauses
+            for part in _ADDITIONAL_SUPPORT_ASK_RE.split(_MAINT_PROC_PHRASE_RE.sub(" ", clause))
+        )
+        interim_while_pending = not independent_support
 
     # Custody, Residence, DV, Stridhan, Joint Property, Birth
     custody_neg = bool(_CUSTODY_NEG_RE.search(active_text))
-    custody_matches = list(_CUSTODY_ASK_RE.finditer(active_text))
+    custody_text = _AGREED_SETTLED_CUSTODY_RE.sub(" ", active_text)
+    if is_minor_speaker:
+        custody_text = re.sub(
+            r"\b(?:my|our)\s+(?:child|son|daughter)['’]s\s+custody\b|"
+            r"\bcustody\s+of\s+(?:my|our)\s+(?:child|son|daughter)\b",
+            " ", custody_text, flags=re.I,
+        )
+    custody_matches = list(_CUSTODY_ASK_RE.finditer(custody_text))
     if restitution_asked:
         # "want him to live with me" is a spouse coming back (restitution),
         # not a custody claim — drop matches that name no child, so the
@@ -1191,7 +1465,7 @@ def extract_grounded_v7(
             m for m in custody_matches
             if re.search(r"\b(?:child|children|kids|kidz|son|daughter|baby|toddler|minor)\b", m.group(0), re.I)
         ]
-    custody_claim = bool(custody_matches) and not custody_neg and not is_adult_child
+    custody_claim = bool(custody_matches) and not custody_neg and not is_adult_child and "custody" not in conflicting_claims
     if custody_claim and re.search(r"\b(?:stay|live)\s+in\s+(?:the|our|my)\s+(?:house|home)\s+with\b", active_text, re.I) and not _CUSTODY_HOUSE_COLOC_RE.search(active_text) and not re.search(r"\b(?:custody|guardian|visitation|who\s+will\s+get)\b", active_text, re.I):
         custody_claim = False
 
@@ -1200,14 +1474,29 @@ def extract_grounded_v7(
     # Negated lockout ("Nobody has locked me out") is masked out of a copy
     # used for the residence ask and the lockout fact; the denial itself
     # must not fire either one.
-    lockout_text = _NEGATED_LOCKOUT_RE.sub(" ", active_text)
+    current_harm_text = _APPLICANT_EVICTION_RE.sub(" ", _PAST_NO_ACTION_RE.sub(" ", active_text))
+    if divorce_asked:
+        current_harm_text = _PLEADED_CRUELTY_RE.sub(" ", current_harm_text)
+    lockout_text = _NEGATED_LOCKOUT_RE.sub(" ", current_harm_text)
     res_raw = bool(_RESIDENCE_ASK_RE.search(lockout_text)) or bool(_RESIDENCE_COLOC_ALLOW_RE.search(active_text))
     residence_claim = (res_raw and not res_coloc_daughter and not res_neg) or (bool(_COERCIVE_LOCKOUT_RE.search(lockout_text)) and not res_neg)
     if bool(_RESIDENCE_COLOC_ALLOW_RE.search(active_text)):
         residence_claim = True
+    if "residence" in conflicting_claims and not _COERCIVE_LOCKOUT_RE.search(lockout_text):
+        residence_claim = False
 
     broad_harm_denial = strict_pwdva and bool(_PWDVA_BROAD_DENIAL_RE.search(active_text))
-    harm_scan = active_text
+    harm_offset_text = _blank_preserving_offsets(active_offset_text, _PAST_NO_ACTION_RE)
+    harm_offset_text = _blank_preserving_offsets(harm_offset_text, _APPLICANT_EVICTION_RE)
+    if divorce_asked:
+        harm_offset_text = _blank_preserving_offsets(harm_offset_text, _PLEADED_CRUELTY_RE)
+    if strict_pwdva:
+        harm_offset_text = _blank_preserving_offsets(harm_offset_text, _PWDVA_BROAD_DENIAL_RE)
+        harm_offset_text = _blank_preserving_offsets(harm_offset_text, _PWDVA_SCOPED_DENIAL_RE)
+        harm_offset_text = _blank_preserving_offsets(harm_offset_text, _PWDVA_THREAT_DENIAL_RE)
+    vio_offset_text = _blank_preserving_offsets(harm_offset_text, _VIOLENCE_NEG_MASK_RE)
+    prot_offset_text = _blank_preserving_offsets(active_offset_text, _PROTECTION_NEG_RE)
+    harm_scan = current_harm_text
     if strict_pwdva:
         harm_scan = _PWDVA_BROAD_DENIAL_RE.sub(" ", harm_scan)
         harm_scan = _PWDVA_SCOPED_DENIAL_RE.sub(" ", harm_scan)
@@ -1241,9 +1530,15 @@ def extract_grounded_v7(
 
     joint_prop_claim = bool(_JOINT_PROP_RE.search(active_text)) and not bool(_JOINT_PROP_NEG_RE.search(active_text))
     birth_cert = bool(_BIRTH_CERT_RE.search(active_text))
+    incidental_birth_record = bool(
+        _BIRTH_CERT_NEG_EXISTS_RE.search(active_text) and _BIRTH_CERT_INCIDENTAL_CUE_RE.search(active_text)
+        and not _BIRTH_CERT_ASK_ACTION_RE.search(active_text)
+    )
+    if incidental_birth_record:
+        birth_cert = False
     forum_asked = bool(_FORUM_Q_RE.search(active_text))
     proc_how_late = bool(re.search(r"\b(?:always\s+\d+\s+days\s+late|make\s+him\s+pay\s+on\s+time)\b", active_text, re.I))
-    proc_asked = (bool(_PROC_HOW_RE.search(active_text)) or proc_how_late) and not birth_cert and not (stridhan_claim and is_kannada_orig)
+    proc_asked = (bool(_PROC_HOW_RE.search(active_text) or _MAINT_PROC_PHRASE_RE.search(active_text)) or proc_how_late) and not birth_cert and not (stridhan_claim and is_kannada_orig)
     first_demand_never = bool(_DEMAND_FALSE_RE.search(active_text)) and not stridhan_claim and not bool(re.search(r"never\s+asked\s+(?:my\s+husband\s+)?for\s+money", active_text, re.I))
     if bool(re.search(r"\bnever\s+asked\s+my\s+husband\s+for\s+money\b", active_text, re.I)):
         first_demand_never = True
@@ -1287,10 +1582,33 @@ def extract_grounded_v7(
     # manager is not a family-law claim). Known limitation: a mixed
     # genuine-DV-plus-OOS question would need another claim to stay in
     # scope; no such record exists in the current validation split.
+    _prot_pos = _PROTECTION_ASK_RE.search(prot_offset_text)
+    _prot_neg = _PROTECTION_NEG_RE.search(active_offset_text)
+    if _prot_pos is not None:
+        _protection_st = "supported"
+        _prot_span: TextSpan | None = TextSpan(
+            start=_prot_pos.start(),
+            end=_prot_pos.end(),
+            text=text[_prot_pos.start():_prot_pos.end()],
+        )
+        _prot_source: str | None = None
+    elif _prot_neg is not None:
+        _protection_st = "denied"
+        _prot_span = TextSpan(
+            start=_prot_neg.start(),
+            end=_prot_neg.end(),
+            text=text[_prot_neg.start():_prot_neg.end()],
+        )
+        _prot_source = "explicit_denial"
+    else:
+        _protection_st = "denied"
+        _prot_span = None
+        _prot_source = None
+
     _family_claim = bool(
         money_fact or lump_sum or existing_order or custody_claim or residence_claim
         or stridhan_claim or divorce_asked or restitution_asked or joint_prop_claim
-        or birth_cert or dv_injury_comp
+        or birth_cert or dv_injury_comp or (_protection_st == "supported" and dom_rel and has_family)
     )
     if has_oos and not _family_claim and in_scope_ev.value is True:
         in_scope_ev = _fact("in_scope", "denied", False)
@@ -1339,14 +1657,13 @@ def extract_grounded_v7(
     _lockout_threat_only_st = ("supported" if _lockout_threat and not _completed_lockout
                                else "denied" if _completed_lockout else "unknown")
 
-    _protection_st = "supported" if _PROTECTION_ASK_RE.search(active_text) else "denied"
     _pending_dv_st = "supported" if _PENDING_DV_RE.search(active_text) else "denied"
     # maintenance_asked: an explicit ask, or a money claim that is not
     # an injury-cost claim (pwdva-20) and not enforcement of an existing
     # order — both are money asks of a different kind.
     if _MAINT_NO_ASK_RE.search(active_text):
         _maint_asked_st = "denied"
-    elif (_MAINT_ASK_RE.search(active_text)
+    elif (_MAINT_ASK_RE.search(maintenance_text)
           or (money_fact and not _INJURY_COST_RE.search(active_text)
               and not existing_order)):
         _maint_asked_st = "supported"
@@ -1396,7 +1713,7 @@ def extract_grounded_v7(
                        and dom_rel else "denied")
     _adoption_st = "supported" if _ADOPTION_ASK_RE.search(active_text) else "denied"
     _child_marr_st = "supported" if _CHILD_MARRIAGE_RE.search(active_text) else "denied"
-    _birth_reg_st = "supported" if _BIRTH_REG_RE.search(active_text) else "denied"
+    _birth_reg_st = "supported" if not incidental_birth_record and _BIRTH_REG_RE.search(active_text) else "denied"
     _succ_share_st = "supported" if _SUCCESSION_SHARE_RE.search(active_text) else "denied"
     _will_valid_st = "supported" if _WILL_VALIDITY_RE.search(active_text) else "denied"
 
@@ -1495,11 +1812,14 @@ def extract_grounded_v7(
         "proceeding_pending_hma": _fact("proceeding_pending_hma", "supported" if pending_hma else ("unknown" if law_unknown_q else "denied"), pending_hma, _PENDING_STATE_RE),
         "being_filed": _fact("being_filed", "supported" if being_filed else "denied", being_filed, _BEING_FILED_RE),
         "decree": _fact("decree", "supported" if decree else "denied", decree, _DECREE_PASSED_RE),
-        "divorce_asked": _fact("divorce_asked", "denied" if divorce_neg else ("supported" if divorce_asked else "denied"), divorce_asked, _DIVORCE_ASKED_RE),
+        "divorce_asked": _fact(
+            "divorce_asked", "supported" if divorce_asked else "denied",
+            divorce_asked, _DIVORCE_ASKED_RE, scan_text=div_scan_offsets,
+        ),
         "mutual_consent": _fact("mutual_consent", "supported" if mutual_consent else "denied", mutual_consent, _MUTUAL_CONSENT_RE),
         "judicial_separation_only": _fact("judicial_separation_only", "supported" if js_only else "denied", js_only),
         "restitution_asked": _fact("restitution_asked", "supported" if restitution_asked else "denied", restitution_asked, _RESTITUTION_RE),
-        "money_fact": _fact("money_fact", "denied" if maint_neg else ("supported" if money_fact else "denied"), money_fact, _MAINT_CLAIM_RE, subject="claimant", beneficiary="child" if child_only else "claimant"),
+        "money_fact": _fact("money_fact", claim_status("maintenance", money_fact), money_fact, _MAINT_CLAIM_RE, scan_text=maintenance_offset_text, subject="claimant", beneficiary="child" if child_only else "claimant"),
         "lump_sum_settlement": _fact("lump_sum_settlement", "supported" if lump_sum else "denied", lump_sum, _LUMP_SUM_RE),
         "existing_order_enforcement": _fact("existing_order_enforcement", "supported" if existing_order else "denied", existing_order),
         "interim_only_asked": _fact("interim_only_asked", "supported" if interim_while_pending else "denied", interim_while_pending),
@@ -1508,10 +1828,10 @@ def extract_grounded_v7(
             "supported" if (existing_order and joint_prop_claim) else "denied",
             bool(existing_order and joint_prop_claim),
         ),
-        "custody_claim": _fact("custody_claim", "denied" if custody_neg else ("supported" if custody_claim else "denied"), custody_claim, _CUSTODY_ASK_RE, subject="child", beneficiary="child"),
+        "custody_claim": _fact("custody_claim", claim_status("custody", custody_claim), custody_claim, _CUSTODY_ASK_RE, subject="child", beneficiary="child"),
         "child_safety_risk": _fact("child_safety_risk", "supported" if child_safety_risk else "denied", child_safety_risk, subject="child", beneficiary="child"),
-        "residence_claim": _fact("residence_claim", "supported" if residence_claim else "denied", residence_claim, _RESIDENCE_ASK_RE, subject="claimant", beneficiary="claimant"),
-        "violence": _fact("violence", "supported" if violence else "denied", violence, _VIOLENCE_RE, subject="claimant", beneficiary="claimant"),
+        "residence_claim": _fact("residence_claim", claim_status("residence", residence_claim), residence_claim, _RESIDENCE_ASK_RE, subject="claimant", beneficiary="claimant"),
+        "violence": _fact("violence", "supported" if violence else "denied", violence, _VIOLENCE_RE, scan_text=vio_offset_text, subject="claimant", beneficiary="claimant"),
         "coercive_eviction_or_lockout": _fact("coercive_eviction_or_lockout", "supported" if coercive_lockout else "denied", coercive_lockout, _COERCIVE_LOCKOUT_RE),
         "explicit_residence_order_only": _fact("explicit_residence_order_only", "supported" if explicit_res_only else "denied", explicit_res_only),
         "dv_injury_comp_asked": _fact("dv_injury_comp_asked", "supported" if dv_injury_comp else "denied", dv_injury_comp),
@@ -1534,7 +1854,7 @@ def extract_grounded_v7(
         "stridhan_held_by_inlaws_refused": _fact("stridhan_held_by_inlaws_refused", "supported" if stridhan_held_by_inlaws_refused else "denied", stridhan_held_by_inlaws_refused, subject="in_laws", beneficiary="claimant"),
         "stridhan_safe_in_own_possession": _fact("stridhan_safe_in_own_possession", "supported" if stridhan_safe_possession else "denied", stridhan_safe_possession, subject="claimant", beneficiary="claimant"),
         "stridhan_abandoned_or_undisputed": _fact("stridhan_abandoned_or_undisputed", "supported" if stridhan_abandoned else "denied", stridhan_abandoned, subject="claimant", beneficiary="claimant"),
-        "urgent_safety_risk": _fact("urgent_safety_risk", "supported" if urgent_safety_risk else "denied", urgent_safety_risk, _URGENT_SAFETY_RE, subject="claimant", beneficiary="claimant"),
+        "urgent_safety_risk": _fact("urgent_safety_risk", "supported" if urgent_safety_risk else "denied", urgent_safety_risk, _URGENT_SAFETY_RE, scan_text=harm_offset_text, subject="claimant", beneficiary="claimant"),
         "hypothetical_or_joint_prop_fact_only": _fact("hypothetical_or_joint_prop_fact_only", "supported" if hypothetical_or_joint_prop_fact_only else "denied", hypothetical_or_joint_prop_fact_only),
         "no_dispute_empty": _fact("no_dispute_empty", "supported" if no_dispute_empty else "denied", no_dispute_empty),
     }
@@ -1549,7 +1869,15 @@ def extract_grounded_v7(
         "marriage_solemnized_under_sma": _fact("marriage_solemnized_under_sma", "supported" if "sma" in _acts else "denied", "sma" in _acts),
         "governing_act_confirmed": _fact("governing_act_confirmed", _gov_conf_st, bool(_acts)),
         "lockout_is_threat_only": _fact("lockout_is_threat_only", _lockout_threat_only_st, _lockout_threat_only_st == "supported"),
-        "protection_asked": _fact("protection_asked", _protection_st, _protection_st == "supported"),
+        "protection_asked": _fact(
+            "protection_asked",
+            _protection_st,
+            _protection_st == "supported",
+            _PROTECTION_ASK_RE,
+            scan_text=prot_offset_text,
+            span=_prot_span,
+            **({"source": _prot_source} if _prot_source else {}),
+        ),
         "pending_dv_proceeding": _fact("pending_dv_proceeding", _pending_dv_st, _pending_dv_st == "supported"),
         "maintenance_asked": _fact("maintenance_asked", _maint_asked_st, _maint_asked_st == "supported"),
         "injury_medical_cost": _fact("injury_medical_cost", _injury_cost_st, _injury_cost_st == "supported"),
@@ -1560,10 +1888,10 @@ def extract_grounded_v7(
         "lived_apart_duration": _fact("lived_apart_duration", "supported" if _lad_val != "unknown" else "unknown", _lad_val),
         "judicial_separation_requested": _fact("judicial_separation_requested", _js_req_st, _js_req_st == "supported"),
         "child_age_band": _fact("child_age_band", "supported" if _cab_val != "unknown" else "unknown", _cab_val),
-        "harm_physical": _fact("harm_physical", _harm_phys_st, _harm_phys_st == "supported"),
-        "harm_sexual": _fact("harm_sexual", _harm_sex_st, _harm_sex_st == "supported"),
-        "harm_verbal_emotional": _fact("harm_verbal_emotional", _harm_verb_st, _harm_verb_st == "supported"),
-        "harm_economic": _fact("harm_economic", _harm_econ_st, _harm_econ_st == "supported"),
+        "harm_physical": _fact("harm_physical", _harm_phys_st, _harm_phys_st == "supported", _HARM_PHYSICAL_RE, scan_text=vio_offset_text),
+        "harm_sexual": _fact("harm_sexual", _harm_sex_st, _harm_sex_st == "supported", _HARM_SEXUAL_RE, scan_text=vio_offset_text),
+        "harm_verbal_emotional": _fact("harm_verbal_emotional", _harm_verb_st, _harm_verb_st == "supported", _HARM_VERBAL_RE, scan_text=vio_offset_text),
+        "harm_economic": _fact("harm_economic", _harm_econ_st, _harm_econ_st == "supported", _HARM_ECONOMIC_RE, scan_text=vio_offset_text),
         "domestic_violence_prima_facie": _fact("domestic_violence_prima_facie", _prima_facie_st, _prima_facie_st == "supported"),
         "adoption_asked": _fact("adoption_asked", _adoption_st, _adoption_st == "supported"),
         "child_marriage_relief_asked": _fact("child_marriage_relief_asked", _child_marr_st, _child_marr_st == "supported"),

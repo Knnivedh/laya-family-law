@@ -243,8 +243,8 @@ class EvidenceEmitsDeadKeysTests(unittest.TestCase):
 
 class PC5RenameTests(unittest.TestCase):
     def test_graph_keeps_bare_v41_and_v42_note_uses_resolved_label(self):
-        v41 = json.loads((REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.1.json").read_text())
-        v42 = json.loads((REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.2.json").read_text())
+        v41 = json.loads((REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.1.json").read_bytes())
+        v42 = json.loads((REPO_ROOT / "graph" / "laya-crpc-bns-section-decision-tree-v4.2.json").read_bytes())
         self.assertEqual(v41["version"], "v4.1")
         self.assertEqual(v42["version"], "v4.2")
         # v4.1 JSON untouched: its note still says "NOTEBOOK v4.1" as a
@@ -394,6 +394,57 @@ class FactBindingTests(unittest.TestCase):
         if proved_true(facts, "stridhan_held_by_inlaws_refused"):
             self.assertEqual(fact_subject(facts, "stridhan_held_by_inlaws_refused"), "in_laws")
             self.assertEqual(fact_beneficiary(facts, "stridhan_held_by_inlaws_refused"), "claimant")
+
+
+class LiveRuleRegistryTraceTests(unittest.TestCase):
+    def test_child_and_sma_traces_report_their_own_conditions(self):
+        from src.laya_runtime import assess_turn
+        from src.laya_v7_rules_registry import RULES_BY_ID
+
+        cases = (
+            ("My husband and I disagree over custody of our young child. I want custody.",
+             {"gwa-7": "v72_gwa_guardianship", "gwa-17": "v72_gwa_guardianship",
+              "pwdva-21": "v72_pwdva21_temporary_custody"}),
+            ("We married under the Special Marriage Act. We both agree to end the marriage.",
+             {"sma-28": "v72_sma28_mutual_consent"}),
+        )
+        for question, expected in cases:
+            with self.subTest(question=question):
+                result, _ = assess_turn(None, question, mode="evidence", strict_pwdva=True)
+                entries = {entry["section_id"]: entry for entry in result["rule_trace"]}
+                for section_id, rule_id in expected.items():
+                    entry = entries[section_id]
+                    self.assertEqual(entry["rule_id"], rule_id)
+                    self.assertIn(entry["reason_code"], RULES_BY_ID[rule_id].reason_codes)
+                    self.assertIn(entry["status"], RULES_BY_ID[rule_id].outcomes)
+                    self.assertTrue(entry["missing_facts"])
+
+    def test_registry_metadata_and_live_rule_trace_with_spans(self):
+        from src.laya_runtime import assess_turn
+        from src.laya_v7_rules_registry import RULES_BY_ID, validate_registry_metadata
+
+        self.assertEqual(validate_registry_metadata(), [])
+        text = (
+            "My spouse has been sending me threatening messages after arguments at home. "
+            "I still live in the house, and I need an order to stop the threats. "
+            "I want protection right now."
+        )
+        res, _ = assess_turn(None, text, mode="evidence", strict_pwdva=True)
+        trace = res.get("rule_trace")
+        self.assertTrue(trace)
+        p18_entries = [entry for entry in trace if entry.get("section_id") == "pwdva-18"]
+        self.assertEqual(len(p18_entries), 1)
+        p18 = p18_entries[0]
+        self.assertEqual(p18["rule_id"], "pwdva_18_protection_order")
+        self.assertIn(p18["rule_id"], RULES_BY_ID)
+        self.assertEqual(p18["status"], "eligible")
+        self.assertEqual(p18["reason_code"], "protection_order_independent_pwdva18")
+        span = p18["matched_facts"]["protection_asked"]["span"]
+        self.assertEqual(text[span["start"]:span["end"]], span["text"])
+
+        oos, _ = assess_turn(None, "My landlord refuses to return my security deposit.", mode="evidence")
+        self.assertFalse(oos["in_scope"])
+        self.assertEqual([e["rule_id"] for e in oos["rule_trace"]], ["oos_in_scope_denied"])
 
 
 if __name__ == "__main__":

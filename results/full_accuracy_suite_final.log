@@ -1,0 +1,9 @@
+mode=evidence device=cpu git=2aecaab0 dirty
+  16q          exact 7/16 (43.8%) micro-F1 0.8723 silent 1 Fp 0 lat 10.0ms
+  brutal-230   exact 131/230 (57.0%) micro-F1 0.8424 silent 25 Fp 0 lat 5.9ms
+  kaanoon-28   exact 19/28 (67.9%) micro-F1 0.8916 silent 4 Fp 0
+  validation-500   loaded 500 rows (no stored labels; see v8-dev/kaanoon)
+  grouped_dev-498  loaded 498 rows (no stored labels; see v8-dev/kaanoon)
+  v8-dev-617       oracle-gold 331/617 (53.6%) e2e 62/617 (10.0%) micro-F1 gold 0.8592/e2e 0.3427
+  chat-http    20 requests, 0 HTTP errors, p50 27.8ms p95 44.0ms statuses={'needs_clarification': 7, 'urgent': 5, 'assessment': 5, 'needs_review': 3}
+wrote C:\Users\LOQ\.zcode\workspace\draft-23756edc-3fe4-452b-9444-a010c8cc34dc\laya-family-law\results\full_accuracy_suite-evidence.json

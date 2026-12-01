@@ -2,3 +2,7 @@
 /data/**/*.jsonl text eol=lf
 /ground-truth/*.json text eol=lf
 /test-bank/**/*.json text eol=lf
+# Graph JSON is rebuilt byte-for-byte by scripts/build_graph_v4*.py, which
+# always write LF (write_bytes). Pin eol=lf so Windows checkouts (autocrlf)
+# cannot turn the files CRLF and break the builders' byte-reproduction tests.
+/graph/*.json text eol=lf

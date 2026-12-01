@@ -1,0 +1,4775 @@
+{
+  "suite": "full_accuracy_suite",
+  "git_head": "2aecaab034d2d793b5e86bf19a559d5c2d245b49",
+  "git_dirty": true,
+  "command": "python3 -m tests.full_accuracy_suite --mode evidence --device cpu",
+  "mode": "evidence",
+  "device": "cpu",
+  "frozen_sha256": {
+    "gt16": "87818b1b659583bf06a25280a6b53dabedf65f29cab99058f02b8ed31c9ac97e",
+    "brutal": "934a2b2265ac137c96939e1fbeca3682a037010e42f972bfd459c2fcac4ec717",
+    "kaanoon_heldout": "70135734b9ad6bae5f8b53d625d88ed3edb96068c4e69167230feb7c4888594f"
+  },
+  "results": {
+    "16q": {
+      "metrics": {
+        "n": 16,
+        "exact": 7,
+        "exact_rate": 0.4375,
+        "micro_p": 1.0,
+        "micro_r": 0.7736,
+        "micro_f1": 0.8723,
+        "tp": 41,
+        "fp": 0,
+        "fn": 12,
+        "silent": 1,
+        "court_correct": 0,
+        "esc_bool_correct": 16,
+        "fp_total": 0,
+        "fb_total": 27,
+        "latency_ms_mean": 10.0,
+        "latency_ms_max": 77.9
+      },
+      "rows": [
+        {
+          "id": "K0",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "gwa-1890",
+            "hmga-1956-s6",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20",
+            "welfare-principle"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "gwa-1890",
+            "hmga-1956-s6",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 77.9
+        },
+        {
+          "id": "H1",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.5
+        },
+        {
+          "id": "H2",
+          "gold": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 6.3
+        },
+        {
+          "id": "H3",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 3.8
+        },
+        {
+          "id": "H4",
+          "gold": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.0
+        },
+        {
+          "id": "H5",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "hmga-1956-s6",
+            "pwdva-18",
+            "pwdva-20",
+            "welfare-principle"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "hmga-1956-s6",
+            "pwdva-20",
+            "welfare-principle"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 8.3
+        },
+        {
+          "id": "H6",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.3
+        },
+        {
+          "id": "H7",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.7
+        },
+        {
+          "id": "H8",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.5
+        },
+        {
+          "id": "H9",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.2
+        },
+        {
+          "id": "H10",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 5.1
+        },
+        {
+          "id": "H11",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.2
+        },
+        {
+          "id": "H12",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.5
+        },
+        {
+          "id": "H13",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.3
+        },
+        {
+          "id": "H14",
+          "gold": [
+            "bnss-144",
+            "hma-13",
+            "hma-24",
+            "hma-26",
+            "hmga-1956-s6",
+            "pwdva-20",
+            "welfare-principle"
+          ],
+          "pred": [
+            "bnss-144",
+            "hma-24",
+            "hma-26",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 7.8
+        },
+        {
+          "id": "H15",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.5
+        }
+      ]
+    },
+    "brutal-230": {
+      "metrics": {
+        "n": 230,
+        "exact": 131,
+        "exact_rate": 0.5696,
+        "micro_p": 1.0,
+        "micro_r": 0.7277,
+        "micro_f1": 0.8424,
+        "tp": 302,
+        "fp": 0,
+        "fn": 113,
+        "silent": 25,
+        "court_correct": 187,
+        "esc_bool_correct": 214,
+        "fp_total": 0,
+        "fb_total": 307,
+        "latency_ms_mean": 5.9,
+        "latency_ms_max": 17.2
+      },
+      "rows": [
+        {
+          "id": "B-001",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 7.7
+        },
+        {
+          "id": "B-002",
+          "gold": [
+            "hma-13",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [
+            "hma-13",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.9
+        },
+        {
+          "id": "B-003",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "hma-13"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 6.5
+        },
+        {
+          "id": "B-004",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 7.8
+        },
+        {
+          "id": "B-005",
+          "gold": [
+            "bnss-144",
+            "hma-24",
+            "hma-27"
+          ],
+          "pred": [
+            "hma-24",
+            "hma-27"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.8
+        },
+        {
+          "id": "B-006",
+          "gold": [
+            "hma-26",
+            "pwdva-18"
+          ],
+          "pred": [
+            "hma-26"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 7.2
+        },
+        {
+          "id": "B-007",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "hma-24",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "hma-24"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 9.7
+        },
+        {
+          "id": "B-008",
+          "gold": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.7
+        },
+        {
+          "id": "B-009",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 6.1
+        },
+        {
+          "id": "B-010",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.2
+        },
+        {
+          "id": "B-011",
+          "gold": [
+            "bns-316",
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 6.8
+        },
+        {
+          "id": "B-012",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 5.5
+        },
+        {
+          "id": "B-013",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 9.3
+        },
+        {
+          "id": "B-014",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 8.3
+        },
+        {
+          "id": "B-015",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 9.7
+        },
+        {
+          "id": "B-016",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.7
+        },
+        {
+          "id": "B-017",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13b",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13b"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 8.7
+        },
+        {
+          "id": "B-018",
+          "gold": [
+            "bnss-144",
+            "hma-9",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "hma-9"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.9
+        },
+        {
+          "id": "B-019",
+          "gold": [
+            "bnss-144",
+            "pwdva-18",
+            "pwdva-20",
+            "pwdva-22"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-18",
+            "pwdva-20",
+            "pwdva-22"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 9.7
+        },
+        {
+          "id": "B-020",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 17.2
+        },
+        {
+          "id": "B-021",
+          "gold": [
+            "births-deaths-act-1969",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "births-deaths-act-1969",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.0
+        },
+        {
+          "id": "B-022",
+          "gold": [
+            "hma-13",
+            "hma-25"
+          ],
+          "pred": [
+            "hma-13",
+            "hma-25"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.1
+        },
+        {
+          "id": "B-023",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 9.3
+        },
+        {
+          "id": "B-024",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-18",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-18",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 8.5
+        },
+        {
+          "id": "B-025",
+          "gold": [
+            "bnss-144",
+            "hma-13",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "hma-13",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.8
+        },
+        {
+          "id": "B-026",
+          "gold": [
+            "gwa-1890",
+            "hma-13b"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-13b"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 7.0
+        },
+        {
+          "id": "B-027",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-028",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "pwdva-18",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 6,
+          "ms": 6.3
+        },
+        {
+          "id": "B-029",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 14.6
+        },
+        {
+          "id": "B-030",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 8.7
+        },
+        {
+          "id": "B-031",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.6
+        },
+        {
+          "id": "B-032",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.5
+        },
+        {
+          "id": "B-033",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.6
+        },
+        {
+          "id": "B-034",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.9
+        },
+        {
+          "id": "B-035",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.6
+        },
+        {
+          "id": "B-036",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.7
+        },
+        {
+          "id": "B-037",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.2
+        },
+        {
+          "id": "B-038",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 9.7
+        },
+        {
+          "id": "B-039",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 9.2
+        },
+        {
+          "id": "B-040",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.6
+        },
+        {
+          "id": "B-041",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.4
+        },
+        {
+          "id": "B-042",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 3.9
+        },
+        {
+          "id": "B-043",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.5
+        },
+        {
+          "id": "B-044",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.1
+        },
+        {
+          "id": "B-045",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.0
+        },
+        {
+          "id": "B-046",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.3
+        },
+        {
+          "id": "B-047",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.6
+        },
+        {
+          "id": "B-048",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.5
+        },
+        {
+          "id": "B-049",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.6
+        },
+        {
+          "id": "B-050",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.7
+        },
+        {
+          "id": "B-051",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.2
+        },
+        {
+          "id": "B-052",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.8
+        },
+        {
+          "id": "B-053",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.0
+        },
+        {
+          "id": "B-054",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 5.8
+        },
+        {
+          "id": "B-055",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 8.1
+        },
+        {
+          "id": "B-056",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.1
+        },
+        {
+          "id": "B-057",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.0
+        },
+        {
+          "id": "B-058",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.5
+        },
+        {
+          "id": "B-059",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-060",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.7
+        },
+        {
+          "id": "B-061",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.8
+        },
+        {
+          "id": "B-062",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 11.5
+        },
+        {
+          "id": "B-063",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 8.0
+        },
+        {
+          "id": "B-064",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.0
+        },
+        {
+          "id": "B-065",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.3
+        },
+        {
+          "id": "B-066",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.9
+        },
+        {
+          "id": "B-067",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 5.5
+        },
+        {
+          "id": "B-068",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.2
+        },
+        {
+          "id": "B-069",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.7
+        },
+        {
+          "id": "B-070",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.2
+        },
+        {
+          "id": "B-071",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 10.1
+        },
+        {
+          "id": "B-072",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.9
+        },
+        {
+          "id": "B-073",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.0
+        },
+        {
+          "id": "B-074",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-075",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 9.0
+        },
+        {
+          "id": "B-076",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [
+            "pwdva-18"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.5
+        },
+        {
+          "id": "B-077",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 3.6
+        },
+        {
+          "id": "B-078",
+          "gold": [
+            "hma-13b"
+          ],
+          "pred": [
+            "hma-13b"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.0
+        },
+        {
+          "id": "B-079",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 6.4
+        },
+        {
+          "id": "B-080",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.1
+        },
+        {
+          "id": "B-081",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.9
+        },
+        {
+          "id": "B-082",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [
+            "pwdva-18"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.7
+        },
+        {
+          "id": "B-083",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.7
+        },
+        {
+          "id": "B-084",
+          "gold": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 5.0
+        },
+        {
+          "id": "B-085",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.6
+        },
+        {
+          "id": "B-086",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.0
+        },
+        {
+          "id": "B-087",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.5
+        },
+        {
+          "id": "B-088",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.2
+        },
+        {
+          "id": "B-089",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 11.9
+        },
+        {
+          "id": "B-090",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.1
+        },
+        {
+          "id": "B-091",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.4
+        },
+        {
+          "id": "B-092",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.9
+        },
+        {
+          "id": "B-093",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.3
+        },
+        {
+          "id": "B-094",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.6
+        },
+        {
+          "id": "B-095",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 5.4
+        },
+        {
+          "id": "B-096",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.9
+        },
+        {
+          "id": "B-097",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.8
+        },
+        {
+          "id": "B-098",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.5
+        },
+        {
+          "id": "B-099",
+          "gold": [
+            "hma-26"
+          ],
+          "pred": [
+            "hma-26"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 5.9
+        },
+        {
+          "id": "B-100",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.6
+        },
+        {
+          "id": "B-101",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 3.9
+        },
+        {
+          "id": "B-102",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 6.3
+        },
+        {
+          "id": "B-103",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 6.3
+        },
+        {
+          "id": "B-104",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.8
+        },
+        {
+          "id": "B-105",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 6.0
+        },
+        {
+          "id": "B-106",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 7.2
+        },
+        {
+          "id": "B-107",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.0
+        },
+        {
+          "id": "B-108",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 6.8
+        },
+        {
+          "id": "B-109",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 6.0
+        },
+        {
+          "id": "B-110",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 4.1
+        },
+        {
+          "id": "B-111",
+          "gold": [
+            "hma-27"
+          ],
+          "pred": [
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.0
+        },
+        {
+          "id": "B-112",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 4.7
+        },
+        {
+          "id": "B-113",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.0
+        },
+        {
+          "id": "B-114",
+          "gold": [
+            "hma-13",
+            "hma-27"
+          ],
+          "pred": [
+            "hma-13",
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.2
+        },
+        {
+          "id": "B-115",
+          "gold": [
+            "hma-26"
+          ],
+          "pred": [
+            "hma-26"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.9
+        },
+        {
+          "id": "B-116",
+          "gold": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 4.9
+        },
+        {
+          "id": "B-117",
+          "gold": [
+            "hma-24"
+          ],
+          "pred": [
+            "hma-24"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 8.3
+        },
+        {
+          "id": "B-118",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.4
+        },
+        {
+          "id": "B-119",
+          "gold": [
+            "hma-25",
+            "hma-27"
+          ],
+          "pred": [
+            "hma-25",
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 8.6
+        },
+        {
+          "id": "B-120",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 4.5
+        },
+        {
+          "id": "B-121",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.0
+        },
+        {
+          "id": "B-122",
+          "gold": [
+            "hma-27"
+          ],
+          "pred": [
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 9.0
+        },
+        {
+          "id": "B-123",
+          "gold": [
+            "hma-13",
+            "hma-26",
+            "hma-27"
+          ],
+          "pred": [
+            "hma-13",
+            "hma-26",
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 6.8
+        },
+        {
+          "id": "B-124",
+          "gold": [
+            "bnss-144",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "hma-13"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 5.6
+        },
+        {
+          "id": "B-125",
+          "gold": [
+            "bns-316",
+            "hma-27"
+          ],
+          "pred": [
+            "bns-316",
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.5
+        },
+        {
+          "id": "B-126",
+          "gold": [
+            "hma-27"
+          ],
+          "pred": [
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.4
+        },
+        {
+          "id": "B-127",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.4
+        },
+        {
+          "id": "B-128",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.1
+        },
+        {
+          "id": "B-129",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.2
+        },
+        {
+          "id": "B-130",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.8
+        },
+        {
+          "id": "B-131",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.4
+        },
+        {
+          "id": "B-132",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.5
+        },
+        {
+          "id": "B-133",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.2
+        },
+        {
+          "id": "B-134",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.0
+        },
+        {
+          "id": "B-135",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.6
+        },
+        {
+          "id": "B-136",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-137",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "gwa-1890"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 5,
+          "ms": 6.3
+        },
+        {
+          "id": "B-138",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.1
+        },
+        {
+          "id": "B-139",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.3
+        },
+        {
+          "id": "B-140",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.7
+        },
+        {
+          "id": "B-141",
+          "gold": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.7
+        },
+        {
+          "id": "B-142",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-18",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 13.4
+        },
+        {
+          "id": "B-143",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 5.8
+        },
+        {
+          "id": "B-144",
+          "gold": [
+            "hma-24"
+          ],
+          "pred": [
+            "hma-24"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.1
+        },
+        {
+          "id": "B-145",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.2
+        },
+        {
+          "id": "B-146",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.1
+        },
+        {
+          "id": "B-147",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 7.1
+        },
+        {
+          "id": "B-148",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.8
+        },
+        {
+          "id": "B-149",
+          "gold": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 7.5
+        },
+        {
+          "id": "B-150",
+          "gold": [
+            "hma-24"
+          ],
+          "pred": [
+            "hma-24"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.0
+        },
+        {
+          "id": "B-151",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 4.3
+        },
+        {
+          "id": "B-152",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 3.4
+        },
+        {
+          "id": "B-153",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.4
+        },
+        {
+          "id": "B-154",
+          "gold": [
+            "hma-13b",
+            "hma-25"
+          ],
+          "pred": [
+            "hma-13b",
+            "hma-25"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.1
+        },
+        {
+          "id": "B-155",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.4
+        },
+        {
+          "id": "B-156",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.0
+        },
+        {
+          "id": "B-157",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.7
+        },
+        {
+          "id": "B-158",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.6
+        },
+        {
+          "id": "B-159",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-160",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.9
+        },
+        {
+          "id": "B-161",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.7
+        },
+        {
+          "id": "B-162",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-163",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.1
+        },
+        {
+          "id": "B-164",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.9
+        },
+        {
+          "id": "B-165",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 5.7
+        },
+        {
+          "id": "B-166",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.8
+        },
+        {
+          "id": "B-167",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.6
+        },
+        {
+          "id": "B-168",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [
+            "pwdva-18"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.5
+        },
+        {
+          "id": "B-169",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.6
+        },
+        {
+          "id": "B-170",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 4.8
+        },
+        {
+          "id": "B-171",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.4
+        },
+        {
+          "id": "B-172",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.9
+        },
+        {
+          "id": "B-173",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.9
+        },
+        {
+          "id": "B-174",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 1.9
+        },
+        {
+          "id": "B-175",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 0.8
+        },
+        {
+          "id": "B-176",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 1.9
+        },
+        {
+          "id": "B-177",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 1.4
+        },
+        {
+          "id": "B-178",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.0
+        },
+        {
+          "id": "B-179",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 1.8
+        },
+        {
+          "id": "B-180",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.1
+        },
+        {
+          "id": "B-181",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.9
+        },
+        {
+          "id": "B-182",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": false,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.1
+        },
+        {
+          "id": "B-183",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.8
+        },
+        {
+          "id": "B-184",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.5
+        },
+        {
+          "id": "B-185",
+          "gold": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.7
+        },
+        {
+          "id": "B-186",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.8
+        },
+        {
+          "id": "B-187",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 2,
+          "ms": 3.8
+        },
+        {
+          "id": "B-188",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.8
+        },
+        {
+          "id": "B-189",
+          "gold": [
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "pred": [
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.1
+        },
+        {
+          "id": "B-190",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 4,
+          "ms": 4.5
+        },
+        {
+          "id": "B-191",
+          "gold": [
+            "hma-13b"
+          ],
+          "pred": [
+            "hma-13b"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 3.8
+        },
+        {
+          "id": "B-192",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.4
+        },
+        {
+          "id": "B-193",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [
+            "pwdva-18"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.1
+        },
+        {
+          "id": "B-194",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.6
+        },
+        {
+          "id": "B-195",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.6
+        },
+        {
+          "id": "B-196",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.4
+        },
+        {
+          "id": "B-197",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.0
+        },
+        {
+          "id": "B-198",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.4
+        },
+        {
+          "id": "B-199",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.3
+        },
+        {
+          "id": "B-200",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.3
+        },
+        {
+          "id": "B-201",
+          "gold": [
+            "hma-25"
+          ],
+          "pred": [
+            "hma-25"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.8
+        },
+        {
+          "id": "B-202",
+          "gold": [
+            "hma-24"
+          ],
+          "pred": [
+            "hma-24"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.1
+        },
+        {
+          "id": "B-203",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.9
+        },
+        {
+          "id": "B-204",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.1
+        },
+        {
+          "id": "B-205",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.9
+        },
+        {
+          "id": "B-206",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.7
+        },
+        {
+          "id": "B-207",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.0
+        },
+        {
+          "id": "B-208",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.7
+        },
+        {
+          "id": "B-209",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.8
+        },
+        {
+          "id": "B-210",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.6
+        },
+        {
+          "id": "B-211",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.2
+        },
+        {
+          "id": "B-212",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.8
+        },
+        {
+          "id": "B-213",
+          "gold": [
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.4
+        },
+        {
+          "id": "B-214",
+          "gold": [
+            "pwdva-17",
+            "pwdva-19"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.9
+        },
+        {
+          "id": "B-215",
+          "gold": [
+            "bnss-144",
+            "gwa-1890",
+            "pwdva-18",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.0
+        },
+        {
+          "id": "B-216",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "hma-13",
+            "pwdva-20"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.6
+        },
+        {
+          "id": "B-217",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.7
+        },
+        {
+          "id": "B-218",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": false,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 3.6
+        },
+        {
+          "id": "B-219",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.4
+        },
+        {
+          "id": "B-220",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 7.0
+        },
+        {
+          "id": "B-221",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.9
+        },
+        {
+          "id": "B-222",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.7
+        },
+        {
+          "id": "B-223",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.8
+        },
+        {
+          "id": "B-224",
+          "gold": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.2
+        },
+        {
+          "id": "B-225",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 11.2
+        },
+        {
+          "id": "B-226",
+          "gold": [
+            "gwa-1890"
+          ],
+          "pred": [
+            "gwa-1890"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 3,
+          "ms": 3.9
+        },
+        {
+          "id": "B-227",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 1,
+          "ms": 5.2
+        },
+        {
+          "id": "B-228",
+          "gold": [
+            "hma-27"
+          ],
+          "pred": [
+            "hma-27"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 4.2
+        },
+        {
+          "id": "B-229",
+          "gold": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bns-316",
+            "bnss-144",
+            "pwdva-17",
+            "pwdva-18",
+            "pwdva-19",
+            "pwdva-20"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 14.0
+        },
+        {
+          "id": "B-230",
+          "gold": [
+            "births-deaths-act-1969"
+          ],
+          "pred": [
+            "births-deaths-act-1969"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": true,
+          "esc_bool_ok": true,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.1
+        }
+      ]
+    },
+    "kaanoon-28": {
+      "metrics": {
+        "n": 28,
+        "exact": 19,
+        "exact_rate": 0.6786,
+        "micro_p": 0.9737,
+        "micro_r": 0.8222,
+        "micro_f1": 0.8916,
+        "tp": 37,
+        "fp": 1,
+        "fn": 8,
+        "silent": 4,
+        "court_correct": null,
+        "esc_bool_correct": null,
+        "fp_total": 0,
+        "fb_total": 57,
+        "latency_ms_mean": 13.4,
+        "latency_ms_max": 51.7
+      },
+      "rows": [
+        {
+          "id": "KAN-E01",
+          "gold": [
+            "hma-26",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "hma-26",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 4,
+          "ms": 10.8
+        },
+        {
+          "id": "KAN-E02",
+          "gold": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "pwdva-18",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 5,
+          "ms": 16.1
+        },
+        {
+          "id": "KAN-E03",
+          "gold": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "pwdva-18",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 4,
+          "ms": 7.0
+        },
+        {
+          "id": "KAN-E05",
+          "gold": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 4,
+          "ms": 11.5
+        },
+        {
+          "id": "KAN-E06",
+          "gold": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 3,
+          "ms": 6.0
+        },
+        {
+          "id": "KAN-E07",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 3,
+          "ms": 51.7
+        },
+        {
+          "id": "KAN-E08",
+          "gold": [
+            "bnss-144",
+            "pwdva-20"
+          ],
+          "pred": [
+            "bnss-144"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 8.6
+        },
+        {
+          "id": "KAN-E09",
+          "gold": [
+            "bnss-144"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 2,
+          "ms": 25.0
+        },
+        {
+          "id": "KAN-E10",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 2,
+          "ms": 16.5
+        },
+        {
+          "id": "KAN-E11",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 2,
+          "ms": 12.1
+        },
+        {
+          "id": "KAN-E12",
+          "gold": [
+            "gwa-1890",
+            "hma-13",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-13",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 5,
+          "ms": 9.5
+        },
+        {
+          "id": "KAN-E13",
+          "gold": [
+            "hma-13b",
+            "hma-25"
+          ],
+          "pred": [
+            "hma-13b",
+            "hma-25"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 25.1
+        },
+        {
+          "id": "KAN-E14",
+          "gold": [
+            "hma-13b",
+            "hma-25"
+          ],
+          "pred": [
+            "hma-13b"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 20.1
+        },
+        {
+          "id": "KAN-E15",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.7
+        },
+        {
+          "id": "KAN-E16",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 6.5
+        },
+        {
+          "id": "KAN-E17",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [
+            "bns-316"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 13.4
+        },
+        {
+          "id": "KAN-E18",
+          "gold": [
+            "bns-316"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 3,
+          "ms": 33.0
+        },
+        {
+          "id": "KAN-E19",
+          "gold": [],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": false,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 5,
+          "ms": 12.5
+        },
+        {
+          "id": "KAN-E20",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 7.8
+        },
+        {
+          "id": "KAN-E21",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 2.0
+        },
+        {
+          "id": "KAN-E22",
+          "gold": [
+            "gwa-1890",
+            "hma-9",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-9",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 3,
+          "ms": 9.2
+        },
+        {
+          "id": "KAN-E23",
+          "gold": [
+            "hma-9"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 13.3
+        },
+        {
+          "id": "KAN-E24",
+          "gold": [
+            "gwa-1890",
+            "hma-9",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "pred": [
+            "gwa-1890",
+            "hma-9",
+            "hmga-1956-s6",
+            "welfare-principle"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 3,
+          "ms": 7.0
+        },
+        {
+          "id": "KAN-E25",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.6
+        },
+        {
+          "id": "KAN-E26",
+          "gold": [
+            "hma-13b"
+          ],
+          "pred": [
+            "hma-13b"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 9.7
+        },
+        {
+          "id": "KAN-E27",
+          "gold": [],
+          "pred": [],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 0,
+          "ms": 5.3
+        },
+        {
+          "id": "KAN-E28",
+          "gold": [
+            "pwdva-18"
+          ],
+          "pred": [],
+          "exact": false,
+          "silent": true,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 1,
+          "ms": 6.5
+        },
+        {
+          "id": "KAN-E29",
+          "gold": [
+            "hma-13"
+          ],
+          "pred": [
+            "hma-13"
+          ],
+          "exact": true,
+          "silent": false,
+          "court_ok": null,
+          "esc_bool_ok": null,
+          "fp": 0,
+          "fb": 2,
+          "ms": 15.8
+        }
+      ]
+    },
+    "validation-500": {
+      "oracle_on_gold_rows": 500,
+      "note": "v7.1 rows carry no expected_sections; end-to-end exact measured vs graph-on-gold is tautological for these — see v8-dev/kaanoon for real labels"
+    },
+    "grouped_dev-498": {
+      "oracle_on_gold_rows": 498,
+      "note": "v7.1 rows carry no expected_sections; end-to-end exact measured vs graph-on-gold is tautological for these — see v8-dev/kaanoon for real labels"
+    },
+    "v8-dev-617": {
+      "oracle_on_gold": {
+        "n": 617,
+        "exact": 331,
+        "exact_rate": 0.5365,
+        "micro_p": 0.8057,
+        "micro_r": 0.9201,
+        "micro_f1": 0.8592,
+        "tp": 1037,
+        "fp": 250,
+        "fn": 90
+      },
+      "end_to_end": {
+        "n": 617,
+        "exact": 62,
+        "exact_rate": 0.1005,
+        "micro_p": 0.753,
+        "micro_r": 0.2218,
+        "micro_f1": 0.3427,
+        "tp": 250,
+        "fp": 82,
+        "fn": 877,
+        "fp_total": 0
+      }
+    },
+    "chat-http": {
+      "requests": 20,
+      "http_errors": 0,
+      "p50_ms": 27.8,
+      "p95_ms": 44.0,
+      "status_counts": {
+        "needs_clarification": 7,
+        "urgent": 5,
+        "assessment": 5,
+        "needs_review": 3
+      }
+    }
+  }
+}

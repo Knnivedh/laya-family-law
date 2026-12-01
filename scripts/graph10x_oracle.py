@@ -406,7 +406,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.gold_provenance is None:
         ap.error("--gold-provenance is required with --gold")
     gold_path = Path(args.gold)
-    if any(str(gold_path).endswith(suffix) for suffix in REFUSED_GOLD_PATHS):
+    # as_posix(): on Windows str(Path) uses backslashes, which silently broke
+    # the endswith refusal and let graph-derived gold fall through to scoring.
+    if any(gold_path.as_posix().endswith(suffix) for suffix in REFUSED_GOLD_PATHS):
         print(f"REFUSED: {gold_path} is not independent gold "
               "(synthetic corpus / Kaanoon heldout). Use --kaanoon-gg-check "
               "for Kaanoon; the synthetic corpus can never be oracle gold.")

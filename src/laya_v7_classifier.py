@@ -1615,7 +1615,13 @@ def evaluate_checkpoint(checkpoint_path: str | Path, val_path: str | Path, *,
 # Model (torch required — everything below raises without it)
 # ---------------------------------------------------------------------------
 
-def build_model(config: ClassifierConfig | None = None):
+def build_model(
+    config: ClassifierConfig | None = None,
+    *,
+    issue_names: tuple[str, ...] | list[str] | None = None,
+    fact_names: tuple[str, ...] | list[str] | None = None,
+    enum_map: dict[str, tuple[str, ...] | list[str]] | None = None,
+):
     """Build the multi-head classifier. Raises RuntimeError without torch."""
     require_torch()
     import torch
@@ -1637,12 +1643,23 @@ def build_model(config: ClassifierConfig | None = None):
             "ASL is not an option (binary loss on 4 mutually exclusive states)."
         )
 
+    resolved_issues = tuple(issue_names) if issue_names is not None else ISSUES
+    resolved_facts = tuple(fact_names) if fact_names is not None else FACTS
+    resolved_enums = (
+        {k: tuple(v) for k, v in enum_map.items()}
+        if enum_map is not None
+        else ENUMS
+    )
+
     class LayaMultiHeadClassifier(nn.Module):
         """One shared encoder, five head groups, clause-vs-full fusion."""
 
         def __init__(self, cfg: ClassifierConfig):
             super().__init__()
             self.cfg = cfg
+            self.issue_names = resolved_issues
+            self.fact_names = resolved_facts
+            self.enum_map = resolved_enums
             hf_cfg = AutoConfig.from_pretrained(cfg.backbone)
             self.encoder = AutoModel.from_pretrained(cfg.backbone, config=hf_cfg)
             hidden = hf_cfg.hidden_size
@@ -1652,10 +1669,10 @@ def build_model(config: ClassifierConfig | None = None):
                 for p in self.encoder.parameters():
                     p.requires_grad = False
             # Heads (all on the pooled [CLS] representation unless noted).
-            self.issue_head = nn.Linear(hidden, len(ISSUES) * len(ISSUE_INTENTS))
-            self.fact_head = nn.Linear(hidden, len(FACTS) * len(FACT_STATES))
+            self.issue_head = nn.Linear(hidden, len(self.issue_names) * len(ISSUE_INTENTS))
+            self.fact_head = nn.Linear(hidden, len(self.fact_names) * len(FACT_STATES))
             self.enum_heads = nn.ModuleDict({
-                head: nn.Linear(hidden, len(vals)) for head, vals in ENUMS.items()
+                head: nn.Linear(hidden, len(vals)) for head, vals in self.enum_map.items()
             })
             # Per-clause gate: [denied] logits only (Lane B2, 2026-11-27:
             # A3/C2 — the hypothetical broadcast and the vacuous
@@ -1763,9 +1780,9 @@ def build_model(config: ClassifierConfig | None = None):
 
             out: dict[str, Any] = {
                 "issue_logits": self.issue_head(full_pooled).view(
-                    -1, len(ISSUES), len(ISSUE_INTENTS)),
+                    -1, len(self.issue_names), len(ISSUE_INTENTS)),
                 "fact_logits": self.fact_head(full_pooled).view(
-                    -1, len(FACTS), len(FACT_STATES)),
+                    -1, len(self.fact_names), len(FACT_STATES)),
                 "enum_logits": {
                     head: layer(full_pooled)
                     for head, layer in self.enum_heads.items()
@@ -1778,9 +1795,9 @@ def build_model(config: ClassifierConfig | None = None):
                         full_hidden, full_attention_mask, clause_token_spans)
                     b, c, _ = clause_pooled.shape
                     out["clause_issue_logits"] = self.issue_head(clause_pooled).view(
-                        b, c, len(ISSUES), len(ISSUE_INTENTS))
+                        b, c, len(self.issue_names), len(ISSUE_INTENTS))
                     out["clause_fact_logits"] = self.fact_head(clause_pooled).view(
-                        b, c, len(FACTS), len(FACT_STATES))
+                        b, c, len(self.fact_names), len(FACT_STATES))
                     out["clause_gate_logits"] = self.clause_gate_head(clause_pooled)
                     out["clause_span_logits"] = self.span_head(clause_pooled).squeeze(-1)
                     out["clause_counts"] = clause_counts
@@ -1793,9 +1810,9 @@ def build_model(config: ClassifierConfig | None = None):
                     clause_pooled = self._pooled(clause_hidden, flat_mask).view(b, c, -1)
                     clause_pooled = self.dropout(clause_pooled)
                     out["clause_issue_logits"] = self.issue_head(clause_pooled).view(
-                        b, c, len(ISSUES), len(ISSUE_INTENTS))
+                        b, c, len(self.issue_names), len(ISSUE_INTENTS))
                     out["clause_fact_logits"] = self.fact_head(clause_pooled).view(
-                        b, c, len(FACTS), len(FACT_STATES))
+                        b, c, len(self.fact_names), len(FACT_STATES))
                     out["clause_gate_logits"] = self.clause_gate_head(clause_pooled)
                     out["clause_span_logits"] = self.span_head(clause_pooled).squeeze(-1)
                     out["clause_counts"] = clause_counts
@@ -1915,8 +1932,12 @@ def predict_text(model, tokenizer, text: str,
         fact_p = torch.softmax(
             out["fact_logits"] / max(cfg.temperature_fact, 1e-6), dim=-1)
 
+    model_issues = tuple(getattr(model, "issue_names", ISSUES))
+    model_facts = tuple(getattr(model, "fact_names", FACTS))
+    model_enums = {k: tuple(v) for k, v in getattr(model, "enum_map", ENUMS).items()}
+
     issues: dict[str, Any] = {}
-    for i, name in enumerate(ISSUES):
+    for i, name in enumerate(model_issues):
         probs = fused[0, i]
         k = int(torch.argmax(probs))
         issues[name] = {
@@ -1925,8 +1946,16 @@ def predict_text(model, tokenizer, text: str,
             "probs": {ISSUE_INTENTS[j]: round(float(probs[j]), 4)
                       for j in range(len(ISSUE_INTENTS))},
         }
+    for name in ISSUES:
+        if name not in issues:
+            issues[name] = {
+                "intent": "uncertain",
+                "confidence": 0.0,
+                "probs": {it: (1.0 if it == "uncertain" else 0.0) for it in ISSUE_INTENTS},
+            }
+
     facts: dict[str, Any] = {}
-    for i, name in enumerate(FACTS):
+    for i, name in enumerate(model_facts):
         probs = fact_p[0, i]
         k = int(torch.argmax(probs))
         facts[name] = {
@@ -1935,14 +1964,31 @@ def predict_text(model, tokenizer, text: str,
             "probs": {FACT_STATES[j]: round(float(probs[j]), 4)
                       for j in range(len(FACT_STATES))},
         }
+    for name in FACTS:
+        if name not in facts:
+            facts[name] = {
+                "state": "unknown",
+                "confidence": 0.0,
+                "probs": {st: (1.0 if st == "unknown" else 0.0) for st in FACT_STATES},
+            }
+
     enums: dict[str, Any] = {}
     for head, logits in out["enum_logits"].items():
+        vals = model_enums.get(head, ENUMS.get(head, ()))
         probs = torch.softmax(logits[0], dim=-1)
         k = int(torch.argmax(probs))
-        enums[head] = {"value": ENUMS[head][k],
+        enums[head] = {"value": vals[k],
                        "confidence": round(float(probs[k]), 4),
-                       "probs": {ENUMS[head][j]: round(float(probs[j]), 4)
-                                 for j in range(len(ENUMS[head]))}}
+                       "probs": {vals[j]: round(float(probs[j]), 4)
+                                 for j in range(len(vals))}}
+    for head, vals in ENUMS.items():
+        if head not in enums:
+            default_val = "U" if "U" in vals else ("unknown" if "unknown" in vals else vals[-1])
+            enums[head] = {
+                "value": default_val,
+                "confidence": 0.0,
+                "probs": {v: (1.0 if v == default_val else 0.0) for v in vals},
+            }
     # Top attention-mass spans: take the 3 highest-weight non-special tokens
     # and expand each to its char range via offset mapping.
     weights = out["span_weights"][0].tolist()
@@ -1992,15 +2038,75 @@ def save_checkpoint(model, config: ClassifierConfig, path: str | Path) -> Path:
     return path
 
 
+def _resolve_checkpoint_vocab(
+    path: Path,
+    state_dict: dict[str, Any],
+) -> tuple[tuple[str, ...], tuple[str, ...], dict[str, tuple[str, ...]]]:
+    """Resolve checkpoint head vocabularies from label_maps.json or tensor shapes."""
+    issue_w = state_dict.get("issue_head.weight")
+    fact_w = state_dict.get("fact_head.weight")
+    n_issues = int(issue_w.shape[0]) // len(ISSUE_INTENTS) if issue_w is not None else len(ISSUES)
+    n_facts = int(fact_w.shape[0]) // len(FACT_STATES) if fact_w is not None else len(FACTS)
+    ckpt_enum_shapes = {
+        k.split(".")[1]: int(v.shape[0])
+        for k, v in state_dict.items()
+        if k.startswith("enum_heads.") and k.endswith(".weight")
+    }
+
+    lm: dict[str, Any] = {}
+    lm_path = path.with_name("label_maps.json")
+    if lm_path.is_file():
+        try:
+            lm = json.loads(lm_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            lm = {}
+
+    lm_issues = lm.get("issues")
+    if isinstance(lm_issues, list) and len(lm_issues) == n_issues:
+        issue_names = tuple(lm_issues)
+    else:
+        if n_issues > len(ISSUES):
+            raise ValueError(f"Checkpoint expects {n_issues} issues > schema {len(ISSUES)}")
+        issue_names = ISSUES[:n_issues]
+
+    lm_facts = lm.get("facts")
+    if isinstance(lm_facts, list) and len(lm_facts) == n_facts:
+        fact_names = tuple(lm_facts)
+    else:
+        if n_facts > len(FACTS):
+            raise ValueError(f"Checkpoint expects {n_facts} facts > schema {len(FACTS)}")
+        fact_names = FACTS[:n_facts]
+
+    lm_enums = lm.get("enums") if isinstance(lm.get("enums"), dict) else {}
+    enum_map: dict[str, tuple[str, ...]] = {}
+    for head, width in ckpt_enum_shapes.items():
+        lm_vals = lm_enums.get(head)
+        if isinstance(lm_vals, list) and len(lm_vals) == width:
+            enum_map[head] = tuple(lm_vals)
+        elif head in ENUMS and len(ENUMS[head]) == width:
+            enum_map[head] = ENUMS[head]
+        else:
+            raise ValueError(f"Checkpoint enum head {head!r} width {width} cannot be mapped")
+    return issue_names, fact_names, enum_map
+
+
 def load_checkpoint(path: str | Path, *, device: str = "cpu"):
     """Load a checkpoint and rebuild the model — torch required."""
     require_torch()
     import torch
 
-    ckpt = torch.load(path, map_location=device, weights_only=False)
+    ckpt_path = Path(path)
+    ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
     cfg = ClassifierConfig.from_dict(ckpt["config"])
-    model = build_model(cfg)
-    model.load_state_dict(ckpt["state_dict"])
+    sd = ckpt["state_dict"]
+    issue_names, fact_names, enum_map = _resolve_checkpoint_vocab(ckpt_path, sd)
+    model = build_model(
+        cfg,
+        issue_names=issue_names,
+        fact_names=fact_names,
+        enum_map=enum_map,
+    )
+    model.load_state_dict(sd)
     model.to(device)
     model.eval()
     return model, cfg

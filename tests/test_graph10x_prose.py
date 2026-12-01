@@ -144,8 +144,11 @@ class TestGraph10xProseDiff(unittest.TestCase):
         self.assertEqual(v41 - v42, set())
 
     def test_all_47_in_known_sections(self):
-        self.assertEqual(len(KNOWN_SECTIONS), 65)  # 20 pre-v4.2 + 45 new
-        self.assertEqual(len(KNOWN_SECTIONS_KN), 67)  # 20 + 47 new
+        # Coverage is inventory-driven, not a hardcoded count: all 47 v4.2
+        # additions plus the v4.4 post-order routes bnss-144-3 / bnss-146.
+        self.assertTrue(set(NEW_47).issubset(KNOWN_SECTIONS))
+        self.assertTrue({"bnss-144-3", "bnss-146"}.issubset(KNOWN_SECTIONS))
+        self.assertEqual(len(KNOWN_SECTIONS), len(KNOWN_SECTIONS_KN))
         for sid in NEW_47:
             with self.subTest(section=sid):
                 self.assertIn(sid, KNOWN_SECTIONS)
@@ -153,9 +156,11 @@ class TestGraph10xProseDiff(unittest.TestCase):
                 self.assertIn(sid, SECTION_RENDERERS_KN)
 
     def test_v72_template_dict_covers_non_separation_ids(self):
+        from laya_prose_v2 import V45_HANDOFF_SECTIONS
+        self.assertTrue(set(NEW_47) - SEPARATION_IDS <= set(V72_SECTION_TEMPLATES))
         self.assertEqual(
-            set(V72_SECTION_TEMPLATES),
-            set(NEW_47) - SEPARATION_IDS,
+            set(V72_SECTION_TEMPLATES) - (set(NEW_47) - SEPARATION_IDS),
+            {"bnss-144-3", "bnss-146"} | set(V45_HANDOFF_SECTIONS),
         )
 
 

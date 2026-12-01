@@ -46,10 +46,12 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from laya_v7_classifier import ENUMS, FACTS, ISSUES  # noqa: E402
 from laya_integrated import BRIDGE_DERIVED_KEYS  # noqa: E402
+from src.laya_v7_rules_registry import STAGE2_RULES, validate_registry_metadata  # noqa: E402
 
 GRAPH_PATH = REPO_ROOT / "src" / "laya_v7_graph.py"
 
@@ -200,16 +202,20 @@ def main() -> int:
     for cls, n in sorted(counts.items()):
         print(f"  {cls}: {n}")
     print(f"  UNCOVERED keys: {len(uncovered)}")
-    if uncovered:
-        print("  UNCOVERED list:")
-        for key in uncovered:
-            print(f"    - {key}")
+    registry_errors = validate_registry_metadata()
+    print(f"  Live Stage 2 rules in registry: {len(STAGE2_RULES)} (errors={len(registry_errors)})")
+    if uncovered or registry_errors:
+        if uncovered:
+            print("  UNCOVERED list:")
+            for key in uncovered:
+                print(f"    - {key}")
+        for err in registry_errors:
+            print(f"  REGISTRY ERROR: {err}")
         print()
-        print("FAIL: graph input keys without a classifier producer / "
-              "derivation. A1 gate NOT passed (exit 1).")
+        print("FAIL: graph contract or rule registry invalid. A1 gate NOT passed (exit 1).")
         return 1
     print()
-    print("PASS: 100% of graph input keys covered, 0 dead keys (exit 0).")
+    print("PASS: 100% of graph input keys covered, 0 dead keys, valid rule registry (exit 0).")
     return 0
 
 

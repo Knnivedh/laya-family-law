@@ -1,0 +1,666 @@
+{
+  "validation": {
+    "questions": 500,
+    "exact_provision_set": 264,
+    "exact_with_assessment_or_urgent_status": 131,
+    "answers_returned": 139,
+    "exact_with_answer": 134,
+    "micro_tp_fp_fn": [
+      238,
+      7,
+      347
+    ],
+    "status_counts": {
+      "needs_review": 298,
+      "urgent": 43,
+      "assessment": 93,
+      "needs_clarification": 49,
+      "out_of_scope": 17
+    },
+    "p50_ms": 22.43,
+    "p95_ms": 41.55,
+    "core_exact": 301,
+    "turn2_hma_true": {
+      "answerable_questions": 367,
+      "answerable_turn1_delivered": 134,
+      "exact_provision_set": 301,
+      "exact_with_assessment_or_urgent_status": 169,
+      "answers_returned": 179,
+      "exact_with_answer": 172,
+      "answerable_turn2_delivered": 172,
+      "hma_confirmation_questions": 40,
+      "http_errors": 0
+    },
+    "turn2_hma_false": {
+      "mixed_reference": {
+        "cases": 11,
+        "expected_behavior_met": 11,
+        "http_errors": 0
+      },
+      "hma_only_reference": {
+        "cases": 28,
+        "expected_behavior_met": 27,
+        "http_errors": 0
+      },
+      "non_hma_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "empty_reference": {
+        "cases": 1,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      }
+    },
+    "frozen_label_gates": {
+      "cases_with_any_gate_miss": 0,
+      "cases_with_only_gate_misses_and_no_extra": 0,
+      "missed_sections": {},
+      "reason_codes": {}
+    },
+    "by_language": {
+      "en": {
+        "questions": 235,
+        "core_exact": 229,
+        "exact_provision_set": 192,
+        "answers_returned": 137,
+        "exact_with_answer": 133,
+        "stop_stage_counts": {
+          "ok": 192,
+          "chat_held_back": 39,
+          "extra_prediction": 4
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 0,
+          "cases_with_only_gate_misses_and_no_extra": 0,
+          "missed_sections": {},
+          "reason_codes": {}
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 173,
+          "answerable_turn1_delivered": 133,
+          "exact_provision_set": 229,
+          "exact_with_assessment_or_urgent_status": 168,
+          "answers_returned": 177,
+          "exact_with_answer": 171,
+          "answerable_turn2_delivered": 171,
+          "hma_confirmation_questions": 40,
+          "http_errors": 0
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 11,
+            "expected_behavior_met": 11,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 28,
+            "expected_behavior_met": 27,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 1,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      },
+      "kn": {
+        "questions": 153,
+        "core_exact": 38,
+        "exact_provision_set": 38,
+        "answers_returned": 0,
+        "exact_with_answer": 0,
+        "stop_stage_counts": {
+          "ok": 38,
+          "extraction_missing": 115
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 0,
+          "cases_with_only_gate_misses_and_no_extra": 0,
+          "missed_sections": {},
+          "reason_codes": {}
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 115,
+          "answerable_turn1_delivered": 0,
+          "exact_provision_set": 38,
+          "exact_with_assessment_or_urgent_status": 0,
+          "answers_returned": 0,
+          "exact_with_answer": 0,
+          "answerable_turn2_delivered": 0,
+          "hma_confirmation_questions": 0,
+          "http_errors": 0
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      },
+      "kn_roman": {
+        "questions": 112,
+        "core_exact": 34,
+        "exact_provision_set": 34,
+        "answers_returned": 2,
+        "exact_with_answer": 1,
+        "stop_stage_counts": {
+          "ok": 34,
+          "extraction_missing": 78
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 0,
+          "cases_with_only_gate_misses_and_no_extra": 0,
+          "missed_sections": {},
+          "reason_codes": {}
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 79,
+          "answerable_turn1_delivered": 1,
+          "exact_provision_set": 34,
+          "exact_with_assessment_or_urgent_status": 1,
+          "answers_returned": 2,
+          "exact_with_answer": 1,
+          "answerable_turn2_delivered": 1,
+          "hma_confirmation_questions": 0,
+          "http_errors": 0
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      }
+    },
+    "stop_stage_counts": {
+      "ok": 264,
+      "extraction_missing": 193,
+      "chat_held_back": 39,
+      "extra_prediction": 4
+    }
+  },
+  "kaanoon": {
+    "questions": 28,
+    "exact_provision_set": 15,
+    "exact_with_assessment_or_urgent_status": 7,
+    "answers_returned": 6,
+    "exact_with_answer": 6,
+    "micro_tp_fp_fn": [
+      9,
+      0,
+      15
+    ],
+    "status_counts": {
+      "needs_clarification": 11,
+      "urgent": 4,
+      "assessment": 4,
+      "needs_review": 8,
+      "out_of_scope": 1
+    },
+    "p50_ms": 32.35,
+    "p95_ms": 43.03,
+    "core_exact": 24,
+    "turn2_hma_true": {
+      "answerable_questions": 19,
+      "answerable_turn1_delivered": 6,
+      "hma_confirmation_questions": 12,
+      "http_errors": 0,
+      "exact_provision_set": 24,
+      "exact_with_assessment_or_urgent_status": 17,
+      "answers_returned": 18,
+      "exact_with_answer": 16,
+      "answerable_turn2_delivered": 16
+    },
+    "turn2_hma_false": {
+      "mixed_reference": {
+        "cases": 3,
+        "expected_behavior_met": 3,
+        "http_errors": 0
+      },
+      "hma_only_reference": {
+        "cases": 8,
+        "expected_behavior_met": 8,
+        "http_errors": 0
+      },
+      "non_hma_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "empty_reference": {
+        "cases": 1,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      }
+    },
+    "frozen_label_gates": {
+      "cases_with_any_gate_miss": 0,
+      "cases_with_only_gate_misses_and_no_extra": 0,
+      "missed_sections": {},
+      "reason_codes": {}
+    },
+    "by_language": {
+      "en": {
+        "questions": 28,
+        "core_exact": 24,
+        "exact_provision_set": 15,
+        "answers_returned": 6,
+        "exact_with_answer": 6,
+        "stop_stage_counts": {
+          "chat_held_back": 10,
+          "ok": 15,
+          "extraction_missing": 2,
+          "routing_gated_out": 1
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 0,
+          "cases_with_only_gate_misses_and_no_extra": 0,
+          "missed_sections": {},
+          "reason_codes": {}
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 19,
+          "answerable_turn1_delivered": 6,
+          "hma_confirmation_questions": 12,
+          "http_errors": 0,
+          "exact_provision_set": 24,
+          "exact_with_assessment_or_urgent_status": 17,
+          "answers_returned": 18,
+          "exact_with_answer": 16,
+          "answerable_turn2_delivered": 16
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 3,
+            "expected_behavior_met": 3,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 8,
+            "expected_behavior_met": 8,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 1,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      }
+    },
+    "stop_stage_counts": {
+      "chat_held_back": 10,
+      "ok": 15,
+      "extraction_missing": 2,
+      "routing_gated_out": 1
+    }
+  },
+  "16q": {
+    "questions": 16,
+    "exact_provision_set": 7,
+    "exact_with_assessment_or_urgent_status": 6,
+    "answers_returned": 12,
+    "exact_with_answer": 6,
+    "micro_tp_fp_fn": [
+      30,
+      0,
+      15
+    ],
+    "status_counts": {
+      "urgent": 5,
+      "assessment": 8,
+      "needs_review": 1,
+      "out_of_scope": 1,
+      "needs_clarification": 1
+    },
+    "p50_ms": 22.44,
+    "p95_ms": 32.76,
+    "core_exact": 7,
+    "turn2_hma_true": {
+      "answerable_questions": 15,
+      "answerable_turn1_delivered": 6,
+      "exact_provision_set": 7,
+      "exact_with_assessment_or_urgent_status": 6,
+      "answers_returned": 14,
+      "exact_with_answer": 6,
+      "answerable_turn2_delivered": 6,
+      "hma_confirmation_questions": 2,
+      "http_errors": 0
+    },
+    "turn2_hma_false": {
+      "mixed_reference": {
+        "cases": 2,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "hma_only_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "non_hma_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "empty_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      }
+    },
+    "frozen_label_gates": {
+      "cases_with_any_gate_miss": 9,
+      "cases_with_only_gate_misses_and_no_extra": 6,
+      "missed_sections": {
+        "pwdva-20": 7,
+        "bns-316": 2,
+        "pwdva-18": 1
+      },
+      "reason_codes": {
+        "pwdva_s20_gated_no_dv_or_s12_signal": 7,
+        "v44_bns316_no_demand_made": 2,
+        "pwdva_18_gated_no_protection_ask": 1
+      }
+    },
+    "by_language": {
+      "en": {
+        "questions": 16,
+        "core_exact": 7,
+        "exact_provision_set": 7,
+        "answers_returned": 12,
+        "exact_with_answer": 6,
+        "stop_stage_counts": {
+          "ok": 7,
+          "routing_gated_out": 9
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 9,
+          "cases_with_only_gate_misses_and_no_extra": 6,
+          "missed_sections": {
+            "pwdva-20": 7,
+            "bns-316": 2,
+            "pwdva-18": 1
+          },
+          "reason_codes": {
+            "pwdva_s20_gated_no_dv_or_s12_signal": 7,
+            "v44_bns316_no_demand_made": 2,
+            "pwdva_18_gated_no_protection_ask": 1
+          }
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 15,
+          "answerable_turn1_delivered": 6,
+          "exact_provision_set": 7,
+          "exact_with_assessment_or_urgent_status": 6,
+          "answers_returned": 14,
+          "exact_with_answer": 6,
+          "answerable_turn2_delivered": 6,
+          "hma_confirmation_questions": 2,
+          "http_errors": 0
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 2,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      }
+    },
+    "stop_stage_counts": {
+      "ok": 7,
+      "routing_gated_out": 9
+    }
+  },
+  "brutal": {
+    "questions": 230,
+    "exact_provision_set": 96,
+    "exact_with_assessment_or_urgent_status": 70,
+    "answers_returned": 142,
+    "exact_with_answer": 78,
+    "micro_tp_fp_fn": [
+      250,
+      0,
+      165
+    ],
+    "status_counts": {
+      "needs_clarification": 62,
+      "urgent": 32,
+      "assessment": 100,
+      "needs_review": 25,
+      "out_of_scope": 11
+    },
+    "p50_ms": 21.34,
+    "p95_ms": 40.54,
+    "core_exact": 131,
+    "turn2_hma_true": {
+      "answerable_questions": 212,
+      "answerable_turn1_delivered": 78,
+      "hma_confirmation_questions": 45,
+      "http_errors": 0,
+      "exact_provision_set": 131,
+      "exact_with_assessment_or_urgent_status": 104,
+      "answers_returned": 187,
+      "exact_with_answer": 113,
+      "answerable_turn2_delivered": 113
+    },
+    "turn2_hma_false": {
+      "mixed_reference": {
+        "cases": 17,
+        "expected_behavior_met": 7,
+        "http_errors": 0
+      },
+      "hma_only_reference": {
+        "cases": 28,
+        "expected_behavior_met": 28,
+        "http_errors": 0
+      },
+      "non_hma_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      },
+      "empty_reference": {
+        "cases": 0,
+        "expected_behavior_met": 0,
+        "http_errors": 0
+      }
+    },
+    "frozen_label_gates": {
+      "cases_with_any_gate_miss": 84,
+      "cases_with_only_gate_misses_and_no_extra": 74,
+      "missed_sections": {
+        "pwdva-20": 69,
+        "bnss-144": 5,
+        "pwdva-18": 8,
+        "bns-316": 3
+      },
+      "reason_codes": {
+        "pwdva_s20_gated_no_dv_or_s12_signal": 69,
+        "double_recovery_guard_claimant_unknown": 5,
+        "pwdva_18_gated_no_protection_ask": 8,
+        "v44_bns316_no_demand_made": 3
+      }
+    },
+    "by_language": {
+      "en": {
+        "questions": 214,
+        "core_exact": 130,
+        "exact_provision_set": 95,
+        "answers_returned": 142,
+        "exact_with_answer": 78,
+        "stop_stage_counts": {
+          "routing_gated_out": 84,
+          "chat_held_back": 35,
+          "ok": 95
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 84,
+          "cases_with_only_gate_misses_and_no_extra": 74,
+          "missed_sections": {
+            "pwdva-20": 69,
+            "bnss-144": 5,
+            "pwdva-18": 8,
+            "bns-316": 3
+          },
+          "reason_codes": {
+            "pwdva_s20_gated_no_dv_or_s12_signal": 69,
+            "double_recovery_guard_claimant_unknown": 5,
+            "pwdva_18_gated_no_protection_ask": 8,
+            "v44_bns316_no_demand_made": 3
+          }
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 197,
+          "answerable_turn1_delivered": 78,
+          "hma_confirmation_questions": 45,
+          "http_errors": 0,
+          "exact_provision_set": 130,
+          "exact_with_assessment_or_urgent_status": 104,
+          "answers_returned": 187,
+          "exact_with_answer": 113,
+          "answerable_turn2_delivered": 113
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 17,
+            "expected_behavior_met": 7,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 28,
+            "expected_behavior_met": 28,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      },
+      "kn": {
+        "questions": 16,
+        "core_exact": 1,
+        "exact_provision_set": 1,
+        "answers_returned": 0,
+        "exact_with_answer": 0,
+        "stop_stage_counts": {
+          "extraction_missing": 15,
+          "ok": 1
+        },
+        "frozen_label_gates": {
+          "cases_with_any_gate_miss": 0,
+          "cases_with_only_gate_misses_and_no_extra": 0,
+          "missed_sections": {},
+          "reason_codes": {}
+        },
+        "turn2_hma_true": {
+          "answerable_questions": 15,
+          "answerable_turn1_delivered": 0,
+          "exact_provision_set": 1,
+          "exact_with_assessment_or_urgent_status": 0,
+          "answers_returned": 0,
+          "exact_with_answer": 0,
+          "answerable_turn2_delivered": 0,
+          "hma_confirmation_questions": 0,
+          "http_errors": 0
+        },
+        "turn2_hma_false": {
+          "mixed_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "hma_only_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "non_hma_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          },
+          "empty_reference": {
+            "cases": 0,
+            "expected_behavior_met": 0,
+            "http_errors": 0
+          }
+        }
+      }
+    },
+    "stop_stage_counts": {
+      "routing_gated_out": 84,
+      "chat_held_back": 35,
+      "ok": 96,
+      "extraction_missing": 15
+    }
+  }
+}

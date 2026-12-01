@@ -1,0 +1,108 @@
+{
+  "validation": {
+    "questions": 500,
+    "exact_provision_set": 249,
+    "exact_with_assessment_or_urgent_status": 127,
+    "answers_returned": 150,
+    "exact_with_answer": 130,
+    "micro_tp_fp_fn": [
+      234,
+      29,
+      351
+    ],
+    "status_counts": {
+      "needs_review": 287,
+      "urgent": 44,
+      "assessment": 104,
+      "needs_clarification": 48,
+      "out_of_scope": 17
+    },
+    "p50_ms": 23.71,
+    "p95_ms": 41.6,
+    "stop_stage_counts": {
+      "ok": 249,
+      "extraction_missing": 197,
+      "chat_held_back": 35,
+      "extra_prediction": 19
+    }
+  },
+  "kaanoon": {
+    "questions": 28,
+    "exact_provision_set": 13,
+    "exact_with_assessment_or_urgent_status": 6,
+    "answers_returned": 7,
+    "exact_with_answer": 5,
+    "micro_tp_fp_fn": [
+      6,
+      6,
+      18
+    ],
+    "status_counts": {
+      "needs_clarification": 6,
+      "urgent": 6,
+      "assessment": 4,
+      "needs_review": 12
+    },
+    "p50_ms": 29.19,
+    "p95_ms": 51.48,
+    "stop_stage_counts": {
+      "chat_held_back": 5,
+      "extraction_missing": 8,
+      "ok": 13,
+      "routing_gated_out": 1,
+      "extra_prediction": 1
+    }
+  },
+  "16q": {
+    "questions": 16,
+    "exact_provision_set": 7,
+    "exact_with_assessment_or_urgent_status": 6,
+    "answers_returned": 12,
+    "exact_with_answer": 6,
+    "micro_tp_fp_fn": [
+      30,
+      0,
+      15
+    ],
+    "status_counts": {
+      "urgent": 5,
+      "assessment": 8,
+      "needs_review": 1,
+      "out_of_scope": 1,
+      "needs_clarification": 1
+    },
+    "p50_ms": 27.09,
+    "p95_ms": 53.97,
+    "stop_stage_counts": {
+      "ok": 7,
+      "routing_gated_out": 9
+    }
+  },
+  "brutal": {
+    "questions": 230,
+    "exact_provision_set": 96,
+    "exact_with_assessment_or_urgent_status": 70,
+    "answers_returned": 142,
+    "exact_with_answer": 78,
+    "micro_tp_fp_fn": [
+      250,
+      0,
+      165
+    ],
+    "status_counts": {
+      "needs_clarification": 62,
+      "urgent": 32,
+      "assessment": 100,
+      "needs_review": 25,
+      "out_of_scope": 11
+    },
+    "p50_ms": 20.53,
+    "p95_ms": 39.94,
+    "stop_stage_counts": {
+      "routing_gated_out": 84,
+      "chat_held_back": 35,
+      "ok": 96,
+      "extraction_missing": 15
+    }
+  }
+}

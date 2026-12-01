@@ -22,6 +22,8 @@ The server binds to `127.0.0.1`. With `--mode auto` (the default) and a trained 
 
 Render the returned question to the person and wait for their answer. To continue the same matter, resend the user turns in order. Supply boolean `answers` for the question IDs returned by the preceding response, only when the person has explicitly answered them.
 
+The chatbot attaches `authority_refs` to linked provisions. Use `GET /v1/authority/{id}` for an explicit statutory lookup, for example `/v1/authority/bnss-145`. See the [v4.4 official authority catalog](graph-v44-authority-catalog.md).
+
 ```json
 {
   "messages": [

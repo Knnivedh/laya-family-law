@@ -75,6 +75,7 @@ import argparse
 from dataclasses import replace
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from time import perf_counter
@@ -494,17 +495,28 @@ def _classifier_to_stage1(pred: dict[str, Any], question_text: str = "") -> tupl
     return issues, facts, enums_plain
 
 
+_BARE_ACK_RE = re.compile(
+    r"^\s*(?:yes|yeah|yep|no|nope|ok|okay|sure|right|correct|agreed|thank(?:s|\s+you)|please|"
+    r"howdu|haudu|illa|sari|ಹೌದು|ಇಲ್ಲ|ಸರಿ)[.!?\s]*$",
+    re.I,
+)
+
+
 def _auto_stage1(
     question: str,
     language: str,
     checkpoint_path: Path,
+    *,
+    has_confirmations: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Hybrid grounded-evidence + multilingual MuRIL extraction for mode='auto'.
 
     Grounded English rules anchor active English claims (preserving high
     precision on hard-negative gates and third-person hypotheticals), while
     calibrated MuRIL handles Kannada, Kanglish, and paraphrased English
-    queries where English patterns are silent.
+    queries where English patterns are silent. Bare acknowledgements and
+    confirmation-only replies stay strictly grounded so neural inference
+    cannot hallucinate new legal claims from 'Yes.' / 'No.'.
     """
     ev_issues, ev_facts, ev_enums = _rule_based_stage1(question, language)
     ev_active = any(
@@ -512,13 +524,15 @@ def _auto_stage1(
         for v in ev_issues.values()
     ) or any(
         isinstance(v, FactEvidence)
-        and v.status == "supported"
+        and v.status in ("supported", "conflicting")
         and v.key not in ("in_scope", "domestic_relationship")
         for v in ev_facts.values()
     )
 
     ev_in_scope = ev_facts.get("in_scope")
     ev_oos = isinstance(ev_in_scope, FactEvidence) and ev_in_scope.status == "denied"
+    if _BARE_ACK_RE.match(question) or (has_confirmations and language == "en" and not ev_active):
+        return ev_issues, ev_facts, ev_enums
     if language == "en" and (ev_active or ev_oos):
         return ev_issues, ev_facts, ev_enums
 

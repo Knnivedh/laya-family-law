@@ -11,11 +11,20 @@ from typing import Any
 
 from .laya_family import assess as assess_maintenance
 from .laya_family_evidence import OLD_ORDER, PRE_BNSS
-from .laya_runtime import assess_turn
+from .laya_legal_authority import lookup_authority, route_authorities
+from .laya_prose_v2 import prose_forbidden_check, render_prose
+from .laya_legal_authority import lookup_authority
+from .laya_prose_kn import prose_forbidden_check_kn, render_prose_kn
+from .laya_prose_v2 import prose_forbidden_check, render_prose
+from .laya_runtime import assess_turn, stage2_facts
+from .laya_v73_statutes import EXPANDED_SECTION_METADATA, evaluate_v73_expanded, section_record_for_api
+from .laya_schema_v71 import SessionState
+from .laya_v7_graph import court_for_v7
+from .laya_v7_schema import proved_true
 
 MAX_BODY_BYTES = 64 * 1024
 MAX_TURNS = 12
-MAX_TEXT_LENGTH = 4000
+MAX_TEXT_LENGTH = 12000
 
 ACT_SOURCES = {
     "hma": "https://www.indiacode.nic.in/bitstream/123456789/12232/1/the_hindu_marriage_act%2C_1955.pdf",
@@ -37,6 +46,10 @@ HMA_QUESTION = {
     "id": "hma_applicable",
     "text": "Is your marriage governed by the Hindu Marriage Act? If you are unsure, check your marriage certificate or ask a lawyer.",
 }
+SMA_REGISTERED_QUESTION = {
+    "id": "sma_registered_governs",
+    "text": "Both Hindu rituals and Special Marriage Act registration were mentioned. Was the marriage registered or solemnized under the Special Marriage Act?",
+}
 SENIOR_CITIZENS_QUESTION = {
     "id": "senior_citizens_election",
     "text": "Section 12 of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 bars parallel claims under both that Act and BNSS Section 144. Have you elected only one forum?",
@@ -50,10 +63,11 @@ _UNCERTAIN_ACT = re.compile(
 _MARRIAGE_ACT = re.compile(
     r"\b(?:"
     r"we (?:got |were |are )?married under"
-    r"|we registered our marriage under"
+    r"|(?:we\s+|later\s+|also\s+)?registered (?:our|my|the) marriage under"
     r"|(?:our|my) marriage (?:was |is )?(?:solemni[sz]ed|registered|governed) under"
     r"|(?:our|my) marriage certificate (?:says|names|cites|states|lists)"
-    r")\s+(?:the\s+)?(Hindu|Special) Marriage Act\b",
+    r"|(?:mutual\s+divorce|divorce|registry\s+marriage|married|registered)\s+(?:under|via|follow(?:s|ing)?)"
+    r")\s+(?:the\s+)?(Hindu|Special)\s+Marriage\s+Act\b",
     re.I,
 )
 
@@ -190,17 +204,27 @@ def _messages(payload: Any) -> list[tuple[str, dict[str, bool]]]:
     return validated
 
 
-def _chat_result(result: dict[str, Any], hma_applicable: bool | None) -> dict[str, Any]:
-    if result["error"] or result["extractor_mode"] not in ("evidence", "classifier"):
+def _chat_result(
+    result: dict[str, Any],
+    hma_applicable: bool | None,
+    *,
+    dual_act_question: dict[str, str] | None = None,
+    pending_hma_sections: list[str] | None = None,
+) -> dict[str, Any]:
+    if result["error"] or result["extractor_mode"] not in ("evidence", "classifier", "llm_hybrid"):
         raise RuntimeError("Assessment extractor runtime failed.")
 
     sections = result["kept_statutory_ids"]
-    hma_unconfirmed = hma_applicable is not True and any(sec.startswith("hma-") for sec in sections)
+    hma_unconfirmed = hma_applicable is not True and (
+        any(sec.startswith("hma-") for sec in sections) or bool(pending_hma_sections)
+    )
     questions = [
         {"id": q["fact_key"], "text": q["question"]}
         for q in result["pending_clarifications"]
     ]
-    if hma_unconfirmed and hma_applicable is None:
+    if dual_act_question is not None and hma_applicable is None:
+        questions.insert(0, dual_act_question)
+    elif hma_unconfirmed and hma_applicable is None:
         questions.insert(0, HMA_QUESTION)
     questions = questions[:2]
 
@@ -219,11 +243,22 @@ def _chat_result(result: dict[str, Any], hma_applicable: bool | None) -> dict[st
         status = "needs_review"
 
     dispositions = result["dispositions"]
+    def _prov_url(sec: str) -> str | None:
+        direct = ACT_SOURCES.get(sec.partition("-")[0])
+        if direct:
+            return direct
+        auth = lookup_authority(sec) or {}
+        return auth.get("official_text_url") or auth.get("source_url")
+
     provisions = [
         {
             "id": sec,
-            "source_url": ACT_SOURCES.get(sec.partition("-")[0]),
-            "reason_codes": dispositions[sec]["reason_codes"],
+            "source_url": _prov_url(sec),
+            "reason_codes": (
+                dispositions[sec]["reason_codes"]
+                if sec in dispositions
+                else ["v73_expanded_statutory_route"]
+            ),
         }
         for sec in sections if checked_prose and (not hma_unconfirmed or not sec.startswith("hma-"))
     ]
@@ -242,6 +277,52 @@ def _chat_result(result: dict[str, Any], hma_applicable: bool | None) -> dict[st
             if safety else None
         ),
     }
+
+
+def _without_hma_routes(result: dict[str, Any], state: SessionState) -> dict[str, Any]:
+    """Re-render still-eligible routes after HMA applicability is ruled out."""
+    original_sections = result["kept_statutory_ids"]
+    sections = [section for section in original_sections if not section.startswith("hma-")]
+    if not sections or sections == original_sections or result["error"] or not result["in_scope"]:
+        return result
+
+    kept_ids = [section for section in result["kept_ids"] if not section.startswith("hma-")]
+    forums, court_source = court_for_v7(sections, in_scope=True)
+    route_dependent = {
+        "custody": {"gwa-1890"},
+        "quantum": {"bnss-144", "pwdva-20"},
+    }
+    kinds = [
+        kind for kind in result["escalation_kinds"]
+        if kind not in route_dependent or route_dependent[kind].intersection(kept_ids)
+    ]
+    projected = {
+        **result,
+        "kept_ids": kept_ids,
+        "kept_statutory_ids": sections,
+        "court_live": forums,
+        "court_source": court_source,
+        "escalation_kinds": kinds,
+        "escalations_typed": [
+            item for item in result["escalations_typed"] if item["kind"] in kinds
+        ],
+        "pending_clarifications": [
+            q for q in result["pending_clarifications"]
+            if q["fact_key"] not in {"proceeding_pending_hma", "being_filed"}
+        ],
+    }
+    facts = stage2_facts(state)
+    facts["child_fact"] = any(proved_true(facts, key) for key in (
+        "child_fact", "custody_claim", "birth_cert_asked", "child_maintenance_only",
+    ))
+    rendered = render_prose(projected, facts)
+    prose = rendered["prose"]
+    dropped = [sec for sec in original_sections if sec not in sections]
+    hits, _ = prose_forbidden_check(prose, kept_ids, [*result["gated_out"], *dropped], facts)
+    if rendered["status"] != "ok" or hits:
+        return result
+    projected.update(prose=prose, prose_fp_hits=hits)
+    return projected
 
 
 def _post_order_result(response: dict[str, Any], intake: dict[str, Any],
@@ -278,10 +359,12 @@ def _post_order_result(response: dict[str, Any], intake: dict[str, Any],
 
 def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[str, Any]:
     """Replay user turns from the same matter and return the last assessment."""
-    if extractor_mode not in ("auto", "classifier", "evidence"):
+    if extractor_mode not in ("auto", "classifier", "evidence", "llm_hybrid"):
         raise InvalidRequest("Unsupported server extractor_mode.")
     state = None
     hma_confirmation = None
+    sma_registered_governs = None
+    sma_confirmation = None
     senior_election = None
     senior_citizens_seen = False
     pre_2024_proceeding_seen = False
@@ -291,11 +374,19 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
     order_text = None
     bnss_answer = None
     offered: set[str] = set()
+    accumulated_llm_meta: dict[str, Any] = {
+        "statutory_signals": {},
+        "explicit_signals": {},
+        "keywords": [],
+        "party_posture": "petitioner_seeking",
+    }
     for text, answers in _messages(payload):
         if answers.keys() - offered:
             raise InvalidRequest("Answers must match question IDs from the preceding assessment.")
         confirmations = dict(answers)
         hma_confirmation = confirmations.pop("hma_applicable", hma_confirmation)
+        sma_registered_governs = confirmations.pop("sma_registered_governs", sma_registered_governs)
+        sma_confirmation = confirmations.pop("sma_applicable", sma_confirmation)
         senior_election = confirmations.pop("senior_citizens_election", senior_election)
         declared_acts.update(_declared_marriage_acts(text))
         declared_other_laws.update(_declared_other_personal_laws(text))
@@ -303,37 +394,203 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
         senior_citizens_seen = senior_citizens_seen or turn_adv["senior_citizens_act"]
         pre_2024_proceeding_seen = pre_2024_proceeding_seen or turn_adv["pre_july_2024_proceeding_savings"]
         pre_2024_offence_seen = pre_2024_offence_seen or turn_adv["pre_july_2024_offence_savings"]
-        act_conflict = (
-            len(declared_acts) > 1
-            or (bool(declared_other_laws) and ("hma" in declared_acts or hma_confirmation is True))
+        explicit_conflict = (
+            (bool(declared_other_laws) and ("hma" in declared_acts or hma_confirmation is True))
             or ("sma" in declared_acts and hma_confirmation is True)
             or ("hma" in declared_acts and hma_confirmation is False)
         )
-        sma_declared = "sma" in declared_acts and not act_conflict
+        dual_hma_sma = "hma" in declared_acts and "sma" in declared_acts and not explicit_conflict
+        dual_act_pending = False
+        act_conflict = explicit_conflict
+        if dual_hma_sma:
+            if sma_registered_governs is True or sma_confirmation is True:
+                sma_declared = True
+                hma_applicable: bool | None = False
+            elif sma_registered_governs is False:
+                sma_declared = False
+                hma_applicable = True
+            else:
+                sma_declared = False
+                hma_applicable = None
+                dual_act_pending = True
+        else:
+            sma_declared = ("sma" in declared_acts or sma_confirmation is True) and not act_conflict
+            hma_applicable = hma_confirmation
+            if act_conflict or sma_declared:
+                hma_applicable = False
+            elif "hma" in declared_acts:
+                hma_applicable = True
         other_law_declared = bool(declared_other_laws) and not act_conflict
-        hma_applicable = hma_confirmation
-        if act_conflict or sma_declared or other_law_declared:
+        if other_law_declared:
             hma_applicable = False
-        elif "hma" in declared_acts:
-            hma_applicable = True
+
+        effective_other_laws = set(declared_other_laws)
         result, state = assess_turn(
             state, text, confirmations=confirmations, mode=extractor_mode, device="auto",
             vocab_profile="brutal_primary",
             judicial_separation_act="sma" if sma_declared else "hma",
             strict_pwdva=True,
         )
-        response = _chat_result(result, hma_applicable)
-        hma_kept = any(sec.startswith("hma-") for sec in result["kept_statutory_ids"])
-        if hma_kept:
+
+        # Respect grounded Stage-1 governing_act when text regexes left Act open
+        gov_ev = state.active_facts.get("governing_act")
+        gov_conf_ev = state.active_facts.get("governing_act_confirmed")
+        if (
+            gov_ev is not None
+            and gov_ev.status == "supported"
+            and gov_ev.source not in ("default", "classifier_bridge_default")
+            and not explicit_conflict
+            and hma_confirmation is None
+            and sma_registered_governs is None
+            and sma_confirmation is None
+        ):
+            gov_val = str(gov_ev.value).strip().lower()
+            gov_norm = "foreign" if gov_val == "foreign-marriage" else gov_val
+            if gov_norm == "sma":
+                sma_declared = True
+                hma_applicable = False
+                dual_act_pending = False
+            elif gov_norm in ("muslim", "christian", "parsi", "foreign"):
+                effective_other_laws.add(gov_norm)
+                other_law_declared = True
+                hma_applicable = False
+                dual_act_pending = False
+            elif gov_norm == "hma" and hma_applicable is None and gov_conf_ev is not None and gov_conf_ev.status == "supported":
+                hma_applicable = True
+
+        cur_meta = result.get("llm_metadata") or {}
+        if cur_meta:
+            accumulated_llm_meta["statutory_signals"].update(cur_meta.get("statutory_signals") or {})
+            for ek, ev in (cur_meta.get("explicit_signals") or {}).items():
+                if ev:
+                    accumulated_llm_meta["explicit_signals"][ek] = ev
+            if cur_meta.get("party_posture") and cur_meta.get("party_posture") != "petitioner_seeking":
+                accumulated_llm_meta["party_posture"] = cur_meta["party_posture"]
+            for kw in cur_meta.get("keywords") or []:
+                if kw not in accumulated_llm_meta["keywords"]:
+                    accumulated_llm_meta["keywords"].append(kw)
+
+        pending_hma_v73: list[str] = []
+        delivery_result = result
+        if extractor_mode == "llm_hybrid" and result.get("in_scope") and not result.get("error"):
+            v73 = evaluate_v73_expanded(
+                issues=state.active_issues,
+                facts=state.active_facts,
+                stage2_out=result,
+                llm_meta=accumulated_llm_meta,
+                confirmed_hma=hma_applicable,
+                confirmed_sma=sma_declared,
+            )
+            pending_hma_v73 = list(v73.get("pending_hma_sections") or [])
+            prune = set(v73.get("prune_sections") or set())
+            extras = [s for s in (v73.get("extra_sections") or []) if s not in result["kept_statutory_ids"]]
+            if prune or extras:
+                new_stat = [s for s in result["kept_statutory_ids"] if s not in prune] + extras
+                new_kept = [s for s in result["kept_ids"] if s not in prune] + [s for s in extras if s not in result["kept_ids"]]
+                new_disps = dict(result.get("dispositions") or {})
+                for sid in extras:
+                    if sid not in new_disps:
+                        rec_meta = section_record_for_api(sid)
+                        new_disps[sid] = {
+                            "section_id": sid,
+                            "status": "eligible",
+                            "reason_codes": ["v73_expanded_statutory_route"],
+                            "forum": rec_meta.get("court"),
+                            "forum_authority": rec_meta.get("authority"),
+                        }
+                new_courts = list(result.get("court_live") or [])
+                for sid in extras:
+                    c_name = section_record_for_api(sid).get("court")
+                    if c_name and c_name != "Competent Court" and c_name not in new_courts:
+                        new_courts.append(c_name)
+                if "ESCALATE" in " ".join(new_courts) and len(new_courts) > 1:
+                    new_courts = [c for c in new_courts if not str(c).startswith("ESCALATE")]
+                plain_facts = stage2_facts(state)
+                prose_rec = {
+                    **result,
+                    "kept_ids": new_kept,
+                    "kept_statutory_ids": new_stat,
+                    "court_live": new_courts,
+                    "court_source": "v73_expanded" if new_courts else result.get("court_source"),
+                    "dispositions": new_disps,
+                    "facts": plain_facts,
+                }
+                if result.get("lang") == "kn":
+                    rendered = render_prose_kn(prose_rec, plain_facts)
+                    fp_hits, _qflags = prose_forbidden_check_kn(rendered["prose"], new_kept, [], plain_facts)
+                else:
+                    rendered = render_prose(prose_rec, plain_facts)
+                    fp_hits, _qflags = prose_forbidden_check(rendered["prose"], new_kept, [], plain_facts)
+                if rendered.get("status") == "ok" and not fp_hits:
+                    delivery_result = {
+                        **prose_rec,
+                        "prose": rendered["prose"],
+                        "prose_fp_hits": fp_hits,
+                    }
+
+        hma_kept = any(sec.startswith("hma-") for sec in delivery_result["kept_statutory_ids"]) or bool(pending_hma_v73)
+        stripped_hma = bool(hma_kept and hma_applicable is False and not act_conflict)
+        if stripped_hma:
+            delivery_result = _without_hma_routes(delivery_result, state)
+        response = _chat_result(
+            delivery_result,
+            hma_applicable,
+            dual_act_question=SMA_REGISTERED_QUESTION if (dual_act_pending and hma_kept) else None,
+            pending_hma_sections=pending_hma_v73,
+        )
+        delivered_ids = {p["id"] for p in response["provisions"]}
+        sma_delivered = any(pid.startswith("sma-") for pid in delivered_ids)
+        if stripped_hma and not sma_delivered:
+            response["review_reason"] = "remaining_marriage_relief_needs_review"
+        if hma_kept or other_law_declared or sma_declared:
             if response["status"] == "needs_review" and act_conflict:
                 response["review_reason"] = "conflicting_governing_marriage_law"
-            elif response["status"] == "needs_review" and sma_declared:
+            elif response["status"] == "needs_review" and sma_declared and not sma_delivered:
                 response["review_reason"] = "unsupported_sma_relief"
             elif other_law_declared:
-                response["personal_law_regimes"] = sorted(declared_other_laws)
-                response["statutory_sources"] = [ACT_SOURCES[k] for k in sorted(declared_other_laws) if k in ACT_SOURCES]
+                response["personal_law_regimes"] = sorted(effective_other_laws)
+                response["statutory_sources"] = [ACT_SOURCES[k] for k in sorted(effective_other_laws) if k in ACT_SOURCES]
                 if response["status"] == "needs_review":
                     response["review_reason"] = "unsupported_personal_marriage_law"
+
+        # Surface active v7.2 gap handoffs and conditional routes cleanly (additive fields)
+        gap_disps = (result.get("v72") or {}).get("gap_dispositions") or {}
+        active_gaps = [
+            {
+                "id": gid,
+                "forum": g.get("forum"),
+                "authority": g.get("forum_authority"),
+                "handoff": g.get("handoff"),
+                "reason_codes": g.get("reason_codes", []),
+            }
+            for gid, g in gap_disps.items()
+            if isinstance(g, dict) and g.get("status") == "gap_handoff"
+        ]
+        if active_gaps:
+            response["gap_handoffs"] = active_gaps
+        cond_routes = []
+        seen_cond: set[str] = set()
+        for source_map in (result.get("dispositions") or {}, (result.get("v72") or {}).get("dispositions") or {}):
+            for sec, disp in source_map.items():
+                if sec in delivered_ids or sec in seen_cond:
+                    continue
+                status_val = disp.get("status") if isinstance(disp, dict) else getattr(disp, "status", None)
+                missing_val = list(
+                    (disp.get("missing_facts") if isinstance(disp, dict) else getattr(disp, "missing_facts", ())) or ()
+                )
+                reason_vals = list(
+                    (disp.get("reason_codes") if isinstance(disp, dict) else getattr(disp, "reason_codes", ())) or ()
+                )
+                if status_val == "conditional" and missing_val:
+                    seen_cond.add(sec)
+                    cond_routes.append({
+                        "id": sec,
+                        "status": status_val,
+                        "missing_facts": missing_val,
+                        "reason_codes": reason_vals,
+                    })
+        if cond_routes:
+            response["conditional_routes"] = cond_routes
 
         # The maintenance intake verifies the issuing law from the user's text
         # and separates post-order actions from an initial support application.
@@ -418,18 +675,29 @@ def assess_conversation(payload: Any, *, extractor_mode: str = "auto") -> dict[s
                             else "RBD Act 1969 s.13(3) requires a First-Class Magistrate order for delayed registration after one year."
                         )
         offered = {q["id"] for q in response["questions"]}
+    for provision in response["provisions"]:
+        references = route_authorities(provision["id"])
+        if references:
+            provision["authority_refs"] = references
     return response
 
 
 class _ChatHandler(BaseHTTPRequestHandler):
     timeout = 5
     extractor_mode = "auto"
+    # Resolved once at startup by make_server(); None on a bare handler.
+    resolved_extractor: str | None = None
+    resolved_checkpoint: dict[str, Any] | None = None
 
     def log_message(self, format: str, *args: Any) -> None:
         # Request paths and bodies may contain private case details.
         pass
 
     def _active_extractor_name(self) -> str:
+        if self.resolved_extractor is not None:
+            return self.resolved_extractor
+        if self.extractor_mode == "llm_hybrid":
+            return "llm_hybrid"
         if self.extractor_mode == "auto":
             try:
                 from .laya_integrated import checkpoint_exists
@@ -438,6 +706,16 @@ class _ChatHandler(BaseHTTPRequestHandler):
             except Exception:
                 pass
         return "evidence"
+
+    def _request_extractor_mode(self) -> str:
+        if self.extractor_mode == "llm_hybrid":
+            return "llm_hybrid"
+        active = self._active_extractor_name()
+        if active == "evidence":
+            return "evidence"
+        if self.extractor_mode == "auto":
+            return "auto"
+        return active
 
     def _json(self, status: int, payload: dict[str, Any]) -> None:
         raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -451,7 +729,25 @@ class _ChatHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/health":
-            self._json(200, {"status": "ok", "extractor": self._active_extractor_name(), "api_version": "1"})
+            payload: dict[str, Any] = {
+                "status": "ok",
+                "extractor": self._active_extractor_name(),
+                "api_version": "1",
+            }
+            if self.resolved_checkpoint:
+                payload["checkpoint"] = self.resolved_checkpoint
+            self._json(200, payload)
+        elif self.path.startswith("/v1/authority/"):
+            identifier = self.path.removeprefix("/v1/authority/")
+            try:
+                authority = lookup_authority(identifier)
+            except (OSError, ValueError, KeyError):
+                self._json(503, {"error": "authority_catalog_unavailable"})
+                return
+            if authority is None:
+                self._json(404, {"error": "authority_not_found"})
+            else:
+                self._json(200, authority)
         else:
             self._json(404, {"error": "not_found"})
 
@@ -489,7 +785,10 @@ class _ChatHandler(BaseHTTPRequestHandler):
                 raise InvalidRequest("Incomplete request body.")
             result = assess_conversation(
                 json.loads(body.decode("utf-8")),
-                extractor_mode=self.extractor_mode,
+                # Serve the backend resolved ONCE at startup: if startup fell back
+                # to "evidence", never retry broken checkpoints per request; if
+                # "auto" resolved to a loaded classifier, keep "auto" hybrid mode.
+                extractor_mode=self._request_extractor_mode(),
             )
         except (InvalidRequest, UnicodeError, json.JSONDecodeError, RecursionError, timeout):
             self._json(400, {"error": "invalid_request"})
@@ -499,18 +798,88 @@ class _ChatHandler(BaseHTTPRequestHandler):
             self._json(200, result)
 
 
-def make_server(port: int = 8765, *, extractor_mode: str = "auto") -> HTTPServer:
-    if extractor_mode in ("auto", "classifier"):
+def _checkpoint_info(checkpoint_path) -> dict[str, Any]:
+    """Describe the resolved classifier checkpoint (hashed once, at startup)."""
+    import hashlib
+    from pathlib import Path
+    p = Path(checkpoint_path)
+    info: dict[str, Any] = {"path": str(p)}
+    try:
+        h = hashlib.sha256()
+        with p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 22), b""):
+                h.update(chunk)
+        info["sha256"] = h.hexdigest()
+    except OSError:
+        pass
+    cfg = p.parent / "config.json"
+    if cfg.is_file():
         try:
-            from .laya_integrated import checkpoint_exists, _load_classifier, resolve_checkpoint
-            if checkpoint_exists():
-                _load_classifier(resolve_checkpoint(None))
-        except Exception:
+            cfg_data = json.loads(cfg.read_text(encoding="utf-8"))
+            info["model_type"] = cfg_data.get("model_type")
+            info["architectures"] = cfg_data.get("architectures")
+        except (OSError, json.JSONDecodeError):
             pass
+    thr = p.parent / "thresholds.json"
+    if thr.is_file():
+        info["thresholds"] = thr.name
+    return info
+
+
+def resolve_backend(extractor_mode: str) -> tuple[str, dict[str, Any] | None]:
+    """Resolve the configured backend ONCE at startup.
+
+    Returns ``(resolved_name, checkpoint_info)`` where resolved_name is
+    ``"classifier"`` (trained v7.1 MuRIL hybrid, pre-warmed and validated) or
+    ``"evidence"`` (zero-model CPU). ``auto`` means classifier-when-checkpoint-
+    loads-else-evidence; explicit ``classifier`` without a working checkpoint
+    raises SystemExit with an actionable message instead of silently degrading.
+    """
+    if extractor_mode == "evidence":
+        return "evidence", None
+    if extractor_mode not in ("auto", "classifier", "llm_hybrid"):
+        raise ValueError(f"unknown extractor_mode {extractor_mode!r}; "
+                         "expected 'auto', 'classifier', 'llm_hybrid' or 'evidence'")
+    try:
+        from .laya_integrated import checkpoint_exists, _load_classifier, resolve_checkpoint
+    except Exception:
+        # Broken optional dependency must never kill auto/evidence serving.
+        if extractor_mode == "classifier":
+            raise SystemExit("classifier mode requested but src.laya_integrated "
+                             "could not be imported (torch/transformers missing?)")
+        return ("llm_hybrid", None) if extractor_mode == "llm_hybrid" else ("evidence", None)
+    if not checkpoint_exists():
+        if extractor_mode == "classifier":
+            raise SystemExit(
+                "classifier mode requested but no trained checkpoint was found at "
+                f"{resolve_checkpoint(None)}. Download the v7.1-classifier release "
+                "assets (see docs/trained-checkpoints.md), reassemble model.pt, "
+                "verify its sha256, and place it with config.json + thresholds.json; "
+                "or start with --mode auto (falls back to CPU evidence) or "
+                "--mode evidence."
+            )
+        return ("llm_hybrid", None) if extractor_mode == "llm_hybrid" else ("evidence", None)
+    ckpt = resolve_checkpoint(None)
+    try:
+        _load_classifier(ckpt)  # pre-warm once; inference failures still 503 per-request
+    except Exception as exc:
+        if extractor_mode == "classifier":
+            raise SystemExit(f"classifier checkpoint at {ckpt} failed to load: {exc}")
+        return ("llm_hybrid", None) if extractor_mode == "llm_hybrid" else ("evidence", None)
+    return ("llm_hybrid" if extractor_mode == "llm_hybrid" else "classifier"), _checkpoint_info(ckpt)
+
+
+def make_server(port: int = 8765, *, extractor_mode: str = "auto",
+                _resolved: tuple[str, dict[str, Any] | None] | None = None) -> HTTPServer:
+    resolved, ckpt_info = _resolved if _resolved is not None else resolve_backend(extractor_mode)
     handler_cls = type(
         "_ConfiguredChatHandler",
         (_ChatHandler,),
-        {"extractor_mode": extractor_mode},
+        {
+            "extractor_mode": extractor_mode,
+            "resolved_extractor": resolved,
+            "resolved_checkpoint": ckpt_info,
+        },
     )
     return HTTPServer(("127.0.0.1", port), handler_cls)
 
@@ -518,10 +887,13 @@ def make_server(port: int = 8765, *, extractor_mode: str = "auto") -> HTTPServer
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
-    parser.add_argument("--mode", choices=("auto", "classifier", "evidence"), default="auto")
+    parser.add_argument("--mode", choices=("auto", "classifier", "evidence", "llm_hybrid"), default="auto")
     args = parser.parse_args()
-    with make_server(args.port, extractor_mode=args.mode) as server:
-        print(f"LAYA listening on http://127.0.0.1:{server.server_port} (mode={args.mode})", flush=True)
+    resolved, ckpt_info = resolve_backend(args.mode)  # resolve once, at startup
+    with make_server(args.port, extractor_mode=args.mode,
+                     _resolved=(resolved, ckpt_info)) as server:
+        print(f"LAYA listening on http://127.0.0.1:{server.server_port} "
+              f"(mode={args.mode}, resolved={resolved})", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

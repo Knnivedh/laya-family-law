@@ -139,6 +139,11 @@ import re
 import time
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+try:
+    from .laya_prose_v2 import KNOWN_SECTIONS as KNOWN_SECTIONS_EN
+except ImportError:
+    from laya_prose_v2 import KNOWN_SECTIONS as KNOWN_SECTIONS_EN
+
 TEMPLATE_VERSION = "v2.2-kn-g10x-l04-draft-p2.1-pending"
 
 # Every template in this module carries this status. Do not change it to
@@ -172,6 +177,16 @@ KNOWN_SECTIONS_KN = frozenset({
     "rbd-1969-s13", "rbd-1969-s15",
     "sma-22", "sma-23", "sma-24", "sma-25", "sma-27", "sma-27a", "sma-28",
     "sma-36", "sma-37", "sma-38",
+    # Graph v4.5 coverage expansion (2026-11-30): handoff-only routes pending
+    # lawyer review — see scripts/build_graph_v45.py. DRAFT like all KN text.
+    "hma-13a", "hma-19", "sma-31", "bnss-531", "bns-358", "crpc-125", "ipc-406",
+    # v7.3 expanded family & allied statutory sections
+    "bns-85", "dpa-3", "dpa-4", "bns-80", "bns-82", "bns-84", "bns-318",
+    "bns-351", "bns-356", "bns-115", "bns-308", "bns-61",
+    "hma-5", "hma-14", "hma-17", "hma-18", "hma-23", "hma-28",
+    "pwdva-2", "pwdva-25", "pwdva-31",
+    "fca-7", "fca-9", "cpc-9", "cpc-13",
+    "bnss-173", "bnss-175", "bnss-223", "bnss-379", "bnss-438", "bnss-528",
 })
 
 KNOWN_ESCALATION_KINDS_KN = frozenset({
@@ -229,6 +244,11 @@ INVALID_RECORD_HANDOFF_KN = (
     "ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಯಾವುದೇ ಕಾನೂನು ಸೆಕ್ಷನ್ ಅಥವಾ ನ್ಯಾಯಾಲಯದ ವಿವರಗಳನ್ನು ನೀಡಲಾಗಿಲ್ಲ. "
     "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪ್ರಶ್ನೆಯನ್ನು ಮಾನವ ಸಲಹೆಗಾರರು ಅಥವಾ ವಕೀಲರು ಪರಿಶೀಲಿಸಲಿ."
 )
+
+def _render_v45_handoff_kn(kept, facts=None) -> str:
+    """Graph v4.5 handoff-only routes (unreviewed pending lawyer sign-off):
+    render the KN handoff line, never a disposition."""
+    return INVALID_RECORD_HANDOFF_KN
 
 SAFETY_BANNER_KN = (
     "ತುರ್ತು ಸಹಾಯ ಬೇಕಾದರೆ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ. ಪೊಲೀಸ್ ಮತ್ತು ತುರ್ತು ಸಹಾಯ 112. "
@@ -1046,6 +1066,18 @@ SECTION_RENDERERS_KN: Dict[str, Callable[..., str]] = {
     "births-deaths-act-1969": _render_birth_certificate_kn,
     **_V72_RENDERERS_KN,
     **_V72_SEPARATION_RENDERERS_KN,
+    # Graph v4.5 handoff-only routes: render the KN handoff line, never a
+    # disposition (routes are unreviewed pending lawyer sign-off).
+    **{sid: _render_v45_handoff_kn for sid in (
+        "hma-13a", "hma-19", "sma-31", "bnss-531", "bns-358", "crpc-125", "ipc-406")},
+    **{sid: _render_v45_handoff_kn for sid in (
+        "bns-85", "dpa-3", "dpa-4", "bns-80", "bns-82", "bns-84", "bns-318",
+        "bns-351", "bns-356", "bns-115", "bns-308", "bns-61",
+        "hma-5", "hma-14", "hma-17", "hma-18", "hma-23", "hma-28",
+        "pwdva-2", "pwdva-25", "pwdva-31",
+        "fca-7", "fca-9", "cpc-9", "cpc-13",
+        "bnss-173", "bnss-175", "bnss-223", "bnss-379", "bnss-438", "bnss-528",
+    )},
 }
 TEMPLATE_COVERAGE_KN: Dict[str, str] = {sid: DRAFT_STATUS for sid in KNOWN_SECTIONS_KN}
 
@@ -1663,10 +1695,12 @@ def run_self_test() -> Dict[str, Any]:
     assert r_disp.get("lang") == "kn" and r_disp["status"] == "ok"
     rendered += 4
 
-    # 4. Draft marking on every template entry.
-    assert len(KNOWN_SECTIONS_KN) == 67, f"expected 67 sections, got {len(KNOWN_SECTIONS_KN)}"
+    # 4. Draft marking on every template entry. KN coverage must equal the EN
+    # inventory (incl. graph v4.5 handoff ids) — never a hardcoded count.
+    assert len(KNOWN_SECTIONS_KN) == len(KNOWN_SECTIONS_EN), (
+        f"KN/EN inventory drift: {len(KNOWN_SECTIONS_KN)} vs {len(KNOWN_SECTIONS_EN)}")
     assert set(SECTION_RENDERERS_KN) == set(KNOWN_SECTIONS_KN)
-    assert len(TEMPLATE_COVERAGE_KN) == 67
+    assert len(TEMPLATE_COVERAGE_KN) == len(KNOWN_SECTIONS_KN)
     assert all("DRAFT" in v and "P2.1" in v for v in TEMPLATE_COVERAGE_KN.values())
     assert len(KNOWN_ESCALATION_KINDS_KN) == 9
 

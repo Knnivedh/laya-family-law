@@ -5209,7 +5209,21 @@
         "gate": "v4.4: the adult-child bar in the maintenance slice fires ONLY when `minor_child` is affirmatively DENIED (a verified adult child). A merely unknown `minor_child` no longer blocks bnss-144: with `child_maintenance_only` + `money_fact` supported, the maintenance is for the child, and the route is bnss-144. Otherwise the disposition is inapplicable with reason `adult_able_child_ineligible` (unchanged reason code).",
         "evidence": "Lane C cluster D5 (10x gap hunt): all 67 records expect [bnss-144] alone, got []; all 67 carry `money_fact` + `child_maintenance_only` supported with `custody_claim` denied, and `minor_child` merely unknown (absent). The bar treated unknown as adult. Blast-radius check: all 107 post-F4 records with (`child_maintenance_only`, `money_fact`) supported expect bnss-144; 0 records with that pattern expect anything without it.",
         "reason_code": "adult_able_child_ineligible"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "bnss-144",
+          "relation": "primary"
+        },
+        {
+          "id": "bnss-145",
+          "relation": "procedure"
+        },
+        {
+          "id": "bnss-531",
+          "relation": "transitional_savings"
+        }
+      ]
     },
     {
       "act": "Hindu Marriage Act, 1955 (HMA)",
@@ -5337,6 +5351,16 @@
         "The applicant spouse has no independent income sufficient for support and the expenses of the proceeding.",
         "Application is made by the wife or the husband to the court seized of the proceeding.",
         "The court orders the respondent to pay the expenses of the proceeding and a monthly sum during the proceeding, having regard to the petitioner's own income and the respondent's income."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-24",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -5477,7 +5501,17 @@
         "gate": "v4.4: hma-25 is kept only when `lump_sum_settlement` is supported. A decree alone (or a lump sum without a decree / HMA proceeding, which stays conditional) no longer routes to hma-25: post-decree ongoing maintenance without a lump-sum ask routes via bnss-144 instead. Otherwise the disposition is inapplicable with reason v44_hma25_no_lump_sum_settlement.",
         "evidence": "Lane C cluster C6 (10x gap hunt): perfect separation verified — all 80 records expecting hma-25 carry (decree, lump_sum_settlement, money_fact); all 25 adds carry (decree, money_fact) without `lump_sum_settlement`. 20 of the 25 are sole-cause (they already get bnss-144 correctly); the other 5 also carry a bnss-144 add (cluster C3e) and are NOT recovered by this fix alone.",
         "reason_code": "v44_hma25_no_lump_sum_settlement"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "hma-25",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
+      ]
     },
     {
       "act": "Protection of Women from Domestic Violence Act, 2005 (PWDVA)",
@@ -5644,7 +5678,29 @@
         "gate": "v4.3: pwdva-20 is kept only when a domestic-violence / s.12-application signal is present in the Stage 2 facts: violence, dv_injury_comp_asked, coercive_eviction_or_lockout, child_safety_risk, urgent_safety_risk, a requested violence / dv_compensation issue, or pwdva_monetary_basis_blocked explicitly DENIED (the strict evidence path's harm finding, which covers economic control — taking wages / blocking bank access — a form of domestic violence under PWDVA s.3 with no dedicated fact key). Otherwise the disposition is inapplicable with reason pwdva_s20_gated_no_dv_or_s12_signal.",
         "evidence": "This record's own meaning: applies 'where the aggrieved person ... has incurred expenses or suffered losses as a result of domestic violence', on an application under s.12. The v4.2 runtime added it on money_fact alone (reason pwdva_s20_monetary_relief) with no DV signal in the gate (oracle M1/M2/M3).",
         "reason_code": "pwdva_s20_gated_no_dv_or_s12_signal"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "pwdva-20",
+          "relation": "primary"
+        },
+        {
+          "id": "pwdva-2",
+          "relation": "definitions"
+        },
+        {
+          "id": "pwdva-3",
+          "relation": "domestic_violence_definition"
+        },
+        {
+          "id": "pwdva-12",
+          "relation": "application"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        }
+      ]
     },
     {
       "act": "Hindu Marriage Act, 1955",
@@ -5727,7 +5783,7 @@
         }
       ],
       "relief": "Interim or final custody order; visitation/access rights for the non-custodial parent; directions on the child's maintenance and education during the proceedings; the court may revoke, suspend or vary the order as circumstances change.",
-      "section": "s.26",
+      "section": "26",
       "title": "Custody of children in matrimonial proceedings",
       "triggers": [
         "custody of child",
@@ -5778,6 +5834,16 @@
         "The child is a minor (below 18 years).",
         "The court may pass interim orders and make provisions in the decree as it deems just and proper with respect to custody, maintenance and education, consistently with the child's wishes wherever possible.",
         "After the decree, on application by petition, the court may make, revoke, suspend or vary such orders as could have been made while the proceeding was pending."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-26",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -5860,7 +5926,7 @@
         }
       ],
       "relief": "Appointment or declaration of a guardian of the minor's person and/or property; custody order in favour of the fit person; visitation/access for the other parent; directions for the child's welfare, education and property; the court may remove or replace a guardian who is unfit.",
-      "section": "Guardians and Wards Act, 1890 (whole Act; guardianship and custody of minors)",
+      "section": "1890",
       "title": "Guardianship and custody of minors — court-appointed guardian",
       "triggers": [
         "guardian appointment",
@@ -5910,6 +5976,28 @@
         "No order under s.7 except on the application of the person desirous of being guardian, a relative or friend of the minor, or the Collector (s.8).",
         "The court is guided by the minor's welfare, having regard to age, sex and religion of the minor, character and capacity of the proposed guardian, and nearness of kin; an intelligent preference of an older minor may be considered (s.17).",
         "The court may make interlocutory orders for production of the minor and interim protection of person/property (s.12)."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-1890",
+          "relation": "primary"
+        },
+        {
+          "id": "gwa-7",
+          "relation": "guardianship_order"
+        },
+        {
+          "id": "gwa-9",
+          "relation": "jurisdiction"
+        },
+        {
+          "id": "gwa-12",
+          "relation": "interim_context"
+        },
+        {
+          "id": "gwa-17",
+          "relation": "welfare_principle"
+        }
       ]
     },
     {
@@ -5988,7 +6076,7 @@
         }
       ],
       "relief": "Declaration/recognition of natural-guardian status; framing of the custody claim — for a child above five, the mother's claim is built on the welfare principle rather than on natural-guardian priority; for a child below five, custody ordinarily with the mother.",
-      "section": "s.6",
+      "section": "6",
       "title": "Natural guardians of a Hindu minor",
       "triggers": [
         "natural guardian",
@@ -6040,7 +6128,13 @@
         "gate": "v4.3: the hmga-1956-s6 custody companion is added only when the claimant is NOT a third-party claimant: it is suppressed when claimant_role == 'other' (grandmother / uncle / aunt), with reason v43_third_party_claimant_no_natural_guardian. welfare-principle is unaffected and is still added for every custody case. The v4.2 v3_bundled companion added it for any Hindu minor custody with no claimant-role distinction (oracle M4/M8). Flipping the harness default to statutory_primary was measured and rejected (10/19, worse; drops welfare-principle from kept_ids and breaks F2-E1 — oracle_table.md §4).",
         "evidence": "This record's own meaning: the natural guardian (father, then mother; mother for a child below five). A grandmother/uncle claimant is not a natural guardian under s.6, and the oracle children are 7 and 6, not under five.",
         "reason_code": "v43_third_party_claimant_no_natural_guardian"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "hmga-1956-s6",
+          "relation": "primary"
+        }
+      ]
     },
     {
       "act": "Principle of law (not a statute section)",
@@ -6173,6 +6267,16 @@
         "The court exercises parens patriae jurisdiction.",
         "The child's intelligent preference may be considered where the child is old enough to form one.",
         "The non-custodial parent should ordinarily get defined visitation."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-17",
+          "relation": "statutory_context"
+        },
+        {
+          "id": "hmga-1956-s13",
+          "relation": "statutory_context"
+        }
       ]
     },
     {
@@ -6290,7 +6394,7 @@
         }
       ],
       "relief": "Direction for return of the Stridhan in specie (the gold itself) or, if it has been disposed of, its value — Rs 5 lakh gold + Rs 2 lakh cash (total Rs 7 lakh) — plus a direction restraining disposal/alienation of the property pending return. This is return of the wife's own property, not maintenance and not alimony.",
-      "section": "s.27",
+      "section": "27",
       "title": "Disposal of property — return of Stridhan / joint property in matrimonial proceedings",
       "triggers": [
         "stridhan",
@@ -6343,6 +6447,16 @@
         "The property was presented at or about the time of the marriage.",
         "The property belongs jointly to both husband and wife.",
         "The court makes such provisions in the decree as it deems just and proper."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-27",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -6446,7 +6560,7 @@
         }
       ],
       "relief": "Criminal prosecution for criminal breach of trust — punishment under BNS s.316 (imprisonment and fine as prescribed) — and, in practice, pressure/lever for return of the Stridhan; the actual return order comes from the parallel civil return claim in the Family Court (HMA 27 where an HMA proceeding is pending/being filed, otherwise the Family Court property suit under Family Courts Act s.7(1) Expl. (c) / CPC s.151). Warn the user: filing an FIR is a criminal step with its own consequences and should be taken on legal advice, alongside (not instead of) the civil claim.",
-      "section": "s.316",
+      "section": "316",
       "title": "Criminal breach of trust (IPC s.406 equivalent) — Stridhan withheld",
       "triggers": [
         "criminal breach of trust",
@@ -6499,7 +6613,21 @@
         "gate": "v4.4: bns-316 is suppressed when `demand_made` is DENIED (the claimant has never asked for the stridhan back): no demand, no criminal-breach-of-trust route. The gate is on denied only, NOT on positive-only — 65 records expecting bns-316 have `demand_made` absent, and all 329 expecting records currently get bns-316, so a positive-only gate would break 65. Otherwise the disposition is inapplicable with reason v44_bns316_no_demand_made.",
         "evidence": "Lane C cluster C5 (10x gap hunt, PG-2 residual audit): perfect separation verified — all 70 adds have `demand_made` negative and expect []; all 329 records expecting bns-316 have it positive (264) or absent (65); zero cost. This record's own meaning requires the stridhan to have been demanded and refused / disposed of.",
         "reason_code": "v44_bns316_no_demand_made"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "bns-316",
+          "relation": "primary"
+        },
+        {
+          "id": "bns-358",
+          "relation": "transitional_savings"
+        },
+        {
+          "id": "bnss-173",
+          "relation": "procedure_context"
+        }
+      ]
     },
     {
       "act": "Protection of Women from Domestic Violence Act, 2005",
@@ -6619,6 +6747,28 @@
         "The claimant is a woman in a domestic relationship (PWDVA s.2(f)).",
         "The premises are a shared household (PWDVA s.2(s)).",
         "The right exists whether or not she has any title or beneficial interest in the household."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-17",
+          "relation": "primary"
+        },
+        {
+          "id": "pwdva-2",
+          "relation": "definitions"
+        },
+        {
+          "id": "pwdva-3",
+          "relation": "domestic_violence_definition"
+        },
+        {
+          "id": "pwdva-12",
+          "relation": "application"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -6745,7 +6895,37 @@
         "gate": "v4.3: pwdva-18 is kept only when a protection-seeking signal is present in the Stage 2 facts: coercive_eviction_or_lockout, stay_in_house_under_eviction_pressure, dv_injury_comp_asked, residence_claim, or urgent_safety_risk (imminent danger). Stated violence alone does not fire it. Otherwise the disposition is inapplicable with reason pwdva_18_gated_no_protection_ask.",
         "evidence": "This record's own meaning: requires an application under s.12 before the Magistrate AND prima facie satisfaction that domestic violence has taken place or is likely. The v4.2 runtime fired it on stated violence alone (reason protection_order_independent_pwdva18) (oracle M5). No dedicated protection_asked / s.12-application fact key exists in the 28-key vocab, so the gate uses the observable protection-seeking signals; threat-only cases without any of them remain a known gap.",
         "reason_code": "pwdva_18_gated_no_protection_ask"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "pwdva-18",
+          "relation": "primary"
+        },
+        {
+          "id": "bns-85",
+          "relation": "distinct_criminal_context"
+        },
+        {
+          "id": "bns-86",
+          "relation": "distinct_criminal_definition"
+        },
+        {
+          "id": "pwdva-2",
+          "relation": "definitions"
+        },
+        {
+          "id": "pwdva-3",
+          "relation": "domestic_violence_definition"
+        },
+        {
+          "id": "pwdva-12",
+          "relation": "application"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        }
+      ]
     },
     {
       "act": "Protection of Women from Domestic Violence Act, 2005",
@@ -6867,12 +7047,34 @@
         "The order may: restrain the respondent from dispossessing or disturbing the aggrieved person's possession; restrain him from entering the portion of the shared household she occupies; restrain alienation/disposal of the shared household; restrain renunciation of his rights in it without the court's leave; direct him to remove himself from the shared household; direct him to secure alternate accommodation of the same level or pay rent for it.",
         "The Magistrate may impose safety conditions, require a bond with/without sureties, direct police assistance, and impose obligations for rent and other payments.",
         "s.19(8): the Magistrate may direct return of the aggrieved person's Stridhan or other property/valuable security to which she is entitled."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-19",
+          "relation": "primary"
+        },
+        {
+          "id": "pwdva-2",
+          "relation": "definitions"
+        },
+        {
+          "id": "pwdva-3",
+          "relation": "domestic_violence_definition"
+        },
+        {
+          "id": "pwdva-12",
+          "relation": "application"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
       "id": "hma-13",
       "act": "Hindu Marriage Act, 1955 (HMA)",
-      "section": "s.13",
+      "section": "13",
       "title": "Divorce — contested (grounds for dissolution of marriage)",
       "when_used": "Only when divorce is expressly asked for. Contested divorce on a statutory ground (e.g. cruelty, desertion, adultery). Never cited by default.",
       "triggers": [
@@ -6941,12 +7143,22 @@
         "s.13(1A) (either spouse): no resumption of cohabitation for one year or more after a decree for judicial separation, or no restitution of conjugal rights for one year or more after a decree for restitution.",
         "s.13(2) (wife only): husband's pre-Act polygamous marriage; husband guilty of rape, sodomy or bestiality; a maintenance decree/order in her favour with no cohabitation for one year or more; repudiation of a marriage solemnised before she attained 15, before she attains 18.",
         "s.14: no divorce petition within one year of the marriage, unless the court gives leave on exceptional hardship to the petitioner or exceptional depravity on the part of the respondent."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-13",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
       "id": "hma-13b",
       "act": "Hindu Marriage Act, 1955 (HMA)",
-      "section": "s.13B",
+      "section": "13B",
       "title": "Divorce by mutual consent",
       "when_used": "Only when divorce is expressly asked AND both spouses consent to it. Mutual-consent fact is required — 'should I divorce' with no consent fact does not fire HMA 13B on its own.",
       "triggers": [
@@ -7014,6 +7226,16 @@
         "They have not been able to live together.",
         "They have mutually agreed that the marriage should be dissolved.",
         "On the motion of both parties made not earlier than six months and not later than eighteen months after presentation of the petition (second motion), if the petition is not withdrawn, the court passes a decree dissolving the marriage if satisfied the averments are true."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-13b",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -7072,6 +7294,20 @@
         "Correction/cancellation of an entry follows s.15 (see rbd-1969-s15).",
         "s.12 (as substituted in 2023): the Registrar gives the informant a certificate of registration free of charge, electronically or otherwise, within seven days.",
         "s.17(3) (2023 amendment, w.e.f. 1 Oct 2023): for persons born on or after that date, the birth certificate is used to prove date and place of birth for school admission, driving licence, voter list, marriage registration, government appointment and other purposes."
+      ],
+      "authority_refs": [
+        {
+          "id": "births-deaths-act-1969",
+          "relation": "primary"
+        },
+        {
+          "id": "rbd-1969-s13",
+          "relation": "delayed_registration"
+        },
+        {
+          "id": "rbd-1969-s15",
+          "relation": "correction"
+        }
       ]
     },
     {
@@ -7165,6 +7401,16 @@
         "The petition is under the HMA (or another matter within Family Courts Act, 1984, s.7).",
         "The Family Court has jurisdiction where one is established; otherwise the District Court.",
         "Family Courts Act s.7(1) Explanation (g) expressly puts guardianship, custody and access cases in the Family Court (verified via secondary source)."
+      ],
+      "authority_refs": [
+        {
+          "id": "fca-7",
+          "relation": "jurisdiction"
+        },
+        {
+          "id": "fca-8",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -7354,6 +7600,12 @@
         "Petition presented to the District Court / Family Court with territorial jurisdiction (HMA s.19 criteria — not text-verified this lane).",
         "Marriage proof and the facts supporting the relief are annexed.",
         "Court fee and verification as per the Family Court rules."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -7447,6 +7699,24 @@
       "conditions": [
         "Application under BNSS s.144 to the Magistrate of the first class (s.145 jurisdiction), or under PWDVA s.12 to the Judicial Magistrate First Class (s.27 jurisdiction).",
         "PWDVA: the application may be presented by the aggrieved person, a Protection Officer, or any person on her behalf; first hearing ordinarily within three days of receipt."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-12",
+          "relation": "application_context"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        },
+        {
+          "id": "bnss-145",
+          "relation": "maintenance_procedure"
+        },
+        {
+          "id": "constitution-39a",
+          "relation": "legal_aid_context"
+        }
       ]
     },
     {
@@ -7765,6 +8035,12 @@
         "BNSS maintenance: arrears enforced under s.144(3) (warrant as for a fine; imprisonment up to one month per month's allowance unpaid after warrant execution); the order is portable under s.147 (enforceable by any Magistrate where the defaulter may be).",
         "PWDVA: breach of a protection order (or interim protection order) is an offence under s.31 (up to one year / Rs 20,000).",
         "MWPSC: the Tribunal may issue a warrant for levying the amount due and sentence the defaulter to up to one month (per secondary summary — not text-verified this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "bnss-147",
+          "relation": "maintenance_enforcement"
+        }
       ]
     },
     {
@@ -8743,6 +9019,16 @@
         "The respondent spouse has withdrawn from the society of the petitioner.",
         "The withdrawal is without reasonable excuse — under the Explanation to s.9 the burden of proving reasonable excuse is on the person who withdrew.",
         "The court is satisfied of the truth of the statements in the petition and that there is no legal ground why the application should not be granted (s.9 read with s.23)."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-9",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -8858,6 +9144,28 @@
         "Act(s) of domestic violence committed by the respondent.",
         "Injuries caused by those acts — physical injury and/or mental torture and emotional distress (expressly named in s.22).",
         "Application by the aggrieved person, ordinarily within the application under PWDVA s.12, before the Magistrate."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-22",
+          "relation": "primary"
+        },
+        {
+          "id": "pwdva-2",
+          "relation": "definitions"
+        },
+        {
+          "id": "pwdva-3",
+          "relation": "domestic_violence_definition"
+        },
+        {
+          "id": "pwdva-12",
+          "relation": "application"
+        },
+        {
+          "id": "pwdva-27",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -8908,7 +9216,7 @@
         }
       ],
       "relief": "Warrant for levying the amount due (and, on failure to pay without sufficient cause, imprisonment up to one month for each month's allowance remaining unpaid), subject to the one-year condition for each amount due.",
-      "section": "BNSS s.144(3) — Enforcement of order of maintenance",
+      "section": "144(3)",
       "title": "Recovery of maintenance arrears under BNSS s.144(3)",
       "triggers": [
         "arrears",
@@ -8947,6 +9255,21 @@
         "The person ordered has failed without sufficient cause to comply.",
         "For every breach, the Magistrate may issue a warrant for levying the amount due in the manner provided for levying fines.",
         "The Magistrate may sentence the defaulter, for the whole or any part of each month's allowance remaining unpaid after execution of the warrant, to imprisonment up to one month or until payment if sooner made."
+      ],
+      "authority_refs": [
+        {
+          "id": "bnss-144",
+          "relation": "primary",
+          "pinpoint": "144(3)"
+        },
+        {
+          "id": "bnss-147",
+          "relation": "enforcement_context"
+        },
+        {
+          "id": "bnss-531",
+          "relation": "transitional_savings"
+        }
       ]
     },
     {
@@ -8991,7 +9314,7 @@
         }
       ],
       "relief": "Alteration of the maintenance allowance on proof of a change in circumstances.",
-      "section": "BNSS s.146 — Alteration in allowance",
+      "section": "146",
       "title": "Variation of maintenance allowance under BNSS s.146",
       "triggers": [
         "vary",
@@ -9030,6 +9353,20 @@
         "s.146(2): where it appears to the Magistrate that in consequence of a decision of a competent Civil Court an order under s.144 should be cancelled or varied, he shall cancel or vary it accordingly.",
         "s.146(3): the Magistrate shall cancel the order where the woman in whose favour it was made has remarried after divorce (and in the further cases in s.146(3) — not fully retrieved this lane).",
         "s.146(4): at the time of making a decree for recovery of maintenance or dowry, the Civil Court takes into account sums already paid or recovered under s.144."
+      ],
+      "authority_refs": [
+        {
+          "id": "bnss-146",
+          "relation": "primary"
+        },
+        {
+          "id": "bnss-144",
+          "relation": "underlying_order"
+        },
+        {
+          "id": "bnss-531",
+          "relation": "transitional_savings"
+        }
       ]
     },
     {
@@ -9072,7 +9409,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Marriage Act, 1955, s.10 (judicial separation)",
-      "section": "s.10 (judicial separation)",
+      "section": "10",
       "title": "Hindu Marriage Act, 1955, s.10 (judicial separation)",
       "triggers": [
         "Hindu Marriage Act, 1955, s.10 (judicial separation)"
@@ -9121,7 +9458,17 @@
         "gate": "v4.4: hma-10 is routed when `judicial_separation_only` is supported and `divorce_asked` is DENIED, in the stage-1 matrimonial-choice branch (src/laya_v7_graph.py §2). The route fires only when the Lane 01 judicial-separation disposition did NOT already run (no `judicial_separation` issue, no `judicial_separation_requested`, no `judicial_separation_act` in hma/sma) — the Lane 01 Act-confirmation gate keeps owning every case where it is in play. Governing Act sma routes to sma-23 instead (see that record).",
         "evidence": "Lane C cluster D2 (10x gap hunt): all 85 records expect [hma-10] alone, got []; all 85 carry `judicial_separation_only` supported (85/85) + `divorce_asked` denied (85/85), and the signal is in the 28-key vocab. This record's own meaning text exists but the runtime never emitted it.",
         "reason_code": "v44_judicial_separation_only_no_divorce_asked"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "hma-10",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
+      ]
     },
     {
       "act": "Special Marriage Act, 1954",
@@ -9162,7 +9509,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.23 (judicial separation)",
-      "section": "Special",
+      "section": "23",
       "title": "Special Marriage Act, 1954, s.23 (judicial separation)",
       "triggers": [
         "Special Marriage Act, 1954, s.23 (judicial separation)"
@@ -9204,7 +9551,17 @@
         "gate": "v4.4: sma-23 is the SMA side of the hma-10 route (see that record): when `judicial_separation_only` is supported, `divorce_asked` is DENIED, and the governing Act is sma (`judicial_separation_act` == 'sma'), the matrimonial-choice branch routes to sma-23 instead of hma-10. Same Lane 01 non-run condition applies.",
         "evidence": "Lane C cluster D2 (10x gap hunt): the HMA side covers all 85 corpus records (all expect [hma-10]); the SMA side has no corpus record behind it and is the symmetric route the graph's own hma-10 exclusions already name.",
         "reason_code": "v44_judicial_separation_only_no_divorce_asked"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "sma-23",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
+      ]
     },
     {
       "act": "Protection of Women from Domestic Violence Act, 2005",
@@ -9246,7 +9603,7 @@
       ],
       "related_sections": [],
       "relief": "PWDVA s.12 - application to the Magistrate for relief under ss.18-22",
-      "section": "s.12",
+      "section": "12",
       "title": "PWDVA s.12 - application to the Magistrate for relief under ss.18-22",
       "triggers": [
         "PWDVA s.12 - application to the Magistrate for relief under ss.18-22"
@@ -9284,6 +9641,12 @@
         "The Magistrate considers any domestic incident report received.",
         "The first hearing is ordinarily fixed within three days of receipt of the application.",
         "The Magistrate shall endeavour to dispose of the application within sixty days from the first hearing."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-12",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -9326,7 +9689,7 @@
       ],
       "related_sections": [],
       "relief": "PWDVA s.26 - relief under ss.18-22 sought in other legal proceedings",
-      "section": "s.26",
+      "section": "26",
       "title": "PWDVA s.26 - relief under ss.18-22 sought in other legal proceedings",
       "triggers": [
         "PWDVA s.26 - relief under ss.18-22 sought in other legal proceedings"
@@ -9362,6 +9725,12 @@
         "A legal proceeding before a civil, family or criminal court is pending and affects the parties.",
         "Any relief under ss.18–22 may be sought in that proceeding.",
         "The applicant must disclose relief already obtained under the Act in other proceedings (disclosure requirement — per secondary summary; the exact sub-section text was not retrieved this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-26",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -9395,7 +9764,7 @@
       ],
       "related_sections": [],
       "relief": "PWDVA s.27 - jurisdiction of the Magistrate",
-      "section": "s.27",
+      "section": "27",
       "title": "PWDVA s.27 - jurisdiction of the Magistrate",
       "triggers": [
         "PWDVA s.27 - jurisdiction of the Magistrate"
@@ -9429,6 +9798,12 @@
       "conditions": [
         "The competent court is the Judicial Magistrate of the First Class (or Metropolitan Magistrate) within whose local limits: (a) the aggrieved person permanently or temporarily resides, carries on business or is employed; or (b) the respondent resides, carries on business or is employed; or (c) the cause of action arose.",
         "An order made under the Act is enforceable throughout India (s.27(2))."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-27",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -9467,7 +9842,7 @@
       ],
       "related_sections": [],
       "relief": "BNSS, 2023 s.147 — enforcement of order of maintenance (NEW record for graph v4.2; no v4.1 record exists)",
-      "section": "SS",
+      "section": "147",
       "title": "BNSS, 2023 s.147 — enforcement of order of maintenance (NEW record for graph v4.2; no v4.1 record exists)",
       "triggers": [
         "BNSS, 2023 s.147 — enforcement of order of maintenance (NEW record for graph v4.2; no v4.1 record exists)"
@@ -9501,6 +9876,16 @@
       "conditions": [
         "A copy of the order is given without payment to the person in whose favour it is made, or to his guardian, or to the person to whom the allowance is to be paid.",
         "The order may be enforced by any Magistrate in any place where the person against whom it is made may be, on that Magistrate being satisfied as to the identity of the parties and the non-payment of the allowance/expenses due."
+      ],
+      "authority_refs": [
+        {
+          "id": "bnss-147",
+          "relation": "primary"
+        },
+        {
+          "id": "bnss-144",
+          "relation": "underlying_order"
+        }
       ]
     },
     {
@@ -9540,7 +9925,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.22 — Restitution of conjugal rights",
-      "section": "Special",
+      "section": "22",
       "title": "Special Marriage Act, 1954, s.22 — Restitution of conjugal rights",
       "triggers": [
         "Special Marriage Act, 1954, s.22 — Restitution of conjugal rights"
@@ -9581,6 +9966,16 @@
         "Application by petition to the District Court.",
         "The court must be satisfied of the truth of the statements and that there is no legal ground why the application should not be granted.",
         "Explanation: where the question is whether there was reasonable excuse, the burden of proving it is on the person who withdrew."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-22",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -9621,7 +10016,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.24 — Void marriages (decree of nullity)",
-      "section": "Special",
+      "section": "24",
       "title": "Special Marriage Act, 1954, s.24 — Void marriages (decree of nullity)",
       "triggers": [
         "Special Marriage Act, 1954, s.24 — Void marriages (decree of nullity)"
@@ -9656,6 +10051,16 @@
       "conditions": [
         "The marriage is null and void if (i) any of the conditions in s.4(a), (b), (c) and (d) was not fulfilled — (a) neither party has a spouse living; (b) neither party is incapable of giving valid consent by reason of unsoundness of mind; (c) the male has completed 21 years and the female 18 years; (d) the parties are not within the degrees of prohibited relationship — or (ii) the respondent was impotent at the time of the marriage and at the time of the institution of the proceedings.",
         "Either party may present the petition against the other."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-24",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -9695,7 +10100,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.25 — Voidable marriages (decree of nullity)",
-      "section": "Special",
+      "section": "25",
       "title": "Special Marriage Act, 1954, s.25 — Voidable marriages (decree of nullity)",
       "triggers": [
         "Special Marriage Act, 1954, s.25 — Voidable marriages (decree of nullity)"
@@ -9729,6 +10134,16 @@
       "conditions": [
         "Voidable grounds (per secondary summaries — the s.25 text was NOT quoted verbatim this lane): non-consummation of the marriage owing to the impotence of the respondent; consent obtained by force or fraud as to the nature of the ceremony or a material fact/circumstance concerning the respondent; the respondent pregnant by another person at the time of the marriage.",
         "Only the aggrieved party may petition; the marriage is valid until annulled by decree."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-25",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -9768,7 +10183,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.27 — Divorce",
-      "section": "Special",
+      "section": "27",
       "title": "Special Marriage Act, 1954, s.27 — Divorce",
       "triggers": [
         "Special Marriage Act, 1954, s.27 — Divorce"
@@ -9806,6 +10221,16 @@
         "s.27(1) grounds (either spouse): (a) the respondent has, after solemnisation, had voluntary sexual intercourse with a person other than the spouse; (b) desertion for a continuous period of not less than two years immediately preceding the petition; (c) undergoing a sentence of imprisonment for seven years or more for an offence as defined in the Indian Penal Code, 1860; (d) cruelty since solemnisation; (e) incurably of unsound mind, or suffering continuously/intermittently from mental disorder of such kind and extent that the petitioner cannot reasonably be expected to live with the respondent; (f) venereal disease in a communicable form; (h) not heard of as alive for seven years or more by persons who would naturally have heard.",
         "s.27(1A) (wife only): (i) her husband has, since solemnisation, been guilty of rape, sodomy or bestiality; (ii) a decree/order for maintenance has been passed against the husband in a suit under HAMA s.18 or a proceeding under CrPC s.125 (now BNSS s.144) and cohabitation has not resumed for one year or more.",
         "s.27(2) (either spouse): no resumption of cohabitation for one year or more after a decree for judicial separation, or no restitution of conjugal rights for one year or more after a decree for restitution."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-27",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -9845,7 +10270,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.27A — Alternative relief in divorce proceedings",
-      "section": "Special",
+      "section": "27A",
       "title": "Special Marriage Act, 1954, s.27A — Alternative relief in divorce proceedings",
       "triggers": [
         "Special Marriage Act, 1954, s.27A — Alternative relief in divorce proceedings"
@@ -9880,6 +10305,16 @@
       "conditions": [
         "A proceeding under the Act for dissolution of marriage by a decree of divorce is pending.",
         "The court may, if it considers it just so to do having regard to the circumstances of the case, pass instead a decree for judicial separation."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-27a",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -9923,7 +10358,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.28 — Divorce by mutual consent",
-      "section": "Special",
+      "section": "28",
       "title": "Special Marriage Act, 1954, s.28 — Divorce by mutual consent",
       "triggers": [
         "Special Marriage Act, 1954, s.28 — Divorce by mutual consent"
@@ -9964,6 +10399,16 @@
         "They have not been able to live together.",
         "They have mutually agreed that the marriage should be dissolved.",
         "On the motion of both parties made not earlier than six months after presentation and not later than eighteen months after that date, if the petition is not withdrawn, the court passes a decree dissolving the marriage if satisfied."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-28",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10005,7 +10450,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.36 — Alimony pendente lite (STAGED, not wired to kept_ids)",
-      "section": "Special",
+      "section": "36",
       "title": "Special Marriage Act, 1954, s.36 — Alimony pendente lite (STAGED, not wired to kept_ids)",
       "triggers": [
         "Special Marriage Act, 1954, s.36 — Alimony pendente lite (STAGED, not wired to kept_ids)"
@@ -10047,6 +10492,16 @@
         "The wife has no independent income sufficient for her support and the necessary expenses of the proceeding.",
         "On the wife's application, the court may order the husband to pay the expenses of the proceeding and, weekly or monthly during the proceeding, such sum as, having regard to the husband's income, it may seem to the court to be reasonable.",
         "Proviso: the application for expenses and the weekly/monthly sum shall, as far as possible, be disposed of within sixty days from the date of service of notice on the husband."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-36",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10087,7 +10542,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.37 — Permanent alimony and maintenance (STAGED, not wired to kept_ids)",
-      "section": "Special",
+      "section": "37",
       "title": "Special Marriage Act, 1954, s.37 — Permanent alimony and maintenance (STAGED, not wired to kept_ids)",
       "triggers": [
         "Special Marriage Act, 1954, s.37 — Permanent alimony and maintenance (STAGED, not wired to kept_ids)"
@@ -10125,6 +10580,16 @@
         "A decree under Chapter V or VI is being passed or has been passed.",
         "The claimant is the WIFE — s.37 orders the husband to secure maintenance to the wife.",
         "On application, the court may order the husband to secure to the wife for her maintenance and support, if necessary by a charge on the husband's property, such gross sum or such monthly or periodical payment for a term not exceeding her life, as, having regard to her own property (if any), her husband's property and ability, the conduct of the parties and other circumstances of the case, it may seem to the court to be just."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-37",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10166,7 +10631,7 @@
       ],
       "related_sections": [],
       "relief": "Special Marriage Act, 1954, s.38 — Custody of children (STAGED, not wired to kept_ids)",
-      "section": "Special",
+      "section": "38",
       "title": "Special Marriage Act, 1954, s.38 — Custody of children (STAGED, not wired to kept_ids)",
       "triggers": [
         "Special Marriage Act, 1954, s.38 — Custody of children (STAGED, not wired to kept_ids)"
@@ -10206,6 +10671,16 @@
         "The children are minors.",
         "The District Court may, from time to time, pass interim orders and make provisions in the decree as it may seem just and proper with respect to custody, maintenance and education of minor children, consistently with their wishes wherever possible.",
         "After the decree, on application by petition, the court may make, revoke, suspend or vary such orders as might have been made while the proceeding was pending."
+      ],
+      "authority_refs": [
+        {
+          "id": "sma-38",
+          "relation": "primary"
+        },
+        {
+          "id": "sma-31",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10244,7 +10719,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Marriage Act, 1955, s.11 — Void marriages (decree of nullity)",
-      "section": "s.11",
+      "section": "11",
       "title": "Hindu Marriage Act, 1955, s.11 — Void marriages (decree of nullity)",
       "triggers": [
         "Hindu Marriage Act, 1955, s.11 — Void marriages (decree of nullity)"
@@ -10279,6 +10754,16 @@
       "conditions": [
         "The marriage is void if it contravenes s.5(i) (neither party has a spouse living at the time of the marriage — bigamy), s.5(iv) (the parties are not within the degrees of prohibited relationship), or s.5(v) (the parties are not sapindas of each other).",
         "Either party may present a petition for a decree of nullity; the court may also act on the marriage being void ab initio."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-11",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10317,7 +10802,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Marriage Act, 1955, s.12 — Voidable marriages (decree of nullity)",
-      "section": "s.12",
+      "section": "12",
       "title": "Hindu Marriage Act, 1955, s.12 — Voidable marriages (decree of nullity)",
       "triggers": [
         "Hindu Marriage Act, 1955, s.12 — Voidable marriages (decree of nullity)"
@@ -10350,6 +10835,16 @@
       },
       "conditions": [
         "s.12(1) grounds: (a) the marriage has not been consummated owing to the impotence of the respondent; (b) the marriage contravenes s.5(ii) (mental capacity — unsoundness of mind, mental disorder, incapacity to give valid consent); (c) the consent of the petitioner (or of the guardian) was obtained by force or by fraud as to the nature of the ceremony or as to any material fact or circumstance concerning the respondent; (d) the respondent was, at the time of the marriage, pregnant by some person other than the petitioner."
+      ],
+      "authority_refs": [
+        {
+          "id": "hma-12",
+          "relation": "primary"
+        },
+        {
+          "id": "hma-19",
+          "relation": "jurisdiction"
+        }
       ]
     },
     {
@@ -10392,7 +10887,7 @@
       ],
       "related_sections": [],
       "relief": "Guardians and Wards Act, 1890, s.7 — power of court to make order as to guardianship",
-      "section": "s and",
+      "section": "7",
       "title": "Guardians and Wards Act, 1890, s.7 — power of court to make order as to guardianship",
       "triggers": [
         "Guardians and Wards Act, 1890, s.7 — power of court to make order as to guardianship"
@@ -10428,6 +10923,12 @@
         "The court is satisfied that it is for the welfare of the minor that an order should be made.",
         "The court may make an order appointing a guardian of the minor's person or property, or both, or declaring a person to be such a guardian.",
         "No order except on an application under s.8 (person desirous of being guardian, relative/friend, or the Collector)."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-7",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10467,7 +10968,7 @@
       ],
       "related_sections": [],
       "relief": "Guardians and Wards Act, 1890, s.9 — court having jurisdiction to entertain guardianship applications",
-      "section": "s and",
+      "section": "9",
       "title": "Guardians and Wards Act, 1890, s.9 — court having jurisdiction to entertain guardianship applications",
       "triggers": [
         "Guardians and Wards Act, 1890, s.9 — court having jurisdiction to entertain guardianship applications"
@@ -10500,6 +11001,12 @@
       "conditions": [
         "An application for guardianship of the PERSON of a minor goes to the District Court within whose jurisdiction the minor ordinarily resides.",
         "For guardianship of property, the jurisdiction turns on where the property is situated — the property limb was NOT retrieved this lane; do not state it as verified."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-9",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10538,7 +11045,7 @@
       ],
       "related_sections": [],
       "relief": "Guardians and Wards Act, 1890, s.12 — power to make interlocutory order for interim protection of the person or property of a minor",
-      "section": "s and",
+      "section": "12",
       "title": "Guardians and Wards Act, 1890, s.12 — power to make interlocutory order for interim protection of the person or property of a minor",
       "triggers": [
         "Guardians and Wards Act, 1890, s.12 — power to make interlocutory order for interim protection of the person or property of a minor"
@@ -10574,6 +11081,12 @@
         "A guardianship application is pending before the court.",
         "The court may make an interlocutory order for the production of the minor.",
         "The court may make interlocutory orders for the interim protection of the minor's person and property."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-12",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10613,7 +11126,7 @@
       ],
       "related_sections": [],
       "relief": "Guardians and Wards Act, 1890, s.17 — matters to be considered by the court in appointing a guardian; welfare of the minor paramount",
-      "section": "s and",
+      "section": "17",
       "title": "Guardians and Wards Act, 1890, s.17 — matters to be considered by the court in appointing a guardian; welfare of the minor paramount",
       "triggers": [
         "Guardians and Wards Act, 1890, s.17 — matters to be considered by the court in appointing a guardian; welfare of the minor paramount"
@@ -10649,6 +11162,12 @@
         "The court must have due regard to the personal law of the minor.",
         "The court must specially take note of the circumstances pointing towards the welfare of the minor: the age, sex and religion of the minor; the character and capacity of the proposed guardian; the nearness of kin of the proposed guardian to the minor.",
         "If the minor is old enough to form an intelligent preference, the court may consider that preference."
+      ],
+      "authority_refs": [
+        {
+          "id": "gwa-17",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10691,7 +11210,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Minority and Guardianship Act, 1956, s.13 — welfare of the minor to be the paramount consideration in appointing / declaring a guardian",
-      "section": "ship",
+      "section": "13",
       "title": "Hindu Minority and Guardianship Act, 1956, s.13 — welfare of the minor to be the paramount consideration in appointing / declaring a guardian",
       "triggers": [
         "Hindu Minority and Guardianship Act, 1956, s.13 — welfare of the minor to be the paramount consideration in appointing / declaring a guardian"
@@ -10725,6 +11244,12 @@
       "conditions": [
         "In the appointment or declaration of any person as guardian of a Hindu minor by a court, the welfare of the minor shall be the paramount consideration.",
         "No person shall be entitled to guardianship by virtue of s.6 (natural guardianship) if the court is of the opinion that guardianship will not be for the welfare of the minor (s.13(2) — standard text, NOT re-verified verbatim this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "hmga-1956-s13",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10767,7 +11292,7 @@
       ],
       "related_sections": [],
       "relief": "Protection of Women from Domestic Violence Act, 2005, s.21 — custody orders (temporary custody of a child, visitation arrangements)",
-      "section": "stic",
+      "section": "21",
       "title": "Protection of Women from Domestic Violence Act, 2005, s.21 — custody orders (temporary custody of a child, visitation arrangements)",
       "triggers": [
         "Protection of Women from Domestic Violence Act, 2005, s.21 — custody orders (temporary custody of a child, visitation arrangements)"
@@ -10803,6 +11328,12 @@
         "An application for a protection order or any other relief under the Act is being heard.",
         "The Magistrate may grant temporary custody of any child or children to the aggrieved person or to the person making an application on her behalf.",
         "The Magistrate may specify, if necessary, the arrangements for visit of the child or children by the respondent."
+      ],
+      "authority_refs": [
+        {
+          "id": "pwdva-21",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -10845,7 +11376,7 @@
       ],
       "related_sections": [],
       "relief": "Protection of Women from Domestic Violence Act, 2005, s.23 — power to grant interim and ex parte orders",
-      "section": "stic",
+      "section": "23",
       "title": "Protection of Women from Domestic Violence Act, 2005, s.23 — power to grant interim and ex parte orders",
       "triggers": [
         "Protection of Women from Domestic Violence Act, 2005, s.23 — power to grant interim and ex parte orders"
@@ -10884,7 +11415,13 @@
         "gate": "v4.4: the pwdva-23 emission is SUPPRESSED entirely (it is never added to kept sections). The v7.2 predicate (src/laya_v72_children.py::pwdva_section_23) is preserved unchanged for future re-gating — if a future `interim_order_asked` key is defined, re-gate on it instead of deleting the rule. Suppression point is the v7.2 merge in src/laya_v72_integration.py::evaluate_v72_routes, recorded as gated_out with reason v44_pwdva23_suppressed_no_corpus_expectation.",
         "evidence": "Lane C cluster C7 (10x gap hunt): pwdva-23 appears in NO expected set anywhere in the post-F4 corpus (0 records expect it), yet the graph emits it 20x (all inside cluster C3c, pending-HMA relief). Sole-cause 0 — this suppression recovers 0 records on its own.",
         "reason_code": "v44_pwdva23_suppressed_no_corpus_expectation"
-      }
+      },
+      "authority_refs": [
+        {
+          "id": "pwdva-23",
+          "relation": "primary"
+        }
+      ]
     },
     {
       "act": "Hindu Adoptions and Maintenance Act, 1956",
@@ -10924,7 +11461,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Adoptions and Maintenance Act, 1956, s.18 — maintenance of wife",
-      "section": "s and",
+      "section": "18",
       "title": "Hindu Adoptions and Maintenance Act, 1956, s.18 — maintenance of wife",
       "triggers": [
         "Hindu Adoptions and Maintenance Act, 1956, s.18 — maintenance of wife"
@@ -10961,6 +11498,12 @@
         "The claimant is a Hindu wife, whether married before or after the commencement of the Act (s.18(1)).",
         "She is entitled to be maintained by her husband during her lifetime.",
         "s.18(2): she may live separately without forfeiting her claim where one of the statutory grounds exists — desertion; cruelty; suffering from a virulent form of leprosy; the husband having another wife living; the husband keeping a concubine in the same house or habitually residing with one elsewhere; the husband ceasing to be a Hindu by conversion; or any other cause justifying her living separately (grounds as listed in secondary summaries — the s.18(2) list was NOT quoted verbatim this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "hama-18",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11003,7 +11546,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Adoptions and Maintenance Act, 1956, s.19 — maintenance of widowed daughter-in-law",
-      "section": "s and",
+      "section": "19",
       "title": "Hindu Adoptions and Maintenance Act, 1956, s.19 — maintenance of widowed daughter-in-law",
       "triggers": [
         "Hindu Adoptions and Maintenance Act, 1956, s.19 — maintenance of widowed daughter-in-law"
@@ -11042,6 +11585,12 @@
         "She is unable to maintain herself out of her own earnings or other property.",
         "She is unable to obtain maintenance from the estate of her husband, or from her father or mother, or from her son or daughter (or their estate).",
         "The father-in-law's obligation is enforceable only insofar as he has the means to do so from coparcenary property in his possession from which the daughter-in-law has not obtained any share."
+      ],
+      "authority_refs": [
+        {
+          "id": "hama-19",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11080,7 +11629,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Adoptions and Maintenance Act, 1956, s.20 — maintenance of children and aged parents",
-      "section": "s and",
+      "section": "20",
       "title": "Hindu Adoptions and Maintenance Act, 1956, s.20 — maintenance of children and aged parents",
       "triggers": [
         "Hindu Adoptions and Maintenance Act, 1956, s.20 — maintenance of children and aged parents"
@@ -11117,6 +11666,12 @@
         "A Hindu is bound, during his or her lifetime, to maintain his or her legitimate or illegitimate children and his or her aged or infirm parents (s.20(1)).",
         "A legitimate or illegitimate child may claim maintenance from his or her father or mother so long as the child is a minor (s.20(2)).",
         "The obligation to maintain an aged or infirm parent, or a daughter who is unmarried, extends only insofar as that parent or unmarried daughter is unable to maintain himself or herself out of his or her own earnings or other property (s.20(3))."
+      ],
+      "authority_refs": [
+        {
+          "id": "hama-20",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11155,7 +11710,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Adoptions and Maintenance Act, 1956, s.21 — dependants defined (relatives of a deceased Hindu)",
-      "section": "s and",
+      "section": "21",
       "title": "Hindu Adoptions and Maintenance Act, 1956, s.21 — dependants defined (relatives of a deceased Hindu)",
       "triggers": [
         "Hindu Adoptions and Maintenance Act, 1956, s.21 — dependants defined (relatives of a deceased Hindu)"
@@ -11189,6 +11744,12 @@
       "conditions": [
         "s.21 defines 'dependants' of a deceased Hindu — the classes are the deceased's father, mother, widow, son, unmarried daughter, widowed daughter, and other relatives specified in the section (the full class list was NOT retrieved this lane — see note).",
         "The definition operates only with s.22 (the operative claim against the estate)."
+      ],
+      "authority_refs": [
+        {
+          "id": "hama-21",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11229,7 +11790,7 @@
       ],
       "related_sections": [],
       "relief": "Hindu Adoptions and Maintenance Act, 1956, s.22 — maintenance of dependants out of the estate of a deceased Hindu",
-      "section": "s and",
+      "section": "22",
       "title": "Hindu Adoptions and Maintenance Act, 1956, s.22 — maintenance of dependants out of the estate of a deceased Hindu",
       "triggers": [
         "Hindu Adoptions and Maintenance Act, 1956, s.22 — maintenance of dependants out of the estate of a deceased Hindu"
@@ -11267,6 +11828,12 @@
         "The dependant is entitled to maintenance from the estate of the deceased.",
         "The heirs take the estate subject to the liability to maintain the dependants.",
         "Quantum is fixed under s.23 (position/status, reasonable wants, claimant's own property/earnings, number of dependants — s.23 text NOT retrieved this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "hama-22",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11306,7 +11873,7 @@
       ],
       "related_sections": [],
       "relief": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.4 — maintenance of parents and senior citizens",
-      "section": "s and",
+      "section": "4",
       "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.4 — maintenance of parents and senior citizens",
       "triggers": [
         "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.4 — maintenance of parents and senior citizens"
@@ -11347,6 +11914,12 @@
         "A childless senior citizen may apply against such of his relatives referred to in s.2(g) (s.4(1)(ii)).",
         "The obligation extends to the needs of the senior citizen/parent so that he may lead a normal life (s.4(2)–(3)).",
         "A relative with sufficient means must maintain the senior citizen if he is in possession of the senior citizen's property or would inherit it; where more than one relative would inherit, maintenance is payable in the proportion in which they would inherit (s.4(4))."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwpsc-4",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11383,7 +11956,7 @@
       ],
       "related_sections": [],
       "relief": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.5 — application for maintenance",
-      "section": "s and",
+      "section": "5",
       "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.5 — application for maintenance",
       "triggers": [
         "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.5 — application for maintenance"
@@ -11421,6 +11994,12 @@
         "During pendency, the Tribunal may order interim monthly maintenance (s.5(2)).",
         "An application for interim maintenance shall be disposed of within ninety days from the date of service of notice, as far as possible (s.5(4)).",
         "An application may be filed against one or more persons (s.5(5))."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwpsc-5",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11458,7 +12037,7 @@
       ],
       "related_sections": [],
       "relief": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.9 — order for maintenance",
-      "section": "s and",
+      "section": "9",
       "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.9 — order for maintenance",
       "triggers": [
         "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.9 — order for maintenance"
@@ -11496,6 +12075,12 @@
         "Children or relatives have neglected or refused to maintain him.",
         "The Tribunal, on being satisfied of the neglect or refusal, orders a monthly allowance at such monthly rate as it deems fit.",
         "The maximum maintenance allowance the Tribunal may order is such as may be prescribed by the State Government, which shall not exceed ten thousand rupees per month (s.9(2))."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwpsc-9",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11533,7 +12118,7 @@
       ],
       "related_sections": [],
       "relief": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.12 — option / election: claimant entitled under both this Act and BNSS s.144 (Chapter IX CrPC) must elect one forum, not both",
-      "section": "s and",
+      "section": "12",
       "title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.12 — option / election: claimant entitled under both this Act and BNSS s.144 (Chapter IX CrPC) must elect one forum, not both",
       "triggers": [
         "Maintenance and Welfare of Parents and Senior Citizens Act, 2007, s.12 — option / election: claimant entitled under both this Act and BNSS s.144 (Chapter IX CrPC) must elect one forum, not both"
@@ -11564,6 +12149,12 @@
       },
       "conditions": [
         "No conditions can be stated — the section text was NOT retrieved in this lane."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwpsc-12",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11603,7 +12194,7 @@
       ],
       "related_sections": [],
       "relief": "Dissolution of Muslim Marriages Act 1939, s.2 (dissolution of marriage by a woman on the grounds stated therein)",
-      "section": "ssolution",
+      "section": "2",
       "title": "Dissolution of Muslim Marriages Act 1939, s.2 (dissolution of marriage by a woman on the grounds stated therein)",
       "triggers": [
         "Dissolution of Muslim Marriages Act 1939, s.2 (dissolution of marriage by a woman on the grounds stated therein)"
@@ -11636,6 +12227,12 @@
       },
       "conditions": [
         "s.2 grounds: (i) the whereabouts of the husband have not been known for four years; (ii) the husband has neglected or failed to provide for her maintenance for two years; (iii) the husband has been sentenced to imprisonment for seven years or more; (iv) the husband has failed without reasonable cause to perform his marital obligations for three years; (v) the husband was impotent at the time of the marriage and continues to be so; (vi) the husband has been insane for two years, or is suffering from leprosy or a virulent venereal disease; (vii) she, having been given in marriage by her father or other guardian before she attained fifteen years, repudiated the marriage before attaining eighteen years (and the marriage has not been consummated); (viii) the husband treats her with cruelty — habitual assault or cruelty making her life miserable; associating with women of evil repute or leading an infamous life; attempting to force her to lead an immoral life; disposing of her property or preventing her exercising legal rights over it; obstructing her in the observance of her religious profession or practice; or, if he has more wives than one, not treating her equitably in accordance with the injunctions of the Quran; (ix) any other ground which is recognised as valid for the dissolution of marriages under Muslim law."
+      ],
+      "authority_refs": [
+        {
+          "id": "dmma-1939-s2",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11674,7 +12271,7 @@
       ],
       "related_sections": [],
       "relief": "Muslim Women (Protection of Rights on Divorce) Act 1986, s.3 (reasonable and fair provision and maintenance; mehr) and s.4 (Magistrate's order)",
-      "section": "slim",
+      "section": "3",
       "title": "Muslim Women (Protection of Rights on Divorce) Act 1986, s.3 (reasonable and fair provision and maintenance; mehr) and s.4 (Magistrate's order)",
       "triggers": [
         "Muslim Women (Protection of Rights on Divorce) Act 1986, s.3 (reasonable and fair provision and maintenance; mehr) and s.4 (Magistrate's order)"
@@ -11712,6 +12309,12 @@
         "The mahr (dower) due to her must be paid.",
         "Properties given to her before, at or after the marriage by her relatives, friends, or the husband/relatives must be returned.",
         "If the provision/maintenance is not made, she may apply to the Magistrate (s.3(2))."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwprda-1986-s3",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11749,7 +12352,7 @@
       ],
       "related_sections": [],
       "relief": "Muslim Women (Protection of Rights on Divorce) Act 1986, s.4 (order for payment where the woman cannot maintain herself)",
-      "section": "slim",
+      "section": "4",
       "title": "Muslim Women (Protection of Rights on Divorce) Act 1986, s.4 (order for payment where the woman cannot maintain herself)",
       "triggers": [
         "Muslim Women (Protection of Rights on Divorce) Act 1986, s.4 (order for payment where the woman cannot maintain herself)"
@@ -11785,6 +12388,12 @@
         "The divorced woman is unable to maintain herself after the iddat period.",
         "The Magistrate may order her relatives who would be entitled to inherit her property on her death to pay maintenance (per the section's scheme — the operative text was NOT retrieved this lane).",
         "If no relative is able to pay, the State Wakf Board may be ordered to pay (per the section's scheme — NOT text-verified this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwprda-1986-s4",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11821,7 +12430,7 @@
       ],
       "related_sections": [],
       "relief": "Muslim Women (Protection of Rights on Marriage) Act 2019, ss.3–4 (talaq-e-biddat void; offence provisions)",
-      "section": "slim",
+      "section": "3",
       "title": "Muslim Women (Protection of Rights on Marriage) Act 2019, ss.3–4 (talaq-e-biddat void; offence provisions)",
       "triggers": [
         "Muslim Women (Protection of Rights on Marriage) Act 2019, ss.3–4 (talaq-e-biddat void; offence provisions)"
@@ -11859,6 +12468,12 @@
         "'Talaq' in the Act means talaq-e-biddat or any other similar form of talaq having the effect of instantaneous and irrevocable divorce (s.2(c)).",
         "Any pronouncement of talaq by a Muslim husband upon his wife, by words spoken or written, in electronic form or in any other manner whatsoever, is void and illegal (s.3).",
         "The marriage therefore continues; the pronouncement has no legal effect."
+      ],
+      "authority_refs": [
+        {
+          "id": "mwpma-2019-s3",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11895,7 +12510,7 @@
       ],
       "related_sections": [],
       "relief": "Divorce Act 1869, s.10 (dissolution of marriage) and ss.18–19 (nullity)",
-      "section": "s.10 (dissolution of marriage)",
+      "section": "10",
       "title": "Divorce Act 1869, s.10 (dissolution of marriage) and ss.18–19 (nullity)",
       "triggers": [
         "Divorce Act 1869, s.10 (dissolution of marriage) and ss.18–19 (nullity)"
@@ -11932,6 +12547,12 @@
         "s.10(1) (as substituted by the Indian Divorce (Amendment) Act, 2001) grounds, either spouse: (i) adultery; (ii) conversion to another religion; (iii) incurable unsoundness of mind for two years; (iv) specified diseases for two years; (v) not heard of as alive for seven years; (vi) wilful refusal to consummate the marriage; (vii) not obeying a decree for restitution of conjugal rights for two years; (viii) desertion for two years; (ix) cruelty. A wife may also seek divorce on the ground that the husband has been guilty of rape, sodomy or bestiality.",
         "s.10A (not in this record): divorce by mutual consent — both parties file together after living separately; confirm before citing.",
         "ss.18–19 (nullity): s.18 is the petition for a declaration that a marriage is null and void; s.19 states the grounds — the ss.18–19 text was NOT retrieved this lane."
+      ],
+      "authority_refs": [
+        {
+          "id": "divorce-act-1869-s10",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -11967,7 +12588,7 @@
       ],
       "related_sections": [],
       "relief": "Divorce Act 1869, s.22 (judicial separation)",
-      "section": "s.22 (judicial separation)",
+      "section": "22",
       "title": "Divorce Act 1869, s.22 (judicial separation)",
       "triggers": [
         "Divorce Act 1869, s.22 (judicial separation)"
@@ -12001,6 +12622,12 @@
       "conditions": [
         "Grounds: adultery, cruelty, or desertion for two years or upwards.",
         "The decree has the effect of a divorce a mensa et toro under the existing law, and such other legal effect as provided in the Act."
+      ],
+      "authority_refs": [
+        {
+          "id": "divorce-act-1869-s22",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12037,7 +12664,7 @@
       ],
       "related_sections": [],
       "relief": "Parsi Marriage and Divorce Act 1936, s.32 (dissolution) and s.30 (nullity)",
-      "section": "si",
+      "section": "32",
       "title": "Parsi Marriage and Divorce Act 1936, s.32 (dissolution) and s.30 (nullity)",
       "triggers": [
         "Parsi Marriage and Divorce Act 1936, s.32 (dissolution) and s.30 (nullity)"
@@ -12071,6 +12698,12 @@
       "conditions": [
         "s.32 grounds (per the secondary table retrieved — the full list was NOT retrieved this lane): (d) adultery; (dd) cruelty; (g) desertion; (j) conversion to another religion. Other s.32 grounds (including non-consummation/impotence, unsoundness of mind, imprisonment, and the wife-only grounds) were NOT retrieved — do not state the full list as verified.",
         "s.30 (not in this record): nullity where consummation is impossible from natural causes."
+      ],
+      "authority_refs": [
+        {
+          "id": "pmda-1936-s32",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12106,7 +12739,7 @@
       ],
       "related_sections": [],
       "relief": "Parsi Marriage and Divorce Act 1936, s.34 (judicial separation)",
-      "section": "si",
+      "section": "34",
       "title": "Parsi Marriage and Divorce Act 1936, s.34 (judicial separation)",
       "triggers": [
         "Parsi Marriage and Divorce Act 1936, s.34 (judicial separation)"
@@ -12139,6 +12772,12 @@
       "conditions": [
         "No conditions can be stated — the s.34 text was NOT retrieved in this lane.",
         "By parallel structure with HMA s.10 / SMA s.23 / Divorce Act s.22, judicial separation leaves the marriage intact while lifting the duty to cohabit — but that parallel is an inference, NOT a verified reading of s.34."
+      ],
+      "authority_refs": [
+        {
+          "id": "pmda-1936-s34",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12175,7 +12814,7 @@
       ],
       "related_sections": [],
       "relief": "Foreign Marriage Act 1969, s.18 (matrimonial relief) with ss.17/19 (jurisdiction)",
-      "section": "s.18 (matrimonial relief)",
+      "section": "18",
       "title": "Foreign Marriage Act 1969, s.18 (matrimonial relief) with ss.17/19 (jurisdiction)",
       "triggers": [
         "Foreign Marriage Act 1969, s.18 (matrimonial relief) with ss.17/19 (jurisdiction)"
@@ -12209,6 +12848,12 @@
       "conditions": [
         "No conditions can be stated — the s.18 text was NOT retrieved in this lane.",
         "The Act applies where a marriage is solemnised in a foreign country (a country or place outside India, including a ship in its territorial waters) — per a secondary summary of the Act's scope, not of s.18."
+      ],
+      "authority_refs": [
+        {
+          "id": "fma-1969-s18",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12247,7 +12892,7 @@
       ],
       "related_sections": [],
       "relief": "Juvenile Justice (Care and Protection of Children) Act 2015, ss.56–61 as amended 2021 (s.61: adoption orders by District Magistrate) with CARA Adoption Regulations 2022",
-      "section": "stice (Care and Protection of Children)",
+      "section": "61",
       "title": "Juvenile Justice (Care and Protection of Children) Act 2015, ss.56–61 as amended 2021 (s.61: adoption orders by District Magistrate) with CARA Adoption Regulations 2022",
       "triggers": [
         "Juvenile Justice (Care and Protection of Children) Act 2015, ss.56–61 as amended 2021 (s.61: adoption orders by District Magistrate) with CARA Adoption Regulations 2022"
@@ -12283,6 +12928,12 @@
         "The child is an orphan, abandoned or surrendered child under the JJ Act.",
         "The adoption follows the CARA process under ss.56–57 and the Adoption Regulations.",
         "An adoption order is required; since the JJ (Amendment) Act, 2021 the order is made by the District Magistrate, not the court (per a secondary source — the s.61 text itself was NOT retrieved this lane)."
+      ],
+      "authority_refs": [
+        {
+          "id": "jj-adoption-s61",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12322,7 +12973,7 @@
       ],
       "related_sections": [],
       "relief": "Prohibition of Child Marriage Act 2006, s.3 (child marriage voidable at the option of the contracting party who was a child; petition within 2 years of attaining majority)",
-      "section": "s.3 (child marriage voidable at the option of the contracting party who was a child; petition within 2 years of attaining majority)",
+      "section": "3",
       "title": "Prohibition of Child Marriage Act 2006, s.3 (child marriage voidable at the option of the contracting party who was a child; petition within 2 years of attaining majority)",
       "triggers": [
         "Prohibition of Child Marriage Act 2006, s.3 (child marriage voidable at the option of the contracting party who was a child; petition within 2 years of attaining majority)"
@@ -12358,6 +13009,12 @@
         "A child marriage is VOIDABLE at the option of the contracting party who was a child.",
         "The petition must be filed before the party completes two years after attaining majority.",
         "If the petition is filed by a guardian/next friend, the child may repudiate on attaining majority."
+      ],
+      "authority_refs": [
+        {
+          "id": "pcma-2006-s3",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12392,7 +13049,7 @@
       ],
       "related_sections": [],
       "relief": "Prohibition of Child Marriage Act 2006, s.12 (marriage void where a child is enticed / trafficked / sold / forced) with ss.13 and 16 (injunction; Child Marriage Prohibition Officer)",
-      "section": "s.12 (marriage void where a child is enticed / trafficked / sold / forced)",
+      "section": "12",
       "title": "Prohibition of Child Marriage Act 2006, s.12 (marriage void where a child is enticed / trafficked / sold / forced) with ss.13 and 16 (injunction; Child Marriage Prohibition Officer)",
       "triggers": [
         "Prohibition of Child Marriage Act 2006, s.12 (marriage void where a child is enticed / trafficked / sold / forced) with ss.13 and 16 (injunction; Child Marriage Prohibition Officer)"
@@ -12424,6 +13081,12 @@
       },
       "conditions": [
         "The marriage is VOID where the child is taken or enticed out of the keeping of the lawful guardian, compelled or induced by deceit to go from any place, or sold or trafficked for the purpose of marriage (s.12)."
+      ],
+      "authority_refs": [
+        {
+          "id": "pcma-2006-s12",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12460,7 +13123,7 @@
       ],
       "related_sections": [],
       "relief": "Registration of Births and Deaths Act 1969, s.13 (delayed registration: late fee within 30 days; Registrar written permission 30 days–1 year; First-Class Magistrate order after 1 year, s.13(3))",
-      "section": "stration",
+      "section": "13",
       "title": "Registration of Births and Deaths Act 1969, s.13 (delayed registration: late fee within 30 days; Registrar written permission 30 days–1 year; First-Class Magistrate order after 1 year, s.13(3))",
       "triggers": [
         "Registration of Births and Deaths Act 1969, s.13 (delayed registration: late fee within 30 days; Registrar written permission 30 days–1 year; First-Class Magistrate order after 1 year, s.13(3))"
@@ -12498,6 +13161,12 @@
         "After 30 days but within one year: registration only with the written permission of the District Registrar or other prescribed authority, on payment of the fee and production of a self-attested document in the prescribed form (s.13(2), as substituted by the 2023 Amendment, w.e.f. 1 Oct 2023).",
         "After one year but within two years: registration only on an order of a District Magistrate, Sub-Divisional Magistrate or Executive Magistrate authorised by the District Magistrate, after verifying correctness and on payment of the fee (s.13(3)).",
         "After two years: registration only on an order of a Judicial Magistrate of the first class having jurisdiction over the place of birth/death, after verifying correctness and on payment of the fee (s.13(3A))."
+      ],
+      "authority_refs": [
+        {
+          "id": "rbd-1969-s13",
+          "relation": "primary"
+        }
       ]
     },
     {
@@ -12533,7 +13202,7 @@
       ],
       "related_sections": [],
       "relief": "Registration of Births and Deaths Act 1969, s.15 (correction / cancellation of an entry by Registrar inquiry)",
-      "section": "stration",
+      "section": "15",
       "title": "Registration of Births and Deaths Act 1969, s.15 (correction / cancellation of an entry by Registrar inquiry)",
       "triggers": [
         "Registration of Births and Deaths Act 1969, s.15 (correction / cancellation of an entry by Registrar inquiry)"
@@ -12571,6 +13240,12 @@
         "The Registrar may correct the error or cancel the entry by a suitable entry in the margin, without any alteration of the original entry.",
         "The Registrar signs the marginal entry and adds the date of the correction or cancellation.",
         "The correction is subject to such rules as the State Government makes about the conditions and circumstances for correction/cancellation."
+      ],
+      "authority_refs": [
+        {
+          "id": "rbd-1969-s15",
+          "relation": "primary"
+        }
       ]
     }
   ],
@@ -12670,21 +13345,21 @@
     },
     {
       "next": {
-        "full maintenance picture (all routes together)": "maintenance-section-set",
-        "immediate maintenance now, no HMA case filed": "bnss-144-leaf",
+        "compare other maintenance routes (reference only)": "maintenance-section-set",
+        "subsistence maintenance without a pending HMA case": "bnss-144-leaf",
         "interim maintenance during a pending HMA proceeding": "interim-vs-permanent",
         "monetary reliefs for expenses and child costs (domestic violence / economic abuse)": "pwdva-20-leaf",
-        "permanent alimony at/after an HMA decree": "interim-vs-permanent"
+        "lump-sum settlement subject to the decree/HMA gate": "interim-vs-permanent"
       },
       "node_id": "maintenance:maintenance-root",
       "options": [
-        "immediate maintenance now, no HMA case filed",
+        "subsistence maintenance without a pending HMA case",
         "interim maintenance during a pending HMA proceeding",
-        "permanent alimony at/after an HMA decree",
+        "lump-sum settlement subject to the decree/HMA gate",
         "monetary reliefs for expenses and child costs (domestic violence / economic abuse)",
-        "full maintenance picture (all routes together)"
+        "compare other maintenance routes (reference only)"
       ],
-      "question": "Which maintenance sub-issue does the user need? (Woman, 35, Hindu marriage 2012, separated 2 years, husband paying NO maintenance, 8yo daughter, wife earns Rs 40,000/month.)",
+      "question": "Which maintenance route fits the request and supported facts?",
       "section_ids": [
         "bnss-144",
         "hma-24",
@@ -12693,21 +13368,22 @@
       ],
       "type": "choice",
       "lane": "maintenance",
-      "original_node_id": "maintenance-root"
+      "original_node_id": "maintenance-root",
+      "section_selection": "case_specific"
     },
     {
       "next": {
-        "HMA decree being passed or already passed — permanent alimony needed": "hma-25-leaf",
         "HMA proceeding pending — interim maintenance needed now": "hma-24-leaf",
-        "No HMA proceeding and no decree — maintenance during subsistence of marriage": "bnss-144-leaf"
+        "No HMA proceeding and no decree — maintenance during subsistence of marriage": "bnss-144-leaf",
+        "Lump-sum settlement and decree/HMA proceeding evidence": "hma-25-leaf"
       },
       "node_id": "maintenance:interim-vs-permanent",
       "options": [
         "HMA proceeding pending — interim maintenance needed now",
-        "HMA decree being passed or already passed — permanent alimony needed",
+        "Lump-sum settlement and decree/HMA proceeding evidence",
         "No HMA proceeding and no decree — maintenance during subsistence of marriage"
       ],
-      "question": "Is an HMA proceeding pending (interim stage) or is a decree being passed / already passed (permanent stage)?",
+      "question": "Is interim relief requested in an HMA proceeding, or is a lump-sum settlement supported?",
       "section_ids": [
         "hma-24",
         "hma-25",
@@ -12715,35 +13391,37 @@
       ],
       "type": "choice",
       "lane": "maintenance",
-      "original_node_id": "interim-vs-permanent"
+      "original_node_id": "interim-vs-permanent",
+      "section_selection": "case_specific"
     },
     {
       "next": {
-        "BNSS s.144 + HMA s.24 + HMA s.25 + PWDVA s.20": "bnss-144-leaf"
+        "Review the BNSS s.144 eligibility route": "bnss-144-leaf"
       },
       "node_id": "maintenance:maintenance-section-set",
       "options": [
-        "BNSS s.144 + HMA s.24 + HMA s.25 + PWDVA s.20"
+        "Review the BNSS s.144 eligibility route"
       ],
-      "question": "Return the complete maintenance section set for this test case.",
+      "question": "Compare maintenance routes and their separate gates.",
       "section_ids": [
         "bnss-144",
         "hma-24",
         "hma-25",
         "pwdva-20"
       ],
-      "section_set_note": "For the test case the full set is returned together: BNSS s.144 is the live immediate remedy; HMA s.24 is conditional on an HMA proceeding being filed; HMA s.25 is the decree-stage permanent route (no divorce asked for, so named as future route only, with NO HMA ss.13/13B cited); PWDVA s.20 covers monetary reliefs including school fees. Amounts across routes are set off, never double-counted.",
+      "section_set_note": "This list is a reference catalogue. The runtime selects each provision using its own case facts and may return a single provision.",
       "type": "section_set",
       "lane": "maintenance",
-      "original_node_id": "maintenance-section-set"
+      "original_node_id": "maintenance-section-set",
+      "section_selection": "reference_only"
     },
     {
       "next": {
-        "apply BNSS s.144": "maintenance-section-set"
+        "Compare related maintenance routes (reference only)": "maintenance-section-set"
       },
       "node_id": "maintenance:bnss-144-leaf",
       "options": [
-        "apply BNSS s.144"
+        "Compare related maintenance routes (reference only)"
       ],
       "question": "BNSS s.144 — order for maintenance of wives, children and parents (old CrPC s.125).",
       "section_ids": [
@@ -12755,11 +13433,11 @@
     },
     {
       "next": {
-        "apply HMA s.24": "maintenance-section-set"
+        "Compare related maintenance routes (reference only)": "maintenance-section-set"
       },
       "node_id": "maintenance:hma-24-leaf",
       "options": [
-        "apply HMA s.24"
+        "Compare related maintenance routes (reference only)"
       ],
       "question": "HMA s.24 — interim maintenance pendente lite during a pending HMA proceeding.",
       "section_ids": [
@@ -12771,13 +13449,13 @@
     },
     {
       "next": {
-        "apply HMA s.25": "maintenance-section-set"
+        "Compare related maintenance routes (reference only)": "maintenance-section-set"
       },
       "node_id": "maintenance:hma-25-leaf",
       "options": [
-        "apply HMA s.25"
+        "Compare related maintenance routes (reference only)"
       ],
-      "question": "HMA s.25 — permanent alimony/maintenance at or after an HMA decree.",
+      "question": "HMA s.25 permanent relief. The v4.4 runtime checks lump-sum settlement and the decree/HMA proceeding gate.",
       "section_ids": [
         "hma-25"
       ],
@@ -12787,11 +13465,11 @@
     },
     {
       "next": {
-        "apply PWDVA s.20": "maintenance-section-set"
+        "Compare related maintenance routes (reference only)": "maintenance-section-set"
       },
       "node_id": "maintenance:pwdva-20-leaf",
       "options": [
-        "apply PWDVA s.20"
+        "Compare related maintenance routes (reference only)"
       ],
       "question": "PWDVA s.20 — monetary reliefs (maintenance, school fees, medical, loss of earnings, rent). Shared with Lane 4 (Residence).",
       "section_ids": [
@@ -12824,7 +13502,8 @@
       ],
       "type": "choice",
       "lane": "custody",
-      "original_node_id": "custody_sub_issue_choice"
+      "original_node_id": "custody_sub_issue_choice",
+      "section_selection": "case_specific"
     },
     {
       "next": {
@@ -12833,10 +13512,10 @@
       },
       "node_id": "custody:custody_section_set",
       "options": [
-        "A: Return the full custody set (all four)",
+        "A: Confirm the custody route supported by the facts",
         "B: Escalate — missing facts or low confidence (ask: child's age/school, where child lives now, husband's whereabouts)"
       ],
-      "question": "Return the custody section set together: HMA s.26 (custody in matrimonial proceedings) + Guardians and Wards Act 1890 (standalone guardianship/custody) + HMGA s.6 (natural guardian) + welfare-of-the-child principle (paramount, overrides all). All four apply to the test case; the welfare principle governs the final custody decision.",
+      "question": "Check the custody context. Consider HMA s.26 within an active HMA proceeding and the standalone guardianship/custody route otherwise. Record applicable guardian and welfare principles separately.",
       "section_ids": [
         "hma-26",
         "gwa-1890",
@@ -12845,7 +13524,8 @@
       ],
       "type": "section_set",
       "lane": "custody",
-      "original_node_id": "custody_section_set"
+      "original_node_id": "custody_section_set",
+      "section_selection": "case_specific"
     },
     {
       "next": {
@@ -12853,9 +13533,9 @@
       },
       "node_id": "custody:custody_leaf",
       "options": [
-        "A: Deliver the custody answer with the full section set"
+        "A: Deliver the supported custody outcome"
       ],
-      "question": "Custody answer for the test case: mother seeks custody of her 8yo daughter (Hindu marriage, separated 2 years, Bengaluru). Cite HMA s.26 + Guardians and Wards Act 1890 + HMGA s.6 together, apply the welfare principle as paramount (welfare provisionally favours the mother; father is natural guardian in law for a child above five, but welfare overrides that default), claim child maintenance alongside (BNSS s.144 / HMA ss.24-25), and secure the home if needed (PWDVA ss.17-19). Do NOT cite Satish Chander Ahuja for custody — it is residence only.",
+      "question": "Return the supported custody provision and explain the applicable guardian and welfare principles.",
       "section_ids": [
         "hma-26",
         "gwa-1890",
@@ -12864,7 +13544,8 @@
       ],
       "type": "leaf",
       "lane": "custody",
-      "original_node_id": "custody_leaf"
+      "original_node_id": "custody_leaf",
+      "section_selection": "case_specific"
     },
     {
       "next": {
@@ -13375,13 +14056,14 @@
       "node_id": "stage2:custody-no-proceeding-subset",
       "lane": "stage2",
       "type": "section_set",
-      "question": "Custody with no HMA proceeding pending: drop HMA s.26, keep Guardians and Wards Act 1890 + HMGA 1956 s.6 + welfare-of-the-child principle.",
+      "question": "Consider the standalone guardianship/custody route. HMA s.26 needs an active HMA proceeding. Guardian and welfare principles depend on the claimant and applicable facts.",
       "section_set": [
         "gwa-1890",
         "hmga-1956-s6",
         "welfare-principle"
       ],
-      "fixes": "Lane 4 B2/C1/D2."
+      "fixes": "Lane 4 B2/C1/D2.",
+      "section_selection": "case_specific"
     },
     {
       "node_id": "stage2:pwdva-per-section-gate",
@@ -14542,88 +15224,120 @@
   ],
   "edges": [
     {
-      "condition": "user asks for interim maintenance during a pending HMA proceeding OR permanent alimony at/after a decree",
+      "condition": "The request concerns interim relief in an HMA proceeding or a lump-sum settlement requiring a decree/HMA check.",
       "from": "maintenance:maintenance-root",
       "to": "maintenance:interim-vs-permanent",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_subsistence_and_pending_hma"
     },
     {
-      "condition": "user asks for immediate maintenance now with no HMA case filed (test case default)",
+      "condition": "Supported subsistence maintenance for the claimant or child can select BNSS s.144 without a pending HMA case.",
       "from": "maintenance:maintenance-root",
       "to": "maintenance:bnss-144-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_subsistence_and_pending_hma",
+      "reason_codes": [
+        "subsistence_maintenance_bnss144"
+      ]
     },
     {
-      "condition": "user asks for monetary reliefs for expenses/child costs arising from domestic violence or economic abuse",
+      "condition": "Monetary relief under PWDVA s.20 requires an eligible woman claimant with an observable domestic-violence or s.12 signal (not suppressed by broad harm denial).",
       "from": "maintenance:maintenance-root",
       "to": "maintenance:pwdva-20-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_pwdva20_monetary",
+      "reason_codes": [
+        "pwdva_s20_monetary_relief"
+      ]
     },
     {
-      "condition": "user asks for the full maintenance picture, or the test case is being answered in full",
+      "condition": "Reference catalogue for comparing independently applicable maintenance routes.",
       "from": "maintenance:maintenance-root",
       "to": "maintenance:maintenance-section-set",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "HMA proceeding is pending — interim stage",
+      "condition": "The HMA proceeding is pending, or it is being filed and interim relief is requested.",
       "from": "maintenance:interim-vs-permanent",
       "to": "maintenance:hma-24-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_subsistence_and_pending_hma",
+      "reason_codes": [
+        "pending_hma_interim"
+      ]
     },
     {
-      "condition": "HMA decree is being passed or has already been passed — permanent stage",
+      "condition": "Lump-sum settlement is supported and the decree or related HMA proceeding gate is satisfied.",
       "from": "maintenance:interim-vs-permanent",
       "to": "maintenance:hma-25-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_hma25_decree_or_lump_sum",
+      "reason_codes": [
+        "decree_or_lump_sum_settlement"
+      ]
     },
     {
-      "condition": "no HMA proceeding and no decree — maintenance during subsistence of marriage",
+      "condition": "Subsistence maintenance routes independently via BNSS s.144 (co-firing alongside HMA s.24 unless interim-only or adult child-only).",
       "from": "maintenance:interim-vs-permanent",
       "to": "maintenance:bnss-144-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "rule_id": "maint_subsistence_and_pending_hma",
+      "reason_codes": [
+        "subsistence_maintenance_bnss144"
+      ]
     },
     {
-      "condition": "always — BNSS s.144 must be cited alongside HMA s.24/s.25 and PWDVA s.20, never alone as the only maintenance section",
+      "condition": "Reference only. BNSS s.144 can be the only selected provision.",
       "from": "maintenance:bnss-144-leaf",
       "to": "maintenance:maintenance-section-set",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "always — HMA s.24 (interim) must be presented with HMA s.25 (permanent) and BNSS s.144 so the stage distinction is explicit",
+      "condition": "Reference for other routes. The runtime can retain HMA s.24 alone for an interim-only request.",
       "from": "maintenance:hma-24-leaf",
       "to": "maintenance:maintenance-section-set",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "always — HMA s.25 (permanent) must be presented with HMA s.24 (interim) and BNSS s.144; in the test case as the future decree-stage route only, with no HMA ss.13/13B cited",
+      "condition": "Reference for other routes. Retaining HMA s.25 does not also select interim or subsistence support.",
       "from": "maintenance:hma-25-leaf",
       "to": "maintenance:maintenance-section-set",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "always — PWDVA s.20 monetary reliefs are set off against BNSS s.144 amounts (no double recovery) and cross-link to Lane 4 (Residence) ss.17-19",
+      "condition": "Reference for other routes. Assess domestic-violence monetary relief on its own facts.",
       "from": "maintenance:pwdva-20-leaf",
       "to": "maintenance:maintenance-section-set",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "section_set traversal starts at the live immediate remedy, BNSS s.144",
+      "condition": "Reference to BNSS s.144. Evaluate the claimant and support facts before selecting it.",
       "from": "maintenance:maintenance-section-set",
       "to": "maintenance:bnss-144-leaf",
-      "lane": "maintenance"
+      "lane": "maintenance",
+      "kind": "reference"
     },
     {
-      "condition": "any option A/B/C/D chosen — all custody sub-issues resolve to the full custody section set",
+      "condition": "A custody request is supported. Check the proceeding and claimant before selecting a provision.",
       "from": "custody:custody_sub_issue_choice",
       "to": "custody:custody_section_set",
-      "lane": "custody"
+      "lane": "custody",
+      "rule_id": "custody_proceeding_choice"
     },
     {
-      "condition": "option A — facts sufficient, return the full custody set",
+      "condition": "For custody within a pending or newly filed HMA proceeding, select HMA s.26 when applicable.",
       "from": "custody:custody_section_set",
       "to": "custody:custody_leaf",
-      "lane": "custody"
+      "lane": "custody",
+      "rule_id": "custody_proceeding_choice",
+      "reason_codes": [
+        "custody_inside_hma_proceeding"
+      ]
     },
     {
       "condition": "option B — low confidence or missing facts (child's age/school, where child lives now, husband's whereabouts)",
@@ -14668,10 +15382,14 @@
       "lane": "stridhan"
     },
     {
-      "condition": "criminal_only_s316",
+      "condition": "BNS s.316 criminal breach of trust requires a female claimant in a domestic relationship with withheld/disposed stridhan and demand_made not denied.",
       "from": "stridhan:civil-vs-criminal",
       "to": "stridhan:bns-316-leaf",
-      "lane": "stridhan"
+      "lane": "stridhan",
+      "rule_id": "stridhan_bns316_entrustment",
+      "reason_codes": [
+        "stridhan_withheld_or_disposed_criminal_trust"
+      ]
     },
     {
       "condition": "hma-27 + bns-316",
@@ -14716,10 +15434,14 @@
       "lane": "residence"
     },
     {
-      "condition": "protection order only",
+      "condition": "A grounded protection request can satisfy the protection signal. The router still checks qualifying harm or risk, domestic relationship, claimant eligibility and explicit denial.",
       "from": "residence:protection_vs_residence",
       "to": "residence:leaf_PWDVA_18",
-      "lane": "residence"
+      "lane": "residence",
+      "rule_id": "pwdva_18_protection_order",
+      "reason_codes": [
+        "protection_order_independent_pwdva18"
+      ]
     },
     {
       "condition": "residence right/order needed (with or without protection)",
@@ -14734,10 +15456,14 @@
       "lane": "residence"
     },
     {
-      "condition": "PWDVA ss.17+18+19+20 together (test case) or ss.17+19 only",
+      "condition": "Evaluate PWDVA s.17 shared-household right independently on supported residence_claim or coercive lockout for an eligible woman claimant.",
       "from": "residence:residence_section_set",
       "to": "residence:leaf_PWDVA_17",
-      "lane": "residence"
+      "lane": "residence",
+      "rule_id": "pwdva_17_shared_household",
+      "reason_codes": [
+        "shared_household_right_pwdva17"
+      ]
     },
     {
       "condition": "PWDVA s.18 only",
@@ -14758,10 +15484,14 @@
       "lane": "residence"
     },
     {
-      "condition": "s.17 right established — enforce it with a s.19 residence order",
+      "condition": "Assess PWDVA s.19 residence order independently on a supported residence_claim (not automatic from coercive lockout alone).",
       "from": "residence:leaf_PWDVA_17",
       "to": "residence:leaf_PWDVA_19",
-      "lane": "residence"
+      "lane": "residence",
+      "rule_id": "pwdva_19_residence_order",
+      "reason_codes": [
+        "residence_order_pwdva19"
+      ]
     },
     {
       "condition": "missing facts",
@@ -14770,10 +15500,14 @@
       "lane": "residence"
     },
     {
-      "condition": "threats addressed — now secure residence",
+      "condition": "Assess a residence order on independently supported residence facts and the residence-order request.",
       "from": "residence:leaf_PWDVA_18",
       "to": "residence:leaf_PWDVA_19",
-      "lane": "residence"
+      "lane": "residence",
+      "rule_id": "pwdva_19_residence_order",
+      "reason_codes": [
+        "residence_order_pwdva19"
+      ]
     },
     {
       "condition": "missing facts",
@@ -14806,10 +15540,11 @@
       "lane": "residence"
     },
     {
-      "condition": "lane complete: PWDVA ss.17+18+19+20 cited as a set",
+      "condition": "PWDVA ss.17, 18, 19, and 20 are assessed independently on each triggered claim and eligibility check.",
       "from": "residence:leaf_PWDVA_20",
       "to": "residence:residence_done",
-      "lane": "residence"
+      "lane": "residence",
+      "rule_id": "maint_pwdva20_monetary"
     },
     {
       "condition": "court picked per issue by the graph (Family Court for HMA reliefs, Magistrate for BNSS s.144 / PWDVA reliefs); user never asked to pick",
@@ -14916,8 +15651,9 @@
     {
       "from": "maintenance:maintenance-section-set",
       "to": "procedure:court-selection",
-      "condition": "section set picked; graph now picks court and documents",
-      "lane": "root"
+      "condition": "Reference to forum and procedure. Apply the forum for the provisions actually selected.",
+      "lane": "root",
+      "kind": "reference"
     },
     {
       "from": "custody:custody_section_set",
@@ -14964,8 +15700,13 @@
     {
       "from": "custody:custody_sub_issue_choice",
       "to": "stage2:custody-no-proceeding-subset",
-      "condition": "no HMA proceeding pending",
-      "lane": "stage2"
+      "condition": "A custody request is supported but an active HMA proceeding is not established. The base router selects the standalone guardianship/custody route and records its companion principles separately.",
+      "lane": "stage2",
+      "rule_id": "custody_proceeding_choice",
+      "reason_codes": [
+        "standalone_guardianship_custody",
+        "no_pending_or_being_filed_hma"
+      ]
     },
     {
       "from": "residence:residence_sub_issue",
@@ -14988,8 +15729,12 @@
     {
       "from": "stage2:demand-gate",
       "to": "stridhan:bns-316-leaf",
-      "condition": "demand made and refused",
-      "lane": "stage2"
+      "condition": "BNS s.316 proceeds only when demand_made is not denied (supported or unknown); an explicit non-demand gates it out under v4.4.",
+      "lane": "stage2",
+      "rule_id": "stridhan_bns316_entrustment",
+      "reason_codes": [
+        "stridhan_withheld_or_disposed_criminal_trust"
+      ]
     },
     {
       "from": "stage2:demand-gate",
@@ -15250,10 +15995,16 @@
       "lane": "v72-lane-04"
     },
     {
-      "condition": "SMA/HMA route sma-28 applies",
+      "condition": "Check the Special Marriage Act mutual-consent prerequisites. Record a conditional route when required facts are missing.",
       "from": "matrimonial:v72-sma-hma-choice",
       "to": "stage2:sma-28-leaf",
-      "lane": "v72-lane-04"
+      "lane": "v72-lane-04",
+      "rule_id": "v72_sma28_mutual_consent",
+      "reason_codes": [
+        "mutual_consent_conditions_proved",
+        "mutual_consent_conditions_unproved",
+        "s29_one_year_bar_leave_unknown"
+      ]
     },
     {
       "condition": "SMA/HMA route sma-36 applies",
@@ -17648,13 +18399,1400 @@
     "hmga-1956-s6: third-party claimant suppression (M4/M8)",
     "hma-27: no JSON change (meaning already joint-only); D1-2 text correction applied to keyword/F5 meanings only"
   ],
-  "graph_v44_note": "Graph v4.4 (Fix Lane 2, P1 mechanical fixes, 10x gap hunt, 2026-11-30): v4.3 plus five sole-cause-verified runtime fixes in src/laya_v7_graph.py / src/laya_v72_integration.py, each backed by its section's own meaning text (see the v44_change field on bns-316, hma-25, pwdva-23, hma-10, sma-23, bnss-144): C5 bns-316 suppressed when demand_made is denied (70 adds, do NOT gate on positive-only — 65 expecting records have it absent); C6 hma-25 gated on lump_sum_settlement (20 sole-cause; the other 5 C6 records also carry a bnss-144 add and are not recovered by this fix alone); C7 pwdva-23 emission suppressed (0 records expect it anywhere; sole-cause 0); D2 judicial_separation_only + divorce_asked denied routes to hma-10 (HMA) / sma-23 (SMA) in the matrimonial-choice branch (85 records); D5 child_maintenance_only added to the bnss-144 maintenance trigger via the adult-child bar now firing only on an affirmatively denied minor_child (67 records). Fold-in: the parent-Act emission births-deaths-act-1969 (x15 adds) is NOT suppressed yet — filed as known over-emission until the D12 keys exist (G10); see docs/hardcore/gap-hunt-10x/fix-p1.md. No section/node/edge added, removed, or reworded: counts stay 83 / 121 / 157.",
+  "graph_v44_note": "Graph v4.4 (Fix Lane 2, P1 mechanical fixes, 10x gap hunt, 2026-11-30): v4.3 plus five sole-cause-verified runtime fixes in src/laya_v7_graph.py / src/laya_v72_integration.py, each backed by its section's own meaning text (see the v44_change field on bns-316, hma-25, pwdva-23, hma-10, sma-23, bnss-144): C5 bns-316 suppressed when demand_made is denied (70 adds, do NOT gate on positive-only — 65 expecting records have it absent); C6 hma-25 gated on lump_sum_settlement (20 sole-cause; the other 5 C6 records also carry a bnss-144 add and are not recovered by this fix alone); C7 pwdva-23 emission suppressed (0 records expect it anywhere; sole-cause 0); D2 judicial_separation_only + divorce_asked denied routes to hma-10 (HMA) / sma-23 (SMA) in the matrimonial-choice branch (85 records); D5 child_maintenance_only added to the bnss-144 maintenance trigger via the adult-child bar now firing only on an affirmatively denied minor_child (67 records). Fold-in: the parent-Act emission births-deaths-act-1969 (x15 adds) is NOT suppressed yet — filed as known over-emission until the D12 keys exist (G10); see docs/hardcore/gap-hunt-10x/fix-p1.md. Route IDs and graph topology stay at 83 sections, 121 nodes, and 157 edges. Statutory labels and authority references come from the attached source catalog. Maintenance reference links do not select additional provisions. Custody and protection labels describe the corresponding case-specific routing gates.",
   "graph_v44_changes": [
     "bns-316: suppressed when demand_made denied (C5, 70)",
     "hma-25: gated on lump_sum_settlement (C6, 20 sole-cause)",
     "pwdva-23: emission suppressed, 0 expected anywhere (C7, sole-cause 0)",
     "hma-10 / sma-23: judicial_separation_only + divorce_asked denied route (D2, 85)",
     "bnss-144: adult-child bar only on minor_child denied (D5, 67)",
-    "births-deaths-act-1969: NOT suppressed — known over-emission (x15), filed until D12 keys exist"
-  ]
+    "births-deaths-act-1969: NOT suppressed — known over-emission (x15), filed until D12 keys exist",
+    "visual routing: maintenance reference edges, case-specific custody, and explicit protection intent"
+  ],
+  "stage2_rule_registry": [
+    {
+      "rule_id": "oos_in_scope_denied",
+      "slice": "oos",
+      "issue": null,
+      "section_ids": [],
+      "input_facts": {
+        "in_scope": "classifier_fact_or_evidence",
+        "urgent_safety_risk": "derived_dead_key",
+        "violence": "classifier_fact_or_evidence",
+        "child_safety_risk": "classifier_fact_or_evidence"
+      },
+      "condition": "in_scope is denied -> suppress legal sections and preserve independent safety escalation if present.",
+      "outcomes": [
+        "escalate",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "out_of_scope"
+      ],
+      "source_refs": []
+    },
+    {
+      "rule_id": "maint_hma25_decree_or_lump_sum",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "hma-25"
+      ],
+      "input_facts": {
+        "decree": "classifier_fact_or_evidence",
+        "lump_sum_settlement": "classifier_fact_or_evidence",
+        "divorce_asked": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "being_filed": "classifier_fact_or_evidence"
+      },
+      "condition": "HMA s.25 requires lump_sum_settlement supported alongside decree or active HMA divorce/proceeding (v4.4 gate).",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "decree_or_lump_sum_settlement",
+        "v44_hma25_no_lump_sum_settlement",
+        "lump_sum_without_decree_or_hma_proceeding"
+      ],
+      "source_refs": [
+        "hma-25",
+        "hma-19"
+      ]
+    },
+    {
+      "rule_id": "maint_bnss144_post_decree",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "bnss-144"
+      ],
+      "input_facts": {
+        "decree": "classifier_fact_or_evidence",
+        "money_fact": "classifier_fact_or_evidence",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "minor_child": "classifier_fact_or_evidence",
+        "child_maintenance_only": "classifier_fact_or_evidence"
+      },
+      "condition": "Post-decree ongoing maintenance (decree without lump sum) routes to BNSS s.144 when eligible.",
+      "outcomes": [
+        "eligible"
+      ],
+      "reason_codes": [
+        "post_decree_ongoing_maintenance"
+      ],
+      "source_refs": [
+        "bnss-144",
+        "bnss-145"
+      ]
+    },
+    {
+      "rule_id": "maint_parent_mwpsc",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "input_facts": {
+        "claimant_role": "classifier_enum_or_evidence",
+        "money_fact": "classifier_fact_or_evidence",
+        "lump_sum_settlement": "classifier_fact_or_evidence"
+      },
+      "condition": "Dependent parent maintenance routes to BNSS s.144; PWDVA s.20 is marked inapplicable for parent claimants.",
+      "outcomes": [
+        "eligible",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "dependent_parent_bnss144",
+        "parent_routed_bnss144_only"
+      ],
+      "source_refs": [
+        "bnss-144",
+        "pwdva-20"
+      ]
+    },
+    {
+      "rule_id": "maint_male_spouse",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "hma-24",
+        "bnss-144",
+        "pwdva-20"
+      ],
+      "input_facts": {
+        "claimant_sex": "classifier_enum_or_evidence",
+        "child_maintenance_only": "classifier_fact_or_evidence",
+        "minor_child": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "being_filed": "classifier_fact_or_evidence",
+        "interim_asked": "classifier_fact_or_evidence"
+      },
+      "condition": "Male spouse cannot claim self-maintenance under BNSS s.144/PWDVA s.20 (gets HMA s.24 if HMA active), but can seek child-only BNSS s.144 for a minor child.",
+      "outcomes": [
+        "eligible",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "male_spouse_pending_hma_interim",
+        "husband_self_claim_excluded_bnss144",
+        "father_child_only_bnss144",
+        "pending_hma_interim",
+        "pwdva_s2a_woman_only"
+      ],
+      "source_refs": [
+        "hma-24",
+        "bnss-144",
+        "pwdva-20"
+      ]
+    },
+    {
+      "rule_id": "maint_existing_order",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "hma-24",
+        "bnss-144"
+      ],
+      "input_facts": {
+        "existing_order_enforcement": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "money_fact_child_or_parallel": "derived_dead_key",
+        "interim_unpaid_with_joint_or_parallel": "bridge_or_evidence"
+      },
+      "condition": "Existing order enforcement routes to HMA s.24 duration or BNSS s.144 magistrate enforcement/variation.",
+      "outcomes": [
+        "eligible"
+      ],
+      "reason_codes": [
+        "existing_hma24_order_duration",
+        "parallel_bnss144_support",
+        "existing_magistrate_order_enforcement_or_vary"
+      ],
+      "source_refs": [
+        "hma-24",
+        "bnss-144",
+        "bnss-147"
+      ]
+    },
+    {
+      "rule_id": "maint_subsistence_and_pending_hma",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "bnss-144",
+        "hma-24"
+      ],
+      "input_facts": {
+        "money_fact": "classifier_fact_or_evidence",
+        "child_maintenance_only": "classifier_fact_or_evidence",
+        "minor_child": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "being_filed": "classifier_fact_or_evidence",
+        "interim_asked": "classifier_fact_or_evidence",
+        "interim_only_asked": "bridge_or_evidence"
+      },
+      "condition": "Subsistence maintenance selects BNSS s.144 independently (unless adult child-only or interim-only); pending/being-filed HMA independently adds HMA s.24.",
+      "outcomes": [
+        "eligible",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "adult_able_child_ineligible",
+        "pending_hma_interim",
+        "subsistence_maintenance_bnss144"
+      ],
+      "source_refs": [
+        "bnss-144",
+        "hma-24",
+        "bnss-145"
+      ]
+    },
+    {
+      "rule_id": "maint_pwdva20_monetary",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "pwdva-20"
+      ],
+      "input_facts": {
+        "money_fact": "classifier_fact_or_evidence",
+        "child_maintenance_only": "classifier_fact_or_evidence",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "claimant_role": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default",
+        "violence": "classifier_fact_or_evidence",
+        "dv_injury_comp_asked": "classifier_fact_or_evidence",
+        "child_safety_risk": "classifier_fact_or_evidence",
+        "urgent_safety_risk": "derived_dead_key",
+        "pwdva_monetary_basis_blocked": "evidence_runtime"
+      },
+      "condition": "PWDVA s.20 monetary relief requires woman aggrieved person in domestic relationship PLUS observable DV/s.12 signal (not suppressed by broad denial).",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "pwdva_s20_monetary_relief",
+        "pwdva_s20_gated_no_dv_or_s12_signal",
+        "pwdva_monetary_basis_needs_review"
+      ],
+      "source_refs": [
+        "pwdva-20",
+        "pwdva-12",
+        "pwdva-3",
+        "pwdva-27"
+      ]
+    },
+    {
+      "rule_id": "maint_v72_double_recovery_and_dates",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "bnss-144",
+        "bns-316"
+      ],
+      "input_facts": {
+        "existing_orders": "derived_dead_key",
+        "filing_date": "evidence_runtime",
+        "alleged_conduct_date": "evidence_runtime",
+        "new_route_period_start": "evidence_runtime",
+        "new_route_period_end": "evidence_runtime",
+        "pending_at_commencement": "classifier_fact_or_evidence",
+        "legacy_order_procedure_verified": "classifier_fact_or_evidence",
+        "dates_conflicting": "classifier_fact_or_evidence",
+        "reconciled_dates": "classifier_fact_or_evidence",
+        "new_route_same_claimant": "classifier_fact_or_evidence"
+      },
+      "condition": "Applies v7.2 double-recovery guard and BNSS s.531 / BNS s.358 1-July-2024 transitional savings checks.",
+      "outcomes": [
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "double_recovery_same_order",
+        "double_recovery_disclosure_required",
+        "double_recovery_guard_claimant_unknown",
+        "existing_order_disclosure_required",
+        "overlapping_maintenance_period_disclose_for_adjustment",
+        "senior_citizens_election_mwpsc12",
+        "mwpsc_election_required",
+        "proceeding_saved_bnss531_crpc_continues",
+        "contradictory_paperwork_dates",
+        "legacy_order_procedure_unverified",
+        "offence_saved_bns358_ipc_continues"
+      ],
+      "source_refs": [
+        "bnss-144",
+        "bnss-531",
+        "bns-316",
+        "bns-358",
+        "mwpsc-12"
+      ]
+    },
+    {
+      "rule_id": "maint_v41_post_order_subroutes",
+      "slice": "maintenance",
+      "issue": "maintenance",
+      "section_ids": [
+        "bnss-144-3",
+        "bnss-146"
+      ],
+      "input_facts": {
+        "arrears_recovery_asked": "bridge_or_evidence",
+        "maintenance_variation_asked": "bridge_or_evidence",
+        "existing_orders": "derived_dead_key",
+        "issuing_statute": "classifier_enum_or_evidence",
+        "existing_order_statute_bnss144": "classifier_fact_or_evidence",
+        "legacy_order_procedure_verified": "classifier_fact_or_evidence"
+      },
+      "condition": "Arrears recovery (BNSS s.144(3)) and variation (BNSS s.146) remain conditional pending BNSS issuing-order verification.",
+      "outcomes": [
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "arrears_recovery_asked_post_order",
+        "maintenance_variation_asked_post_order",
+        "existing_order_classification",
+        "existing_order_bnss144_post_order_routes_available",
+        "legacy_crpc125_order_bnss531_savings",
+        "legacy_crpc125_order_procedure_unverified",
+        "existing_order_other_statute_bnss_post_order_not_attached",
+        "existing_order_issuing_statute_unknown"
+      ],
+      "source_refs": [
+        "bnss-144-3",
+        "bnss-146",
+        "bnss-147",
+        "bnss-531"
+      ]
+    },
+    {
+      "rule_id": "matrimonial_judicial_separation_v72",
+      "slice": "matrimonial",
+      "issue": "judicial_separation",
+      "section_ids": [
+        "hma-10",
+        "sma-23"
+      ],
+      "input_facts": {
+        "judicial_separation_requested": "classifier_fact_or_evidence",
+        "judicial_separation_only": "classifier_fact_or_evidence",
+        "judicial_separation_act": "runtime_or_evidence",
+        "governing_act": "classifier_enum_or_evidence",
+        "governing_act_confirmed": "classifier_fact_or_evidence",
+        "divorce_asked": "classifier_fact_or_evidence"
+      },
+      "condition": "Judicial separation routes via Lane 01 Act-confirmed disposition (HMA s.10 / SMA s.23) or v4.4 D2 fallback when divorce_asked is denied.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "judicial_separation",
+        "v44_judicial_separation_only_no_divorce_asked"
+      ],
+      "source_refs": [
+        "hma-10",
+        "sma-23",
+        "hma-19",
+        "sma-31"
+      ]
+    },
+    {
+      "rule_id": "matrimonial_divorce_hma",
+      "slice": "matrimonial",
+      "issue": "divorce",
+      "section_ids": [
+        "hma-13",
+        "hma-13b"
+      ],
+      "input_facts": {
+        "divorce_asked": "classifier_fact_or_evidence",
+        "mutual_consent": "classifier_fact_or_evidence",
+        "judicial_separation_only": "classifier_fact_or_evidence"
+      },
+      "condition": "Express non-JS divorce asks route to HMA s.13B when mutual_consent holds else HMA s.13.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "mutual_consent_divorce",
+        "superseded_by_mutual_consent_13b",
+        "contested_divorce_asked",
+        "no_mutual_consent",
+        "divorce_not_expressly_asked"
+      ],
+      "source_refs": [
+        "hma-13",
+        "hma-13b",
+        "hma-19"
+      ]
+    },
+    {
+      "rule_id": "matrimonial_restitution_hma9",
+      "slice": "matrimonial",
+      "issue": "restitution",
+      "section_ids": [
+        "hma-9"
+      ],
+      "input_facts": {
+        "restitution_asked": "classifier_fact_or_evidence",
+        "divorce_asked": "classifier_fact_or_evidence",
+        "judicial_separation_only": "classifier_fact_or_evidence",
+        "judicial_separation_act": "runtime_or_evidence"
+      },
+      "condition": "Conjugal cohabitation request without competing divorce/JS routes to HMA s.9.",
+      "outcomes": [
+        "eligible"
+      ],
+      "reason_codes": [
+        "restitution_of_conjugal_rights"
+      ],
+      "source_refs": [
+        "hma-9",
+        "hma-19"
+      ]
+    },
+    {
+      "rule_id": "custody_proceeding_choice",
+      "slice": "custody",
+      "issue": "custody",
+      "section_ids": [
+        "hma-26",
+        "gwa-1890"
+      ],
+      "input_facts": {
+        "custody_claim": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "being_filed": "classifier_fact_or_evidence"
+      },
+      "condition": "Custody request selects HMA s.26 when HMA proceeding is pending/being filed, else standalone GWA 1890.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "custody_inside_hma_proceeding",
+        "superseded_by_hma26_pending",
+        "standalone_guardianship_custody",
+        "no_pending_or_being_filed_hma"
+      ],
+      "source_refs": [
+        "hma-26",
+        "gwa-1890",
+        "gwa-7",
+        "gwa-9"
+      ]
+    },
+    {
+      "rule_id": "custody_companions_hmga_welfare",
+      "slice": "custody",
+      "issue": "custody",
+      "section_ids": [
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "input_facts": {
+        "custody_claim": "classifier_fact_or_evidence",
+        "claimant_role": "classifier_enum_or_evidence",
+        "governing_act": "classifier_enum_or_evidence",
+        "marriage_solemnized_under_hma": "classifier_fact_or_evidence",
+        "marriage_solemnized_under_sma": "classifier_fact_or_evidence"
+      },
+      "condition": "Custody companions attach welfare-principle unconditionally and HMGA s.6 unless third-party claimant or non-Hindu governing regime.",
+      "outcomes": [
+        "eligible",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "v3_bundled_custody_companion",
+        "v43_third_party_claimant_no_natural_guardian",
+        "hmga_gate_inapplicable"
+      ],
+      "source_refs": [
+        "hmga-1956-s6",
+        "hmga-1956-s13",
+        "gwa-17"
+      ]
+    },
+    {
+      "rule_id": "stridhan_bns316_entrustment",
+      "slice": "stridhan",
+      "issue": "stridhan",
+      "section_ids": [
+        "bns-316"
+      ],
+      "input_facts": {
+        "stridhan_claim": "classifier_fact_or_evidence",
+        "stridhan_held_or_disposed": "normaliser_derived",
+        "demand_made": "classifier_fact_or_evidence",
+        "domestic_relationship": "normaliser_default",
+        "claimant_sex": "classifier_enum_or_evidence"
+      },
+      "condition": "Stridhan recovery under BNS s.316 requires female claimant in domestic relationship with held/disposed stridhan and demand_made not denied.",
+      "outcomes": [
+        "eligible",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "v44_bns316_no_demand_made",
+        "stridhan_withheld_or_disposed_criminal_trust",
+        "male_claimant_no_stridhan_bns316",
+        "stridhan_safe_or_no_domestic_entrustment"
+      ],
+      "source_refs": [
+        "bns-316",
+        "bns-358",
+        "bnss-173"
+      ]
+    },
+    {
+      "rule_id": "joint_property_hma27",
+      "slice": "joint_property",
+      "issue": "joint_property",
+      "section_ids": [
+        "hma-27"
+      ],
+      "input_facts": {
+        "joint_property_claim": "classifier_fact_or_evidence",
+        "proceeding_pending_hma": "classifier_fact_or_evidence",
+        "being_filed": "classifier_fact_or_evidence"
+      },
+      "condition": "Joint matrimonial property settlement under HMA s.27 is eligible only inside an active/being-filed HMA proceeding.",
+      "outcomes": [
+        "eligible",
+        "conditional"
+      ],
+      "reason_codes": [
+        "d2_joint_property_in_hma_proceeding",
+        "d2_no_hma_pending_or_being_filed"
+      ],
+      "source_refs": [
+        "hma-27",
+        "hma-19"
+      ]
+    },
+    {
+      "rule_id": "pwdva_17_shared_household",
+      "slice": "pwdva",
+      "issue": "residence",
+      "section_ids": [
+        "pwdva-17"
+      ],
+      "input_facts": {
+        "residence_claim": "classifier_fact_or_evidence",
+        "coercive_eviction_or_lockout": "classifier_fact_or_evidence",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default"
+      },
+      "condition": "PWDVA s.17 shared-household right fires independently on residence_claim or coercive lockout for eligible woman claimant.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "shared_household_right_pwdva17",
+        "domestic_relationship_unknown",
+        "pwdva_s2a_eligibility_failed",
+        "former_shared_household_needs_legal_review"
+      ],
+      "source_refs": [
+        "pwdva-17",
+        "pwdva-12",
+        "pwdva-27"
+      ]
+    },
+    {
+      "rule_id": "pwdva_19_residence_order",
+      "slice": "pwdva",
+      "issue": "residence",
+      "section_ids": [
+        "pwdva-19"
+      ],
+      "input_facts": {
+        "residence_claim": "classifier_fact_or_evidence",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default"
+      },
+      "condition": "PWDVA s.19 residence order fires on supported residence_claim for eligible woman claimant.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "residence_order_pwdva19",
+        "domestic_relationship_unknown",
+        "pwdva_s2a_eligibility_failed",
+        "former_shared_household_needs_legal_review"
+      ],
+      "source_refs": [
+        "pwdva-19",
+        "pwdva-12",
+        "pwdva-27"
+      ]
+    },
+    {
+      "rule_id": "pwdva_18_protection_order",
+      "slice": "pwdva",
+      "issue": "violence",
+      "section_ids": [
+        "pwdva-18"
+      ],
+      "input_facts": {
+        "protection_asked": "classifier_fact_or_evidence",
+        "violence": "classifier_fact_or_evidence",
+        "coercive_eviction_or_lockout": "classifier_fact_or_evidence",
+        "stay_in_house_under_eviction_pressure": "derived_dead_key",
+        "explicit_residence_order_only": "classifier_fact_or_evidence",
+        "harm_physical": "classifier_fact_or_evidence",
+        "harm_sexual": "classifier_fact_or_evidence",
+        "harm_verbal_emotional": "classifier_fact_or_evidence",
+        "harm_economic": "classifier_fact_or_evidence",
+        "domestic_violence_prima_facie": "derived_dead_key",
+        "urgent_safety_risk": "derived_dead_key",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default"
+      },
+      "condition": "PWDVA s.18 protection order honors explicit protection_asked + harm/violence, while respecting explicit denial or non-violent residence-only asks.",
+      "outcomes": [
+        "eligible",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "protection_order_independent_pwdva18",
+        "pwdva_18_explicitly_denied",
+        "pwdva_18_gated_no_protection_ask",
+        "harm_denied_no_current_risk",
+        "domestic_relationship_unknown",
+        "pwdva_s2a_eligibility_failed"
+      ],
+      "source_refs": [
+        "pwdva-18",
+        "pwdva-3",
+        "pwdva-12",
+        "pwdva-27"
+      ]
+    },
+    {
+      "rule_id": "pwdva_22_compensation",
+      "slice": "pwdva",
+      "issue": "dv_compensation",
+      "section_ids": [
+        "pwdva-22"
+      ],
+      "input_facts": {
+        "violence": "classifier_fact_or_evidence",
+        "dv_injury_comp_asked": "classifier_fact_or_evidence",
+        "claimant_sex": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default"
+      },
+      "condition": "PWDVA s.22 compensation fires when both violence and explicit dv_injury_comp_asked hold for eligible woman claimant.",
+      "outcomes": [
+        "eligible",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "dv_injury_compensation_pwdva22",
+        "domestic_relationship_unknown",
+        "pwdva_s2a_eligibility_failed"
+      ],
+      "source_refs": [
+        "pwdva-22",
+        "pwdva-12",
+        "pwdva-27"
+      ]
+    },
+    {
+      "rule_id": "birth_registration_rbd1969",
+      "slice": "birth_registration",
+      "issue": "birth_certificate",
+      "section_ids": [
+        "births-deaths-act-1969"
+      ],
+      "input_facts": {
+        "birth_cert_asked": "classifier_fact_or_evidence"
+      },
+      "condition": "Active birth registration / correction request routes to Births and Deaths Registration Act 1969.",
+      "outcomes": [
+        "eligible"
+      ],
+      "reason_codes": [
+        "birth_registration_act_1969"
+      ],
+      "source_refs": [
+        "births-deaths-act-1969",
+        "rbd-1969-s13",
+        "rbd-1969-s15"
+      ]
+    },
+    {
+      "rule_id": "v72_sma28_mutual_consent",
+      "slice": "matrimonial",
+      "issue": "divorce",
+      "section_ids": [
+        "sma-28"
+      ],
+      "input_facts": {
+        "governing_act": "classifier_enum_or_evidence",
+        "marriage_solemnized_under_sma": "classifier_fact_or_evidence",
+        "marriage_registered_under_sma": "typed_stage2_input",
+        "marriage_solemnized_under_hma": "classifier_fact_or_evidence",
+        "divorce_asked": "classifier_fact_or_evidence",
+        "mutual_consent": "classifier_fact_or_evidence",
+        "negated_issues": "issue_denial_projection",
+        "marriage_less_than_one_year": "typed_stage2_input",
+        "court_leave_exceptional_hardship": "typed_stage2_input",
+        "living_separately_one_year_or_more": "typed_stage2_input",
+        "unable_to_live_together": "typed_stage2_input",
+        "mutual_agreement_to_dissolve": "typed_stage2_input"
+      },
+      "condition": "Evaluate mutual-consent divorce under the Special Marriage Act when its governing Act and joint petition prerequisites are supported.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "mutual_consent_conditions_proved",
+        "mutual_consent_conditions_unproved",
+        "s29_one_year_bar_no_leave",
+        "s29_one_year_bar_leave_unknown",
+        "governing_act_conflict",
+        "governing_act_unknown",
+        "regime_not_sma",
+        "mutual_consent_divorce_not_asked",
+        "divorce_negated",
+        "conflicting_relief_requests"
+      ],
+      "source_refs": [
+        "sma-28",
+        "sma-31"
+      ]
+    },
+    {
+      "rule_id": "v72_gwa_guardianship",
+      "slice": "custody",
+      "issue": "custody",
+      "section_ids": [
+        "gwa-7",
+        "gwa-17"
+      ],
+      "input_facts": {
+        "minor_child": "classifier_fact_or_evidence",
+        "guardianship_asked": "typed_stage2_input",
+        "custody_claim": "classifier_fact_or_evidence",
+        "guardianship_subject": "typed_stage2_input",
+        "welfare_assessment": "typed_stage2_input"
+      },
+      "condition": "Evaluate appointment of a guardian and the accompanying welfare assessment when custody or guardianship of a minor is requested.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "gwa_s7_no_minor",
+        "gwa_s7_guardianship_not_asked",
+        "gwa_s7_ask_unknown",
+        "gwa_s7_subject_unknown",
+        "gwa_s7_welfare_not_assessed",
+        "gwa_s7_guardian_of_person",
+        "gwa_s7_guardian_of_property",
+        "gwa_s7_guardian_of_person_and_property",
+        "gwa_s17_no_minor",
+        "gwa_s17_no_guardianship_ask",
+        "gwa_s17_welfare_paramount",
+        "gwa_s17_welfare_not_assessed"
+      ],
+      "source_refs": [
+        "gwa-7",
+        "gwa-17"
+      ]
+    },
+    {
+      "rule_id": "v72_pwdva21_temporary_custody",
+      "slice": "custody",
+      "issue": "custody",
+      "section_ids": [
+        "pwdva-21"
+      ],
+      "input_facts": {
+        "claimant_sex": "classifier_enum_or_evidence",
+        "domestic_relationship": "normaliser_default",
+        "minor_child": "classifier_fact_or_evidence",
+        "custody_claim": "classifier_fact_or_evidence",
+        "temporary_custody_asked": "classifier_fact_or_evidence",
+        "pwdva_application_pending": "typed_stage2_input",
+        "proceeding_pending": "legacy_stage2_input"
+      },
+      "condition": "Evaluate temporary custody of a minor for an eligible claimant in a pending domestic violence application.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "pwdva_s2a_eligibility_failed",
+        "pwdva_s21_no_minor",
+        "pwdva_s21_custody_not_asked",
+        "pwdva_s21_temporary_custody_pending_application",
+        "pwdva_s21_no_pending_application"
+      ],
+      "source_refs": [
+        "pwdva-12",
+        "pwdva-21"
+      ]
+    },
+    {
+      "rule_id": "v72_routes_extension",
+      "slice": "v72_routes",
+      "issue": null,
+      "section_ids": [
+        "pwdva-12",
+        "pwdva-23",
+        "pwdva-26",
+        "pwdva-27",
+        "bnss-147",
+        "hma-11",
+        "hma-12",
+        "hma-13a",
+        "sma-22",
+        "sma-24",
+        "sma-25",
+        "sma-27",
+        "sma-27a",
+        "sma-36",
+        "sma-37",
+        "sma-38",
+        "gwa-9",
+        "gwa-12",
+        "hmga-1956-s13",
+        "hama-18",
+        "hama-19",
+        "hama-20",
+        "hama-21",
+        "hama-22",
+        "mwpsc-4",
+        "mwpsc-5",
+        "mwpsc-9",
+        "mwpsc-12",
+        "dmma-1939-s2",
+        "mwprda-1986-s3",
+        "mwprda-1986-s4",
+        "mwpma-2019-s3",
+        "divorce-act-1869-s10",
+        "divorce-act-1869-s22",
+        "pmda-1936-s32",
+        "pmda-1936-s34",
+        "fma-1969-s18",
+        "jj-adoption-s61",
+        "pcma-2006-s3",
+        "pcma-2006-s12",
+        "rbd-1969-s13",
+        "rbd-1969-s15"
+      ],
+      "input_facts": {
+        "governing_act": "classifier_enum_or_evidence",
+        "governing_act_confirmed": "classifier_fact_or_evidence",
+        "marriage_solemnized_under_hma": "classifier_fact_or_evidence",
+        "marriage_solemnized_under_sma": "classifier_fact_or_evidence",
+        "marriage_void_asked": "classifier_fact_or_evidence",
+        "annulment_fraud_asked": "classifier_fact_or_evidence",
+        "void_voidable_ground": "bridge_or_evidence",
+        "lived_apart_duration": "classifier_enum_or_evidence",
+        "minor_child_under_five": "classifier_fact_or_evidence",
+        "child_age_band": "classifier_enum_or_evidence",
+        "temporary_custody_asked": "classifier_fact_or_evidence",
+        "pending_dv_proceeding": "classifier_fact_or_evidence",
+        "maintenance_asked": "classifier_fact_or_evidence",
+        "injury_medical_cost": "classifier_fact_or_evidence",
+        "adoption_asked": "classifier_fact_or_evidence",
+        "child_marriage_relief_asked": "classifier_fact_or_evidence",
+        "birth_registration_asked": "classifier_fact_or_evidence",
+        "succession_share": "classifier_fact_or_evidence",
+        "succession_will_validity": "classifier_fact_or_evidence",
+        "forum_aggrieved_resides": "classifier_fact_or_evidence",
+        "forum_respondent_resides": "classifier_fact_or_evidence",
+        "forum_cause_arose": "classifier_fact_or_evidence",
+        "forum_place_marriage": "classifier_fact_or_evidence",
+        "forum_place_last_resided": "classifier_fact_or_evidence",
+        "forum_place_residence": "classifier_fact_or_evidence",
+        "family_court_established": "classifier_fact_or_evidence"
+      },
+      "condition": "Extended v7.2 statutory & personal-law handoff routes evaluated under strict prose-gate protection.",
+      "outcomes": [
+        "eligible",
+        "conditional",
+        "needs_fact",
+        "inapplicable"
+      ],
+      "reason_codes": [
+        "v44_pwdva23_suppressed_no_corpus_expectation",
+        "alternate_relief_turns_on_court_discretion"
+      ],
+      "source_refs": [
+        "fca-7"
+      ]
+    }
+  ],
+  "authority_catalog": {
+    "schema_version": 1,
+    "path": "graph/legal-authority-catalog-v1.json",
+    "sha256": "314be9ba7980f43d435d719838b5cdac3d08316bcff703024230fcf1a43a213d",
+    "counts": {
+      "bns": 358,
+      "bnss": 531,
+      "constitution": 506
+    },
+    "family_authorities": {
+      "hma-24": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955 (HMA)",
+        "kind": "section",
+        "number": "24",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "hma-25": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955 (HMA)",
+        "kind": "section",
+        "number": "25",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "pwdva-20": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005 (PWDVA)",
+        "kind": "section",
+        "number": "20",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "hma-26": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "26",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "gwa-1890": {
+        "act": "gwa",
+        "act_title": "Guardians and Wards Act, 1890",
+        "kind": "act",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2318/1/189008.pdf"
+      },
+      "hmga-1956-s6": {
+        "act": "hmga",
+        "act_title": "Hindu Minority and Guardianship Act, 1956",
+        "kind": "section",
+        "number": "6",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1649/1/195632.pdf"
+      },
+      "hma-27": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "27",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "pwdva-17": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "17",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-18": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "18",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-19": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "19",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "hma-13": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955 (HMA)",
+        "kind": "section",
+        "number": "13",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "hma-13b": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955 (HMA)",
+        "kind": "section",
+        "number": "13B",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "births-deaths-act-1969": {
+        "act": "rbd",
+        "act_title": "Registration of Births and Deaths Act, 1969",
+        "kind": "act",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1682/3/a1969-18.pdf"
+      },
+      "hma-9": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955 (HMA)",
+        "kind": "section",
+        "number": "9",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "pwdva-22": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005 (PWDVA)",
+        "kind": "section",
+        "number": "22",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "hma-10": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "10",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "sma-23": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "23",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "pwdva-12": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "12",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-26": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "26",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-27": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "27",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "sma-22": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "22",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-24": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "24",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-25": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "25",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-27": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "27",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-27a": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "27A",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-28": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "28",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-36": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "36",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-37": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "37",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "sma-38": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "38",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "hma-11": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "11",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "hma-12": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "12",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "gwa-7": {
+        "act": "gwa",
+        "act_title": "Guardians and Wards Act, 1890",
+        "kind": "section",
+        "number": "7",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2318/1/189008.pdf"
+      },
+      "gwa-9": {
+        "act": "gwa",
+        "act_title": "Guardians and Wards Act, 1890",
+        "kind": "section",
+        "number": "9",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2318/1/189008.pdf"
+      },
+      "gwa-12": {
+        "act": "gwa",
+        "act_title": "Guardians and Wards Act, 1890",
+        "kind": "section",
+        "number": "12",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2318/1/189008.pdf"
+      },
+      "gwa-17": {
+        "act": "gwa",
+        "act_title": "Guardians and Wards Act, 1890",
+        "kind": "section",
+        "number": "17",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2318/1/189008.pdf"
+      },
+      "hmga-1956-s13": {
+        "act": "hmga",
+        "act_title": "Hindu Minority and Guardianship Act, 1956",
+        "kind": "section",
+        "number": "13",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1649/1/195632.pdf"
+      },
+      "pwdva-21": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "21",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-23": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "23",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "hama-18": {
+        "act": "hama",
+        "act_title": "Hindu Adoptions and Maintenance Act, 1956",
+        "kind": "section",
+        "number": "18",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1638/1/AA1956____78.pdf"
+      },
+      "hama-19": {
+        "act": "hama",
+        "act_title": "Hindu Adoptions and Maintenance Act, 1956",
+        "kind": "section",
+        "number": "19",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1638/1/AA1956____78.pdf"
+      },
+      "hama-20": {
+        "act": "hama",
+        "act_title": "Hindu Adoptions and Maintenance Act, 1956",
+        "kind": "section",
+        "number": "20",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1638/1/AA1956____78.pdf"
+      },
+      "hama-21": {
+        "act": "hama",
+        "act_title": "Hindu Adoptions and Maintenance Act, 1956",
+        "kind": "section",
+        "number": "21",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1638/1/AA1956____78.pdf"
+      },
+      "hama-22": {
+        "act": "hama",
+        "act_title": "Hindu Adoptions and Maintenance Act, 1956",
+        "kind": "section",
+        "number": "22",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1638/1/AA1956____78.pdf"
+      },
+      "mwpsc-4": {
+        "act": "mwpsc",
+        "act_title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+        "kind": "section",
+        "number": "4",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2033/1/200756.pdf"
+      },
+      "mwpsc-5": {
+        "act": "mwpsc",
+        "act_title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+        "kind": "section",
+        "number": "5",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2033/1/200756.pdf"
+      },
+      "mwpsc-9": {
+        "act": "mwpsc",
+        "act_title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+        "kind": "section",
+        "number": "9",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2033/1/200756.pdf"
+      },
+      "mwpsc-12": {
+        "act": "mwpsc",
+        "act_title": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+        "kind": "section",
+        "number": "12",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/2033/1/200756.pdf"
+      },
+      "dmma-1939-s2": {
+        "act": "dmma",
+        "act_title": "Dissolution of Muslim Marriages Act, 1939",
+        "kind": "section",
+        "number": "2",
+        "source_url": "https://www.indiacode.nic.in/handle/123456789/2404"
+      },
+      "mwprda-1986-s3": {
+        "act": "mwprda",
+        "act_title": "Muslim Women (Protection of Rights on Divorce) Act, 1986",
+        "kind": "section",
+        "number": "3",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1873/1/198625.pdf"
+      },
+      "mwprda-1986-s4": {
+        "act": "mwprda",
+        "act_title": "Muslim Women (Protection of Rights on Divorce) Act, 1986",
+        "kind": "section",
+        "number": "4",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1873/1/198625.pdf"
+      },
+      "mwpma-2019-s3": {
+        "act": "mwpma",
+        "act_title": "Muslim Women (Protection of Rights on Marriage) Act, 2019",
+        "kind": "section",
+        "number": "3",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/11564/1/a2019-20.pdf"
+      },
+      "divorce-act-1869-s10": {
+        "act": "divorce-act",
+        "act_title": "Indian Divorce Act, 1869",
+        "kind": "section",
+        "number": "10",
+        "source_url": "https://www.indiacode.nic.in/handle/123456789/2280"
+      },
+      "divorce-act-1869-s22": {
+        "act": "divorce-act",
+        "act_title": "Indian Divorce Act, 1869",
+        "kind": "section",
+        "number": "22",
+        "source_url": "https://www.indiacode.nic.in/handle/123456789/2280"
+      },
+      "pmda-1936-s32": {
+        "act": "pmda",
+        "act_title": "Parsi Marriage and Divorce Act, 1936",
+        "kind": "section",
+        "number": "32",
+        "source_url": "https://www.indiacode.nic.in/handle/123456789/2476"
+      },
+      "pmda-1936-s34": {
+        "act": "pmda",
+        "act_title": "Parsi Marriage and Divorce Act, 1936",
+        "kind": "section",
+        "number": "34",
+        "source_url": "https://www.indiacode.nic.in/handle/123456789/2476"
+      },
+      "fma-1969-s18": {
+        "act": "fma",
+        "act_title": "Foreign Marriage Act, 1969",
+        "kind": "section",
+        "number": "18",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1720/5/A1969-33.pdf"
+      },
+      "jj-adoption-s61": {
+        "act": "jj-adoption",
+        "act_title": "Juvenile Justice (Care and Protection of Children) Act, 2015",
+        "kind": "section",
+        "number": "61",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_000010_201602_1517807328168&filename=a2016-2.pdf&type=actfile"
+      },
+      "pcma-2006-s3": {
+        "act": "pcma",
+        "act_title": "Prohibition of Child Marriage Act, 2006",
+        "kind": "section",
+        "number": "3",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_JH_70_814_00001_00001_1547115629125&filename=a2007-06.pdf&type=actfile"
+      },
+      "pcma-2006-s12": {
+        "act": "pcma",
+        "act_title": "Prohibition of Child Marriage Act, 2006",
+        "kind": "section",
+        "number": "12",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_JH_70_814_00001_00001_1547115629125&filename=a2007-06.pdf&type=actfile"
+      },
+      "rbd-1969-s13": {
+        "act": "rbd",
+        "act_title": "Registration of Births and Deaths Act, 1969",
+        "kind": "section",
+        "number": "13",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1682/3/a1969-18.pdf"
+      },
+      "rbd-1969-s15": {
+        "act": "rbd",
+        "act_title": "Registration of Births and Deaths Act, 1969",
+        "kind": "section",
+        "number": "15",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/1682/3/a1969-18.pdf"
+      },
+      "fca-7": {
+        "act": "fca",
+        "act_title": "Family Courts Act, 1984",
+        "kind": "section",
+        "number": "7",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19489/1/the_family_court_act%2C1984.pdf"
+      },
+      "fca-8": {
+        "act": "fca",
+        "act_title": "Family Courts Act, 1984",
+        "kind": "section",
+        "number": "8",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/19489/1/the_family_court_act%2C1984.pdf"
+      },
+      "hma-19": {
+        "act": "hma",
+        "act_title": "Hindu Marriage Act, 1955",
+        "kind": "section",
+        "number": "19",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/5399/1/a1955-25.pdf"
+      },
+      "sma-31": {
+        "act": "sma",
+        "act_title": "Special Marriage Act, 1954",
+        "kind": "section",
+        "number": "31",
+        "source_url": "https://www.indiacode.nic.in/bitstream/123456789/20574/1/special_marriage_act.pdf"
+      },
+      "pwdva-2": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "2",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      },
+      "pwdva-3": {
+        "act": "pwdva",
+        "act_title": "Protection of Women from Domestic Violence Act, 2005",
+        "kind": "section",
+        "number": "3",
+        "source_url": "https://upload.indiacode.nic.in/showfile?actid=AC_CEN_13_14_00008_200543_1517807325788&filename=a2005-43.pdf&type=actfile"
+      }
+    }
+  }
 }

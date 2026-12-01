@@ -1,0 +1,103 @@
+{
+  "validation": {
+    "questions": 500,
+    "exact_provision_set": 299,
+    "exact_with_assessment_or_urgent_status": 77,
+    "answers_returned": 293,
+    "exact_with_answer": 180,
+    "micro_tp_fp_fn": [
+      481,
+      138,
+      104
+    ],
+    "status_counts": {
+      "needs_clarification": 398,
+      "urgent": 78,
+      "out_of_scope": 23,
+      "needs_review": 1
+    },
+    "p50_ms": 82.12,
+    "p95_ms": 108.72,
+    "stop_stage_counts": {
+      "ok": 299,
+      "extra_prediction": 111,
+      "chat_held_back": 88,
+      "routing_gated_out": 2
+    }
+  },
+  "kaanoon": {
+    "questions": 28,
+    "exact_provision_set": 4,
+    "exact_with_assessment_or_urgent_status": 1,
+    "answers_returned": 19,
+    "exact_with_answer": 1,
+    "micro_tp_fp_fn": [
+      5,
+      33,
+      19
+    ],
+    "status_counts": {
+      "needs_clarification": 26,
+      "urgent": 2
+    },
+    "p50_ms": 90.59,
+    "p95_ms": 149.93,
+    "stop_stage_counts": {
+      "chat_held_back": 7,
+      "extra_prediction": 9,
+      "extraction_missing": 7,
+      "ok": 4,
+      "routing_gated_out": 1
+    }
+  },
+  "16q": {
+    "questions": 16,
+    "exact_provision_set": 8,
+    "exact_with_assessment_or_urgent_status": 0,
+    "answers_returned": 12,
+    "exact_with_answer": 7,
+    "micro_tp_fp_fn": [
+      25,
+      1,
+      20
+    ],
+    "status_counts": {
+      "needs_clarification": 16
+    },
+    "p50_ms": 73.62,
+    "p95_ms": 141.78,
+    "stop_stage_counts": {
+      "chat_held_back": 3,
+      "extra_prediction": 1,
+      "ok": 8,
+      "routing_gated_out": 2,
+      "extraction_missing": 2
+    }
+  },
+  "brutal": {
+    "questions": 230,
+    "exact_provision_set": 103,
+    "exact_with_assessment_or_urgent_status": 3,
+    "answers_returned": 136,
+    "exact_with_answer": 87,
+    "micro_tp_fp_fn": [
+      214,
+      46,
+      201
+    ],
+    "status_counts": {
+      "needs_clarification": 214,
+      "urgent": 10,
+      "out_of_scope": 6
+    },
+    "p50_ms": 75.8,
+    "p95_ms": 109.41,
+    "stop_stage_counts": {
+      "chat_held_back": 84,
+      "routing_gated_out": 23,
+      "ok": 103,
+      "extra_prediction": 17,
+      "extraction_missing": 3
+    }
+  }
+}

@@ -43,6 +43,7 @@ for that refactor lives in ``docs/10x_swarm_state/lane-05-p2.md``.
 
 from __future__ import annotations
 
+import os
 import uuid
 from time import perf_counter
 from typing import Any, Literal
@@ -439,7 +440,8 @@ def _apply_superseding_transitions(state: SessionState, turn_id: int) -> None:
 # ---------------------------------------------------------------------------
 
 def _extract(question: str, *, locale: str | None, mode: str, device: str,
-              kannada_strategy: str, strict_pwdva: bool = False) -> dict[str, Any]:
+             kannada_strategy: str, strict_pwdva: bool = False,
+             has_confirmations: bool = False) -> dict[str, Any]:
     """Stage 0/1 extraction with graceful degradation (never raises).
 
     When ``mode`` is ``"auto"`` or ``"classifier"`` and a trained v7.1
@@ -449,6 +451,37 @@ def _extract(question: str, *, locale: str | None, mode: str, device: str,
     English-only regex vetoes silence Kannada or Kanglish questions.
     """
     options = {"strict_pwdva": True} if strict_pwdva else {}
+    if mode == "llm_hybrid":
+        try:
+            from .laya_llm_stage1 import extract_llm_hybrid
+
+            always_llm = os.environ.get("LAYA_LLM_ALWAYS", "").strip().lower() in ("1", "true", "yes")
+            return extract_llm_hybrid(
+                question,
+                local_extractor=lambda: _extract(
+                    question,
+                    locale=locale,
+                    mode="auto",
+                    device=device,
+                    kannada_strategy=kannada_strategy,
+                    strict_pwdva=strict_pwdva,
+                    has_confirmations=has_confirmations,
+                ),
+                always_llm=always_llm,
+            )
+        except Exception as exc:
+            fallback = _extract(
+                question,
+                locale=locale,
+                mode="auto",
+                device=device,
+                kannada_strategy=kannada_strategy,
+                strict_pwdva=strict_pwdva,
+                has_confirmations=has_confirmations,
+            )
+            fallback["llm_fallback_reason"] = f"{type(exc).__name__}: {exc}"
+            return fallback
+
     if mode in ("auto", "classifier"):
         try:
             from . import laya_integrated as _integrated
@@ -458,7 +491,10 @@ def _extract(question: str, *, locale: str | None, mode: str, device: str,
                 lang_info = detect_script_locale(question)
                 lang_code = str(lang_info.get("lang", "en"))
                 if mode == "auto":
-                    issues, facts, _ = _integrated._auto_stage1(question, lang_code, resolved_ckpt)
+                    issues, facts, _ = _integrated._auto_stage1(
+                        question, lang_code, resolved_ckpt,
+                        has_confirmations=has_confirmations,
+                    )
                 else:
                     pred = _integrated._predict_classifier(question, resolved_ckpt)
                     issues, facts, _ = _integrated._classifier_to_stage1(pred, question)
@@ -491,9 +527,17 @@ def _extract(question: str, *, locale: str | None, mode: str, device: str,
                         "negated_issues": set(), "lang": "en", "script": "latin",
                         "extractor_mode": "failed", "translated_text": None}
     if _extract_v7 is not None:
+        # mode="auto" contract: the validated MuRIL hybrid when its checkpoint
+        # is installed (handled above), CPU evidence otherwise. The raw
+        # laya/structured neural paths are intentionally NOT selected by
+        # "auto" here — the HTTP response layer only accepts
+        # "evidence"/"classifier", so resolving auto to "laya" would 503 every
+        # request on machines with a cached PIXMELT/laya but no MuRIL
+        # checkpoint. Explicit mode="laya"/"structured" still works.
+        v7_mode = "evidence" if mode == "auto" else mode
         try:
             return _extract_v7(
-                question, locale=locale, mode=mode, device=device,
+                question, locale=locale, mode=v7_mode, device=device,
                 kannada_strategy=kannada_strategy, **options,
             )
         except Exception as exc:  # neural path unavailable on this VM
@@ -591,6 +635,7 @@ def assess_turn(
     extracted = _extract(
         question, locale=locale, mode=mode, device=device,
         kannada_strategy=kannada_strategy, strict_pwdva=strict_pwdva,
+        has_confirmations=bool(confirmations),
     )
     turn = TurnRecord(
         turn_id=turn_id,
@@ -684,6 +729,7 @@ def assess_turn(
                 "gated_out_stage2": [],
                 "candidates_before_gate": [r["id"] for r in maintenance_routes.get("routes", [])],
                 "dispositions": {},
+                "rule_trace": [],
                 "maintenance_routes": maintenance_routes.get("routes", []),
                 "maintenance_questions": maintenance_routes.get("questions", []),
                 "vocab_profile": vocab_profile,
@@ -733,6 +779,9 @@ def assess_turn(
         "gated_out_stage2": list(decision.get("gated_out_stage2", []) or []),
         "candidates_before_gate": list(decision.get("candidates_before_gate", kept_ids)),
         "dispositions": dict(decision.get("dispositions", {}) or {}),
+        "rule_trace": list(decision.get("rule_trace", []) or []),
+        "v72": dict(decision.get("v72", {}) or {}),
+        "llm_metadata": extracted.get("llm_metadata"),
         "vocab_profile": vocab_profile,
         "engine": engine_used,
         "turn_id": turn_id,

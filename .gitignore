@@ -9,3 +9,5 @@ __pycache__/
 .DS_Store
 # Local sync records for the GitHub snapshot tool (live next to the staging dir, not in the repo)
 *.muse-github-snapshot-sync.json
+# Regenerable multi-MB per-case trace dumps (re-run tests/chat_backtest.py --trace-out to reproduce)
+results/chat_trace_*.json
