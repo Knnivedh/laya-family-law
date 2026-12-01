@@ -1,0 +1,689 @@
+{
+  "n": 30,
+  "exact_count": 4,
+  "exact_rate": 0.1333,
+  "wilson_95": [
+    0.0531,
+    0.2968
+  ],
+  "micro_p": 0.0833,
+  "micro_r": 0.1562,
+  "micro_f1": 0.1087,
+  "tp_fp_fn": [
+    5,
+    55,
+    27
+  ],
+  "silent": 7,
+  "per_language_exact": {
+    "en": "4/30 (0.133)"
+  },
+  "per_issue_exact_requested": {},
+  "per_cluster_exact": {
+    "kaanoon-500": "4/30 (0.133)"
+  },
+  "failure_tags": {
+    "missing_only": 3,
+    "silent": 7,
+    "empty_expected_nonempty_pred": 5,
+    "missing_and_extra": 11,
+    "exact": 4
+  },
+  "top_missing_sections": {
+    "bnss-144": 8,
+    "hma-13": 4,
+    "hma-12": 3,
+    "hma-24": 3,
+    "hma-9": 2,
+    "bns-316": 1,
+    "pwdva-22": 1,
+    "pwdva-23": 1,
+    "sma-25": 1,
+    "sma-27": 1,
+    "hma-10": 1,
+    "pwdva-12": 1
+  },
+  "top_extra_sections": {
+    "births-deaths-act-1969": 10,
+    "hma-9": 8,
+    "hmga-1956-s6": 6,
+    "gwa-1890": 6,
+    "welfare-principle": 6,
+    "pwdva-18": 5,
+    "pwdva-22": 4,
+    "hma-13": 3,
+    "pwdva-17": 2,
+    "pwdva-19": 2,
+    "hma-13b": 1,
+    "bnss-144": 1
+  },
+  "rows": [
+    {
+      "id": "K30-001",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#192",
+      "exact": false,
+      "expected": [
+        "hma-12",
+        "hma-13"
+      ],
+      "predicted": [
+        "hma-13"
+      ],
+      "missing": [
+        "hma-12"
+      ],
+      "extra": [],
+      "tag": "missing_only"
+    },
+    {
+      "id": "K30-002",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#17",
+      "exact": false,
+      "expected": [
+        "bnss-144"
+      ],
+      "predicted": [],
+      "missing": [
+        "bnss-144"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-003",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#510",
+      "exact": false,
+      "expected": [],
+      "predicted": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-13b",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "missing": [],
+      "extra": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-13b",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "tag": "empty_expected_nonempty_pred"
+    },
+    {
+      "id": "K30-004",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#570",
+      "exact": false,
+      "expected": [
+        "hma-13"
+      ],
+      "predicted": [
+        "hma-9",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "missing": [
+        "hma-13"
+      ],
+      "extra": [
+        "hma-9",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-005",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#422",
+      "exact": false,
+      "expected": [
+        "hma-13"
+      ],
+      "predicted": [],
+      "missing": [
+        "hma-13"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-006",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#730",
+      "exact": false,
+      "expected": [
+        "hma-24"
+      ],
+      "predicted": [],
+      "missing": [
+        "hma-24"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-007",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#716",
+      "exact": false,
+      "expected": [],
+      "predicted": [
+        "births-deaths-act-1969"
+      ],
+      "missing": [],
+      "extra": [
+        "births-deaths-act-1969"
+      ],
+      "tag": "empty_expected_nonempty_pred"
+    },
+    {
+      "id": "K30-008",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#582",
+      "exact": false,
+      "expected": [
+        "bns-316"
+      ],
+      "predicted": [],
+      "missing": [
+        "bns-316"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-009",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#760",
+      "exact": true,
+      "expected": [],
+      "predicted": [],
+      "missing": [],
+      "extra": [],
+      "tag": "exact"
+    },
+    {
+      "id": "K30-010",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#560",
+      "exact": false,
+      "expected": [
+        "bnss-144"
+      ],
+      "predicted": [
+        "hma-9"
+      ],
+      "missing": [
+        "bnss-144"
+      ],
+      "extra": [
+        "hma-9"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-011",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#284",
+      "exact": false,
+      "expected": [
+        "hma-12"
+      ],
+      "predicted": [],
+      "missing": [
+        "hma-12"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-012",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#186",
+      "exact": false,
+      "expected": [],
+      "predicted": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "pwdva-18",
+        "pwdva-22",
+        "welfare-principle"
+      ],
+      "missing": [],
+      "extra": [
+        "gwa-1890",
+        "hmga-1956-s6",
+        "pwdva-18",
+        "pwdva-22",
+        "welfare-principle"
+      ],
+      "tag": "empty_expected_nonempty_pred"
+    },
+    {
+      "id": "K30-013",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#74",
+      "exact": false,
+      "expected": [
+        "bnss-144",
+        "pwdva-22",
+        "pwdva-23"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "hma-9"
+      ],
+      "missing": [
+        "bnss-144",
+        "pwdva-22",
+        "pwdva-23"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "hma-9"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-014",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#541",
+      "exact": false,
+      "expected": [
+        "bnss-144",
+        "hma-24"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-9",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "missing": [
+        "bnss-144",
+        "hma-24"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-9",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-015",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#647",
+      "exact": true,
+      "expected": [],
+      "predicted": [],
+      "missing": [],
+      "extra": [],
+      "tag": "exact"
+    },
+    {
+      "id": "K30-016",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#53",
+      "exact": false,
+      "expected": [
+        "bnss-144",
+        "hma-24"
+      ],
+      "predicted": [
+        "bnss-144"
+      ],
+      "missing": [
+        "hma-24"
+      ],
+      "extra": [],
+      "tag": "missing_only"
+    },
+    {
+      "id": "K30-017",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/test#645",
+      "exact": false,
+      "expected": [
+        "hma-13"
+      ],
+      "predicted": [
+        "hma-9"
+      ],
+      "missing": [
+        "hma-13"
+      ],
+      "extra": [
+        "hma-9"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-018",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#438",
+      "exact": false,
+      "expected": [
+        "hma-13",
+        "sma-25"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-13",
+        "hmga-1956-s6",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19",
+        "pwdva-22",
+        "welfare-principle"
+      ],
+      "missing": [
+        "sma-25"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hmga-1956-s6",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19",
+        "pwdva-22",
+        "welfare-principle"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-019",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#402",
+      "exact": false,
+      "expected": [
+        "sma-27"
+      ],
+      "predicted": [],
+      "missing": [
+        "sma-27"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-020",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#249",
+      "exact": false,
+      "expected": [
+        "bnss-144"
+      ],
+      "predicted": [
+        "hma-13",
+        "pwdva-18",
+        "pwdva-22"
+      ],
+      "missing": [
+        "bnss-144"
+      ],
+      "extra": [
+        "hma-13",
+        "pwdva-18",
+        "pwdva-22"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-021",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#452",
+      "exact": true,
+      "expected": [],
+      "predicted": [],
+      "missing": [],
+      "extra": [],
+      "tag": "exact"
+    },
+    {
+      "id": "K30-022",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#13",
+      "exact": false,
+      "expected": [],
+      "predicted": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-13",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "missing": [],
+      "extra": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hma-13",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "tag": "empty_expected_nonempty_pred"
+    },
+    {
+      "id": "K30-023",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#175",
+      "exact": false,
+      "expected": [
+        "hma-10"
+      ],
+      "predicted": [
+        "hma-9"
+      ],
+      "missing": [
+        "hma-10"
+      ],
+      "extra": [
+        "hma-9"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-024",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#59",
+      "exact": false,
+      "expected": [
+        "bnss-144",
+        "hma-13",
+        "hma-9"
+      ],
+      "predicted": [
+        "hma-13"
+      ],
+      "missing": [
+        "bnss-144",
+        "hma-9"
+      ],
+      "extra": [],
+      "tag": "missing_only"
+    },
+    {
+      "id": "K30-025",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#341",
+      "exact": false,
+      "expected": [
+        "hma-13"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "bnss-144",
+        "hma-9",
+        "pwdva-18",
+        "pwdva-20",
+        "pwdva-22"
+      ],
+      "missing": [
+        "hma-13"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "bnss-144",
+        "hma-9",
+        "pwdva-18",
+        "pwdva-20",
+        "pwdva-22"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-026",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#729",
+      "exact": false,
+      "expected": [
+        "hma-9"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "missing": [
+        "hma-9"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "gwa-1890",
+        "hmga-1956-s6",
+        "welfare-principle"
+      ],
+      "tag": "missing_and_extra"
+    },
+    {
+      "id": "K30-027",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#576",
+      "exact": true,
+      "expected": [
+        "hma-13"
+      ],
+      "predicted": [
+        "hma-13"
+      ],
+      "missing": [],
+      "extra": [],
+      "tag": "exact"
+    },
+    {
+      "id": "K30-028",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#675",
+      "exact": false,
+      "expected": [],
+      "predicted": [
+        "births-deaths-act-1969",
+        "hma-9"
+      ],
+      "missing": [],
+      "extra": [
+        "births-deaths-act-1969",
+        "hma-9"
+      ],
+      "tag": "empty_expected_nonempty_pred"
+    },
+    {
+      "id": "K30-029",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#429",
+      "exact": false,
+      "expected": [
+        "bnss-144"
+      ],
+      "predicted": [],
+      "missing": [
+        "bnss-144"
+      ],
+      "extra": [],
+      "tag": "silent"
+    },
+    {
+      "id": "K30-030",
+      "lang": "en",
+      "cluster": "kaanoon-500",
+      "source_url": "kaanoon-500/dev#380",
+      "exact": false,
+      "expected": [
+        "bnss-144",
+        "hma-12",
+        "pwdva-12"
+      ],
+      "predicted": [
+        "births-deaths-act-1969",
+        "hma-13"
+      ],
+      "missing": [
+        "bnss-144",
+        "hma-12",
+        "pwdva-12"
+      ],
+      "extra": [
+        "births-deaths-act-1969",
+        "hma-13"
+      ],
+      "tag": "missing_and_extra"
+    }
+  ],
+  "split": {
+    "bench_path": "C:\\Users\\LOQ\\.zcode\\workspace\\draft-23756edc-3fe4-452b-9444-a010c8cc34dc\\laya-family-law\\data\\kaanoon_eval\\bench30.jsonl",
+    "n_scored": 30
+  },
+  "method": {
+    "pipeline": "assess_v7_batch",
+    "mode": "auto",
+    "device": "cpu",
+    "custody_vocab": "v3_bundled",
+    "extractor_modes": [
+      "laya"
+    ],
+    "total_wall_s": 1675.009
+  }
+}

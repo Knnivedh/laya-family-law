@@ -157,10 +157,14 @@ class TestGraph10xProseDiff(unittest.TestCase):
 
     def test_v72_template_dict_covers_non_separation_ids(self):
         from laya_prose_v2 import V45_HANDOFF_SECTIONS
-        self.assertTrue(set(NEW_47) - SEPARATION_IDS <= set(V72_SECTION_TEMPLATES))
+        from src.laya_v73_statutes import EXPANDED_SECTION_METADATA
+
         self.assertEqual(
-            set(V72_SECTION_TEMPLATES) - (set(NEW_47) - SEPARATION_IDS),
-            {"bnss-144-3", "bnss-146"} | set(V45_HANDOFF_SECTIONS),
+            set(V72_SECTION_TEMPLATES),
+            (set(NEW_47) - SEPARATION_IDS)
+            | {"bnss-144-3", "bnss-146"}
+            | V45_HANDOFF_SECTIONS
+            | set(EXPANDED_SECTION_METADATA),
         )
 
 

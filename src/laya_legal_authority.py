@@ -33,8 +33,8 @@ FAMILY_SOURCES = {
     "pcma": ("https://upload.indiacode.nic.in/showfile?"
              "actid=AC_JH_70_814_00001_00001_1547115629125&filename=a2007-06.pdf&type=actfile"),
     "rbd": "https://www.indiacode.nic.in/bitstream/123456789/1682/3/a1969-18.pdf",
-    "dpa": "https://www.indiacode.nic.in/",
-    "cpc": "https://www.indiacode.nic.in/",
+    "dpa": "https://www.indiacode.nic.in/bitstream/123456789/1679/4/a1961-28.pdf",
+    "cpc": "https://www.indiacode.nic.in/bitstream/123456789/11087/1/the_code_of_civil_procedure%2C_1908.pdf",
 }
 
 EXPANDED_SECTION_TITLES = {

@@ -20,6 +20,44 @@ def _fake_stream_chunk(content: str = "", finish_reason: str | None = None, usag
 
 
 class RoundRobinPoolTests(unittest.TestCase):
+    def test_long_rate_limit_falls_back_without_waiting_out_the_http_request(self):
+        class RateLimited(Exception):
+            status_code = 429
+            response = SimpleNamespace(headers={"retry-after": "90"})
+
+        create = unittest.mock.Mock(side_effect=RateLimited())
+        pool = llm_s1.RoundRobinGroqPool(
+            ["test-key"],
+            client_factory=lambda _: SimpleNamespace(
+                chat=SimpleNamespace(completions=SimpleNamespace(create=create)),
+            ),
+        )
+        with patch.object(llm_s1, "sleep") as sleep:
+            with self.assertRaises(RateLimited):
+                llm_s1.call_groq_stage1_raw(pool, "I want a divorce.")
+            with self.assertRaisesRegex(RuntimeError, "cooling down"):
+                llm_s1.call_groq_stage1_raw(pool, "I also want maintenance.")
+        sleep.assert_not_called()
+        create.assert_called_once()
+
+    def test_conflicting_duplicate_output_fields_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate LLM Stage-1 JSON key"):
+            llm_s1._strip_reasoning_and_parse_json(
+                '{"facts":{"violence":{"status":"supported","status":"denied"}}}'
+            )
+
+    def test_truncated_stream_is_rejected_even_with_parseable_json(self):
+        pool = llm_s1.RoundRobinGroqPool(
+            ["test-key"],
+            client_factory=lambda _: SimpleNamespace(
+                chat=SimpleNamespace(completions=SimpleNamespace(
+                    create=lambda **kwargs: [_fake_stream_chunk('{"facts": {}}', finish_reason="length")],
+                )),
+            ),
+        )
+        with self.assertRaisesRegex(ValueError, "ended on the token limit"):
+            llm_s1.call_groq_stage1_raw(pool, "I want maintenance.")
+
     def test_sequential_rotation_and_429_failover(self):
         called_keys: list[str] = []
 
@@ -59,6 +97,104 @@ class RoundRobinPoolTests(unittest.TestCase):
 
 
 class VerbatimGroundingAndV72Tests(unittest.TestCase):
+    def test_background_child_cannot_self_authorize_custody_in_statutory_signals(self):
+        quote = "our daughter was six when we separated"
+        payload, audit = llm_s1.project_groq_stage1(
+            f"I want to end my marriage. {quote.capitalize()}.",
+            {
+                "claimant": {"role": "spouse"},
+                "enums": {"governing_act": "hma"},
+                "issues": {"custody": {"intent": "requested", "quote": quote}},
+                "facts": {"custody_claim": {"status": "supported", "quote": quote}},
+                "statutory_signals": {
+                    "custody_disputed_or_asked": {"status": "supported", "quote": quote},
+                    "visitation_asked": {"status": "supported", "quote": quote},
+                },
+            },
+        )
+        self.assertNotIn("custody", payload["issues"])
+        for key in ("custody_claim", "child_fact", "minor_child", "guardianship_subject", "hmga_applicable"):
+            self.assertNotIn(key, payload["facts"])
+        self.assertEqual(payload["llm_metadata"]["statutory_signals"], {})
+        self.assertTrue(audit["custody_background_fp_pruned"])
+
+    def test_custody_quote_in_denial_hypothetical_and_report_cannot_route(self):
+        for question in (
+            "I am not asking for custody. I only want my wedding gifts back.",
+            "I am not asking for custody or visitation. I only want my wedding gifts back.",
+            "If she takes him away, I would ask for custody. For now I only want a divorce.",
+            'My uncle said "ask for custody". I want a divorce.',
+        ):
+            with self.subTest(question=question):
+                payload, _ = llm_s1.project_groq_stage1(question, {
+                    "issues": {"custody": {"intent": "requested", "quote": "custody"}},
+                    "facts": {"custody_claim": {"status": "supported", "quote": "custody"}},
+                    "statutory_signals": {"custody_disputed_or_asked": {"quote": "custody"}},
+                })
+                self.assertNotIn("custody", payload["issues"])
+                self.assertNotIn("custody_claim", payload["facts"])
+                self.assertFalse(payload["llm_metadata"]["explicit_signals"]["has_explicit_custody_words"])
+                self.assertEqual(payload["llm_metadata"]["statutory_signals"], {})
+
+    def test_grounded_implicit_custody_survives_in_english_and_hinglish(self):
+        for question, quote in (
+            ("Can I get my daughter back?", "get my daughter back"),
+            ("Kya meri beti mujhe mil sakti hai?", "meri beti mujhe mil sakti hai"),
+        ):
+            with self.subTest(quote=quote):
+                payload, _ = llm_s1.project_groq_stage1(question, {
+                    "issues": {"custody": {"intent": "requested", "quote": quote}},
+                    "facts": {"custody_claim": {"status": "supported", "quote": quote}},
+                    "statutory_signals": {"custody_disputed_or_asked": {"quote": quote}},
+                })
+                self.assertIn("custody", payload["issues"])
+                self.assertIn("custody_claim", payload["facts"])
+                self.assertTrue(payload["llm_metadata"]["explicit_signals"]["has_explicit_custody_words"])
+                self.assertIn("custody_disputed_or_asked", payload["llm_metadata"]["statutory_signals"])
+
+    def test_critic_respects_grounded_custody_and_keeps_additions_to_empty_issues(self):
+        question = "I want custody of our eight-year-old son. I also want a divorce."
+        payload, _ = llm_s1.project_groq_stage1(question, {
+            "facts": {"custody_claim": {"status": "supported", "quote": "I want custody"}},
+        })
+        with patch.object(llm_s1, "call_groq_stage1_raw", return_value=({
+            "custody_is_background_only": True,
+            "add_issues": {"divorce": {"intent": "requested", "quote": "want a divorce"}},
+        }, {})):
+            llm_s1._run_contrastive_critic(None, question, payload, [], "test")
+        self.assertIn("custody_claim", payload["facts"])
+        self.assertIn("divorce", payload["issues"])
+        self.assertIn("divorce_asked", payload["facts"])
+
+    def test_critic_cannot_add_denied_or_hypothetical_evidence(self):
+        question = "I do not want custody. Someone told me to ask for a protection order."
+        payload, _ = llm_s1.project_groq_stage1(question, {})
+        with patch.object(llm_s1, "call_groq_stage1_raw", return_value=({
+            "add_issues": {"custody": {"quote": "custody"}},
+            "add_facts": {
+                "custody_claim": {"status": "denied", "quote": "custody"},
+                "protection_asked": {"modality_time": "hypothetical", "quote": "ask for a protection order"},
+            },
+            "add_signals": {"visitation_asked": {"quote": "custody"}},
+        }, {})):
+            llm_s1._run_contrastive_critic(None, question, payload, [], "test")
+        self.assertNotIn("custody", payload["issues"])
+        self.assertNotIn("custody_claim", payload["facts"])
+        self.assertNotIn("protection_asked", payload["facts"])
+        self.assertEqual(payload["llm_metadata"]["statutory_signals"], {})
+
+    def test_separate_money_and_abuse_facts_do_not_infer_linked_monetary_loss(self):
+        question = "My husband insulted me years ago. I need monthly support for our daughter."
+        payload, _ = llm_s1.project_groq_stage1(question, {
+            "facts": {
+                "harm_verbal_emotional": {"status": "supported", "quote": "insulted me years ago"},
+                "money_fact": {"status": "supported", "quote": "monthly support for our daughter"},
+            },
+        })
+        self.assertIn("money_fact", payload["facts"])
+        self.assertIn("harm_verbal_emotional", payload["facts"])
+        self.assertNotIn("monetary_loss_linked", payload["facts"])
+
     def test_rejects_ungrounded_quotes_unknown_keys_and_hypotheticals(self):
         question = "My sister suffers daily threats and her husband threatens to sell the house."
         parsed = {

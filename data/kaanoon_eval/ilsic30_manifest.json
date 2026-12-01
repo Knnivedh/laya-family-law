@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "dataset": "ILSIC-Lay",
+  "source": "https://github.com/Law-AI/ilsic",
+  "paper": "https://aclanthology.org/2026.findings-eacl.354/",
+  "archives": {
+    "ilt-dev.jsonl.xz": "f8be1e88b0811f067bffcba7e6d327c20406b04659f05bbda93da0044388bb39"
+  },
+  "metadata_sha256": "b7c59f1dc7a95d847523996271b7bebe64070aa1236a7b8dc75fd2c10dbac64c",
+  "reference_tools_sha256": {
+    "run_ilsic.py": "e8ac78a9635f49a58b1932a18cfdc496ee9e86fbe1dacccc3a66f4a2454b14a8",
+    "kaanoon_reference.py": "f3d7dc545763ca03b4d091cbcf6fee4d1a57b04cc3de8d67451d918e2ceb22e6",
+    "run.py": "df9b27a46a994de6e9014c52b0f114c107bd4f0acd1d2ecae70ee41fa81cf33a"
+  },
+  "selection": {
+    "salt": "LAYA v7.3 disjoint ILSIC family evaluation v1",
+    "strategy": "Citation strata in ascending candidate-count order, then salted question hash order.",
+    "prior_kaanoon_cases_checked_for_overlap": 44,
+    "prior_groq_source_ids_excluded": 330,
+    "unused_candidates": {
+      "dev": 178
+    },
+    "source_splits": {
+      "dev": 30
+    },
+    "case_count_by_stratum": {
+      "custody": 5,
+      "other_marriage_regimes": 5,
+      "maintenance": 5,
+      "protection": 5,
+      "family_allied": 5,
+      "hma_matrimonial": 5
+    },
+    "exclusion_inputs": [
+      {
+        "file": "kaanoon_phase12_snapshot.jsonl",
+        "case_count": 329,
+        "sha256": "a4d85bc6a61f03b412cf8115b9b34638efde4f5d742766dd21363b3c0fa97733"
+      },
+      {
+        "file": "kaanoon10_groq_eval.json",
+        "case_count": 10,
+        "sha256": "57367816462155f73c69017017e0df267c4b5edbfbf47216144cd89d0b608c15"
+      },
+      {
+        "file": "kaanoon10_phase12_eval.json",
+        "case_count": 10,
+        "sha256": "af21e2a73e167762f0b9cbe8f0e12f0371ae8fbc618e1e275f893ddc009fdfa4"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "dev:171",
+      "question_sha256": "c2d9962583c1e72a6196a1f9b4de717d289c9b0e05b14183ac2c66771a1708d3",
+      "references_sha256": "37928d4a3489787af2011084a5fb478eb1b00c30dfef01ece9fcf6b1c4c46db8",
+      "literal_reference_ids": [
+        "crpc-125",
+        "dpa-3",
+        "dpa-4",
+        "ipc-406",
+        "ipc-498a",
+        "ipc-506",
+        "pwdva-18",
+        "pwdva-19",
+        "pwdva-20",
+        "pwdva-21",
+        "pwdva-22"
+      ]
+    },
+    {
+      "id": "dev:328",
+      "question_sha256": "1bd353fac5e77b2dbea6cd2c95c97d54be4c8a6e40b2a862e3ba8dc7c35892b5",
+      "references_sha256": "127f80780b61c80561b92c8b6b02910813a44573677c12281ec21ec656ad6928",
+      "literal_reference_ids": [
+        "crpc-125",
+        "gwa-12",
+        "gwa-25"
+      ]
+    },
+    {
+      "id": "dev:787",
+      "question_sha256": "2785773179a3e4870af4e495fcbc238e39f811bb7c3fe2a9aa71609fdc74bfa1",
+      "references_sha256": "13511560477867d03352971c213080013113b050510534b89b421a2be842dbd0",
+      "literal_reference_ids": [
+        "crpc-156",
+        "hma-25",
+        "hma-26",
+        "hma-28"
+      ]
+    },
+    {
+      "id": "dev:319",
+      "question_sha256": "dd86c83cfd403af84e0311f944afec2c2d79a9e6b58ed6c691ac7f529ce89d7a",
+      "references_sha256": "91dc6367f06e0090eb06f8cf646c8a9508c489481aced55b70faf8dbf4a651ac",
+      "literal_reference_ids": [
+        "hma-13",
+        "hma-26"
+      ]
+    },
+    {
+      "id": "dev:520",
+      "question_sha256": "2ed5d6b0bda29f5935834e2ec7a5514e443f0680c41fe495448f78028fc84ba5",
+      "references_sha256": "81d245d45ffa6f549f588c2d4387fe4a9607120caa5823cdc588752ac2473063",
+      "literal_reference_ids": [
+        "gwa-25"
+      ]
+    },
+    {
+      "id": "dev:438",
+      "question_sha256": "7210625055cee6bfabc486f6ef284a4957b7daf566b782a045620def60e3cc8c",
+      "references_sha256": "689f5a27da911d30b414557e097a05a214142361a0ae70aa758bb0e075e47cd7",
+      "literal_reference_ids": [
+        "hma-13",
+        "ipc-385",
+        "sma-25"
+      ]
+    },
+    {
+      "id": "dev:500",
+      "question_sha256": "7666210f5a6d1d4cebc93b2052e97e775efd1149e1b44b3e16b15499bf65df1a",
+      "references_sha256": "024f8767416d5baf415cc9f2f17c64ec3b7f3ca0511e6bdcce8fdc57ba9dbcc6",
+      "literal_reference_ids": [
+        "hma-13",
+        "sma-28"
+      ]
+    },
+    {
+      "id": "dev:312",
+      "question_sha256": "da8575cf5b5f2a3127701007970c9aa824f4607dc2320f1ed6de4422124071c2",
+      "references_sha256": "f3ca2daafd8e1ae24c3651f5e0b2139005d93d20e112d4a088ec2986fa86e34e",
+      "literal_reference_ids": [
+        "cpc-13",
+        "cpc-14",
+        "fca-7",
+        "sma-27",
+        "sma-28"
+      ]
+    },
+    {
+      "id": "dev:259",
+      "question_sha256": "08c15d01bafde764a9a4a7fa4d91a2b69f53892b531aa107358f17f0bc7731fd",
+      "references_sha256": "da18df508d000099b65c7ab5cada86d78a29bf8dad8c8b1a684892cd7a1fc6f3",
+      "literal_reference_ids": [
+        "fma-1969-s17"
+      ]
+    },
+    {
+      "id": "dev:808",
+      "question_sha256": "4cc4392eeecf94c2b70d996ebcc04156adc5d5ace1d2eed2859f7de44f3cac2b",
+      "references_sha256": "bac604105e8cd8487b1994cd569d6e5acf381385996eae93d78d1aea198b3919",
+      "literal_reference_ids": [
+        "crpc-125",
+        "dmma-1939-s2",
+        "ipc-406",
+        "ipc-498a",
+        "mwpma-2019-s3",
+        "pwdva-12",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-22"
+      ]
+    },
+    {
+      "id": "dev:389",
+      "question_sha256": "1e7465a96b51429f025ab0af511f2658b634a349faa60162c756deb577380862",
+      "references_sha256": "f4662af5afb9e1a3baa8dc399b92a0bee60dd200c023f088c3049a85d75ee5c4",
+      "literal_reference_ids": [
+        "ipc-498a",
+        "pwdva-12",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19",
+        "pwdva-20",
+        "pwdva-23"
+      ]
+    },
+    {
+      "id": "dev:444",
+      "question_sha256": "ff8d63c397edf5f7a2e393845f46da5ae942d408825454bc3b2dac6e6112addd",
+      "references_sha256": "4fe729146cc10bbed9f246c0023c4574979f33fb5ac59ec91cf7790c96c11051",
+      "literal_reference_ids": [
+        "pwdva-19"
+      ]
+    },
+    {
+      "id": "dev:107",
+      "question_sha256": "de01ef50c430be1f5704c040493786286b723a9dabaf96aa0f0f55a5c91d4c8f",
+      "references_sha256": "328a76a4aa6ea6e91d7f6ecb63cbec16175534c2de1e6b23cc7e669b36cb4502",
+      "literal_reference_ids": [
+        "crpc-125",
+        "ipc-304b",
+        "ipc-498a",
+        "pwdva-17",
+        "pwdva-18",
+        "pwdva-19",
+        "pwdva-20",
+        "pwdva-23"
+      ]
+    },
+    {
+      "id": "dev:704",
+      "question_sha256": "bfdf978edb458a13bc69150e6bdd2d8f126bfa80c94cbb773c29a2830497bb6c",
+      "references_sha256": "5098e797e3b2d616571d5a641dec6ebf9c5d198bd2b79702478506c2fd8f73bc",
+      "literal_reference_ids": [
+        "ipc-209",
+        "ipc-506",
+        "pwdva-19"
+      ]
+    },
+    {
+      "id": "dev:662",
+      "question_sha256": "fdceb9a6ae65b0e3f9187cd9a01d009bfcbff0044941bfd6d10565ee3db7e8d6",
+      "references_sha256": "f68a779dedb68d3ebfc0a8f05256f0c5753976f3d3a92f36dc3d3d3c8085ca10",
+      "literal_reference_ids": [
+        "crpc-125",
+        "hma-24",
+        "ipc-406",
+        "ipc-498a",
+        "pwdva-19",
+        "pwdva-2"
+      ]
+    },
+    {
+      "id": "dev:474",
+      "question_sha256": "c464c2c0e4681938af39835d9d21340b679e69aff5f1af88447426ee794ed48a",
+      "references_sha256": "73b528d4e12384561dfab3466ba1d3218d223b0141c0e8ae9495305ee37e8ba9",
+      "literal_reference_ids": [
+        "crpc-340",
+        "hma-24"
+      ]
+    },
+    {
+      "id": "dev:798",
+      "question_sha256": "4f36b0ddd85b9a5e1f0ad64f8979596f8d305f80294a597c6a84f8b7210762f1",
+      "references_sha256": "fa193625a42eb4b764d8101bc41a8fe27c4a3974bf70060e1eb09f0ec7a2da0c",
+      "literal_reference_ids": [
+        "crpc-125",
+        "crpc-156",
+        "crpc-170",
+        "crpc-177",
+        "crpc-178",
+        "crpc-190",
+        "crpc-482",
+        "dpa-4",
+        "ipc-406",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:290",
+      "question_sha256": "d4f138ef9416a481a4404bb597ff0796c31c5694940d09589ba253ed759300b3",
+      "references_sha256": "cc6caf82425ddb9c68a8c7d3001e244840f8e3bd62b92570c53c232374b282ae",
+      "literal_reference_ids": [
+        "crpc-125",
+        "crpc-227",
+        "ipc-498a",
+        "ipc-500"
+      ]
+    },
+    {
+      "id": "dev:112",
+      "question_sha256": "4051c9c231d2efa6f2ba232da6a462bfb2bbc51a4ae1c0d867501afaa1983e86",
+      "references_sha256": "dcb7f71f7b6abc3419c78e595824c856fb3638f374385e6ff4714841f0edac31",
+      "literal_reference_ids": [
+        "crpc-125"
+      ]
+    },
+    {
+      "id": "dev:335",
+      "question_sha256": "8aab9cf3012b1508304e84d1db6e7dd77fcef277175c940248f695f3fbc4898b",
+      "references_sha256": "4d75dfc3f7acc4ef1d986b6506376e7f966f8af75a019bb60a8aec2bd6e7405f",
+      "literal_reference_ids": [
+        "crpc-125",
+        "ipc-406",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:405",
+      "question_sha256": "2bc0e1bfa31c4a2ff002a97e9b53df2c4666bd702a8bf20c92505f63ec181cf9",
+      "references_sha256": "334eed30eb7a4d3d2e972459b8ac2477144981144d3cc282f165fa2b9f1415d2",
+      "literal_reference_ids": [
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:623",
+      "question_sha256": "0f1512a63bce462143b95b10dc2ec54552ae7084c99f8bb033a8017318bc3df2",
+      "references_sha256": "fcf17f95dc0502b54b977e68b210372800c4b5786aa0b236ba01a128b9979b9f",
+      "literal_reference_ids": [
+        "crpc-82",
+        "crpc-83",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:111",
+      "question_sha256": "ad385a34c296a4217e880fd5fd96b7732487d6ec3e9bc095d626954738eef6ff",
+      "references_sha256": "405115a3143251996f68656c98174ac6c25032941973fa99b9a1d406800bfbcd",
+      "literal_reference_ids": [
+        "crpc-125",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:650",
+      "question_sha256": "befb14d446b3c547735387cbe4ff5e826a036924cfeb3e08a649fbb80d5a80a3",
+      "references_sha256": "edf0081d25550eadb916a602b54a00c23c7a3d62668d5159bd6ae88836a44a67",
+      "literal_reference_ids": [
+        "crpc-156",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:293",
+      "question_sha256": "56edc1b69ce9e23aa74d34bc33d5aa0cae622d5cdea80dba38b03dc9603d64b7",
+      "references_sha256": "f23c6a0a7836730521f5f59539a924e61b5d80b9f8204715102361d71e6399c7",
+      "literal_reference_ids": [
+        "hma-13",
+        "hma-24",
+        "ipc-498a"
+      ]
+    },
+    {
+      "id": "dev:27",
+      "question_sha256": "578b86cb1e586bf2974c279c00f1255617681fa2d885f9483a392b0f04241313",
+      "references_sha256": "73fe7bae60169911bdef1b0a0a6843130f1117b6075ed81b6fbec8ea157c8b96",
+      "literal_reference_ids": [
+        "crpc-156",
+        "hma-5"
+      ]
+    },
+    {
+      "id": "dev:487",
+      "question_sha256": "e1f1adcdfc7e83abfff9ecca759773400981d543af893582bd43a9fe3d54d989",
+      "references_sha256": "7014f5ba40d111a126c8359222568c8f21ce4d8f4e448d5fc394f83b708ed7da",
+      "literal_reference_ids": [
+        "hma-14"
+      ]
+    },
+    {
+      "id": "dev:77",
+      "question_sha256": "1098bfc68bf99984797d54c25eb46e0565cf09ba6d84438bb6751cb4fca5b672",
+      "references_sha256": "0c20564c25fa2f3e83160c700d8fba64c59081326d63b9f65587338e1615ca09",
+      "literal_reference_ids": [
+        "hma-10",
+        "hma-13",
+        "ipc-497"
+      ]
+    },
+    {
+      "id": "dev:301",
+      "question_sha256": "f74bb9699daf7c0679b6edd448be83abd19dbad69774ca064bf4af8b6861b8d3",
+      "references_sha256": "6d1071fb6d9954f8a4e1d0ed1bca4d1aabb3f7d42fa9661f8d8d9146d28706d1",
+      "literal_reference_ids": [
+        "hma-13"
+      ]
+    },
+    {
+      "id": "dev:270",
+      "question_sha256": "fec3679a27dc188670fd57c66233843e001b60f8bebb4abf9421eb77b352f851",
+      "references_sha256": "6d1071fb6d9954f8a4e1d0ed1bca4d1aabb3f7d42fa9661f8d8d9146d28706d1",
+      "literal_reference_ids": [
+        "hma-13"
+      ]
+    }
+  ]
+}

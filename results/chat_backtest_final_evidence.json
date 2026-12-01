@@ -17,16 +17,8 @@
       "needs_clarification": 49,
       "out_of_scope": 17
     },
-    "p50_ms": 20.93,
-    "p95_ms": 41.74,
-    "turn2_hma_true": {
-      "exact_provision_set": 301,
-      "exact_with_assessment_or_urgent_status": 169,
-      "exact_with_answer": 172,
-      "answerable_questions": 367,
-      "answerable_turn1_delivered": 134,
-      "answerable_turn2_delivered": 172
-    },
+    "p50_ms": 20.97,
+    "p95_ms": 38.61,
     "stop_stage_counts": {
       "ok": 264,
       "extraction_missing": 193,
@@ -46,22 +38,14 @@
       15
     ],
     "status_counts": {
-      "needs_clarification": 11,
+      "needs_clarification": 10,
       "urgent": 4,
       "assessment": 4,
-      "needs_review": 8,
+      "needs_review": 9,
       "out_of_scope": 1
     },
-    "p50_ms": 28.37,
-    "p95_ms": 57.63,
-    "turn2_hma_true": {
-      "exact_provision_set": 24,
-      "exact_with_assessment_or_urgent_status": 17,
-      "exact_with_answer": 16,
-      "answerable_questions": 19,
-      "answerable_turn1_delivered": 6,
-      "answerable_turn2_delivered": 16
-    },
+    "p50_ms": 27.14,
+    "p95_ms": 42.91,
     "stop_stage_counts": {
       "chat_held_back": 10,
       "ok": 15,
@@ -87,16 +71,8 @@
       "out_of_scope": 1,
       "needs_clarification": 1
     },
-    "p50_ms": 21.97,
-    "p95_ms": 64.93,
-    "turn2_hma_true": {
-      "exact_provision_set": 7,
-      "exact_with_assessment_or_urgent_status": 6,
-      "exact_with_answer": 6,
-      "answerable_questions": 15,
-      "answerable_turn1_delivered": 6,
-      "answerable_turn2_delivered": 6
-    },
+    "p50_ms": 22.56,
+    "p95_ms": 40.42,
     "stop_stage_counts": {
       "ok": 7,
       "routing_gated_out": 9
@@ -120,16 +96,8 @@
       "needs_review": 25,
       "out_of_scope": 11
     },
-    "p50_ms": 20.43,
-    "p95_ms": 37.64,
-    "turn2_hma_true": {
-      "exact_provision_set": 131,
-      "exact_with_assessment_or_urgent_status": 104,
-      "exact_with_answer": 113,
-      "answerable_questions": 212,
-      "answerable_turn1_delivered": 78,
-      "answerable_turn2_delivered": 113
-    },
+    "p50_ms": 20.71,
+    "p95_ms": 33.93,
     "stop_stage_counts": {
       "routing_gated_out": 84,
       "chat_held_back": 35,

@@ -113,6 +113,12 @@ def _sig(signals: dict[str, Any], key: str) -> bool:
     return bool(val)
 
 
+def _issue_denied(issues: dict[str, Any], key: str) -> bool:
+    issue = issues.get(key)
+    intent = issue.get("intent") if isinstance(issue, dict) else getattr(issue, "intent", None)
+    return intent == "denied"
+
+
 def evaluate_v73_expanded(
     *,
     issues: dict[str, Any],
@@ -165,6 +171,10 @@ def evaluate_v73_expanded(
     base_kept = set(stage2_out.get("kept_statutory_ids", []))
     disps = stage2_out.get("dispositions", {}) or {}
     v72_disps = (stage2_out.get("v72") or {}).get("dispositions", {}) or {}
+    pending_hma_case = proved_true(facts, "proceeding_pending_hma")
+    filing_hma_case = proved_true(facts, "being_filed")
+    hma_case = pending_hma_case or filing_hma_case
+    maintenance_denied = _issue_denied(issues, "maintenance")
 
     if not in_scope:
         return {"extra_sections": [], "prune_sections": set(), "pending_hma_sections": [], "notes": ["out_of_scope"]}
@@ -173,7 +183,10 @@ def evaluate_v73_expanded(
     explicit_custody = (
         _sig(explicit, "has_explicit_custody_words")
         or _sig(sigs, "custody_disputed_or_asked")
-        or _sig(explicit, "explicit_hma26_mention")
+    )
+    custody_in_play = (
+        not _issue_denied(issues, "custody")
+        and (explicit_custody or proved_true(facts, "custody_claim"))
     )
     if (base_kept & _CUSTODY_SECTIONS) and not explicit_custody:
         # Check if user really had no custody/visitation ask (background child mention only)
@@ -181,19 +194,16 @@ def evaluate_v73_expanded(
             prune |= (base_kept & _CUSTODY_SECTIONS)
             notes.append("-gwa-1890/hmga: pruned background child mention without custody dispute")
 
-    if explicit_custody or proved_true(facts, "custody_claim"):
+    if custody_in_play:
         minor_ok = not is_denied(facts, "minor_child")
-        if minor_ok and "gwa-1890" not in base_kept:
+        standalone_custody = "hma-26" not in base_kept and (not hma_case or hma_false)
+        if minor_ok and standalone_custody and "gwa-1890" not in base_kept:
             _want("gwa-1890", "explicit custody/visitation/guardianship dispute")
-        if minor_ok and (_sig(sigs, "interim_custody_or_visitation") or _sig(sigs, "visitation_asked")):
+        if minor_ok and standalone_custody and (_sig(sigs, "interim_custody_or_visitation") or _sig(sigs, "visitation_asked")):
             _want("gwa-12", "interim custody or visitation sought")
         if minor_ok and _sig(sigs, "custody_jurisdiction_asked"):
             _want("gwa-9", "custody jurisdiction query")
-        if minor_ok and (
-            proved_true(facts, "proceeding_pending_hma")
-            or proved_true(facts, "being_filed")
-            or _sig(explicit, "explicit_hma26_mention")
-        ):
+        if minor_ok and hma_case and "hma-26" not in base_kept:
             _want("hma-26", "custody/visitation/child support inside pending HMA proceeding")
         if minor_ok and (proved_true(facts, "minor_child_under_five") or proved_true(facts, "guardianship_asked")) and (hma_true or proved_true(facts, "claimant_hindu")):
             _want("hmga-1956-s6", "Hindu minor custody/natural guardianship (under-5 or guardianship ask)")
@@ -201,29 +211,30 @@ def evaluate_v73_expanded(
     # 2. PWDVA s.12 / 21 / 22 / 23 / 25 / 31 & Constructive Desertion Guard
     pwdva_substantive = {"pwdva-17", "pwdva-18", "pwdva-19", "pwdva-20", "pwdva-21", "pwdva-22"}
     pwdva_sub_hits = base_kept & pwdva_substantive
+    pwdva_pending = proved_true(facts, "pwdva_application_pending")
+    pwdva_requested = _sig(sigs, "pwdva_case_asked_or_pending")
     pwdva_case_asked = (
-        _sig(sigs, "pwdva_case_asked_or_pending")
+        pwdva_requested
         or _sig(explicit, "explicit_pwdva12_mention")
-        or proved_true(facts, "pwdva_application_pending")
+        or pwdva_pending
         or (len(pwdva_sub_hits) >= 2 and (proved_true(facts, "procedure_how_to_asked") or is_respondent))
     )
-    pwdva_active = bool(pwdva_sub_hits) or _sig(sigs, "pwdva_case_asked_or_pending") or _sig(explicit, "explicit_pwdva12_mention")
+    pwdva_active = bool(pwdva_sub_hits) or pwdva_case_asked
     if pwdva_case_asked and (sex != "male" or is_respondent or _sig(explicit, "explicit_pwdva12_mention")):
         _want("pwdva-12", "PWDVA Magistrate application gateway")
     if pwdva_active and sex != "male" and not is_respondent:
         if (
-            proved_true(facts, "interim_asked")
-            or proved_true(facts, "ex_parte_posture")
-            or _sig(sigs, "interim_or_ex_parte_dv_asked")
+            _sig(sigs, "interim_or_ex_parte_dv_asked")
+            or (pwdva_pending and proved_true(facts, "ex_parte_posture"))
         ):
             _want("pwdva-23", "interim/ex-parte DV relief (s.23)")
-        if (
+        if not _issue_denied(issues, "dv_compensation") and (
             _sig(sigs, "dv_compensation_or_torture_damages")
             or proved_true(facts, "dv_injury_comp_asked")
-            or (proved_true(facts, "harm_physical") and proved_true(facts, "harm_verbal_emotional"))
         ):
             _want("pwdva-22", "DV compensation for physical/mental torture")
-        if explicit_custody:
+        if ((pwdva_pending or pwdva_requested) and custody_in_play and not is_denied(facts, "minor_child")
+                and proved_true(facts, "temporary_custody_asked")):
             _want("pwdva-21", "temporary custody in PWDVA")
     if _sig(sigs, "dv_order_modification_asked"):
         _want("pwdva-25", "alteration/modification/revocation of DV order")
@@ -233,7 +244,7 @@ def evaluate_v73_expanded(
     # 3. Maintenance (BNSS 144 / 144-3 / 146 / 147) incl. Respondent Defense & Child Maintenance
     bnss_disp = disps.get("bnss-144") or {}
     bnss_reasons = set(bnss_disp.get("reason_codes", [])) if isinstance(bnss_disp, dict) else set()
-    if "bnss-144" not in base_kept:
+    if "bnss-144" not in base_kept and not maintenance_denied:
         if "husband_self_claim_excluded_bnss144" in bnss_reasons and is_respondent:
             _want("bnss-144", "respondent spouse defending/inquiring about wife/child BNSS 144 / CrPC 125 maintenance")
         elif (
@@ -276,9 +287,13 @@ def evaluate_v73_expanded(
         _want("hma-23", "reconciliation / cooling-off / decree bars (s.23)")
     if _sig(sigs, "hma_appeal_or_remarriage_wait_asked"):
         _want("hma-28", "appeal from HMA decree/order (s.28)")
-    if (hma_proceeding and (_sig(sigs, "interim_alimony_or_litigation_expenses") or proved_true(facts, "interim_asked") or _sig(sigs, "maintenance_or_financial_support_asked"))) or _sig(explicit, "explicit_hma24_mention"):
-        if "hma-24" not in base_kept:
-            _want("hma-24", "maintenance pendente lite / litigation expenses under HMA s.24")
+    interim_hma_asked = (
+        _sig(sigs, "interim_alimony_or_litigation_expenses")
+        or (proved_true(facts, "interim_asked") and not _sig(sigs, "interim_or_ex_parte_dv_asked"))
+    )
+    if (hma_case and interim_hma_asked and not maintenance_denied
+            and "hma-24" not in base_kept):
+        _want("hma-24", "maintenance pendente lite / litigation expenses under HMA s.24")
     if (
         (hma_proceeding and (_sig(sigs, "permanent_alimony_or_lumpsum_asked") or proved_true(facts, "lump_sum_settlement") or proved_true(facts, "decree")))
         or _sig(explicit, "explicit_hma25_mention")
@@ -298,7 +313,8 @@ def evaluate_v73_expanded(
                 if vid not in pending_hma:
                     pending_hma.append(vid)
                 continue
-            if vid not in ("hma-10", "sma-23", "pwdva-17", "pwdva-18", "pwdva-19", "pwdva-20", "pwdva-22"):
+            if vid not in ("hma-10", "sma-23", "pwdva-17", "pwdva-18", "pwdva-19",
+                           "pwdva-20", "pwdva-21", "pwdva-22", "pwdva-23"):
                 _want(vid, "verified v7.2 eligible statutory route")
         elif (
             vid == "sma-28"

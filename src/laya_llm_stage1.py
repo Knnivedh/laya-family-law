@@ -15,16 +15,20 @@ from __future__ import annotations
 from collections import OrderedDict
 import hashlib
 import json
+from math import isfinite
 import os
 import re
 from time import monotonic, perf_counter, sleep
 from typing import Any, Callable
 
 from .laya_lang_normalizer import detect_script_locale
+from .laya_statute_rag import _CUSTODY_INTENT_RE, detect_explicit_statute_signals
+from .laya_v7_evidence import _mask_quotes_and_noise
 from .laya_v7_schema import FactEvidence, IssueEvidence, TextSpan
 
 DEFAULT_GROQ_MODEL = "qwen/qwen3.8-27b"
 MAX_CHUNK_CHARS = 3400
+MAX_RATE_LIMIT_WAIT_S = 8.0
 
 ALLOWED_ISSUES = frozenset({
     "maintenance", "custody", "residence", "divorce", "stridhan", "joint_property",
@@ -147,6 +151,34 @@ _REGIME_FROM_ACT = {
 }
 _NON_HINDU_REGIMES = frozenset({"muslim", "christian", "parsi", "sma", "foreign"})
 
+_CUSTODY_SIGNALS = frozenset({
+    "custody_disputed_or_asked", "interim_custody_or_visitation",
+    "visitation_asked", "custody_jurisdiction_asked",
+})
+_CUSTODY_CLAIM_FACTS = ("custody_claim", "temporary_custody_asked", "guardianship_asked")
+_CUSTODY_CONTACT_RE = re.compile(
+    r"\b(?:see|visit|spend\s+time\s+with|bring\s+back)\s+(?:my|our|the)\s+"
+    r"(?:child(?:ren)?|son|daughter|kids?|baby)\b"
+    r"|\b(?:get|bring|take)\s+(?:my|our|the)\s+(?:child(?:ren)?|son|daughter|kids?|baby)\s+back\b"
+    r"|\b(?:mera|meri|mere)\s+(?:beta|beti|bac+h?[ae])\s+"
+    r"mujh(?:e|ko)\s+(?:mil\s+sakt[aei]\s+hain?|(?:wapas|vaapas)\s+(?:chahiye|mile))\b",
+    re.I,
+)
+_CUSTODY_DENIAL_RE = re.compile(
+    r"\b(?:(?:(?:do(?:es)?|am|are|is)\s+not|don['’]t|doesn['’]t|(?:am|is|are)n['’]t|never|without)\s+"
+    r"(?:currently\s+)?(?:seek(?:ing)?|ask(?:ing)?(?:\s+for)?|claim(?:ing)?|want(?:ing)?|need(?:ing)?|request(?:ing)?)"
+    r"|no\s+(?:(?:current|pending|new)\s+)?(?:claim|request|dispute)\s+(?:for|about|over|to))\s+"
+    r"(?:(?:custody|guardianship|visitation)\s*(?:,\s*(?:(?:or|and|nor)\s+)?|(?:or|and|nor)\s+)){0,3}"
+    r"(?:(?:any|the|temporary|interim|child|a|court)\s+){0,3}$",
+    re.I,
+)
+_CUSTODY_CONDITIONAL_RE = re.compile(
+    r"^\s*(?:if\b.*\b(?:would|might)\b|what\s+if\b|suppose\b|"
+    r"hypothetically\b)",
+    re.I,
+)
+_CUSTODY_CLAUSE_RE = re.compile(r"[^.!?।;\n]+")
+
 _HINGLISH_OR_SMS_RE = re.compile(
     r"\b(?:mujh\w*|mera|meri|mere|shaadi|patni|pati|talaq|bache|beta|beti|ghar|paise|nahi|nahin|"
     r"kaise|kya|chahiye|dahej|wat|pls|plz|hve|dnt|wil|takecr|wd|yrs)\b",
@@ -221,9 +253,10 @@ Return ONE valid JSON object (no markdown fences, no text outside JSON) with EXA
 6) Constructive desertion / Residence: If a woman left/fled a matrimonial home due to cruelty/DV, set `shared_household_former=supported`, NEVER `residence: denied` unless she expressly states she waives/refuses residence rights.
 7) Narrator & Respondent defense:
    - Third-party relative asking for an aggrieved woman: bind `claimant.sex="F"`, `role`, reliefs to the aggrieved person, `narrator_is_third_party=true`.
-   - Husband asking / defending against wife-filed 498A/125/DV/RCR/divorce: set `claimant.sex="M"`, `party_posture="respondent_defending"`, keep active case/proceeding facts in `statutory_signals` (e.g., `cruelty_by_husband_or_relatives` on 498A defense, `quash_fir_or_proceedings_asked`, `maintenance_or_financial_support_asked`, `maintenance_modification_or_cancellation`, `pwdva_case_asked_or_pending`, `permanent_alimony_or_lumpsum_asked`, `interim_alimony_or_litigation_expenses`), while NOT falsely treating wife's quoted accusations as husband's own DV claim.
+   - Anyone defending a filed case or existing order: set `party_posture="respondent_defending"`. Record the existing proceeding/order and the challenge actually requested. A claim made by the opposing party is not a new request by the narrator. An order granting support is not itself a new maintenance application. Preserve case-defense, modification, or cancellation signals when the user asks for them. Apply these rules regardless of the parties' sex.
 8) Use the Candidate Statute Cards supplied in the user prompt to populate exact grounded `statutory_signals` when supported verbatim. Always emit `interim_alimony_or_litigation_expenses` / `permanent_alimony_or_lumpsum_asked` when spouse asks for or contests alimony, lump-sum settlement, or litigation expenses.
 9) Restitution vs Stridhan: `restitution` / `restitution_asked` is ONLY for restoring conjugal cohabitation between spouses (RCR / compelling spouse to live together). NEVER emit `restitution` for recovering certificates, education papers, documents, jewellery, or property ("get back certificates/papers/gold" -> emit `stridhan` + `stridhan_claim` + `stridhan_misappropriation_with_demand`).
+10) Monetary relief: `monetary_loss_linked` requires a stated connection between abuse and the loss or expense. Ordinary support, salary, or child expenses alongside a history of abuse do not establish that link.
 
 ### ALLOWED `issues` KEYS
 `maintenance`, `custody`, `residence`, `divorce`, `stridhan`, `joint_property`, `violence`, `dv_compensation`, `restitution`, `birth_certificate`, `procedure`, `judicial_separation`
@@ -273,7 +306,7 @@ class RoundRobinGroqPool:
         self.cooldown_until = [0.0] * len(self.clients)
         self.cursor = 0
 
-    def next_ready_slot(self) -> int:
+    def next_ready_slot(self, deadline: float) -> int | None:
         n = len(self.clients)
         now = monotonic()
         for offset in range(n):
@@ -282,6 +315,8 @@ class RoundRobinGroqPool:
                 self.cursor = (slot + 1) % n
                 return slot
         soonest_slot = min(range(n), key=lambda i: self.cooldown_until[i])
+        if self.cooldown_until[soonest_slot] > deadline:
+            return None
         wait_s = max(0.5, self.cooldown_until[soonest_slot] - now)
         sleep(wait_s)
         self.cursor = (soonest_slot + 1) % n
@@ -355,15 +390,42 @@ def _find_verbatim_span(full_text: str, quote: str, chunk_offset: int = 0) -> Te
     return None
 
 
+def _custody_intent_spans(question: str) -> list[tuple[int, int]]:
+    """Find active custody wording in the original narrative, preserving offsets."""
+    masked = _mask_quotes_and_noise(question)
+    spans: list[tuple[int, int]] = []
+    for clause_span in _CUSTODY_CLAUSE_RE.finditer(masked):
+        clause = clause_span.group()
+        if not _CUSTODY_CONDITIONAL_RE.search(clause):
+            for pattern in (_CUSTODY_INTENT_RE, _CUSTODY_CONTACT_RE):
+                for match in pattern.finditer(clause):
+                    if not _CUSTODY_DENIAL_RE.search(clause[:match.start()]):
+                        spans.append((clause_span.start() + match.start(), clause_span.start() + match.end()))
+    return spans
+
+
+def _anchors_custody(span: TextSpan, custody_spans: list[tuple[int, int]]) -> bool:
+    return any(span.start < end and start < span.end for start, end in custody_spans)
+
+
+def _unique_json_keys(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    values: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in values:
+            raise ValueError("Duplicate LLM Stage-1 JSON key.")
+        values[key] = value
+    return values
+
+
 def _strip_reasoning_and_parse_json(raw_text: str) -> dict[str, Any]:
     cleaned = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.S).strip()
     try:
-        obj = json.loads(cleaned)
+        obj = json.loads(cleaned, object_pairs_hook=_unique_json_keys)
     except json.JSONDecodeError:
         m = re.search(r"\{.*\}", cleaned, re.S)
         if not m:
             raise
-        obj = json.loads(m.group(0))
+        obj = json.loads(m.group(0), object_pairs_hook=_unique_json_keys)
     if not isinstance(obj, dict):
         raise ValueError("LLM Stage-1 payload must be a JSON object.")
     return obj
@@ -397,8 +459,13 @@ def call_groq_stage1_raw(
         )
     last_err: Exception | None = None
     max_attempts = max(4, len(pool.clients) * 3)
-    for attempt in range(max_attempts):
-        slot = pool.next_ready_slot()
+    deadline = monotonic() + MAX_RATE_LIMIT_WAIT_S
+    for _ in range(max_attempts):
+        slot = pool.next_ready_slot(deadline)
+        if slot is None:
+            if last_err is not None:
+                raise last_err
+            raise RuntimeError("Groq capacity is cooling down.")
         client = pool.clients[slot]
         try:
             started = perf_counter()
@@ -436,6 +503,8 @@ def call_groq_stage1_raw(
                 if getattr(chunk, "usage", None):
                     usage_info = chunk.usage
             latency_ms = round((perf_counter() - started) * 1000, 1)
+            if finish_reason == "length":
+                raise ValueError("LLM Stage-1 output ended on the token limit.")
             raw_text = "".join(content_parts).strip()
             parsed = _strip_reasoning_and_parse_json(raw_text)
             usage_dict = (
@@ -452,17 +521,18 @@ def call_groq_stage1_raw(
         except Exception as exc:
             last_err = exc
             status_code = getattr(exc, "status_code", None)
-            if status_code != 429 or attempt == max_attempts - 1:
+            if status_code != 429:
                 raise
             resp = getattr(exc, "response", None)
             headers = getattr(resp, "headers", {}) if resp is not None else {}
             retry_after = headers.get("retry-after", "25") if isinstance(headers, dict) or hasattr(headers, "get") else "25"
             try:
-                delay = min(65.0, max(5.0, float(retry_after) + 1.5))
-            except ValueError:
+                seconds = float(retry_after)
+                delay = max(5.0, seconds + 1.5) if isfinite(seconds) else 25.0
+            except (TypeError, ValueError):
                 delay = 25.0
             pool.cooldown_until[slot] = monotonic() + delay
-    raise RuntimeError(f"Groq request exhausted retries: {last_err}")
+    raise RuntimeError("Groq request exhausted retries.") from last_err
 
 
 def _merge_chunk_outputs(question: str, chunk_outputs: list[tuple[int, dict[str, Any]]]) -> dict[str, Any]:
@@ -710,16 +780,7 @@ def _couple_and_activate_v72(
                 key="relief_sought", status="supported", value=inferred_relief, source="llm_v72", confidence=0.9
             )
 
-    # PWDVA safety v7.2 alignment: monetary_loss_linked & shared_household_current
-    has_harm = any(
-        k in facts and facts[k].status == "supported"
-        for k in ("harm_physical", "harm_sexual", "harm_verbal_emotional", "harm_economic", "violence")
-    )
-    if has_harm and "money_fact" in facts and facts["money_fact"].status == "supported":
-        facts.setdefault("monetary_loss_linked", FactEvidence(
-            key="monetary_loss_linked", status="supported", value=True,
-            source="llm_v72", confidence=0.9, span=facts["money_fact"].span,
-        ))
+    # PWDVA monetary loss must come from a grounded finding that links it to abuse.
     if (facts.get("residence_claim") and facts["residence_claim"].status == "supported") and not (
         facts.get("shared_household_former") and facts["shared_household_former"].status == "supported"
     ):
@@ -810,6 +871,7 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
         "coupled_facts_synced": [],
     }
     chunked = bool(parsed.get("_chunked_offsets"))
+    custody_spans = _custody_intent_spans(question)
 
     issues: dict[str, IssueEvidence] = {}
     negated_issues: set[str] = set()
@@ -825,6 +887,12 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
         span = _find_verbatim_span(question, entry.get("quote", ""), offset)
         if span is None:
             audit["dropped_non_verbatim_issues"].append(k)
+            continue
+        if intent == "requested" and entry.get("modality_time") in ("quoted", "hypothetical"):
+            audit["hypothetical_or_quoted_filtered"].append(k)
+            continue
+        if k == "custody" and intent == "requested" and not _anchors_custody(span, custody_spans):
+            audit["custody_background_fp_pruned"] = True
             continue
         audit["verbatim_verified_quotes"] += 1
         issues[k] = IssueEvidence(
@@ -855,6 +923,9 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
         span = _find_verbatim_span(question, entry.get("quote", ""), offset)
         if span is None:
             audit["dropped_non_verbatim_facts"].append(k)
+            continue
+        if k in _CUSTODY_CLAIM_FACTS and status == "supported" and not _anchors_custody(span, custody_spans):
+            audit["custody_background_fp_pruned"] = True
             continue
         audit["verbatim_verified_quotes"] += 1
         subject = entry.get("subject", "unknown")
@@ -937,7 +1008,6 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
     _couple_and_activate_v72(question, parsed, issues, facts, enums_plain, audit)
 
     # Validate statutory_signals verbatim against raw text
-    from .laya_statute_rag import detect_explicit_statute_signals
     stat_signals: dict[str, dict[str, Any]] = {}
     dropped_signals: list[str] = []
     for sk, raw_s in (parsed.get("statutory_signals") or {}).items():
@@ -948,9 +1018,15 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
             continue
         if s_entry.get("status", "supported") != "supported":
             continue
+        if s_entry.get("modality_time") in ("quoted", "hypothetical"):
+            audit["hypothetical_or_quoted_filtered"].append(sk)
+            continue
         s_span = _find_verbatim_span(question, s_entry.get("quote", ""), s_off)
         if s_span is None:
             dropped_signals.append(sk)
+            continue
+        if sk in _CUSTODY_SIGNALS and not _anchors_custody(s_span, custody_spans):
+            audit["custody_background_fp_pruned"] = True
             continue
         audit["verbatim_verified_quotes"] += 1
         stat_signals[sk] = {"present": True, "quote": s_span.text}
@@ -958,24 +1034,7 @@ def project_groq_stage1(question: str, parsed: dict[str, Any]) -> tuple[dict[str
         audit["dropped_non_verbatim_signals"] = dropped_signals
 
     explicit_sigs = detect_explicit_statute_signals(question)
-    # Custody FP guard: strip LLM-invented custody_claim/custody when background children exist with NO custody wording
-    if not explicit_sigs["has_explicit_custody_words"] and "custody_disputed_or_asked" not in stat_signals:
-        _cust_quote_re = re.compile(
-            r"\b(?:custod|guard|visit|access|hand\s*over|"
-            r"(?:keep|retain|claim|snatch\w*|took\s+away)\s+(?:the\s+|my\s+|our\s+|her\s+|his\s+)?(?:\w+\s+){0,4}?(?:child|children|kid|kids|son|daughter|baby|minor))\b",
-            re.I,
-        )
-        cust_iss_q = issues["custody"].span.text if ("custody" in issues and issues["custody"].span) else ""
-        cust_fac_q = facts["custody_claim"].span.text if ("custody_claim" in facts and facts["custody_claim"].span) else ""
-        has_cust_pair = ("custody" in issues and issues["custody"].intent == "requested") or (
-            "custody_claim" in facts and facts["custody_claim"].status == "supported"
-        )
-        if has_cust_pair and not (_cust_quote_re.search(cust_iss_q) or _cust_quote_re.search(cust_fac_q)):
-            issues.pop("custody", None)
-            facts.pop("custody_claim", None)
-            facts.setdefault("child_fact", FactEvidence(key="child_fact", status="supported", value=True, source="llm_guard", confidence=0.95))
-            facts.setdefault("minor_child", FactEvidence(key="minor_child", status="supported", value=True, source="llm_guard", confidence=0.9))
-            audit["custody_background_fp_pruned"] = True
+    explicit_sigs["has_explicit_custody_words"] = bool(custody_spans)
 
     _attach_bridge_facts(issues, facts, enums_plain, question)
 
@@ -1049,10 +1108,11 @@ Return ONE compact JSON object:
   "party_posture": "petitioner_seeking|respondent_defending|mutual_joint|third_party_helper|general_legal_question|unchanged",
   "add_issues": {"<issue_key>": {"intent": "requested", "quote": "<exact verbatim substring>"}},
   "add_facts": {"<fact_key>": {"status": "supported", "quote": "<exact verbatim substring>"}},
-  "add_signals": {"<signal_key>": {"status": "supported", "quote": "<exact verbatim substring>"}},
-  "custody_is_background_only": false
+  "add_signals": {"<signal_key>": {"status": "supported", "quote": "<exact verbatim substring>"}}
 }
-Do NOT invent facts not explicitly present in the narrative. Only add items clearly supported verbatim."""
+Do NOT invent facts not explicitly present in the narrative. Use a quote that establishes the whole assertion,
+including who asks for the relief. Exclude background children, unrelated expenses, denials, and hypothetical
+or quoted claims. An existing order or the opposing party's request is not a new request by the speaker."""
 
 
 def _needs_contrastive_critic(question: str, payload: dict[str, Any]) -> list[tuple[Any, float]]:
@@ -1100,10 +1160,11 @@ def _run_contrastive_critic(
     """Run focused Pass-2 verification over missed candidate Statute Cards & merge verbatim hits."""
     from .laya_statute_rag import format_cards_for_prompt
 
-    meta = payload.get("llm_metadata") or {}
-    issues = payload.get("issues") or {}
-    facts = payload.get("facts") or {}
+    meta = payload.setdefault("llm_metadata", {})
+    issues = payload.setdefault("issues", {})
+    facts = payload.setdefault("facts", {})
     sigs = meta.setdefault("statutory_signals", {})
+    custody_spans = _custody_intent_spans(question)
     req_issues = sorted(k for k, v in issues.items() if getattr(v, "intent", None) == "requested")
     active_sigs = sorted(sigs.keys())
     prompt = (
@@ -1121,36 +1182,46 @@ def _run_contrastive_critic(
     meta.setdefault("groq_calls", []).append({**c_meta, "role": "critic"})
 
     added: list[str] = []
-    if parsed.get("custody_is_background_only") is True:
-        issues.pop("custody", None)
-        facts.pop("custody_claim", None)
-        sigs.pop("custody_disputed_or_asked", None)
-        added.append("-custody_fp")
-
     new_posture = str(parsed.get("party_posture") or "").strip().lower()
     if new_posture in ALLOWED_PARTY_POSTURES and new_posture != "unchanged":
         meta["party_posture"] = new_posture
 
+    def _active_span(entry: Any, state_key: str, active_state: str, custody: bool) -> TextSpan | None:
+        if not isinstance(entry, dict) or entry.get(state_key, active_state) != active_state:
+            return None
+        if entry.get("modality_time") in ("quoted", "hypothetical"):
+            return None
+        span = _find_verbatim_span(question, entry.get("quote", ""))
+        if span is not None and custody and not _anchors_custody(span, custody_spans):
+            return None
+        return span
+
     for k, entry in (parsed.get("add_issues") or {}).items():
-        if k in ALLOWED_ISSUES and k not in issues and isinstance(entry, dict):
-            span = _find_verbatim_span(question, entry.get("quote", ""), 0)
+        if k in ALLOWED_ISSUES and k not in issues:
+            span = _active_span(entry, "intent", "requested", k == "custody")
             if span is not None:
                 issues[k] = IssueEvidence(issue=k, intent="requested", source="critic_verified_span", confidence=0.9, span=span)
                 added.append(f"issue:{k}")
 
-    for k, entry in (parsed.get("add_facts") or {}).items():
-        k_norm = FACT_ALIASES.get(str(k), str(k))
-        if k_norm in ALLOWED_BOOL_FACTS and k_norm not in facts and isinstance(entry, dict):
-            span = _find_verbatim_span(question, entry.get("quote", ""), 0)
+    for raw_key, entry in (parsed.get("add_facts") or {}).items():
+        k = raw_key if raw_key in ALLOWED_BOOL_FACTS else FACT_ALIASES.get(raw_key, raw_key)
+        if k in ALLOWED_BOOL_FACTS and k not in facts:
+            span = _active_span(entry, "status", "supported", k in _CUSTODY_CLAIM_FACTS)
             if span is not None:
-                facts[k_norm] = FactEvidence(
-                    key=k_norm, status="supported", value=True, source="critic_verified_span", confidence=0.9, span=span
+                facts[k] = FactEvidence(
+                    key=k, status="supported", value=True, source="critic_verified_span", confidence=0.9, span=span
                 )
-                added.append(f"fact:{k_norm}")
+                if k in FACT_ALIASES:
+                    alias = FACT_ALIASES[k]
+                    facts.setdefault(alias, FactEvidence(
+                        key=alias, status="supported", value=True, source="critic_verified_span",
+                        confidence=0.9, span=span,
+                    ))
+                added.append(f"fact:{k}")
 
     for k, entry in (parsed.get("add_signals") or {}).items():
-        if k in ALLOWED_STATUTORY_SIGNALS and k not in sigs and isinstance(entry, dict):
-            span = _find_verbatim_span(question, entry.get("quote", ""), 0)
+        if k in ALLOWED_STATUTORY_SIGNALS and k not in sigs:
+            span = _active_span(entry, "status", "supported", k in _CUSTODY_SIGNALS)
             if span is not None:
                 sigs[k] = {"present": True, "quote": span.text, "source": "critic"}
                 added.append(f"sig:{k}")

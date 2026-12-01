@@ -190,6 +190,7 @@ _PAST_CLOSED_RE = re.compile(
     r"\b(?:was\s+pending|used\s+to\s+be\s+pending|(?:was|has\s+been|got)\s+(?:dismissed|withdrawn|closed|disposed|ended|rejected)|no\s+case\s+(?:is\s+)?(?:pending|filed)|have\s+not\s+filed\s+(?:any\s+)?case)\b",
     re.I,
 )
+_NOT_IN_COURT_RE = re.compile(r"\bnothing\s+(?:is\s+)?in\s+court(?:\s+yet)?\b", re.I)
 _BEING_FILED_RE = re.compile(
     r"\b(?:(?:am|i'm|we\s+are)\s+(?:now\s+)?filing\b|will\s+(?:be\s+)?fil(?:e|ing)|going\s+to\s+file|"
     r"(?:have\s+)?instructed\s+(?:my\s+)?lawyer\s+to\s+file|already\s+instructed\s+filing|"
@@ -670,6 +671,11 @@ _INTERIM_ASKED_RE = re.compile(
     r"\b(?:interim\s+(?:maintenance|support|costs|expenses|funds|relief)|"
     r"(?:maintenance|support)\s+(?:for\s+now|during\s+the\s+case|till\s+the\s+final\s+order|until\s+the\s+final\s+order)|"
     r"(?:support|maintenance)\b[^.!?;]{0,25}\bduring\s+the\s+case\b)\b",
+    re.I,
+)
+_CASE_EXPENSES_ASK_RE = re.compile(
+    r"\bi\s+(?:(?:only|just)\s+)?(?:need|want)\s+(?:him|her|my\s+(?:husband|wife|spouse))\s+"
+    r"to\s+(?:pay\s+for\s+my\s+(?:lawyer|advocate)|pay\s+my\s+(?:lawyer|advocate|legal\s+fees))\b",
     re.I,
 )
 _STAY_IN_HOUSE_RE = re.compile(
@@ -1316,7 +1322,10 @@ def extract_grounded_v7(
     child_only = bool(child_only or (school_fees_only and not (_self_ask and not is_minor_speaker)))
 
     # Proceeding pending (HMA) & being_filed & decree
-    raw_pending = any(_PENDING_STATE_RE.search(c) for c in clauses) and not all(_PAST_CLOSED_RE.search(c) for c in clauses)
+    raw_pending = any(
+        _PENDING_STATE_RE.search(clause) and not _NOT_IN_COURT_RE.search(clause)
+        for clause in clauses
+    ) and not all(_PAST_CLOSED_RE.search(clause) for clause in clauses)
     has_hma_ref = bool(_HMA_ACT_RE.search(active_text))
     has_other_act = bool(_OTHER_MATRIMONIAL_ACT_RE.search(active_text))
     mag_only_pending = bool(_MAGISTRATE_CASE_RE.search(active_text)) and not has_hma_ref and not re.search(r"\bdivorce\s+(?:case|petition)\b", active_text, re.I)
@@ -1546,7 +1555,10 @@ def extract_grounded_v7(
     # Dead-key wiring (Stage 2 reads these; Stage 0/1 never emitted them).
     # interim_asked: any express interim maintenance/support ask (graph gates
     # its use on pending_hma / being_filed, so no context guard here).
-    interim_asked = bool(_INTERIM_ASKED_RE.search(active_text))
+    interim_pattern = _INTERIM_ASKED_RE
+    if not interim_pattern.search(active_text) and (pending_hma or being_filed):
+        interim_pattern = _CASE_EXPENSES_ASK_RE
+    interim_asked = bool(interim_pattern.search(active_text))
     # money_fact_child_or_parallel: the money is for the child only. The
     # "parallel" half has no grounded Stage 0/1 source (no fact distinguishes
     # a parallel proceeding) and stays False; see lane status note.
@@ -1848,7 +1860,7 @@ def extract_grounded_v7(
         "forum_question_asked": _fact("forum_question_asked", "supported" if forum_asked else "denied", forum_asked, _FORUM_Q_RE),
         "procedure_how_to_asked": _fact("procedure_how_to_asked", "supported" if proc_asked else "denied", proc_asked, _PROC_HOW_RE),
         "first_demand_never_made": _fact("first_demand_never_made", "supported" if first_demand_never else "denied", first_demand_never),
-        "interim_asked": _fact("interim_asked", "supported" if interim_asked else "denied", interim_asked, _INTERIM_ASKED_RE),
+        "interim_asked": _fact("interim_asked", "supported" if interim_asked else "denied", interim_asked, interim_pattern),
         "money_fact_child_or_parallel": _fact("money_fact_child_or_parallel", "supported" if money_fact_child_or_parallel else "denied", money_fact_child_or_parallel, subject="child" if money_fact_child_or_parallel else "claimant", beneficiary="child" if money_fact_child_or_parallel else "claimant"),
         "stay_in_house_under_eviction_pressure": _fact("stay_in_house_under_eviction_pressure", "supported" if stay_in_house_under_eviction_pressure else "denied", stay_in_house_under_eviction_pressure, subject="claimant", beneficiary="claimant"),
         "stridhan_held_by_inlaws_refused": _fact("stridhan_held_by_inlaws_refused", "supported" if stridhan_held_by_inlaws_refused else "denied", stridhan_held_by_inlaws_refused, subject="in_laws", beneficiary="claimant"),

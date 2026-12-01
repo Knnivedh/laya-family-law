@@ -268,6 +268,31 @@ class V7RulesTests(unittest.TestCase):
 
 
 class V7EvidenceAnchorTests(unittest.TestCase):
+    def test_nothing_in_court_yet_keeps_regular_support_separate(self):
+        from src.laya_v7 import assess_v7
+
+        question = (
+            "I am his wife, and our marriage certificate names the Hindu Marriage Act. "
+            "I want a judge to end this marriage even if my husband will not agree. "
+            "Nothing is in court yet. I need money from him to pay for food and rent."
+        )
+        result = assess_v7(question, mode="evidence")
+        self.assertEqual(set(result["kept_statutory_ids"]), {"hma-13", "bnss-144"})
+
+    def test_lay_request_to_pay_lawyer_during_pending_case(self):
+        from src.laya_v7 import assess_v7
+        from src.laya_v7_evidence import extract_grounded_v7
+
+        question = (
+            "I am his wife. My divorce petition under the Hindu Marriage Act is already being heard. "
+            "I only need him to pay for my lawyer and travel while this case goes on. "
+            "I do not want a separate monthly payment."
+        )
+        facts = extract_grounded_v7(question)["facts"]
+        self.assertTrue(proved_true(facts, "interim_asked"))
+        self.assertEqual(facts["interim_asked"].span.text, "I only need him to pay for my lawyer")
+        self.assertEqual(assess_v7(question, mode="evidence")["kept_statutory_ids"], ["hma-24"])
+
     def test_divorce_filing_as_context_is_distinct_from_a_divorce_request(self):
         from src.laya_v7_evidence import extract_grounded_v7
 
